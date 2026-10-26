@@ -5,7 +5,7 @@
 | Number  | Name                                                      | Status   | Date       | Notes                                                                                |
 | :------ | :-------------------------------------------------------- | :------- | :--------- | :----------------------------------------------------------------------------------- |
 | **F0**  | Bootstrap and project rules                               | **Done** | 2026-10-26 | Vite + React 18 skeleton initialized, dependencies configured, memory files created. |
-| **F1**  | Design system and base components                         | Pending  |            |                                                                                      |
+| **F1**  | Design system and base components                         | **Done** | 2026-10-27 | Tokens in tokens.css, 23 accessible UI primitives with keyboard support & jest-axe compliance, /dev/ui showcase. |
 | **F2**  | App shell, API client, auth and mocks                     | Pending  |            |                                                                                      |
 | **F3**  | Scroll engine (Lenis, GSAP and ScrollTrigger)             | Pending  |            |                                                                                      |
 | **F4**  | Asset manifest, placeholders and media components         | Pending  |            |                                                                                      |

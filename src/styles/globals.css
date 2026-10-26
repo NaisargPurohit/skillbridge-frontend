@@ -1,32 +1,13 @@
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/dm-sans';
+@import './tokens.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Brand color tokens */
-  --color-ink: #0b1f1d;
-  --color-teal: #0f766e;
-  --color-teal-soft: #ccfbf1;
-  --color-sand: #faf7f2;
-  --color-amber: #f59e0b;
-  --color-leaf: #16a34a;
-  --color-text: #1f2937;
-  --color-muted: #6b7280;
-  --color-danger: #dc2626;
-
-  /* Spacing and radiuses */
-  --radius-card: 16px;
-  --radius-chip: 9999px;
-}
-
 @layer base {
   html {
     background-color: var(--color-sand);
     color: var(--color-text);
-    /* Strict rule: No CSS scroll-behavior smooth (Lenis controls smooth scroll) */
     scroll-behavior: auto;
   }
 
@@ -34,10 +15,41 @@
     margin: 0;
     padding: 0;
     min-height: 100vh;
+    font-family: var(--font-body);
   }
 
-  /* Tabular numerals for numbers and counters */
-  .tabular-nums {
-    font-variant-numeric: tabular-nums;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  /* Accessible visually hidden utility */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .not-sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
   }
 }

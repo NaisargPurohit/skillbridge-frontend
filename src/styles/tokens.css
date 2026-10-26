@@ -1,0 +1,90 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/dm-sans';
+
+:root {
+  /* Core brand palette */
+  --color-ink: #0b1f1d;
+  --color-teal: #0f766e;
+  --color-teal-soft: #ccfbf1;
+  --color-sand: #faf7f2;
+  --color-amber: #f59e0b;
+  --color-leaf: #16a34a;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-danger: #dc2626;
+
+  /* Light surface tokens (default on sand scenes) */
+  --surface-bg: #ffffff;
+  --surface-card: #ffffff;
+  --surface-border: #e5e7eb;
+  --surface-text: #1f2937;
+  --surface-muted: #6b7280;
+
+  /* Typography */
+  --font-display: 'FrauncesVariable', 'Fraunces', Georgia, serif;
+  --font-body: 'DM SansVariable', 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Shapes & Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-chip: 9999px;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px -2px rgba(11, 31, 29, 0.06), 0 2px 6px -1px rgba(11, 31, 29, 0.04);
+  --shadow-soft-lg: 0 10px 30px -4px rgba(11, 31, 29, 0.08), 0 4px 12px -2px rgba(11, 31, 29, 0.04);
+  --shadow-ink: 0 4px 24px -2px rgba(0, 0, 0, 0.35);
+
+  /* Motion Durations */
+  --motion-micro-fast: 150ms;
+  --motion-micro: 200ms;
+  --motion-micro-slow: 250ms;
+  --motion-scene: 600ms;
+  --motion-scene-slow: 1000ms;
+
+  /* Easings */
+  --ease-power2-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-power3-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Dark-surface variant for the ink scenes */
+[data-surface='ink'],
+.surface-ink {
+  --surface-bg: #0b1f1d;
+  --surface-card: #132b29;
+  --surface-border: rgba(204, 251, 241, 0.16);
+  --surface-text: #faf7f2;
+  --surface-muted: #9ca3af;
+  color: var(--surface-text);
+  background-color: var(--surface-bg);
+}
+
+/* Focus-visible global utility */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+[data-surface='ink'] :focus-visible,
+.surface-ink :focus-visible {
+  outline: 2px solid var(--color-teal-soft);
+  outline-offset: 2px;
+}
+
+/* Tabular numerals for counters */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Global reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
