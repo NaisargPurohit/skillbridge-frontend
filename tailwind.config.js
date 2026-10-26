@@ -4,32 +4,47 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: 'var(--color-ink, #0B1F1D)',
+        ink: 'var(--color-ink)',
         teal: {
-          DEFAULT: 'var(--color-teal, #0F766E)',
-          soft: 'var(--color-teal-soft, #CCFBF1)',
+          DEFAULT: 'var(--color-teal)',
+          soft: 'var(--color-teal-soft)',
         },
-        sand: 'var(--color-sand, #FAF7F2)',
-        amber: 'var(--color-amber, #F59E0B)',
-        leaf: 'var(--color-leaf, #16A34A)',
+        sand: 'var(--color-sand)',
+        amber: 'var(--color-amber)',
+        leaf: 'var(--color-leaf)',
+        danger: 'var(--color-danger)',
         surface: {
-          text: 'var(--color-text, #1F2937)',
-          muted: 'var(--color-muted, #6B7280)',
+          bg: 'var(--surface-bg)',
+          card: 'var(--surface-card)',
+          border: 'var(--surface-border)',
+          text: 'var(--surface-text)',
+          muted: 'var(--surface-muted)',
         },
-        danger: 'var(--color-danger, #DC2626)',
       },
       fontFamily: {
         display: ['FrauncesVariable', 'Fraunces', 'Georgia', 'serif'],
         body: ['DM SansVariable', 'DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
       },
       borderRadius: {
-        card: '16px',
-        chip: '9999px',
+        card: 'var(--radius-card, 16px)',
+        chip: 'var(--radius-chip, 9999px)',
       },
       boxShadow: {
-        soft: '0 4px 20px -2px rgba(11, 31, 29, 0.06), 0 2px 6px -1px rgba(11, 31, 29, 0.04)',
-        'soft-lg':
-          '0 10px 30px -4px rgba(11, 31, 29, 0.08), 0 4px 12px -2px rgba(11, 31, 29, 0.04)',
+        soft: 'var(--shadow-soft)',
+        'soft-lg': 'var(--shadow-soft-lg)',
+        ink: 'var(--shadow-ink)',
+      },
+      transitionDuration: {
+        'micro-fast': 'var(--motion-micro-fast, 150ms)',
+        micro: 'var(--motion-micro, 200ms)',
+        'micro-slow': 'var(--motion-micro-slow, 250ms)',
+        scene: 'var(--motion-scene, 600ms)',
+        'scene-slow': 'var(--motion-scene-slow, 1000ms)',
+      },
+      transitionTimingFunction: {
+        'power2-out': 'var(--ease-power2-out, cubic-bezier(0.25, 1, 0.5, 1))',
+        'power3-in-out': 'var(--ease-power3-in-out, cubic-bezier(0.65, 0, 0.35, 1))',
+        bounce: 'var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1))',
       },
     },
   },
