@@ -49,7 +49,7 @@ npm install
 npm run dev
 ```
 
-The application will start on `http://localhost:5173`.
+The application will start on `http://localhost:3000`.
 
 ---
 
