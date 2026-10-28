@@ -1,22 +1,174 @@
-import React from 'react';
-import { createBrowserRouter } from 'react-router-dom';
-import App from '../app/App.jsx';
-import UiDevShowcase from '../pages/UiDevShowcase.jsx';
-import { ToastProvider } from '../components/ui/Toast.jsx';
+import React, { lazy, Suspense } from 'react';
+import { createBrowserRouter, Outlet } from 'react-router-dom';
+import { AppProviders } from '../app/AppProviders.jsx';
+import { Skeleton } from '../components/ui/Skeleton.jsx';
+import { ProtectedRoute } from '../features/auth/ProtectedRoute.jsx';
 
-export const router = createBrowserRouter([
+// Lazy-loaded Layouts
+const PublicLayout = lazy(() => import('../layouts/PublicLayout.jsx'));
+const AppLayout = lazy(() => import('../layouts/AppLayout.jsx'));
+
+// Lazy-loaded Pages
+const LandingPage = lazy(() => import('../pages/LandingPage.jsx'));
+const LoginPage = lazy(() => import('../pages/LoginPage.jsx'));
+const RegisterPage = lazy(() => import('../pages/RegisterPage.jsx'));
+const TasksPage = lazy(() => import('../pages/TasksPage.jsx'));
+const TaskDetailPage = lazy(() => import('../pages/TaskDetailPage.jsx'));
+const DashboardPage = lazy(() => import('../pages/DashboardPage.jsx'));
+const ProfilePage = lazy(() => import('../pages/ProfilePage.jsx'));
+const WalletPage = lazy(() => import('../pages/WalletPage.jsx'));
+const PassportPage = lazy(() => import('../pages/PassportPage.jsx'));
+const RequesterPage = lazy(() => import('../pages/RequesterPage.jsx'));
+const AdminPage = lazy(() => import('../pages/AdminPage.jsx'));
+const AboutPage = lazy(() => import('../pages/AboutPage.jsx'));
+const FaqPage = lazy(() => import('../pages/FaqPage.jsx'));
+const TermsPage = lazy(() => import('../pages/TermsPage.jsx'));
+const PrivacyPage = lazy(() => import('../pages/PrivacyPage.jsx'));
+const AccessibilityPage = lazy(() => import('../pages/AccessibilityPage.jsx'));
+const NotFound = lazy(() => import('../pages/NotFound.jsx'));
+const UiDevShowcase = lazy(() => import('../pages/UiDevShowcase.jsx'));
+
+export function RouteLoadingFallback() {
+  return (
+    <div
+      role="status"
+      aria-label="Loading page..."
+      className="flex min-h-[50vh] flex-col items-center justify-center p-8"
+    >
+      <div className="w-full max-w-md space-y-4 text-center">
+        <Skeleton className="mx-auto h-12 w-12 rounded-full" />
+        <Skeleton className="mx-auto h-6 w-48" />
+        <Skeleton className="mx-auto h-4 w-64" />
+      </div>
+    </div>
+  );
+}
+
+function withSuspense(Component) {
+  return (
+    <Suspense fallback={<RouteLoadingFallback />}>
+      <Component />
+    </Suspense>
+  );
+}
+
+/**
+ * Root app wrapper ensuring AppProviders wrap the entire application tree.
+ */
+function Root() {
+  return (
+    <AppProviders>
+      <Outlet />
+    </AppProviders>
+  );
+}
+
+export const routes = [
   {
-    path: '/',
-    element: <App />,
+    element: <Root />,
+    children: [
+      // Public Layout Routes (landing, static pages, auth, public passport)
+      {
+        element: withSuspense(PublicLayout),
+        children: [
+          {
+            path: '/',
+            element: withSuspense(LandingPage),
+          },
+          {
+            path: '/login',
+            element: withSuspense(LoginPage),
+          },
+          {
+            path: '/register',
+            element: withSuspense(RegisterPage),
+          },
+          {
+            path: '/about',
+            element: withSuspense(AboutPage),
+          },
+          {
+            path: '/faq',
+            element: withSuspense(FaqPage),
+          },
+          {
+            path: '/terms',
+            element: withSuspense(TermsPage),
+          },
+          {
+            path: '/privacy',
+            element: withSuspense(PrivacyPage),
+          },
+          {
+            path: '/accessibility',
+            element: withSuspense(AccessibilityPage),
+          },
+          {
+            path: '/passport/:id',
+            element: withSuspense(PassportPage),
+          },
+        ],
+      },
+      // Authenticated App Shell Routes (AppLayout with sidebar, CoinChip, bell placeholder)
+      {
+        element: (
+          <ProtectedRoute>
+            {withSuspense(AppLayout)}
+          </ProtectedRoute>
+        ),
+        children: [
+          {
+            path: '/dashboard',
+            element: withSuspense(DashboardPage),
+          },
+          {
+            path: '/tasks',
+            element: withSuspense(TasksPage),
+          },
+          {
+            path: '/tasks/:id',
+            element: withSuspense(TaskDetailPage),
+          },
+          {
+            path: '/profile',
+            element: withSuspense(ProfilePage),
+          },
+          {
+            path: '/wallet',
+            element: withSuspense(WalletPage),
+          },
+          {
+            path: '/requester',
+            element: (
+              <ProtectedRoute roles={['requester', 'admin']}>
+                {withSuspense(RequesterPage)}
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: '/admin',
+            element: (
+              <ProtectedRoute roles={['admin']}>
+                {withSuspense(AdminPage)}
+              </ProtectedRoute>
+            ),
+          },
+        ],
+      },
+      // Component Showcase Route (preserved from F1)
+      {
+        path: '/dev/ui',
+        element: withSuspense(UiDevShowcase),
+      },
+      // 404 Catch-All Route
+      {
+        path: '*',
+        element: withSuspense(NotFound),
+      },
+    ],
   },
-  {
-    path: '/dev/ui',
-    element: (
-      <ToastProvider>
-        <UiDevShowcase />
-      </ToastProvider>
-    ),
-  },
-]);
+];
+
+export const router = createBrowserRouter(routes);
 
 export default router;

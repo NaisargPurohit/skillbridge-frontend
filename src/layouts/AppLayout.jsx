@@ -1,0 +1,390 @@
+import React, { useState } from 'react';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+import { SkipLink } from '../components/ui/SkipLink.jsx';
+import { CoinChip } from '../components/ui/CoinChip.jsx';
+import { PremiumBadge } from '../components/ui/PremiumBadge.jsx';
+import { Badge } from '../components/ui/Badge.jsx';
+import { useAuth } from '../features/auth/useAuth.js';
+import { useRole } from '../features/auth/useRole.js';
+import {
+  Sparkles,
+  Bell,
+  LayoutDashboard,
+  CheckSquare,
+  Wallet,
+  User,
+  Award,
+  Briefcase,
+  Shield,
+  LogOut,
+  Menu,
+  X,
+  ChevronDown,
+} from 'lucide-react';
+
+/**
+ * AppLayout provides the authenticated application shell.
+ *
+ * Includes:
+ * - Top navbar with CoinChip, notification bell placeholder, and user profile
+ * - Role-tailored dynamic sidebar (student, requester, admin)
+ * - Accessible mobile navigation drawer
+ */
+export function AppLayout() {
+  const { user, coins, isPremium, logout } = useAuth();
+  const { role, isRequester, isAdmin } = useRole();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login');
+  };
+
+  // Define role-specific navigation items
+  const getNavItems = () => {
+    const commonItems = [
+      {
+        label: 'Dashboard',
+        href: '/dashboard',
+        icon: LayoutDashboard,
+      },
+      {
+        label: 'Browse Tasks',
+        href: '/tasks',
+        icon: CheckSquare,
+      },
+    ];
+
+    if (isAdmin) {
+      return [
+        {
+          label: 'Admin Console',
+          href: '/admin',
+          icon: Shield,
+        },
+        ...commonItems,
+        {
+          label: 'User Wallet',
+          href: '/wallet',
+          icon: Wallet,
+        },
+        {
+          label: 'My Profile',
+          href: '/profile',
+          icon: User,
+        },
+      ];
+    }
+
+    if (isRequester) {
+      return [
+        {
+          label: 'Requester Hub',
+          href: '/requester',
+          icon: Briefcase,
+        },
+        ...commonItems,
+        {
+          label: 'Organization Wallet',
+          href: '/wallet',
+          icon: Wallet,
+        },
+        {
+          label: 'Profile',
+          href: '/profile',
+          icon: User,
+        },
+      ];
+    }
+
+    // Default to student
+    return [
+      ...commonItems,
+      {
+        label: 'My Wallet',
+        href: '/wallet',
+        icon: Wallet,
+      },
+      {
+        label: 'Impact Passport',
+        href: `/passport/${user?.passportId || user?.id || 'me'}`,
+        icon: Award,
+      },
+      {
+        label: 'Student Profile',
+        href: '/profile',
+        icon: User,
+      },
+    ];
+  };
+
+  const navItems = getNavItems();
+
+  return (
+    <div className="flex min-h-screen bg-sand text-surface-text">
+      <SkipLink targetId="app-content" />
+
+      {/* Desktop Sidebar */}
+      <aside
+        aria-label="Sidebar Navigation"
+        className="hidden w-64 shrink-0 flex-col border-r border-teal/10 bg-white md:flex"
+      >
+        {/* Brand header */}
+        <div className="flex h-16 items-center gap-2.5 border-b border-teal/10 px-6">
+          <Link
+            to="/dashboard"
+            className="flex items-center gap-2.5 rounded-card text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          >
+            <div className="bg-teal flex h-8 w-8 items-center justify-center rounded-chip text-sand shadow-soft">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <span className="font-display text-lg font-bold tracking-tight text-ink">
+              SkillBridge
+            </span>
+          </Link>
+          {role && (
+            <Badge variant="teal" size="sm" className="ml-auto capitalize">
+              {role}
+            </Badge>
+          )}
+        </div>
+
+        {/* Navigation list */}
+        <nav aria-label="Sidebar Navigation" className="flex-1 space-y-1.5 px-3 py-4">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = location.pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                className={`flex items-center gap-3 rounded-card px-3.5 py-2.5 text-sm font-medium transition-all duration-micro ${
+                  isActive
+                    ? 'border-teal/20 bg-teal-soft font-semibold text-teal shadow-soft'
+                    : 'text-surface-muted hover:bg-sand hover:text-ink'
+                }`}
+              >
+                <Icon
+                  className={`h-4 w-4 ${isActive ? 'text-teal' : 'text-surface-muted'}`}
+                  aria-hidden="true"
+                />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* User Mini Card in Sidebar */}
+        <div className="border-t border-teal/10 p-4">
+          <div className="flex items-center gap-3">
+            {user?.avatarUrl ? (
+              <img
+                src={user.avatarUrl}
+                alt={user.name || 'User avatar'}
+                className="border-teal/20 h-10 w-10 rounded-full border object-cover"
+              />
+            ) : (
+              <div className="bg-teal-soft flex h-10 w-10 items-center justify-center rounded-full font-bold text-teal">
+                {(user?.name || 'U')[0]}
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-ink">{user?.name || 'User'}</p>
+              <p className="truncate text-xs text-surface-muted capitalize">{role || 'Student'}</p>
+            </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              aria-label="Sign out"
+              title="Sign out"
+              className="rounded-chip p-1.5 text-surface-muted hover:bg-sand hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Container */}
+      <div className="flex flex-1 flex-col overflow-hidden">
+        {/* Top Navbar */}
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-teal/10 bg-white/95 px-4 backdrop-blur-md sm:px-6">
+          <div className="flex items-center gap-3">
+            {/* Mobile Menu Toggle Button */}
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="rounded-card p-2 text-surface-muted hover:bg-sand md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+
+            {/* Mobile brand logo */}
+            <Link to="/dashboard" className="flex items-center gap-2 md:hidden">
+              <div className="bg-teal flex h-7 w-7 items-center justify-center rounded-chip text-sand">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              </div>
+              <span className="font-display text-base font-bold text-ink">SkillBridge</span>
+            </Link>
+          </div>
+
+          {/* Right Header Actions */}
+          <div className="flex items-center gap-3 sm:gap-4">
+            {/* CoinChip Balance */}
+            <Link to="/wallet" aria-label={`Wallet balance: ${coins} SkillCoins`}>
+              <CoinChip amount={coins} size="sm" />
+            </Link>
+
+            {/* Premium Indicator if applicable */}
+            {isPremium && <PremiumBadge size="sm" />}
+
+            {/* Notification Bell Placeholder */}
+            <div className="relative">
+              <button
+                type="button"
+                aria-label="Notifications (1 unread)"
+                className="relative rounded-full p-2 text-surface-muted transition-colors hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              >
+                <Bell className="h-5 w-5" aria-hidden="true" />
+                <span className="border-sand bg-leaf absolute right-1.5 top-1.5 h-2 w-2 rounded-full border-2" />
+              </button>
+            </div>
+
+            {/* User Dropdown Trigger */}
+            <div className="relative">
+              <button
+                type="button"
+                aria-expanded={userMenuOpen}
+                aria-haspopup="menu"
+                aria-label="Open user menu"
+                onClick={() => setUserMenuOpen(!userMenuOpen)}
+                className="flex items-center gap-2 rounded-chip p-1 hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              >
+                {user?.avatarUrl ? (
+                  <img
+                    src={user.avatarUrl}
+                    alt=""
+                    className="border-teal/20 h-8 w-8 rounded-full border object-cover"
+                  />
+                ) : (
+                  <div className="bg-teal-soft flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-teal">
+                    {(user?.name || 'U')[0]}
+                  </div>
+                )}
+                <ChevronDown className="hidden h-3.5 w-3.5 text-surface-muted sm:block" />
+              </button>
+
+              {/* User Menu Dropdown */}
+              {userMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="User Account Menu"
+                  className="animate-in fade-in-50 border-teal/10 absolute right-0 mt-2 w-56 rounded-card border bg-white p-2 shadow-soft-lg"
+                >
+                  <div className="border-b border-teal/10 px-3 py-2">
+                    <p className="truncate text-sm font-semibold text-ink">{user?.name || 'User'}</p>
+                    <p className="truncate text-xs text-surface-muted">{user?.email}</p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <span className="text-[11px] font-medium text-teal capitalize">
+                        {role || 'student'}
+                      </span>
+                      {isPremium && <PremiumBadge size="sm" />}
+                    </div>
+                  </div>
+
+                  <Link
+                    to="/profile"
+                    role="menuitem"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                  >
+                    <User className="h-4 w-4 text-surface-muted" />
+                    <span>Profile Settings</span>
+                  </Link>
+
+                  <Link
+                    to="/wallet"
+                    role="menuitem"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                  >
+                    <Wallet className="h-4 w-4 text-surface-muted" />
+                    <span>SkillCoin Wallet</span>
+                  </Link>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setUserMenuOpen(false);
+                      handleLogout();
+                    }}
+                    className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-danger hover:bg-danger/10"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation Drawer"
+            className="border-b border-teal/10 bg-white p-4 shadow-soft md:hidden"
+          >
+            <nav className="space-y-1">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = location.pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    to={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center gap-3 rounded-card px-3 py-2 text-sm font-medium ${
+                      isActive ? 'bg-teal-soft font-semibold text-teal' : 'text-surface-muted hover:bg-sand'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  handleLogout();
+                }}
+                className="flex w-full items-center gap-3 rounded-card px-3 py-2 text-sm font-medium text-danger hover:bg-danger/10"
+              >
+                <LogOut className="h-4 w-4" />
+                <span>Sign Out</span>
+              </button>
+            </nav>
+          </div>
+        )}
+
+        {/* Dynamic App Content */}
+        <main id="app-content" className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 focus:outline-none">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default AppLayout;
+
