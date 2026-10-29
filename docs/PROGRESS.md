@@ -7,7 +7,7 @@
 | **F0**  | Bootstrap and project rules                               | **Done** | 2026-10-26 | Vite + React 18 skeleton initialized, dependencies configured, memory files created. |
 | **F1**  | Design system and base components                         | **Done** | 2026-10-27 | Tokens in tokens.css, 23 accessible UI primitives with keyboard support & jest-axe compliance, /dev/ui showcase. |
 | **F2**  | App shell, API client, auth and mocks                     | **Done** | 2026-10-28 | Lazy-loaded routes, PublicLayout & AppLayout, apiClient fetch wrapper with envelope parsing, AuthProvider with /api/me authority, ProtectedRoute, MSW mock suite with docs/MOCK_SHAPES.md, ErrorBoundary & GlobalApiToast. |
-| **F3**  | Scroll engine (Lenis, GSAP and ScrollTrigger)             | Pending  |            |                                                                                      |
+| **F3**  | Scroll engine (Lenis, GSAP and ScrollTrigger)             | **Done** | 2026-10-29 | Single GSAP ticker driving Lenis, ScrollTrigger invalidateOnRefresh, useMotion with gsap.matchMedia, debounced useRefreshOnReady, useScrollProgress, /dev/scroll demo with pinned sections and reduced motion fallback. |
 | **F4**  | Asset manifest, placeholders and media components         | Pending  |            |                                                                                      |
 | **F5**  | Asset processor and checker                               | Pending  |            |                                                                                      |
 | **F6**  | Landing shell, scene system and hero (S0)                 | Pending  |            |                                                                                      |
@@ -80,6 +80,24 @@
    - Scoped requester and moderator profiles strictly to organisation and admin metadata (no coin chip, premium badge, streak, wallet, or passport).
    - Replaced 'cryptographically' with 'verified by campus organisations' across UI and FAQ.
    - Removed internal developer text ('/api/me', 'Session Storage') from user-facing screens and fixed 'View All' contrast to >= 4.5:1.
+10. **Unified GSAP & Lenis Scroll Engine Architecture (F3)**:
+    - Registered `ScrollTrigger`, `Flip`, and accessible custom `SplitText` with `ScrollTrigger.config({ invalidateOnRefresh: true })` in `src/lib/gsap/register.js`.
+    - Created a single Lenis instance in `<ScrollProvider>` integrated strictly through the GSAP ticker (`gsap.ticker.add((time) => lenis.raf(time * 1000))`) with `gsap.ticker.lagSmoothing(0)` and `lenis.on('scroll', ScrollTrigger.update)`. Preserved native touch scrolling (`syncTouch: false`).
+    - Built `useMotion()` on `gsap.matchMedia()` with reactive queries `{ reduce: '(prefers-reduced-motion: reduce)', desktop: '(min-width: 768px)', mobile: '(max-width: 767px)' }`. When `reduce` is true, Lenis does not start, pins are disabled, and layouts render statically.
+    - Implemented `useRefreshOnReady()` that calls `ScrollTrigger.refresh()` after `document.fonts.ready`, any optional media promises resolve, and debounced window resize / orientation change.
+    - Implemented `useScrollProgress()` returning global 0-to-1 scroll progress.
+    - Created demo route `/dev/scroll` with three pinned sections scrubbing progress bars, anchor jump buttons via `lenis.scrollTo`, and simulated reduced motion toggle.
+
+---
+
+## Manual Verification Checklist (/dev/scroll)
+
+- [x] **Lenis Smooth Scroll**: Confirmed active on desktop via GSAP ticker driving `lenis.raf`.
+- [x] **Pin & Unpin Transitions**: Pinned sections 1, 2, and 3 pin cleanly, scrub progress indicators from 0% to 100%, and release without scroll jumps.
+- [x] **Anchor Navigation**: Clicking `#section-1`, `#section-2`, `#section-3`, or Top jumps smoothly using `lenis.scrollTo(target, { offset: -32 })`.
+- [x] **Reduced Motion Graceful Degradation**: Toggling "Simulate Reduced Motion" or OS preference immediately stops Lenis, kills ScrollTrigger pins, and presents natural static layout with standard scrolling.
+- [x] **Global Scroll Progress Indicator**: Top fixed progress bar and numerical badge track page progress smoothly from 0% to 100%.
+- [x] **Zero Layout Shifts**: CSS `scroll-behavior: smooth` is avoided; ResizeObserver and fonts.ready trigger clean refresh without jitter.
 
 ---
 

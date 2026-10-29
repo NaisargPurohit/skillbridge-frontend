@@ -1,12 +1,54 @@
 import '@testing-library/jest-dom';
 import { toHaveNoViolations } from 'jest-axe';
-import { expect, afterEach, beforeAll, afterAll } from 'vitest';
+import { expect, afterEach, beforeAll, afterAll, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import { server } from '../mocks/server.js';
 import { resetMockUser } from '../mocks/handlers.js';
 import { queryClient } from '../lib/api/query.js';
 
 expect.extend(toHaveNoViolations);
+
+// Polyfill window.matchMedia for JSDOM / GSAP ScrollTrigger
+if (typeof window !== 'undefined' && !window.matchMedia) {
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: vi.fn().mockImplementation((query) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  });
+}
+
+// Polyfill document.fonts for JSDOM
+if (typeof document !== 'undefined' && !document.fonts) {
+  document.fonts = {
+    ready: Promise.resolve(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  };
+}
+
+// Polyfill ResizeObserver for JSDOM / Lenis
+if (typeof window !== 'undefined' && !window.ResizeObserver) {
+  class ResizeObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  window.ResizeObserver = ResizeObserver;
+  globalThis.ResizeObserver = ResizeObserver;
+}
+
+// Silence JSDOM window.scrollTo unimplemented warning
+if (typeof window !== 'undefined') {
+  window.scrollTo = vi.fn();
+}
 
 // Fix JSDOM / Node 24 Undici AbortSignal incompatibility in React Router Request
 const NativeRequest = globalThis.Request;

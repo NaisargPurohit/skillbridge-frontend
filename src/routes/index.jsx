@@ -27,6 +27,7 @@ const PrivacyPage = lazy(() => import('../pages/PrivacyPage.jsx'));
 const AccessibilityPage = lazy(() => import('../pages/AccessibilityPage.jsx'));
 const NotFound = lazy(() => import('../pages/NotFound.jsx'));
 const UiDevShowcase = lazy(() => import('../pages/UiDevShowcase.jsx'));
+const ScrollDevPage = lazy(() => import('../pages/ScrollDevPage.jsx'));
 
 export function RouteLoadingFallback() {
   return (
@@ -159,6 +160,11 @@ export const routes = [
       {
         path: '/dev/ui',
         element: withSuspense(UiDevShowcase),
+      },
+      // Scroll Engine Demonstration Route (Prompt F3)
+      {
+        path: '/dev/scroll',
+        element: withSuspense(ScrollDevPage),
       },
       // 404 Catch-All Route
       {
