@@ -1,6 +1,5 @@
-/**
- * SkillBridge Asset Verification Script (Placeholder)
- * Will validate public/story/manifest.json, frame sequences, and audio/poster budgets.
- */
-console.log('SkillBridge asset verification: OK (placeholder)');
-process.exit(0);
+import { checkAssets, printCheckSummary } from './checkAssets.mjs';
+
+const report = checkAssets();
+printCheckSummary(report);
+process.exit(report.success ? 0 : 1);

@@ -9,7 +9,7 @@
 | **F2**  | App shell, API client, auth and mocks                     | **Done** | 2026-10-28 | Lazy-loaded routes, PublicLayout & AppLayout, apiClient fetch wrapper with envelope parsing, AuthProvider with /api/me authority, ProtectedRoute, MSW mock suite with docs/MOCK_SHAPES.md, ErrorBoundary & GlobalApiToast. |
 | **F3**  | Scroll engine (Lenis, GSAP and ScrollTrigger)             | **Done** | 2026-10-29 | Single GSAP ticker driving Lenis, ScrollTrigger invalidateOnRefresh, useMotion with gsap.matchMedia, debounced useRefreshOnReady, useScrollProgress, /dev/scroll demo with pinned sections and reduced motion fallback. |
 | **F4**  | Asset manifest, placeholders and media components         | **Done** | 2026-10-29 | public/story/manifest.json validated with Zod, procedural canvas placeholders, ScrollSequence with DPR cap 2 & bounded LRU cache, LoopVideo with off-screen pause, SceneMedia container, /dev/media demo route. |
-| **F5**  | Asset processor and checker                               | Pending  |            |                                                                                      |
+| **F5**  | Asset processor and checker                               | **Done** | 2026-10-29 | scripts/processAssets.mjs transcoding pipeline with ffmpeg/ffprobe, scripts/checkAssets.mjs budget & continuity validator, docs/ASSETS.md teammate guide, unit tests with fixture directories. |
 | **F6**  | Landing shell, scene system and hero (S0)                 | Pending  |            |                                                                                      |
 | **F7**  | Scene S1, The Gap                                         | Pending  |            |                                                                                      |
 | **F8**  | Scene S2, Join and 100 SkillCoins                         | Pending  |            |                                                                                      |
@@ -105,10 +105,23 @@
       - Downgrades strictly to static poster under `prefers-reduced-motion` or `navigator.connection.saveData`.
     - Built `SceneMedia` unified container choosing between `ScrollSequence`, `LoopVideo`, and static poster with imperative handle.
     - Created `/dev/media` showcase route demonstrating interactive sequence scrubbing, loop playback, and container selection.
+12. **Asset Transcoding Pipeline & Verification Tooling (F5)**:
+    - Built automated transcoding script `scripts/processAssets.mjs` (`npm run assets:process`) with child_process execution of ffmpeg and ffprobe. Detects missing ffmpeg and outputs clear multi-platform install instructions.
+    - Configured standard sequence encoding: 15 fps, 1280px wide WebP q70 in `/d/`, 720px wide WebP q65 in `/m/`, and midpoint poster extraction.
+    - Configured loop video encoding: H.264 CRF 26 faststart MP4, VP9 CRF 34 WebM, and midpoint poster.
+    - Built `updateManifestWithSceneData`: automatically counts written frames, probes real dimensions, preserves existing alt text, focal points, and un-processed scenes.
+    - Built asset checker `scripts/checkAssets.mjs` (`npm run assets:check`): validates frame numbering continuity, counts, desktop/mobile parity, poster presence, and file size budgets (desktop <= 8 MB, mobile <= 3 MB, loop mp4 <= 2.5 MB, loop webm <= 1.5 MB). Empty scenes are gracefully reported as `PLACEHOLDER` with exit code 0.
+    - Authored plain-language teammate documentation in `docs/ASSETS.md` covering directories, commands, specifications, budgets, and hand-off checklist.
 
 ---
 
-## Manual Verification Checklist (/dev/scroll & /dev/media)
+## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
+
+### Asset Tooling CLI (`npm run assets:check` & `npm run assets:process`)
+- [x] **Empty Story Placeholder Validation**: Running `npm run assets:check` on an empty `public/story/` outputs a clean status table reporting all 10 scenes as `PLACEHOLDER` and exits with code 0.
+- [x] **Missing Ffmpeg Diagnostic**: `processAssets.mjs` accurately detects if ffmpeg is missing and prints clear install instructions (winget, brew, apt).
+- [x] **Manifest Updating Without Data Loss**: Verified that running manifest update updates frame counts and dimensions while preserving original alt text, focal coordinates, and untouched scenes.
+- [x] **Budget Enforcement**: Hard size budgets (<8MB desktop, <3MB mobile, <2.5MB loop mp4, <1.5MB loop webm) and frame continuity validation confirmed by unit tests.
 
 ### /dev/scroll
 - [x] **Lenis Smooth Scroll**: Confirmed active on desktop via GSAP ticker driving `lenis.raf`.
