@@ -6,7 +6,7 @@
 | :------ | :-------------------------------------------------------- | :------- | :--------- | :----------------------------------------------------------------------------------- |
 | **F0**  | Bootstrap and project rules                               | **Done** | 2026-10-26 | Vite + React 18 skeleton initialized, dependencies configured, memory files created. |
 | **F1**  | Design system and base components                         | **Done** | 2026-10-27 | Tokens in tokens.css, 23 accessible UI primitives with keyboard support & jest-axe compliance, /dev/ui showcase. |
-| **F2**  | App shell, API client, auth and mocks                     | Pending  |            |                                                                                      |
+| **F2**  | App shell, API client, auth and mocks                     | **Done** | 2026-10-28 | Lazy-loaded routes, PublicLayout & AppLayout, apiClient fetch wrapper with envelope parsing, AuthProvider with /api/me authority, ProtectedRoute, MSW mock suite with docs/MOCK_SHAPES.md, ErrorBoundary & GlobalApiToast. |
 | **F3**  | Scroll engine (Lenis, GSAP and ScrollTrigger)             | Pending  |            |                                                                                      |
 | **F4**  | Asset manifest, placeholders and media components         | Pending  |            |                                                                                      |
 | **F5**  | Asset processor and checker                               | Pending  |            |                                                                                      |
@@ -58,16 +58,34 @@
      - `muted`: `#6B7280`
      - `danger`: `#DC2626`
    - Self-hosted variable fonts via `@fontsource-variable/fraunces` and `@fontsource-variable/dm-sans`.
-5. **No Feature Code in F0**:
-   - Skeleton files, configuration, directory hierarchy, memory files, and placeholder scripts only.
+5. **Cookie-Only Session Security & Server-Side Authority (F2)**:
+   - Authentication strictly relies on `credentials: 'include'` and HTTP-only session cookies. No auth tokens are ever written to or read from `localStorage`.
+   - The client never decides role, premium status, coin balance, or task state. All permissions and balances are derived live from `/api/me`.
+6. **Centralized API Client & Event Bus (F2)**:
+   - `apiClient` wraps `fetch`, parsing standard envelopes `{ success, data, error }` and throwing structured `ApiError(code, message, details, status)`.
+   - Central handlers react to `UNAUTHORIZED` by redirecting to `/login` (preserving `returnTo`), and emit `skillbridge:premium-required` (with plan details) to open the upgrade modal.
+   - Global toast listener listens to `skillbridge:api-error` to surface user-friendly alerts for errors like `INSUFFICIENT_COINS`, `RATE_LIMITED`, `AI_UNAVAILABLE`, etc.
+7. **TanStack Query & Cache Synchronicity (F2)**:
+   - Standard query keys organized via `queryKeys` factory object.
+   - Sensible defaults: 2-minute `staleTime`, no refetch on window focus, smart retry that rejects 401/403/client errors immediately.
+   - `ProtectedRoute` checks both React state and TanStack's synchronous query cache (`queryClient.getQueryData(queryKeys.auth.me)`) to prevent transient redirect race conditions on successful login transitions.
+8. **Mock Service Worker (MSW 2.x) Architecture (F2)**:
+   - Browser mock mode initialized via dynamic import in `src/main.jsx` when `VITE_USE_MOCKS=true`.
+   - Node-based test server in `src/test/setup.js` ensuring all Vitest suites run against realistic HTTP handlers.
+   - Service worker registered at `public/mockServiceWorker.js`. All mock request/response contracts documented in `docs/MOCK_SHAPES.md`.
+9. **Virtual Token Policy & Copy Refinement (F2)**:
+   - Enforced strict token economy rules: SkillCoins have no cash value and are never redeemed for goods, bookstore vouchers, or print credits. They are spent only on premium features and a 30-coin paid-task stake.
+   - Standardized task rewards to +20 coins across all tasks and mock responses, displaying effort in hours.
+   - Replaced 'claim' terminology across the codebase with 'apply' / 'assigned'.
+   - Scoped requester and moderator profiles strictly to organisation and admin metadata (no coin chip, premium badge, streak, wallet, or passport).
+   - Replaced 'cryptographically' with 'verified by campus organisations' across UI and FAQ.
+   - Removed internal developer text ('/api/me', 'Session Storage') from user-facing screens and fixed 'View All' contrast to >= 4.5:1.
 
 ---
 
 ## Known Gaps
 
 1. **Asset Manifest & Story Media (`public/story/manifest.json`)**:
-   - Story assets and sequences are not yet populated; placeholder system will be introduced in F1.
-2. **Mock API Handlers**:
-   - MSW service worker and handlers will be implemented in F13.
-3. **Playwright Browser Binaries**:
+   - Story assets and sequences are not yet populated; placeholder system will be introduced in F4/F5.
+2. **Playwright Browser Binaries**:
    - Playwright test runner configured; browser installation (`npx playwright install`) can be executed as needed before E2E runs.

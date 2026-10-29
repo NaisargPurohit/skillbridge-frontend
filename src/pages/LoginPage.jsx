@@ -1,0 +1,158 @@
+import React, { useState } from 'react';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { useAuth } from '../features/auth/useAuth.js';
+import { Button } from '../components/ui/Button.jsx';
+import { Input } from '../components/ui/Input.jsx';
+import { Sparkles, LogIn, Shield, Briefcase, GraduationCap } from 'lucide-react';
+
+export function LoginPage() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const returnTo = searchParams.get('returnTo') || '/dashboard';
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!email || !password) {
+      setFormError('Please enter both your email address and password.');
+      return;
+    }
+
+    setFormError('');
+    setIsSubmitting(true);
+
+    try {
+      await login({ email, password });
+      navigate(returnTo, { replace: true });
+    } catch (err) {
+      setFormError(err.message || 'Unable to sign in. Please check your credentials.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleQuickLogin = async (presetEmail) => {
+    setEmail(presetEmail);
+    setPassword('Password123!');
+    setFormError('');
+    setIsSubmitting(true);
+    try {
+      await login({ email: presetEmail, password: 'Password123!' });
+      navigate(returnTo, { replace: true });
+    } catch (err) {
+      setFormError(err.message || 'Quick login failed.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md rounded-card border border-teal/20 bg-white p-8 shadow-soft">
+        <div className="mb-6 text-center">
+          <div className="bg-teal mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip text-sand shadow-soft">
+            <Sparkles className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
+            Welcome back to SkillBridge
+          </h1>
+          <p className="font-body mt-1.5 text-sm text-surface-muted">
+            Sign in with your campus credentials to access your tasks and passport.
+          </p>
+        </div>
+
+        {formError && (
+          <div
+            role="alert"
+            className="mb-4 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger"
+          >
+            {formError}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <Input
+            label="Campus Email Address"
+            id="login-email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@campus.edu"
+          />
+
+          <Input
+            label="Password"
+            id="login-password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+          />
+
+          <Button
+            type="submit"
+            variant="primary"
+            className="w-full"
+            isLoading={isSubmitting}
+            aria-label="Sign in to your account"
+            rightIcon={<LogIn className="h-4 w-4" />}
+          >
+            Sign In
+          </Button>
+        </form>
+
+        {/* Quick Test Demo Role Buttons */}
+        <div className="mt-6 border-t border-teal/10 pt-4">
+          <p className="mb-2.5 text-center text-xs font-semibold text-surface-muted uppercase tracking-wider">
+            Quick Sign In (Mock Mode)
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onClick={() => handleQuickLogin('student@skillbridge.edu', 'student')}
+              className="flex flex-col items-center rounded-card border border-teal/20 bg-sand p-2 text-center text-xs font-medium text-ink hover:border-teal hover:bg-teal-soft/50"
+            >
+              <GraduationCap className="mb-1 h-4 w-4 text-teal" />
+              <span>Student</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleQuickLogin('requester@skillbridge.edu', 'requester')}
+              className="flex flex-col items-center rounded-card border border-teal/20 bg-sand p-2 text-center text-xs font-medium text-ink hover:border-teal hover:bg-teal-soft/50"
+            >
+              <Briefcase className="mb-1 h-4 w-4 text-[#B45309]" />
+              <span>Requester</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleQuickLogin('admin@skillbridge.edu', 'admin')}
+              className="flex flex-col items-center rounded-card border border-teal/20 bg-sand p-2 text-center text-xs font-medium text-ink hover:border-teal hover:bg-teal-soft/50"
+            >
+              <Shield className="mb-1 h-4 w-4 text-leaf" />
+              <span>Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-6 text-center text-xs text-surface-muted">
+          Don&apos;t have an account yet?{' '}
+          <Link to="/register" className="font-semibold text-teal hover:underline">
+            Register here
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default LoginPage;
+
