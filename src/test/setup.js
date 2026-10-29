@@ -50,6 +50,32 @@ if (typeof window !== 'undefined') {
   window.scrollTo = vi.fn();
 }
 
+// Polyfill HTMLCanvasElement.prototype.getContext for JSDOM
+if (typeof HTMLCanvasElement !== 'undefined') {
+  HTMLCanvasElement.prototype.getContext = function () {
+    return {
+      canvas: this,
+      fillRect: vi.fn(),
+      clearRect: vi.fn(),
+      drawImage: vi.fn(),
+      beginPath: vi.fn(),
+      moveTo: vi.fn(),
+      lineTo: vi.fn(),
+      closePath: vi.fn(),
+      arc: vi.fn(),
+      quadraticCurveTo: vi.fn(),
+      bezierCurveTo: vi.fn(),
+      fill: vi.fn(),
+      stroke: vi.fn(),
+      createLinearGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
+      createRadialGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
+      measureText: vi.fn(() => ({ width: 100 })),
+      fillText: vi.fn(),
+      roundRect: vi.fn(),
+    };
+  };
+}
+
 // Fix JSDOM / Node 24 Undici AbortSignal incompatibility in React Router Request
 const NativeRequest = globalThis.Request;
 if (NativeRequest) {
