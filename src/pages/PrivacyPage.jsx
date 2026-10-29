@@ -11,7 +11,7 @@ export function PrivacyPage() {
           SkillBridge respects student privacy. We collect only the information necessary to verify
           campus affiliation and facilitate task assignments.
         </p>
-        <h2 className="font-display text-lg font-bold text-ink">1. Cookie-Only Session Storage</h2>
+        <h2 className="font-display text-lg font-bold text-ink">1. Secure Authentication &amp; Cookies</h2>
         <p>
           We use secure, HTTP-only authentication cookies. We never store authentication tokens,
           passwords, or sensitive session data in browser local storage.

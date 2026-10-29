@@ -19,7 +19,7 @@ export function WalletPage() {
           SkillCoin Wallet
         </h1>
         <p className="mt-1 font-body text-sm text-surface-muted">
-          Your verified micro-task earnings and campus rewards.
+          Your verified micro-task earnings and virtual balance.
         </p>
       </div>
 
@@ -28,8 +28,8 @@ export function WalletPage() {
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber" />
         <p>
           SkillCoins are virtual campus recognition tokens. They hold{' '}
-          <strong>no cash value</strong> and cannot be redeemed for fiat currency. They can be
-          redeemed for campus partner benefits, print credits, and verified digital credentials.
+          <strong>no cash value</strong>, cannot be exchanged for cash, and are only spent on
+          premium features and a 30-coin paid-task stake.
         </p>
       </div>
 
@@ -83,7 +83,7 @@ export function WalletPage() {
       <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
         <h2 className="font-display text-lg font-bold text-ink">Transaction History</h2>
         <p className="mt-0.5 text-xs text-surface-muted">
-          All earned, bonus, and redeemed virtual SkillCoins
+          All earned, bonus, and spent virtual SkillCoins
         </p>
 
         {isLoading ? (

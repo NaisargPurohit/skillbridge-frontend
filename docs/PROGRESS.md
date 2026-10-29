@@ -73,6 +73,13 @@
    - Browser mock mode initialized via dynamic import in `src/main.jsx` when `VITE_USE_MOCKS=true`.
    - Node-based test server in `src/test/setup.js` ensuring all Vitest suites run against realistic HTTP handlers.
    - Service worker registered at `public/mockServiceWorker.js`. All mock request/response contracts documented in `docs/MOCK_SHAPES.md`.
+9. **Virtual Token Policy & Copy Refinement (F2)**:
+   - Enforced strict token economy rules: SkillCoins have no cash value and are never redeemed for goods, bookstore vouchers, or print credits. They are spent only on premium features and a 30-coin paid-task stake.
+   - Standardized task rewards to +20 coins across all tasks and mock responses, displaying effort in hours.
+   - Replaced 'claim' terminology across the codebase with 'apply' / 'assigned'.
+   - Scoped requester and moderator profiles strictly to organisation and admin metadata (no coin chip, premium badge, streak, wallet, or passport).
+   - Replaced 'cryptographically' with 'verified by campus organisations' across UI and FAQ.
+   - Removed internal developer text ('/api/me', 'Session Storage') from user-facing screens and fixed 'View All' contrast to >= 4.5:1.
 
 ---
 

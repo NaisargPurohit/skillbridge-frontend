@@ -45,10 +45,10 @@ export function GlobalApiToast() {
             'AI matching is temporarily unavailable. Standard filtering has been applied.';
           break;
         case 'TASK_ALREADY_ASSIGNED':
-          title = 'Task Claimed';
+          title = 'Task Already Assigned';
           message =
             err.message ||
-            'Another student just claimed this task. Explore other active opportunities!';
+            'Another student was already assigned this task. Explore other active opportunities!';
           break;
         case 'ILLEGAL_TRANSITION':
           title = 'Invalid Action';

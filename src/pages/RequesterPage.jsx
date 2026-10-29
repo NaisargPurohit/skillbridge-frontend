@@ -56,7 +56,7 @@ export function RequesterPage() {
           <div className="flex items-center justify-between rounded-card border border-teal/10 bg-sand p-4">
             <div>
               <h3 className="font-display text-sm font-bold text-ink">Audit Campus Food Waste Data</h3>
-              <p className="text-xs text-surface-muted">Claimed by Maya Lin &bull; Due in 2 days</p>
+              <p className="text-xs text-surface-muted">Assigned to Maya Lin &bull; Due in 2 days</p>
             </div>
             <span className="rounded-chip bg-teal-soft px-3 py-1 text-xs font-semibold text-teal">
               In Progress

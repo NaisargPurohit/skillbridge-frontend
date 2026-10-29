@@ -3,7 +3,6 @@ import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '../lib/api/client.js';
 import { queryKeys } from '../lib/api/query.js';
-import { CoinChip } from '../components/ui/CoinChip.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { useToast } from '../components/ui/Toast.jsx';
@@ -14,6 +13,7 @@ import {
   FileCheck,
   Building2,
   AlertCircle,
+  Clock,
 } from 'lucide-react';
 
 export function TaskDetailPage() {
@@ -25,10 +25,10 @@ export function TaskDetailPage() {
     queryFn: () => apiClient.get(`/api/projects/${id}`),
   });
 
-  const handleClaim = () => {
+  const handleApply = () => {
     toast.success(
-      `You claimed "${task.title}". Review deliverables and submit when ready!`,
-      'Task Claimed'
+      `Your application for "${task.title}" has been submitted. Good luck!`,
+      'Application Submitted'
     );
   };
 
@@ -89,7 +89,10 @@ export function TaskDetailPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <CoinChip amount={task.rewardCoins} size="lg" />
+            <span className="inline-flex items-center gap-1.5 rounded-chip border border-teal/20 bg-teal-soft px-3 py-1 text-sm font-semibold text-teal">
+              <Clock className="h-4 w-4" aria-hidden="true" />
+              Est. {task.estimatedHours}h effort
+            </span>
           </div>
         </div>
 
@@ -148,8 +151,8 @@ export function TaskDetailPage() {
             </div>
           </div>
 
-          <Button variant="primary" size="lg" onClick={handleClaim}>
-            Claim Task ({task.rewardCoins} Coins)
+          <Button variant="primary" size="lg" onClick={handleApply}>
+            Apply
           </Button>
         </div>
       </div>

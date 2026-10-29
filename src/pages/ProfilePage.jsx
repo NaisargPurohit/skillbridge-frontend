@@ -4,20 +4,22 @@ import { useRole } from '../features/auth/useRole.js';
 import { CoinChip } from '../components/ui/CoinChip.jsx';
 import { PremiumBadge } from '../components/ui/PremiumBadge.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
-import { Mail, GraduationCap, Flame } from 'lucide-react';
+import { Mail, GraduationCap, Flame, Building2, Shield } from 'lucide-react';
 
 export function ProfilePage() {
   const { user, coins, isPremium } = useAuth();
-  const { role } = useRole();
+  const { role, isRequester, isAdmin } = useRole();
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          User Profile
+          {isRequester ? 'Organisation Profile' : 'User Profile'}
         </h1>
         <p className="mt-1 font-body text-sm text-surface-muted">
-          Your campus identity and verification details.
+          {isRequester
+            ? 'Your campus organisation details and coordinator profile.'
+            : 'Your campus identity and verification details.'}
         </p>
       </div>
 
@@ -43,11 +45,16 @@ export function ProfilePage() {
                   {role}
                 </Badge>
               )}
-              {isPremium && <PremiumBadge size="sm" />}
+              {isPremium && !isRequester && !isAdmin && <PremiumBadge size="sm" />}
             </div>
 
             <p className="font-body text-sm text-surface-muted max-w-xl">
-              {user?.bio || 'Campus micro-worker building a verified record of community impact.'}
+              {user?.bio ||
+                (isRequester
+                  ? 'Campus organisation coordinator managing micro-tasks and student deliverables.'
+                  : isAdmin
+                  ? 'System administrator overseeing campus verifications and community guidelines.'
+                  : 'Campus micro-worker building a verified record of community impact.')}
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-surface-muted pt-1">
@@ -55,28 +62,50 @@ export function ProfilePage() {
                 <Mail className="h-3.5 w-3.5 text-teal" />
                 {user?.email}
               </span>
-              <span className="flex items-center gap-1">
-                <GraduationCap className="h-3.5 w-3.5 text-teal" />
-                {user?.university || 'Campus Network'}
-              </span>
+              {isRequester ? (
+                <>
+                  <span className="flex items-center gap-1">
+                    <Building2 className="h-3.5 w-3.5 text-teal" />
+                    {user?.organization || 'University Green Initiative'}
+                  </span>
+                  {user?.department && (
+                    <span className="flex items-center gap-1">
+                      <span>&bull;</span>
+                      <span>{user.department}</span>
+                    </span>
+                  )}
+                </>
+              ) : isAdmin ? (
+                <span className="flex items-center gap-1">
+                  <Shield className="h-3.5 w-3.5 text-teal" />
+                  Campus Administration
+                </span>
+              ) : (
+                <span className="flex items-center gap-1">
+                  <GraduationCap className="h-3.5 w-3.5 text-teal" />
+                  {user?.university || 'Campus Network'}
+                </span>
+              )}
             </div>
           </div>
 
-          <div className="flex sm:flex-col items-center gap-3">
-            <CoinChip amount={coins} size="md" />
-            <div className="flex items-center gap-1 rounded-chip bg-amber/15 px-2.5 py-1 text-xs font-bold text-[#B45309]">
-              <Flame className="h-3.5 w-3.5 text-amber" />
-              <span>{user?.streak || 5} Days</span>
+          {!isRequester && !isAdmin && (
+            <div className="flex sm:flex-col items-center gap-3">
+              <CoinChip amount={coins} size="md" />
+              <div className="flex items-center gap-1 rounded-chip bg-amber/15 px-2.5 py-1 text-xs font-bold text-[#B45309]">
+                <Flame className="h-3.5 w-3.5 text-amber" />
+                <span>{user?.streak || 5} Days</span>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
-          <h3 className="font-display text-base font-bold text-ink">Account Roles &amp; Permissions</h3>
+          <h3 className="font-display text-base font-bold text-ink">Account &amp; Permissions</h3>
           <p className="mt-1 text-xs text-surface-muted">
-            Roles and capabilities are verified by the server via /api/me.
+            Roles and permissions are verified by campus administrators.
           </p>
           <div className="mt-4 space-y-2 text-xs">
             <div className="flex items-center justify-between border-b border-teal/10 pb-2">
@@ -84,40 +113,102 @@ export function ProfilePage() {
               <span className="font-semibold text-ink capitalize">{role || 'student'}</span>
             </div>
             <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-              <span className="text-surface-muted">Session Storage</span>
-              <span className="font-semibold text-ink">Secure HTTP-Only Cookie</span>
+              <span className="text-surface-muted">Account Status</span>
+              <span className="font-semibold text-leaf">Active &amp; Verified</span>
             </div>
-            <div className="flex items-center justify-between pt-1">
-              <span className="text-surface-muted">Membership Tier</span>
-              <span className="font-semibold text-ink">
-                {isPremium ? 'SkillBridge Premium' : 'Standard Student'}
-              </span>
-            </div>
+            {!isRequester && !isAdmin && (
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-surface-muted">Membership Tier</span>
+                <span className="font-semibold text-ink">
+                  {isPremium ? 'SkillBridge Premium' : 'Standard Student'}
+                </span>
+              </div>
+            )}
+            {isRequester && (
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-surface-muted">Partner Type</span>
+                <span className="font-semibold text-ink">Registered Campus Organisation</span>
+              </div>
+            )}
+            {isAdmin && (
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-surface-muted">Administrative Access</span>
+                <span className="font-semibold text-ink">Full Campus Oversight</span>
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
-          <h3 className="font-display text-base font-bold text-ink">Impact Records</h3>
-          <p className="mt-1 text-xs text-surface-muted">
-            Completed micro-tasks and verified deliverables.
-          </p>
-          <div className="mt-4 space-y-2 text-xs">
-            <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-              <span className="text-surface-muted">Verified Tasks Completed</span>
-              <span className="font-semibold text-ink">{user?.completedTasksCount || 8}</span>
-            </div>
-            <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-              <span className="text-surface-muted">Impact Passport ID</span>
-              <span className="font-mono font-semibold text-teal">
-                {user?.passportId || 'pass_maya_01'}
-              </span>
-            </div>
-            <div className="flex items-center justify-between pt-1">
-              <span className="text-surface-muted">Verification Status</span>
-              <span className="font-semibold text-leaf">Verified Campus Student</span>
+        {isRequester ? (
+          <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
+            <h3 className="font-display text-base font-bold text-ink">Organisation Details</h3>
+            <p className="mt-1 text-xs text-surface-muted">
+              Campus entity registered to post micro-tasks.
+            </p>
+            <div className="mt-4 space-y-2 text-xs">
+              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
+                <span className="text-surface-muted">Organisation Name</span>
+                <span className="font-semibold text-ink">
+                  {user?.organization || 'University Green Initiative'}
+                </span>
+              </div>
+              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
+                <span className="text-surface-muted">Department</span>
+                <span className="font-semibold text-ink">
+                  {user?.department || 'Sustainability Office'}
+                </span>
+              </div>
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-surface-muted">Verification Status</span>
+                <span className="font-semibold text-leaf">Verified by Campus Organisations</span>
+              </div>
             </div>
           </div>
-        </div>
+        ) : isAdmin ? (
+          <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
+            <h3 className="font-display text-base font-bold text-ink">Platform Administration</h3>
+            <p className="mt-1 text-xs text-surface-muted">
+              Campus governance and moderation authority.
+            </p>
+            <div className="mt-4 space-y-2 text-xs">
+              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
+                <span className="text-surface-muted">Admin Role</span>
+                <span className="font-semibold text-ink">Campus Moderator &amp; Administrator</span>
+              </div>
+              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
+                <span className="text-surface-muted">Scope</span>
+                <span className="font-semibold text-ink">All University Departments</span>
+              </div>
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-surface-muted">Verification Status</span>
+                <span className="font-semibold text-leaf">Active Administrator</span>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
+            <h3 className="font-display text-base font-bold text-ink">Impact Records</h3>
+            <p className="mt-1 text-xs text-surface-muted">
+              Completed micro-tasks and verified deliverables.
+            </p>
+            <div className="mt-4 space-y-2 text-xs">
+              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
+                <span className="text-surface-muted">Verified Tasks Completed</span>
+                <span className="font-semibold text-ink">{user?.completedTasksCount || 8}</span>
+              </div>
+              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
+                <span className="text-surface-muted">Impact Passport ID</span>
+                <span className="font-mono font-semibold text-teal">
+                  {user?.passportId || 'pass_maya_01'}
+                </span>
+              </div>
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-surface-muted">Verification Status</span>
+                <span className="font-semibold text-leaf">Verified Campus Student</span>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -336,13 +336,13 @@ export function UiDevShowcase() {
             <Dialog
               isOpen={isDialogOpen}
               onClose={() => setIsDialogOpen(false)}
-              title="Claim Micro-Work Task"
+              title="Apply for Micro-Work Task"
               description="Review the scope clarity card before accepting."
             >
               <div className="space-y-4 py-2">
                 <p className="text-sm text-surface-muted">
                   Once assigned, you have 48 hours to submit your deliverables. You will earn{' '}
-                  <strong className="text-amber">75 SkillCoins</strong> and add a verified skill
+                  <strong className="text-amber">20 SkillCoins</strong> and add a verified skill
                   badge to your Impact Passport.
                 </p>
                 <div className="flex justify-end gap-3 pt-3">
@@ -353,10 +353,10 @@ export function UiDevShowcase() {
                     variant="primary"
                     onClick={() => {
                       setIsDialogOpen(false);
-                      toast.success('Task claimed successfully!', 'Ready to Work');
+                      toast.success('Application submitted successfully!', 'Ready to Work');
                     }}
                   >
-                    Confirm & Claim
+                    Confirm & Apply
                   </Button>
                 </div>
               </div>
@@ -550,7 +550,7 @@ export function UiDevShowcase() {
                 </div>
                 <div className="mt-4 flex items-center justify-between">
                   <Badge variant="success">Completed</Badge>
-                  <CoinChip amount={50} />
+                  <CoinChip amount={20} />
                 </div>
               </Card>
 

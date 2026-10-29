@@ -68,11 +68,6 @@ export function AppLayout() {
         },
         ...commonItems,
         {
-          label: 'User Wallet',
-          href: '/wallet',
-          icon: Wallet,
-        },
-        {
           label: 'My Profile',
           href: '/profile',
           icon: User,
@@ -88,11 +83,6 @@ export function AppLayout() {
           icon: Briefcase,
         },
         ...commonItems,
-        {
-          label: 'Organization Wallet',
-          href: '/wallet',
-          icon: Wallet,
-        },
         {
           label: 'Profile',
           href: '/profile',
@@ -236,13 +226,15 @@ export function AppLayout() {
 
           {/* Right Header Actions */}
           <div className="flex items-center gap-3 sm:gap-4">
-            {/* CoinChip Balance */}
-            <Link to="/wallet" aria-label={`Wallet balance: ${coins} SkillCoins`}>
-              <CoinChip amount={coins} size="sm" />
-            </Link>
+            {/* CoinChip Balance — students only */}
+            {!isRequester && !isAdmin && (
+              <Link to="/wallet" aria-label={`Wallet balance: ${coins} SkillCoins`}>
+                <CoinChip amount={coins} size="sm" />
+              </Link>
+            )}
 
-            {/* Premium Indicator if applicable */}
-            {isPremium && <PremiumBadge size="sm" />}
+            {/* Premium Indicator — students only */}
+            {isPremium && !isRequester && !isAdmin && <PremiumBadge size="sm" />}
 
             {/* Notification Bell Placeholder */}
             <div className="relative">
@@ -294,7 +286,7 @@ export function AppLayout() {
                       <span className="text-[11px] font-medium text-teal capitalize">
                         {role || 'student'}
                       </span>
-                      {isPremium && <PremiumBadge size="sm" />}
+                      {isPremium && !isRequester && !isAdmin && <PremiumBadge size="sm" />}
                     </div>
                   </div>
 
@@ -308,15 +300,17 @@ export function AppLayout() {
                     <span>Profile Settings</span>
                   </Link>
 
-                  <Link
-                    to="/wallet"
-                    role="menuitem"
-                    onClick={() => setUserMenuOpen(false)}
-                    className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
-                  >
-                    <Wallet className="h-4 w-4 text-surface-muted" />
-                    <span>SkillCoin Wallet</span>
-                  </Link>
+                  {!isRequester && !isAdmin && (
+                    <Link
+                      to="/wallet"
+                      role="menuitem"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                    >
+                      <Wallet className="h-4 w-4 text-surface-muted" />
+                      <span>SkillCoin Wallet</span>
+                    </Link>
+                  )}
 
                   <button
                     type="button"

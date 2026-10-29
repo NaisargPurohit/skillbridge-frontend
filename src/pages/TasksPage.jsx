@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '../lib/api/client.js';
 import { queryKeys } from '../lib/api/query.js';
-import { CoinChip } from '../components/ui/CoinChip.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { Leaf, Search, Clock, ArrowRight, Tag } from 'lucide-react';
@@ -41,7 +40,7 @@ export function TasksPage() {
           Browse Micro-Tasks
         </h1>
         <p className="mt-1 font-body text-sm text-surface-muted">
-          Verified, fixed-scope projects for campus organisations. Claim and complete to earn SkillCoins.
+          Verified, fixed-scope tasks for campus organisations. Apply and complete to earn SkillCoins.
         </p>
       </div>
 
@@ -127,7 +126,10 @@ export function TasksPage() {
                         <span>Green</span>
                       </span>
                     )}
-                    <CoinChip amount={project.rewardCoins} size="sm" />
+                    <span className="inline-flex items-center gap-1 rounded-chip bg-sand px-2 py-0.5 text-xs font-semibold text-teal border border-teal/15">
+                      <Clock className="h-3 w-3" aria-hidden="true" />
+                      <span>{project.estimatedHours}h effort</span>
+                    </span>
                   </div>
                 </div>
 
@@ -150,10 +152,7 @@ export function TasksPage() {
               </div>
 
               <div className="mt-5 border-t border-teal/10 pt-3 flex items-center justify-between">
-                <div className="flex items-center gap-1 text-xs text-surface-muted">
-                  <Clock className="h-3.5 w-3.5" />
-                  <span>Est. {project.estimatedHours}h</span>
-                </div>
+                <span className="text-xs font-medium text-surface-muted">+20 coins on completion</span>
                 <Link to={`/tasks/${project.id}`}>
                   <Button variant="primary" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
                     View Scope

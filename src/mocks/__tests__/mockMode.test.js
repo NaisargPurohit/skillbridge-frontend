@@ -55,7 +55,7 @@ describe('MSW Mock Mode Handlers', () => {
     const res = await apiClient.get('/api/projects');
     expect(res.projects).toHaveLength(3);
     expect(res.projects[0].id).toBe('proj_01');
-    expect(res.projects[0].rewardCoins).toBe(50);
+    expect(res.projects[0].rewardCoins).toBe(20);
   });
 
   it('serves project detail from GET /api/projects/:id', async () => {

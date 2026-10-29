@@ -143,7 +143,7 @@ export function RegisterPage() {
             isLoading={isSubmitting}
             rightIcon={<UserPlus className="h-4 w-4" />}
           >
-            Create Account &amp; Claim 100 Coins
+            Create Account &amp; Receive 100 Coins
           </Button>
         </form>
 

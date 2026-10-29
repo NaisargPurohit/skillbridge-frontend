@@ -188,13 +188,13 @@ describe('API Client & ApiError mapping', () => {
 
   it('maps TASK_ALREADY_ASSIGNED and ILLEGAL_TRANSITION correctly', async () => {
     server.use(
-      http.post('*/api/test-claim', () => {
+      http.post('*/api/test-assign', () => {
         return HttpResponse.json(
           {
             success: false,
             error: {
               code: 'TASK_ALREADY_ASSIGNED',
-              message: 'Task claimed by someone else',
+              message: 'Task assigned to someone else',
             },
           },
           { status: 409 }
@@ -203,7 +203,7 @@ describe('API Client & ApiError mapping', () => {
     );
 
     try {
-      await apiClient.post('/test-claim', {});
+      await apiClient.post('/test-assign', {});
     } catch (err) {
       expect(err.code).toBe('TASK_ALREADY_ASSIGNED');
     }

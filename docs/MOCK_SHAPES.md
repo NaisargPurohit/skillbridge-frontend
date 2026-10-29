@@ -34,7 +34,7 @@ All API endpoints strictly follow the envelope pattern specified in `docs/FRONTE
 - `INSUFFICIENT_COINS`: Not enough SkillCoins to perform transaction.
 - `RATE_LIMITED`: Too many requests.
 - `AI_UNAVAILABLE`: Fallback for matching or generative AI services.
-- `TASK_ALREADY_ASSIGNED`: Conflict when attempting to claim a task.
+- `TASK_ALREADY_ASSIGNED`: Conflict when attempting to apply for or start a task.
 - `ILLEGAL_TRANSITION`: State transition not permitted in workflow.
 
 ---
@@ -160,7 +160,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
         "id": "proj_01",
         "title": "Audit Campus Food Waste Data",
         "description": "Compile daily cafeteria compost metrics from spreadsheet logs into a clean weekly summary sheet.",
-        "rewardCoins": 50,
+        "rewardCoins": 20,
         "isGreenTask": true,
         "category": "Data & Research",
         "estimatedHours": 3,
@@ -179,7 +179,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
         "id": "proj_02",
         "title": "Design Flyer for Mental Health Peer Support",
         "description": "Create an accessible A4 digital and printable poster announcing weekly peer check-in circles.",
-        "rewardCoins": 40,
+        "rewardCoins": 20,
         "isGreenTask": false,
         "category": "Design & Media",
         "estimatedHours": 2,
@@ -217,7 +217,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
       "Basic familiarity with Google Sheets or Excel",
       "Attention to date format details"
     ],
-    "rewardCoins": 50,
+    "rewardCoins": 20,
     "isGreenTask": true,
     "category": "Data & Research",
     "estimatedHours": 3,
@@ -248,13 +248,13 @@ SkillCoins have no cash value.
   "success": true,
   "data": {
     "balance": 120,
-    "pendingBalance": 50,
-    "lifetimeEarned": 320,
+    "pendingBalance": 20,
+    "lifetimeEarned": 240,
     "transactions": [
       {
         "id": "tx_01",
         "type": "earned",
-        "amount": 50,
+        "amount": 20,
         "description": "Completed: Audit Campus Food Waste Data",
         "date": "2026-10-22T16:00:00Z",
         "relatedTaskId": "proj_01"
@@ -270,7 +270,7 @@ SkillCoins have no cash value.
         "id": "tx_03",
         "type": "spent",
         "amount": -30,
-        "description": "Redeemed: University Bookstore 15% Discount Voucher",
+        "description": "Paid-task stake: Transcribe Biology Lab Oral History Interviews",
         "date": "2026-10-20T12:30:00Z"
       }
     ]
@@ -292,7 +292,7 @@ SkillCoins have no cash value.
       {
         "id": "notif_01",
         "title": "Task Assigned",
-        "message": "Your submission for 'Audit Campus Food Waste Data' was approved! +50 SkillCoins.",
+        "message": "Your submission for 'Audit Campus Food Waste Data' was approved! +20 SkillCoins.",
         "type": "reward",
         "read": false,
         "createdAt": "2026-10-27T08:00:00Z"

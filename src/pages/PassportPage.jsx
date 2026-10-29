@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../features/auth/useAuth.js';
 import { CoinChip } from '../components/ui/CoinChip.jsx';
-import { Award, ShieldCheck, CheckCircle2, ArrowLeft } from 'lucide-react';
+import { Award, ShieldCheck, CheckCircle2, ArrowLeft, Clock } from 'lucide-react';
 
 export function PassportPage() {
   const { id } = useParams();
@@ -46,7 +46,7 @@ export function PassportPage() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-chip border border-leaf/30 bg-leaf/15 px-3 py-1 text-xs font-bold text-leaf">
               <ShieldCheck className="h-4 w-4" />
-              <span>Cryptographically Verified</span>
+              <span>Verified by Campus Organisations</span>
             </span>
           </div>
         </div>
@@ -105,7 +105,11 @@ export function PassportPage() {
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Verified</span>
                 </span>
-                <CoinChip amount={50} size="sm" />
+                <span className="inline-flex items-center gap-1 rounded-chip bg-white px-2 py-0.5 text-[11px] font-semibold text-teal border border-teal/15">
+                  <Clock className="h-3 w-3" />
+                  <span>3h effort</span>
+                </span>
+                <CoinChip amount={20} size="sm" />
               </div>
             </div>
 
@@ -126,7 +130,11 @@ export function PassportPage() {
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Verified</span>
                 </span>
-                <CoinChip amount={40} size="sm" />
+                <span className="inline-flex items-center gap-1 rounded-chip bg-white px-2 py-0.5 text-[11px] font-semibold text-teal border border-teal/15">
+                  <Clock className="h-3 w-3" />
+                  <span>2h effort</span>
+                </span>
+                <CoinChip amount={20} size="sm" />
               </div>
             </div>
           </div>

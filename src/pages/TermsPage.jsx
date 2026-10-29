@@ -11,11 +11,11 @@ export function TermsPage() {
           Welcome to SkillBridge. By accessing or using our platform, you agree to comply with our
           campus honor code and community standards.
         </p>
-        <h2 className="font-display text-lg font-bold text-ink">1. Nature of Virtual Currency</h2>
+        <h2 className="font-display text-lg font-bold text-ink">1. Nature of Virtual Tokens</h2>
         <p>
-          SkillCoins are virtual campus credits awarded for educational and experiential
-          engagement. SkillCoins hold no monetary value, cannot be redeemed for legal currency, and
-          are non-transferable outside approved campus redemption programs.
+          SkillCoins are virtual campus recognition tokens awarded for completed micro-tasks.
+          SkillCoins hold no monetary or cash value, cannot be exchanged for cash, and are only
+          spent on premium features and a 30-coin paid-task stake.
         </p>
         <h2 className="font-display text-lg font-bold text-ink">2. Deliverables &amp; Integrity</h2>
         <p>

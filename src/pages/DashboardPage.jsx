@@ -14,6 +14,10 @@ import {
   Award,
   Wallet,
   ArrowRight,
+  Clock,
+  Briefcase,
+  CheckCircle2,
+  Shield,
 } from 'lucide-react';
 
 export function DashboardPage() {
@@ -49,7 +53,7 @@ export function DashboardPage() {
                   {role}
                 </Badge>
               )}
-              {isPremium && <PremiumBadge size="sm" />}
+              {isPremium && !isRequester && !isAdmin && <PremiumBadge size="sm" />}
             </div>
             <p className="font-body mt-1.5 text-sm text-surface-muted">
               {isRequester
@@ -60,60 +64,144 @@ export function DashboardPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <CoinChip amount={coins} size="lg" animateBounce />
-            <div className="flex items-center gap-1.5 rounded-chip border border-amber/30 bg-amber/15 px-3 py-1 text-sm font-bold text-[#B45309]">
-              <Flame className="h-4 w-4 text-amber" />
-              <span>{streak?.currentStreak || user?.streak || 5} Day Streak</span>
+          {!isRequester && !isAdmin && (
+            <div className="flex items-center gap-3">
+              <CoinChip amount={coins} size="lg" animateBounce />
+              <div className="flex items-center gap-1.5 rounded-chip border border-amber/30 bg-amber/15 px-3 py-1 text-sm font-bold text-[#B45309]">
+                <Flame className="h-4 w-4 text-amber" />
+                <span>{streak?.currentStreak || user?.streak || 5} Day Streak</span>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
       {/* Quick Stats Grid */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
-              Active Streak
-            </span>
-            <Flame className="h-5 w-5 text-amber" />
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-extrabold text-ink">
-              {streak?.currentStreak || user?.streak || 5}
-            </span>
-            <span className="text-xs text-surface-muted">days consecutive</span>
-          </div>
-        </div>
+        {isRequester ? (
+          <>
+            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                  Active Tasks
+                </span>
+                <Briefcase className="h-5 w-5 text-teal" />
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-3xl font-extrabold text-ink">3</span>
+                <span className="text-xs text-surface-muted">open listings</span>
+              </div>
+            </div>
+            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                  Pending Submissions
+                </span>
+                <Clock className="h-5 w-5 text-amber" />
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-3xl font-extrabold text-[#B45309]">2</span>
+                <span className="text-xs text-surface-muted">awaiting review</span>
+              </div>
+            </div>
+            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                  Approved Impact
+                </span>
+                <CheckCircle2 className="h-5 w-5 text-leaf" />
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-3xl font-extrabold text-leaf">14</span>
+                <span className="text-xs text-surface-muted">tasks completed</span>
+              </div>
+            </div>
+          </>
+        ) : isAdmin ? (
+          <>
+            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                  Platform Oversight
+                </span>
+                <Shield className="h-5 w-5 text-teal" />
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-3xl font-extrabold text-ink">Active</span>
+                <span className="text-xs text-surface-muted">campus network</span>
+              </div>
+            </div>
+            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                  Open Tasks
+                </span>
+                <Briefcase className="h-5 w-5 text-teal" />
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-3xl font-extrabold text-ink">3</span>
+                <span className="text-xs text-surface-muted">verified listings</span>
+              </div>
+            </div>
+            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                  System Health
+                </span>
+                <CheckCircle2 className="h-5 w-5 text-leaf" />
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-3xl font-extrabold text-leaf">100%</span>
+                <span className="text-xs text-surface-muted">all systems normal</span>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                  Active Streak
+                </span>
+                <Flame className="h-5 w-5 text-amber" />
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-3xl font-extrabold text-ink">
+                  {streak?.currentStreak || user?.streak || 5}
+                </span>
+                <span className="text-xs text-surface-muted">days consecutive</span>
+              </div>
+            </div>
 
-        <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
-              Available Coins
-            </span>
-            <Wallet className="h-5 w-5 text-teal" />
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-extrabold text-ink">{coins}</span>
-            <span className="text-xs text-surface-muted">SkillCoins</span>
-          </div>
-        </div>
+            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                  Available Coins
+                </span>
+                <Wallet className="h-5 w-5 text-teal" />
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-3xl font-extrabold text-ink">{coins}</span>
+                <span className="text-xs text-surface-muted">SkillCoins</span>
+              </div>
+            </div>
 
-        <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
-              Verified Tasks
-            </span>
-            <Award className="h-5 w-5 text-leaf" />
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-extrabold text-ink">
-              {user?.completedTasksCount || 8}
-            </span>
-            <span className="text-xs text-surface-muted">completed &amp; verified</span>
-          </div>
-        </div>
+            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                  Verified Tasks
+                </span>
+                <Award className="h-5 w-5 text-leaf" />
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-3xl font-extrabold text-ink">
+                  {user?.completedTasksCount || 8}
+                </span>
+                <span className="text-xs text-surface-muted">completed &amp; verified</span>
+              </div>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Recommended Opportunities */}
@@ -125,10 +213,12 @@ export function DashboardPage() {
               Fixed-scope opportunities matching your verified skills
             </p>
           </div>
-          <Link to="/tasks">
-            <Button variant="ghost" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
-              View All
-            </Button>
+          <Link
+            to="/tasks"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal rounded-chip px-2.5 py-1"
+          >
+            <span>View All</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
@@ -143,7 +233,10 @@ export function DashboardPage() {
                   <span className="rounded-chip bg-white px-2.5 py-0.5 text-[11px] font-semibold text-teal border border-teal/15">
                     {task.category}
                   </span>
-                  <CoinChip amount={task.rewardCoins} size="sm" />
+                  <span className="inline-flex items-center gap-1 rounded-chip bg-teal-soft/60 px-2 py-0.5 text-[11px] font-semibold text-teal">
+                    <Clock className="h-3 w-3" aria-hidden="true" />
+                    <span>{task.estimatedHours}h effort</span>
+                  </span>
                 </div>
                 <h3 className="mt-3 font-display text-base font-bold text-ink line-clamp-1">
                   {task.title}
@@ -154,7 +247,7 @@ export function DashboardPage() {
               </div>
 
               <div className="mt-4 pt-3 border-t border-teal/10 flex items-center justify-between">
-                <span className="text-[11px] text-surface-muted">Est. {task.estimatedHours} hrs</span>
+                <span className="text-[11px] font-medium text-surface-muted">+20 coins on completion</span>
                 <Link to={`/tasks/${task.id}`}>
                   <Button variant="ghost" size="sm" className="text-xs py-1 px-2.5">
                     Details

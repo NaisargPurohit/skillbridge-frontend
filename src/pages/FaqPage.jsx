@@ -5,7 +5,7 @@ export function FaqPage() {
   const faqs = [
     {
       q: 'Do SkillCoins have real cash value?',
-      a: 'No. SkillCoins are virtual campus recognition tokens. They cannot be exchanged for cash or cryptocurrencies. They are used for campus perks, bookstore discounts, and unlocking features.',
+      a: 'No. SkillCoins are virtual campus recognition tokens with no cash value. They cannot be exchanged for cash, and are only spent on premium features and a 30-coin paid-task stake.',
     },
     {
       q: 'Who can post tasks on SkillBridge?',
@@ -13,7 +13,7 @@ export function FaqPage() {
     },
     {
       q: 'How does the Impact Passport work?',
-      a: 'When you submit your deliverables and the requester approves them, the task is permanently cryptographically stamped onto your Impact Passport, which you can share with employers or graduate admissions.',
+      a: 'When you submit your deliverables and the requester approves them, the task is permanently verified by campus organisations on your Impact Passport, which you can share with employers or graduate admissions.',
     },
     {
       q: 'What is a Green Task?',

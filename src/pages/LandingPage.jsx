@@ -73,12 +73,12 @@ export function LandingPage() {
 
           <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
             <div className="bg-amber/15 mb-4 flex h-12 w-12 items-center justify-center rounded-chip text-[#B45309]">
-              <CoinChip amount={50} size="sm" />
+              <CoinChip amount={20} size="sm" />
             </div>
             <h3 className="font-display text-lg font-bold text-ink">Earn SkillCoins</h3>
             <p className="mt-2 text-sm leading-relaxed text-surface-muted">
-              Virtual tokens with no cash value, redeemable for campus perks, bookstore vouchers, and
-              recognition across student societies.
+              Virtual tokens with no cash value. Earn +20 coins per accepted task, spent only on
+              premium features and a 30-coin paid-task stake.
             </p>
           </div>
 
