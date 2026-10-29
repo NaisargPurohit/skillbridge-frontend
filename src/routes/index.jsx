@@ -28,6 +28,7 @@ const AccessibilityPage = lazy(() => import('../pages/AccessibilityPage.jsx'));
 const NotFound = lazy(() => import('../pages/NotFound.jsx'));
 const UiDevShowcase = lazy(() => import('../pages/UiDevShowcase.jsx'));
 const ScrollDevPage = lazy(() => import('../pages/ScrollDevPage.jsx'));
+const MediaDevPage = lazy(() => import('../pages/MediaDevPage.jsx'));
 
 export function RouteLoadingFallback() {
   return (
@@ -165,6 +166,11 @@ export const routes = [
       {
         path: '/dev/scroll',
         element: withSuspense(ScrollDevPage),
+      },
+      // Media & Asset Engine Showcase Route (Prompt F4)
+      {
+        path: '/dev/media',
+        element: withSuspense(MediaDevPage),
       },
       // 404 Catch-All Route
       {

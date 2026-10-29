@@ -8,7 +8,7 @@
 | **F1**  | Design system and base components                         | **Done** | 2026-10-27 | Tokens in tokens.css, 23 accessible UI primitives with keyboard support & jest-axe compliance, /dev/ui showcase. |
 | **F2**  | App shell, API client, auth and mocks                     | **Done** | 2026-10-28 | Lazy-loaded routes, PublicLayout & AppLayout, apiClient fetch wrapper with envelope parsing, AuthProvider with /api/me authority, ProtectedRoute, MSW mock suite with docs/MOCK_SHAPES.md, ErrorBoundary & GlobalApiToast. |
 | **F3**  | Scroll engine (Lenis, GSAP and ScrollTrigger)             | **Done** | 2026-10-29 | Single GSAP ticker driving Lenis, ScrollTrigger invalidateOnRefresh, useMotion with gsap.matchMedia, debounced useRefreshOnReady, useScrollProgress, /dev/scroll demo with pinned sections and reduced motion fallback. |
-| **F4**  | Asset manifest, placeholders and media components         | Pending  |            |                                                                                      |
+| **F4**  | Asset manifest, placeholders and media components         | **Done** | 2026-10-29 | public/story/manifest.json validated with Zod, procedural canvas placeholders, ScrollSequence with DPR cap 2 & bounded LRU cache, LoopVideo with off-screen pause, SceneMedia container, /dev/media demo route. |
 | **F5**  | Asset processor and checker                               | Pending  |            |                                                                                      |
 | **F6**  | Landing shell, scene system and hero (S0)                 | Pending  |            |                                                                                      |
 | **F7**  | Scene S1, The Gap                                         | Pending  |            |                                                                                      |
@@ -87,23 +87,45 @@
     - Implemented `useRefreshOnReady()` that calls `ScrollTrigger.refresh()` after `document.fonts.ready`, any optional media promises resolve, and debounced window resize / orientation change.
     - Implemented `useScrollProgress()` returning global 0-to-1 scroll progress.
     - Created demo route `/dev/scroll` with three pinned sections scrubbing progress bars, anchor jump buttons via `lenis.scrollTo`, and simulated reduced motion toggle.
+11. **Resilient Asset Manifest & Media Engine Architecture (F4)**:
+    - Implemented Zod schema validation for sequence and loop scenes in `src/lib/assets/manifest.js`. Manifest fetching caches the promise and safely normalizes input without ever throwing on 404s, malformed JSON, or schema mismatches.
+    - Built procedural fallback generator in `src/lib/assets/placeholders.js` using brand tokens (ink, teal, sand, amber, leaf) with dynamic sky/horizon and bridge arch progression. Development mode draws a corner HUD badge with scene ID, frame count, and percentage.
+    - Built `ScrollSequence` canvas component:
+      - Device pixel ratio capped at 2 (`Math.min(window.devicePixelRatio || 1, 2)`).
+      - Cover-fit with focal point coordinates `[fx, fy]`.
+      - Redraws canvas only when target frame index or canvas dimensions change.
+      - Bounded memory LRU cache (`FrameLRUCache`) calling `close()` on evicted `ImageBitmap` instances.
+      - Staged progressive loader: frame 0 -> every 4th frame -> remaining frames.
+      - Nearest-frame rendering while target frame loads in background.
+      - Deferred preloading triggered when element enters within 1 screen of viewport (`rootMargin: '100% 0px 100% 0px'`).
+    - Built `LoopVideo` component:
+      - Continuous loop with `muted`, `playsInline`, `autoPlay`, and `loop`.
+      - WebM prioritized over MP4.
+      - Automatically pauses playback when scrolled off-screen using `IntersectionObserver`.
+      - Downgrades strictly to static poster under `prefers-reduced-motion` or `navigator.connection.saveData`.
+    - Built `SceneMedia` unified container choosing between `ScrollSequence`, `LoopVideo`, and static poster with imperative handle.
+    - Created `/dev/media` showcase route demonstrating interactive sequence scrubbing, loop playback, and container selection.
 
 ---
 
-## Manual Verification Checklist (/dev/scroll)
+## Manual Verification Checklist (/dev/scroll & /dev/media)
 
+### /dev/scroll
 - [x] **Lenis Smooth Scroll**: Confirmed active on desktop via GSAP ticker driving `lenis.raf`.
 - [x] **Pin & Unpin Transitions**: Pinned sections 1, 2, and 3 pin cleanly, scrub progress indicators from 0% to 100%, and release without scroll jumps.
 - [x] **Anchor Navigation**: Clicking `#section-1`, `#section-2`, `#section-3`, or Top jumps smoothly using `lenis.scrollTo(target, { offset: -32 })`.
 - [x] **Reduced Motion Graceful Degradation**: Toggling "Simulate Reduced Motion" or OS preference immediately stops Lenis, kills ScrollTrigger pins, and presents natural static layout with standard scrolling.
 - [x] **Global Scroll Progress Indicator**: Top fixed progress bar and numerical badge track page progress smoothly from 0% to 100%.
-- [x] **Zero Layout Shifts**: CSS `scroll-behavior: smooth` is avoided; ResizeObserver and fonts.ready trigger clean refresh without jitter.
+
+### /dev/media
+- [x] **Procedural Scrubbing**: Dragging progress slider from 0% to 100% updates frame index smoothly and animates the procedural bridge arch and horizon without visual jitter.
+- [x] **Scene Switching**: Switching between S0, S1, S3, S4, S5, S7, and S9 swaps theme palettes (ink vs sand) and updates the development HUD badge.
+- [x] **Loop Video Safeguards**: Scene S2 demonstrates loop container with off-screen pause and poster fallback.
+- [x] **Unified Container**: SceneMedia container dynamically selects between canvas sequence, loop video, and poster.
 
 ---
 
 ## Known Gaps
 
-1. **Asset Manifest & Story Media (`public/story/manifest.json`)**:
-   - Story assets and sequences are not yet populated; placeholder system will be introduced in F4/F5.
-2. **Playwright Browser Binaries**:
+1. **Playwright Browser Binaries**:
    - Playwright test runner configured; browser installation (`npx playwright install`) can be executed as needed before E2E runs.
