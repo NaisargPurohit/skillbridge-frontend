@@ -6,4 +6,5 @@ export { sceneRegistry, SCENE_REGISTRY, getSceneById } from './sceneRegistry.js'
 export { ProgressRail } from './ProgressRail.jsx';
 export { Preloader } from './Preloader.jsx';
 export { HeroScene, HeroNavbar } from './scenes/HeroScene.jsx';
+export { GapScene } from './scenes/GapScene.jsx';
 export { PlaceholderScene } from './scenes/PlaceholderScene.jsx';

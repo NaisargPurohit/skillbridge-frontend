@@ -11,7 +11,7 @@
 | **F4**  | Asset manifest, placeholders and media components         | **Done** | 2026-10-29 | public/story/manifest.json validated with Zod, procedural canvas placeholders, ScrollSequence with DPR cap 2 & bounded LRU cache, LoopVideo with off-screen pause, SceneMedia container, /dev/media demo route. |
 | **F5**  | Asset processor and checker                               | **Done** | 2026-10-29 | scripts/processAssets.mjs transcoding pipeline with ffmpeg/ffprobe, scripts/checkAssets.mjs budget & continuity validator, docs/ASSETS.md teammate guide, unit tests with fixture directories. |
 | **F6**  | Landing shell, scene system and hero (S0)                 | **Done** | 2026-10-30 | 10-scene registry with plan lengths, Scene wrapper with scrubbed timeline & reduced-motion fallback, ProgressRail with lenis.scrollTo & thin progress bar, Preloader with 2.5s font/poster race, Hero scene S0 with dark ink, only h1 'Skills meet real work.', SplitText reveal, parallax background, and landmarks. |
-| **F7**  | Scene S1, The Gap                                         | Pending  |            |                                                                                      |
+| **F7**  | Scene S1, The Gap                                         | **Done** | 2026-10-31 | Pinned scroll-scrubbed scene with SceneMedia (ScrollSequence), SVG overlay with CSS var bank anchors (--bank-left-x/y), markers ('Asha', 'Campus club'), arch bridge path & planks animation via stroke-dashoffset, cliff/water procedural fallback, real h2 & paragraphs narrative sequencing (0.08, 0.28, 0.50, 0.68, 0.95), and static stacked layout under reduced motion. |
 | **F8**  | Scene S2, Join and 100 SkillCoins                         | Pending  |            |                                                                                      |
 | **F9**  | Scene S3, See exactly why you match                       | Pending  |            |                                                                                      |
 | **F10** | Scene S4, The Scope Clarity Card                          | Pending  |            |                                                                                      |
@@ -145,7 +145,35 @@
 
 ---
 
+14. **Scene S1 (The Gap) Architecture (F7)**:
+    - **Layer Hierarchy (Bottom to Top)**:
+      - Bottom: `SceneMedia` component rendering scrubbed `ScrollSequence` with progressive WebP frame decoding and procedural canvas fallback. Preloads when 1 screen away.
+      - Middle: Code-drawn SVG overlay with CSS variables (`--bank-left-x/y`, `--bank-right-x/y`) positioning left/right bank anchors, animated SVG arch path with `strokeDasharray` and `strokeDashoffset`, vertical plank lines, and procedural SVG cliffs/water for clear storytelling during asset staging.
+      - Top: Semantic DOM text layer with real `<h2>` ('Asha has skills.') and `<p>` elements.
+    - **Timeline Mapping (0 to 1 progress)**:
+      - `0.00 - 1.00`: Linear scrub of sequence frame index.
+      - `0.08 - 0.28`: Line 1 ('Asha has skills.') fades and rises in, then exits.
+      - `0.28 - 0.50`: Line 2 ('A campus club has tasks.') enters and exits; markers ('Asha', 'Campus club') pop in and persist.
+      - `0.50 - 0.68`: Line 3 ('Between them, a gap.') enters and exits.
+      - `0.68 - 0.95`: Bridge arch draws across (`strokeDashoffset: 1000 -> 0`), planks fade in, and final line ('SkillBridge builds the bridge.') enters.
+      - `0.95 - 1.00`: Hold final state.
+    - **Mobile & Reduced Motion**:
+      - Pin length 60% shorter (180% viewport height on mobile vs 300% on desktop).
+      - Anchors repositioned towards focal point `[0.5, 0.4]`.
+      - Under `prefers-reduced-motion`, unpinned static layout renders static poster, all four narrative lines stacked in order, and bridge arch fully drawn.
+
+---
+
 ## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
+
+### Scene S1: The Gap (F7)
+- [x] **Scroll-Scrubbed Sequence**: Scrolling forward and backward scrubs the 60-frame sequence (or canvas placeholder) synchronously with page scroll.
+- [x] **Narrative Line Transitions**: Four lines fade and rise in sequence, earlier lines fading out as subsequent lines arrive, ending on 'SkillBridge builds the bridge.'
+- [x] **SVG Bridge Construction**: Bridge arch draws smoothly from Asha's bank to Campus club's bank via stroke-dashoffset between 0.68 and 0.95 progress.
+- [x] **Markers & Bank Positioning**: 'Asha' and 'Campus club' markers pop in at 0.28 and align with responsive CSS variables `--bank-left-x/y` and `--bank-right-x/y`.
+- [x] **Procedural Fallback Cliffs & Water**: When media is a placeholder, SVG cliffs and flowing water render cleanly to maintain narrative clarity.
+- [x] **Reduced Motion Mode**: Shows static poster, all four lines stacked vertically, and the bridge fully drawn without ScrollTrigger pins.
+- [x] **Accessibility**: Single h2 in scene, real DOM text, and 100% axe compliance.
 
 ### Landing Scene System & Hero (F6)
 - [x] **End-to-End Scroll Experience**: Page scrolls smoothly across all 10 scenes from Hero to Finish with alternating dark ink and light sand backgrounds.

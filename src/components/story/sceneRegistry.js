@@ -1,5 +1,6 @@
 import React from 'react';
 import { HeroScene, build as heroBuild, buildStatic as heroBuildStatic } from './scenes/HeroScene.jsx';
+import { GapScene, build as gapBuild, buildStatic as gapBuildStatic } from './scenes/GapScene.jsx';
 import {
   PlaceholderScene,
   build as placeholderBuild,
@@ -61,17 +62,9 @@ export const sceneRegistry = [
     description: 'The real-world gap between class theory and verified student execution.',
     desktopLength: 300,
     mobileLength: 180,
-    component: createPlaceholderComponent({
-      id: 'gap',
-      title: 'The Gap',
-      theme: 'light',
-      bg: BRAND_COLORS.sand,
-      description: 'Closing the disconnect between classroom theory and real campus execution.',
-      desktopLength: 300,
-      mobileLength: 180,
-    }),
-    build: placeholderBuild,
-    buildStatic: placeholderBuildStatic,
+    component: GapScene,
+    build: gapBuild,
+    buildStatic: gapBuildStatic,
     theme: 'light',
     bg: BRAND_COLORS.sand,
   },
