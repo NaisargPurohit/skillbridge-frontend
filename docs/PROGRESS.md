@@ -10,7 +10,7 @@
 | **F3**  | Scroll engine (Lenis, GSAP and ScrollTrigger)             | **Done** | 2026-10-29 | Single GSAP ticker driving Lenis, ScrollTrigger invalidateOnRefresh, useMotion with gsap.matchMedia, debounced useRefreshOnReady, useScrollProgress, /dev/scroll demo with pinned sections and reduced motion fallback. |
 | **F4**  | Asset manifest, placeholders and media components         | **Done** | 2026-10-29 | public/story/manifest.json validated with Zod, procedural canvas placeholders, ScrollSequence with DPR cap 2 & bounded LRU cache, LoopVideo with off-screen pause, SceneMedia container, /dev/media demo route. |
 | **F5**  | Asset processor and checker                               | **Done** | 2026-10-29 | scripts/processAssets.mjs transcoding pipeline with ffmpeg/ffprobe, scripts/checkAssets.mjs budget & continuity validator, docs/ASSETS.md teammate guide, unit tests with fixture directories. |
-| **F6**  | Landing shell, scene system and hero (S0)                 | Pending  |            |                                                                                      |
+| **F6**  | Landing shell, scene system and hero (S0)                 | **Done** | 2026-10-30 | 10-scene registry with plan lengths, Scene wrapper with scrubbed timeline & reduced-motion fallback, ProgressRail with lenis.scrollTo & thin progress bar, Preloader with 2.5s font/poster race, Hero scene S0 with dark ink, only h1 'Skills meet real work.', SplitText reveal, parallax background, and landmarks. |
 | **F7**  | Scene S1, The Gap                                         | Pending  |            |                                                                                      |
 | **F8**  | Scene S2, Join and 100 SkillCoins                         | Pending  |            |                                                                                      |
 | **F9**  | Scene S3, See exactly why you match                       | Pending  |            |                                                                                      |
@@ -115,7 +115,46 @@
 
 ---
 
+13. **Landing Story Scene System & Hero (S0) Architecture (F6)**:
+    - **Scene Registry (`src/components/story/sceneRegistry.js`)**:
+      - Configured all 10 story scenes: `hero`, `gap`, `join`, `match`, `scopecard`, `work`, `review`, `passport`, `premium`, and `finish`.
+      - Pinned lengths from project plan: hero (0, unpinned), gap (300%), join (150%), match (200%), scopecard (200%), work (300%), review (150%), passport (150%), premium (150%), finish (200%).
+      - Scaled mobile lengths to 60% per specification.
+      - Until scenes F7-F15 are built, styled placeholder scenes render with mandatory `<h2>` headings and alternating ink/sand backgrounds.
+    - **Scrubbed Scene Wrapper (`src/components/story/Scene.jsx`)**:
+      - One master timeline per scene scrubbed by ScrollTrigger (`scrub: 0.6`, `anticipatePin: 1`, `invalidateOnRefresh: true`).
+      - Injects context `{ gsap, q, root, timeline, media, isMobile }` into scene `build(ctx)`.
+      - Under `prefers-reduced-motion`, disables all ScrollTrigger pins and executes `buildStatic(ctx)` (or preserves final layout).
+      - No focus trapping within pinned sections.
+    - **Accessible Progress Rail (`src/components/story/ProgressRail.jsx`)**:
+      - Fixed vertical navigation with 10 touch-friendly buttons (>= 44px) carrying `aria-label` for each scene title.
+      - Displays `aria-current="step"` on the active scene, with smooth scroll jumping via `useLenis().scrollTo`.
+      - Renders an overall 3px progress bar tracking page scroll depth.
+    - **Story Preloader (`src/components/story/Preloader.jsx`)**:
+      - Awaits `document.fonts.ready` and hero poster with a strict 2.5s timeout boundary.
+      - Fades out smoothly on completion and triggers `ScrollTrigger.refresh()`.
+      - Skips completely under `prefers-reduced-motion`.
+    - **Hero Scene S0 (`src/components/story/scenes/HeroScene.jsx`)**:
+      - Dark ink background (`#0B1F1D`) with hero LoopVideo / gradient fallback and subtle scroll parallax.
+      - Strictly the ONLY `<h1>` on the landing page ('Skills meet real work.').
+      - Eyebrow badge carrying the required scene `<h2>`.
+      - Accessible line/word text reveal with custom `SplitText`.
+      - One-line sub-headline, two CTA buttons ('Get started', 'See how it works' scrolling to `#gap`), and scroll indicator.
+      - Hero navbar with logo, Login and Sign up buttons.
+      - Semantic document landmarks: `<header>`, `<main id="main-content">`, and `<footer>` with skip link.
+
+---
+
 ## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
+
+### Landing Scene System & Hero (F6)
+- [x] **End-to-End Scroll Experience**: Page scrolls smoothly across all 10 scenes from Hero to Finish with alternating dark ink and light sand backgrounds.
+- [x] **Single H1 Rule**: Strictly one `<h1>` ('Skills meet real work.') on the page, with every scene containing an `<h2>`.
+- [x] **Progress Rail & Navigation**: 10 buttons with tooltips and `aria-label`, active `aria-current="step"`, and smooth jump via `lenis.scrollTo`.
+- [x] **Hero Reveal & Parallax**: SplitText animation reveals headline lines, and background LoopVideo shifts subtly with parallax on scroll.
+- [x] **Preloader Lifecycle**: Preloader displays glowing brand mark, resolves within 2.5s or on resource load, and triggers `ScrollTrigger.refresh()`.
+- [x] **Reduced Motion Support**: Completely unpins all scenes, skips preloader, and presents clean static layout without scroll trapping.
+- [x] **Accessibility & Landmarks**: Pass 100% on axe audit with valid skip link and header/main/footer landmarks.
 
 ### Asset Tooling CLI (`npm run assets:check` & `npm run assets:process`)
 - [x] **Empty Story Placeholder Validation**: Running `npm run assets:check` on an empty `public/story/` outputs a clean status table reporting all 10 scenes as `PLACEHOLDER` and exits with code 0.

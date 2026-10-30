@@ -1,0 +1,118 @@
+import React, { useState, useEffect } from 'react';
+import { useLenis } from '../../lib/scroll/ScrollProvider.jsx';
+import { useScrollProgress } from '../../lib/scroll/useScrollProgress.js';
+import { sceneRegistry as defaultRegistry } from './sceneRegistry.js';
+
+/**
+ * ProgressRail component
+ *
+ * Rules:
+ * - Fixed rail with one button per scene.
+ * - aria-label with the scene title.
+ * - aria-current on the active scene.
+ * - Clicking uses lenis.scrollTo (with native scroll fallback).
+ * - Thin overall progress bar across the top.
+ * - Touch targets at least 44px x 44px.
+ */
+export function ProgressRail({ scenes = defaultRegistry, activeSceneId, className = '' }) {
+  const { scrollTo } = useLenis();
+  const progress = useScrollProgress();
+  const [internalActive, setInternalActive] = useState(scenes[0]?.id || 'hero');
+
+  const activeId = activeSceneId !== undefined ? activeSceneId : internalActive;
+
+  // Track the active scene via IntersectionObserver if not controlled
+  useEffect(() => {
+    if (activeSceneId !== undefined) return;
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
+
+    const observers = [];
+    scenes.forEach((scene) => {
+      const el = document.getElementById(scene.id);
+      if (!el) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setInternalActive(scene.id);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, [scenes, activeSceneId]);
+
+  const handleNavClick = (sceneId) => {
+    scrollTo(`#${sceneId}`, { offset: 0, duration: 1.2 });
+  };
+
+  return (
+    <>
+      {/* Thin overall progress bar along top */}
+      <div
+        role="progressbar"
+        aria-valuenow={Math.round(progress * 100)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Story progress"
+        className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-teal/20 pointer-events-none"
+      >
+        <div
+          className="h-full bg-teal transition-all duration-75 ease-out"
+          style={{ width: `${Math.round(progress * 100)}%` }}
+        />
+      </div>
+
+      {/* Fixed vertical story progress rail */}
+      <nav
+        aria-label="Story scenes"
+        className={`fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-1 rounded-full border border-sand/15 bg-ink/75 p-1.5 backdrop-blur-md shadow-soft ${className}`}
+      >
+        <ol className="flex flex-col items-center gap-0.5 list-none p-0 m-0">
+          {scenes.map((scene) => {
+            const isActive = activeId === scene.id;
+            return (
+              <li key={scene.id} className="relative flex items-center justify-center">
+                <button
+                  type="button"
+                  aria-label={scene.title}
+                  aria-current={isActive ? 'step' : undefined}
+                  onClick={() => handleNavClick(scene.id)}
+                  className="group relative flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                >
+                  {/* Visual pill/dot */}
+                  <span
+                    className={`block rounded-full transition-all duration-300 ${
+                      isActive
+                        ? 'h-6 w-2.5 bg-teal shadow-soft ring-2 ring-teal-soft/40'
+                        : 'h-2 w-2 bg-sand/35 group-hover:bg-sand/80 group-hover:scale-125'
+                    }`}
+                  />
+
+                  {/* Tooltip on hover/focus */}
+                  <span
+                    className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-card border border-sand/15 bg-ink/90 px-2.5 py-1 text-xs font-medium text-sand shadow-soft backdrop-blur-sm group-hover:block group-focus-visible:block"
+                    role="tooltip"
+                  >
+                    {scene.title}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    </>
+  );
+}
+
+export default ProgressRail;
