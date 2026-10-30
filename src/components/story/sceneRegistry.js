@@ -1,6 +1,7 @@
 import React from 'react';
 import { HeroScene, build as heroBuild, buildStatic as heroBuildStatic } from './scenes/HeroScene.jsx';
 import { GapScene, build as gapBuild, buildStatic as gapBuildStatic } from './scenes/GapScene.jsx';
+import { JoinScene, build as joinBuild, buildStatic as joinBuildStatic } from './scenes/JoinScene.jsx';
 import {
   PlaceholderScene,
   build as placeholderBuild,
@@ -75,19 +76,11 @@ export const sceneRegistry = [
     description: 'Sign up and receive 100 virtual welcome SkillCoins to begin your journey.',
     desktopLength: 150,
     mobileLength: 90,
-    component: createPlaceholderComponent({
-      id: 'join',
-      title: 'Join and 100 SkillCoins',
-      theme: 'dark',
-      bg: BRAND_COLORS.ink,
-      description: 'Sign up and receive 100 virtual welcome SkillCoins to begin your journey.',
-      desktopLength: 150,
-      mobileLength: 90,
-    }),
-    build: placeholderBuild,
-    buildStatic: placeholderBuildStatic,
-    theme: 'dark',
-    bg: BRAND_COLORS.ink,
+    component: JoinScene,
+    build: joinBuild,
+    buildStatic: joinBuildStatic,
+    theme: 'light',
+    bg: BRAND_COLORS.sand,
   },
   {
     id: 'match',
