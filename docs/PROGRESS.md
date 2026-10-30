@@ -12,7 +12,7 @@
 | **F5**  | Asset processor and checker                               | **Done** | 2026-10-29 | scripts/processAssets.mjs transcoding pipeline with ffmpeg/ffprobe, scripts/checkAssets.mjs budget & continuity validator, docs/ASSETS.md teammate guide, unit tests with fixture directories. |
 | **F6**  | Landing shell, scene system and hero (S0)                 | **Done** | 2026-10-30 | 10-scene registry with plan lengths, Scene wrapper with scrubbed timeline & reduced-motion fallback, ProgressRail with lenis.scrollTo & thin progress bar, Preloader with 2.5s font/poster race, Hero scene S0 with dark ink, only h1 'Skills meet real work.', SplitText reveal, parallax background, and landmarks. |
 | **F7**  | Scene S1, The Gap                                         | **Done** | 2026-10-31 | Pinned scroll-scrubbed scene with SceneMedia (ScrollSequence), SVG overlay with CSS var bank anchors (--bank-left-x/y), markers ('Asha', 'Campus club'), arch bridge path & planks animation via stroke-dashoffset, cliff/water procedural fallback, real h2 & paragraphs narrative sequencing (0.08, 0.28, 0.50, 0.68, 0.95), and static stacked layout under reduced motion. |
-| **F8**  | Scene S2, Join and 100 SkillCoins                         | Pending  |            |                                                                                      |
+| **F8**  | Scene S2, Join and 100 SkillCoins                         | **Done** | 2026-10-31 | Scene S2 (Join) on light sand background: reusable Coin SVG with bridge emblem and soft highlight, mock sign-up card with name, email and role chips filling in one by one, wallet chip with aria-hidden counter & screen-reader final value span, GSAP timeline with 24 coins (14 mobile) dropping via power2.in, settle bounce and fade, proxy object counter tween 0 to 100 with snap 1, and static layout under reduced motion. |
 | **F9**  | Scene S3, See exactly why you match                       | Pending  |            |                                                                                      |
 | **F10** | Scene S4, The Scope Clarity Card                          | Pending  |            |                                                                                      |
 | **F11** | Scene S5, Do the work and keep the streak                 | Pending  |            |                                                                                      |
@@ -112,9 +112,6 @@
     - Built `updateManifestWithSceneData`: automatically counts written frames, probes real dimensions, preserves existing alt text, focal points, and un-processed scenes.
     - Built asset checker `scripts/checkAssets.mjs` (`npm run assets:check`): validates frame numbering continuity, counts, desktop/mobile parity, poster presence, and file size budgets (desktop <= 8 MB, mobile <= 3 MB, loop mp4 <= 2.5 MB, loop webm <= 1.5 MB). Empty scenes are gracefully reported as `PLACEHOLDER` with exit code 0.
     - Authored plain-language teammate documentation in `docs/ASSETS.md` covering directories, commands, specifications, budgets, and hand-off checklist.
-
----
-
 13. **Landing Story Scene System & Hero (S0) Architecture (F6)**:
     - **Scene Registry (`src/components/story/sceneRegistry.js`)**:
       - Configured all 10 story scenes: `hero`, `gap`, `join`, `match`, `scopecard`, `work`, `review`, `passport`, `premium`, and `finish`.
@@ -142,9 +139,6 @@
       - One-line sub-headline, two CTA buttons ('Get started', 'See how it works' scrolling to `#gap`), and scroll indicator.
       - Hero navbar with logo, Login and Sign up buttons.
       - Semantic document landmarks: `<header>`, `<main id="main-content">`, and `<footer>` with skip link.
-
----
-
 14. **Scene S1 (The Gap) Architecture (F7)**:
     - **Layer Hierarchy (Bottom to Top)**:
       - Bottom: `SceneMedia` component rendering scrubbed `ScrollSequence` with progressive WebP frame decoding and procedural canvas fallback. Preloads when 1 screen away.
@@ -161,10 +155,24 @@
       - Pin length 60% shorter (180% viewport height on mobile vs 300% on desktop).
       - Anchors repositioned towards focal point `[0.5, 0.4]`.
       - Under `prefers-reduced-motion`, unpinned static layout renders static poster, all four narrative lines stacked in order, and bridge arch fully drawn.
+15. **Scene S2 (Join and 100 SkillCoins) Architecture (F8)**:
+    - **Reusable Coin Primitive (`src/components/story/Coin.jsx`)**: SVG amber coin (`#F59E0B`) with custom outer rim bevel gradient, inner circular dashed groove, top hemisphere soft highlight ellipse, and stylized bridge emblem with road deck and arch span. Responsive sizing and accessible attributes.
+    - **Mock Sign-Up Card & Wallet Chip (`src/components/story/scenes/JoinScene.jsx`)**: Static HTML mock card (not a real form) featuring name ('Asha Patel'), email ('asha.patel@university.edu'), and role chips ('Student' selected, 'Campus Club', 'Community Partner') that fill in one by one via transform and opacity. Top-right wallet chip displays an `aria-hidden="true"` counter with tabular numerals while exposing the final value '100 SkillCoins' once in a `<VisuallyHidden>` span to eliminate live region screen reader noise.
+    - **Coin Rain & Counter Scrub**: 24 coins (14 on mobile) drop from pseudo-random cloud coordinates above the card with accelerating ease (`power2.in`) into the wallet chip, settle with a small bounce keyframe and fade to opacity 0. GSAP proxy object tween (`snap: { val: 1 }`) increments counter from 0 to 100 in exact sync, fully reversible when scrolling backwards. Small note ('SkillCoins are points, not money. They cannot be bought or sold.') fades in at timeline end.
+    - **Reduced Motion & buildStatic**: Under `prefers-reduced-motion`, all elements render unpinned with filled card fields, wallet counter showing 100, and note visible.
 
 ---
 
 ## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
+
+### Scene S2: Join and 100 SkillCoins (F8)
+- [x] **Light Sand Background**: Scene renders cleanly on `#FAF7F2` with dark ink typography.
+- [x] **Mock Card Form Fill**: Card slides in at start, followed by name, email, and role chips filling in with transform and opacity.
+- [x] **Coin Drop & Wallet Bounce**: 24 coins (14 on mobile) drop with `power2.in`, settle into the wallet chip with bounce, and fade out.
+- [x] **Smooth Reversible Counter Roll**: Counter rolls from 0 to 100 in sync with coin impacts, reversing cleanly to 0 on scroll back.
+- [x] **Screen Reader Safety**: Visual counter is `aria-hidden="true"`, final value rendered in a visually hidden span with no `aria-live` interruptions.
+- [x] **Reduced Motion Mode**: Shows filled card, wallet at 100, and note visible without pins or motion.
+- [x] **Accessibility**: Single h2 in scene, valid landmarks, 100% axe compliance.
 
 ### Scene S1: The Gap (F7)
 - [x] **Scroll-Scrubbed Sequence**: Scrolling forward and backward scrubs the 60-frame sequence (or canvas placeholder) synchronously with page scroll.
