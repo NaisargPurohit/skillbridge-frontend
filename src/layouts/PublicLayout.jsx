@@ -12,6 +12,11 @@ import { Sparkles, ArrowRight } from 'lucide-react';
 export function PublicLayout() {
   const { isAuthenticated, coins } = useAuth();
   const location = useLocation();
+  const isLanding = location.pathname === '/';
+
+  if (isLanding) {
+    return <Outlet />;
+  }
 
   const navLinks = [
     { label: 'Explore Tasks', href: '/tasks' },
