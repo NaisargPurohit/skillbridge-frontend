@@ -53,3 +53,17 @@
     white-space: normal;
   }
 }
+
+/* Progress rail mobile safe spacing: ensure scene text, cards, and buttons never touch or overlap the rail */
+@media (max-width: 767px) {
+  .hero-content,
+  .gap-text-layer,
+  .join-left,
+  .join-card,
+  .match-scene > div.relative,
+  .placeholder-scene > div.relative,
+  .scene-wrapper > div > div.relative.z-10,
+  .scene-wrapper > div > .relative.z-20 {
+    padding-right: 3.5rem !important; /* 56px: leaves ample margin clear of the 44px rail touch area */
+  }
+}

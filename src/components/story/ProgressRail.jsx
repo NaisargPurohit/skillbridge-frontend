@@ -13,6 +13,9 @@ import { sceneRegistry as defaultRegistry } from './sceneRegistry.js';
  * - Clicking uses lenis.scrollTo (with native scroll fallback).
  * - Thin overall progress bar across the top.
  * - Touch targets at least 44px x 44px.
+ * - Mobile (< md): slim vertical strip with visual width at most 12px,
+ *   no backdrop blur, 44px transparent hit areas, and contrast-safe dot colors (>= 3:1).
+ * - Desktop (>= md): fixed frosted pill on the right (layout stays the same).
  */
 export function ProgressRail({ scenes = defaultRegistry, activeSceneId, className = '' }) {
   const { scrollTo } = useLenis();
@@ -55,6 +58,24 @@ export function ProgressRail({ scenes = defaultRegistry, activeSceneId, classNam
     scrollTo(`#${sceneId}`, { offset: 0, duration: 1.2 });
   };
 
+  const currentScene = scenes.find((s) => s.id === activeId);
+  const isLightScene = currentScene?.theme === 'light' || currentScene?.bg === '#FAF7F2' || currentScene?.bg === '#faf7f2';
+
+  const [domTheme, setDomTheme] = useState(null);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const el = document.getElementById(activeId);
+    if (!el) return;
+    if (el.classList.contains('bg-sand') || Boolean(el.querySelector('.bg-sand'))) {
+      setDomTheme('light');
+    } else if (el.classList.contains('bg-ink') || Boolean(el.querySelector('.bg-ink'))) {
+      setDomTheme('dark');
+    }
+  }, [activeId]);
+
+  const effectiveIsLight = domTheme ? domTheme === 'light' : isLightScene;
+
   return (
     <>
       {/* Thin overall progress bar along top */}
@@ -75,7 +96,9 @@ export function ProgressRail({ scenes = defaultRegistry, activeSceneId, classNam
       {/* Fixed vertical story progress rail */}
       <nav
         aria-label="Story scenes"
-        className={`fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-1 rounded-full border border-sand/15 bg-ink/75 p-1.5 backdrop-blur-md shadow-soft ${className}`}
+        data-testid="progress-rail"
+        data-theme={effectiveIsLight ? 'light' : 'dark'}
+        className={`fixed right-0 md:right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-0.5 md:gap-1 rounded-full border-0 md:border md:border-sand/15 bg-transparent md:bg-ink/75 p-0 md:p-1.5 backdrop-blur-none md:backdrop-blur-md shadow-none md:shadow-soft ${className}`}
       >
         <ol className="flex flex-col items-center gap-0.5 list-none p-0 m-0">
           {scenes.map((scene) => {
@@ -89,12 +112,17 @@ export function ProgressRail({ scenes = defaultRegistry, activeSceneId, classNam
                   onClick={() => handleNavClick(scene.id)}
                   className="group relative flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
                 >
-                  {/* Visual pill/dot */}
+                  {/* Visual pill/dot (width at most 10px <= 12px, no backdrop blur on mobile) */}
                   <span
+                    data-testid={`progress-dot-${scene.id}`}
                     className={`block rounded-full transition-all duration-300 ${
                       isActive
-                        ? 'h-6 w-2.5 bg-teal shadow-soft ring-2 ring-teal-soft/40'
-                        : 'h-2 w-2 bg-sand/35 group-hover:bg-sand/80 group-hover:scale-125'
+                        ? effectiveIsLight
+                          ? 'h-6 w-2.5 bg-teal shadow-soft ring-2 ring-ink/30 md:bg-teal md:ring-teal-soft/40'
+                          : 'h-6 w-2.5 bg-teal shadow-soft ring-2 ring-teal-soft/60 md:bg-teal md:ring-teal-soft/40'
+                        : effectiveIsLight
+                          ? 'h-2 w-2 bg-ink/60 group-hover:bg-ink group-hover:scale-125 md:bg-sand/35 md:group-hover:bg-sand/80'
+                          : 'h-2 w-2 bg-sand/65 group-hover:bg-sand group-hover:scale-125 md:bg-sand/35 md:group-hover:bg-sand/80'
                     }`}
                   />
 
