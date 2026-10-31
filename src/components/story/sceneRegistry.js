@@ -9,6 +9,11 @@ import {
   buildStatic as scopeCardBuildStatic,
 } from './scenes/ScopeCardScene.jsx';
 import {
+  WorkScene,
+  build as workBuild,
+  buildStatic as workBuildStatic,
+} from './scenes/WorkScene.jsx';
+import {
   PlaceholderScene,
   build as placeholderBuild,
   buildStatic as placeholderBuildStatic,
@@ -121,19 +126,11 @@ export const sceneRegistry = [
     description: 'Submit deliverables, collaborate directly with organisations, build daily streak.',
     desktopLength: 300,
     mobileLength: 180,
-    component: createPlaceholderComponent({
-      id: 'work',
-      title: 'Do the work and keep the streak',
-      theme: 'light',
-      bg: BRAND_COLORS.sand,
-      description: 'Submit deliverables, collaborate directly with organisations, build daily streak.',
-      desktopLength: 300,
-      mobileLength: 180,
-    }),
-    build: placeholderBuild,
-    buildStatic: placeholderBuildStatic,
-    theme: 'light',
-    bg: BRAND_COLORS.sand,
+    component: WorkScene,
+    build: workBuild,
+    buildStatic: workBuildStatic,
+    theme: 'dark',
+    bg: BRAND_COLORS.ink,
   },
   {
     id: 'review',
