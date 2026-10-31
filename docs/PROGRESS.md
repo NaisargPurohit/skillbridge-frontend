@@ -172,9 +172,9 @@
     - **Semantic Description List (<dl>, <dt>, <dd>)**: Implements real label/value pairs for all 7 scope fields inside a semantic `<dl>` grid container, strictly adhering to W3C description list hierarchy without nested invalid `div > div` structures, ensuring 100% axe and WCAG compliance.
     - **Zero Layout Shift (CLS = 0) Animation**: Space is reserved upfront for every field. Fields reveal in order using horizontal `clip-path: inset(0% 100% 0% 0%) -> inset(0% 0% 0% 0%)` typing masks combined with opacity, eliminating layout shifts and container reflows.
     - **Sequential SVG Checkbox Check-Draw**: Each criterion features an accessible `role="checkbox"` container with SVG checkmark path (`strokeDasharray: 24`, `strokeDashoffset: 24 -> 0`). Checkboxes start empty at progress 0, tick sequentially between 0.50 and 0.70 with live accessible `aria-checked` state synchronization, and reverse smoothly when scrolling backward.
-    - **Tactile 'Ready to publish' Stamp**: Angled stamp featuring double-bordered dashed styling and 'READY TO PUBLISH' uppercase typography. Rotates and scales down with gentle overshoot (`ease: back.out(1.8)`) between 0.86 and 0.94 progress.
+    - **Tactile 'Ready to publish' Stamp**: Angled stamp featuring double-bordered dashed styling and 'READY TO PUBLISH' uppercase typography. Rotates and scales down with gentle overshoot (`ease: back.out(1.8)`) between 0.86 and 0.94 progress. Repositioned to the top-right card header edge (`-top-3.5 right-2 sm:-top-5 sm:right-5`) with reserved header padding, ensuring zero overlap with the revision limit ("2 revisions") or any text at all screen widths.
     - **Semantic Side Note Callout**: `<aside>` element fading in from 0.90 to 1.00 carrying the exact required quote: 'No card, no task. Clear scope means fewer disputes.' with shield icon and guarantee micro-copy.
-    - **Mobile Progress Rail Safety (360px - 430px)**: The scene incorporates dedicated safe padding (`pr-14` = 56px on mobile viewports) directly via Tailwind classes, ensuring cards, text, buttons, and stamp components strictly clear the fixed 44px right progress rail without relying on `!important` in `globals.css`.
+    - **Centered Block Layout & Mobile Progress Rail Safety (360px - 430px)**: Card and side note unified into one centered block grid (`lg:grid-cols-[minmax(0,700px)_minmax(280px,340px)] justify-center mx-auto`) with the card clearly wider on desktop (700px at 1440px) and stacked in one column on mobile. The scene incorporates dedicated safe padding (`pr-14` = 56px on mobile viewports) directly via Tailwind classes, ensuring cards, text, buttons, and stamp components strictly clear the fixed 44px right progress rail without relying on `!important` in `globals.css`.
     - **Reduced Motion & buildStatic**: Under `prefers-reduced-motion`, all elements render statically with filled card fields, ticked checkboxes, rotated stamp, and visible side note without scroll pins.
 
 ---
@@ -187,7 +187,8 @@
 - [x] **All 10 Scope Fields**: Title, deliverable, 3 criteria, skills with levels, 6 hours effort, due date, volunteer compensation, 2 revisions limit, SDG 12 chip, and Green Task badge.
 - [x] **Zero Layout Shift Reveal**: Fields reveal via clip-path masks and opacity with zero height changes or reflow shifts.
 - [x] **SVG Checkbox Tick Sequence**: Checkboxes start empty at progress 0, tick sequentially between 0.50 and 0.70, and end ticked at progress 1.
-- [x] **Stamp Overshoot**: 'Ready to publish' stamp scales and rotates in with tactile overshoot (`back.out(1.8)`).
+- [x] **Stamp Positioning & Overshoot**: 'Ready to publish' stamp lands on top-right card header edge with tactile overshoot (`back.out(1.8)`), never overlapping revision limit or text.
+- [x] **Centered Block Grid Layout**: Card and side note form one centered block with card ~700px wide on desktop (1440px) and stacked in single column on mobile.
 - [x] **Side Note Callout**: 'No card, no task. Clear scope means fewer disputes.' fades in cleanly.
 - [x] **Mobile Progress Rail Safety**: Mobile layout is single column with `pr-14` (56px) right padding; verified clear of the 44px rail between 360px and 430px.
 - [x] **Reduced Motion Mode**: `buildStatic` sets all fields visible, stamp visible, side note visible, and all checkboxes ticked without pinning.
