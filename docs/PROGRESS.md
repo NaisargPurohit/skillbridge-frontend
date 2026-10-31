@@ -13,7 +13,7 @@
 | **F6**  | Landing shell, scene system and hero (S0)                 | **Done** | 2026-10-30 | 10-scene registry with plan lengths, Scene wrapper with scrubbed timeline & reduced-motion fallback, ProgressRail with lenis.scrollTo & thin progress bar, Preloader with 2.5s font/poster race, Hero scene S0 with dark ink, only h1 'Skills meet real work.', SplitText reveal, parallax background, and landmarks. |
 | **F7**  | Scene S1, The Gap                                         | **Done** | 2026-10-31 | Pinned scroll-scrubbed scene with SceneMedia (ScrollSequence), SVG overlay with CSS var bank anchors (--bank-left-x/y), markers ('Asha', 'Campus club'), arch bridge path & planks animation via stroke-dashoffset, cliff/water procedural fallback, real h2 & paragraphs narrative sequencing (0.08, 0.28, 0.50, 0.68, 0.95), and static stacked layout under reduced motion. |
 | **F8**  | Scene S2, Join and 100 SkillCoins                         | **Done** | 2026-10-31 | Scene S2 (Join) on light sand background: reusable Coin SVG with bridge emblem and soft highlight, mock sign-up card with name, email and role chips filling in one by one, wallet chip with aria-hidden counter & screen-reader final value span, GSAP timeline with 24 coins (14 mobile) dropping via power2.in, settle bounce and fade, proxy object counter tween 0 to 100 with snap 1, and static layout under reduced motion. |
-| **F9**  | Scene S3, See exactly why you match                       | Pending  |            |                                                                                      |
+| **F9**  | Scene S3, See exactly why you match                       | **Done** | 2026-10-31 | Scene S3 (Match) on ink background: heading with supporting sentence, 3 mock task cards staggering in with rotation (Green Task leaf badge on one, highlighted card with ProgressRing 0 to 82% & tabular numerals counter), 4 reason chips in real ordered list items, pre-blurred 'How to reach 90%' panel with lock icon & SkillCoins caption, and full reduced-motion static final layout. |
 | **F10** | Scene S4, The Scope Clarity Card                          | Pending  |            |                                                                                      |
 | **F11** | Scene S5, Do the work and keep the streak                 | Pending  |            |                                                                                      |
 | **F12** | Scene S6, Both sides review, neither sees first           | Pending  |            |                                                                                      |
@@ -160,10 +160,28 @@
     - **Mock Sign-Up Card & Wallet Chip (`src/components/story/scenes/JoinScene.jsx`)**: Static HTML mock card (not a real form) featuring name ('Asha Patel'), email ('asha.patel@university.edu'), and role chips ('Student' selected, 'Campus Club', 'Community Partner') that fill in one by one via transform and opacity. Top-right wallet chip displays an `aria-hidden="true"` counter with tabular numerals while exposing the final value '100 SkillCoins' once in a `<VisuallyHidden>` span to eliminate live region screen reader noise.
     - **Coin Rain & Counter Scrub**: 24 coins (14 on mobile) drop from pseudo-random cloud coordinates above the card with accelerating ease (`power2.in`) into the wallet chip, settle with a small bounce keyframe and fade to opacity 0. GSAP proxy object tween (`snap: { val: 1 }`) increments counter from 0 to 100 in exact sync, fully reversible when scrolling backwards. Small note ('SkillCoins are points, not money. They cannot be bought or sold.') fades in at timeline end.
     - **Reduced Motion & buildStatic**: Under `prefers-reduced-motion`, all elements render unpinned with filled card fields, wallet counter showing 100, and note visible.
+16. **Scene S3 (See exactly why you match) Architecture (F9)**:
+    - **Theme & Heading (`src/components/story/scenes/MatchScene.jsx`)**: Dark ink background (`#0B1F1D`) with `<h2>` heading 'See exactly why you match.' and supporting explanation of transparent criteria.
+    - **Mock Task Cards Deck**: Three cards displaying title, organisation, and effort. Card 1 includes an official Green Task leaf badge with the leaf token. Card 2 is the featured highlight card with emerald border, ambient glow, and high-contrast card styling. Cards stagger into view with slight rotational offsets (`-3deg` to `+3deg` converging to resting tilt).
+    - **SVG ProgressRing & Synced Counter**: An accessible circular progress indicator with `role="img"` and `aria-label="82 percent match"`. Circular strokeDashoffset animates from 0% to 82% from progress 0.25 to 0.60 in exact sync with a tabular-numeral counter proxy tween.
+    - **Reason Chips in Semantic List**: Four reason chips implemented as real `<li>` elements in a semantic `<ul>` list: 'Meets 4 of 5 required skills', 'Figma 3 of 3', 'Missing: Illustrator' (warning amber badge), and 'You have 8 free hours, 6 needed'. Chips slide in sequentially between 0.60 and 0.85 progress.
+    - **Blurred Premium Panel**: Panel titled 'How to reach 90%' featuring a small lock icon in amber and caption 'Full breakdown is a premium feature, unlocked with SkillCoins.' Uses a pre-blurred layer with backdrop blur and fades in via opacity between 0.85 and 1.00, strictly avoiding performance-costly dynamic blur filter animations.
+    - **Reduced Motion & buildStatic**: Unpins all animations, immediately setting cards, ring at 82%, chips, and blurred panel to their visible final states.
 
 ---
 
 ## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
+
+### Scene S3: See exactly why you match (F9)
+- [x] **Dark Ink Background**: Scene renders on `#0B1F1D` with high-contrast text-sand typography and emerald accents.
+- [x] **Card Entry & Rotation**: Three mock task cards stagger in from below between 0.00 and 0.25 with subtle rotational tilt.
+- [x] **Green Task Badge**: Card 1 displays a leaf badge with verified micro-work attributes.
+- [x] **ProgressRing & Counter Sync**: Between 0.25 and 0.60, the ring arc fills smoothly from 0 to 82% and the counter rolls in exact sync.
+- [x] **Reason Chips Ordering**: Four chips slide in sequentially from 0.60 to 0.85 as real list items in exact required order.
+- [x] **Pre-Blurred Premium Panel**: 'How to reach 90%' panel fades in from 0.85 to 1.00 with pre-blurred preview, lock icon, and caption.
+- [x] **Reversible Scrubbing**: Numbers and animations roll cleanly forward and in reverse when scrolling back.
+- [x] **Screen Reader Accessibility**: Ring carries `role="img"` and `aria-label="82 percent match"`, with 100% axe compliance.
+- [x] **Reduced Motion Support**: Completely unpins triggers, displaying full 82% ring, filled cards, and visible chips and panel.
 
 ### Scene S2: Join and 100 SkillCoins (F8)
 - [x] **Light Sand Background**: Scene renders cleanly on `#FAF7F2` with dark ink typography.

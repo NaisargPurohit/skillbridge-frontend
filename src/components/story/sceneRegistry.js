@@ -2,6 +2,7 @@ import React from 'react';
 import { HeroScene, build as heroBuild, buildStatic as heroBuildStatic } from './scenes/HeroScene.jsx';
 import { GapScene, build as gapBuild, buildStatic as gapBuildStatic } from './scenes/GapScene.jsx';
 import { JoinScene, build as joinBuild, buildStatic as joinBuildStatic } from './scenes/JoinScene.jsx';
+import { MatchScene, build as matchBuild, buildStatic as matchBuildStatic } from './scenes/MatchScene.jsx';
 import {
   PlaceholderScene,
   build as placeholderBuild,
@@ -89,19 +90,11 @@ export const sceneRegistry = [
     description: 'Transparent skill-match breakdown showing your fit for campus projects.',
     desktopLength: 200,
     mobileLength: 120,
-    component: createPlaceholderComponent({
-      id: 'match',
-      title: 'See exactly why you match',
-      theme: 'light',
-      bg: BRAND_COLORS.sand,
-      description: 'Transparent skill-match breakdown showing your fit for campus projects.',
-      desktopLength: 200,
-      mobileLength: 120,
-    }),
-    build: placeholderBuild,
-    buildStatic: placeholderBuildStatic,
-    theme: 'light',
-    bg: BRAND_COLORS.sand,
+    component: MatchScene,
+    build: matchBuild,
+    buildStatic: matchBuildStatic,
+    theme: 'dark',
+    bg: BRAND_COLORS.ink,
   },
   {
     id: 'scopecard',
