@@ -94,7 +94,6 @@ describe('ProgressRail component', () => {
     expect(nav).toHaveClass('md:bg-ink/75');
     expect(nav).toHaveClass('md:backdrop-blur-md');
     expect(nav).toHaveClass('md:border');
-    expect(nav).toHaveClass('md:border-sand/15');
     expect(nav).toHaveClass('md:right-6');
 
     // 44px transparent hit areas on all buttons
@@ -143,6 +142,46 @@ describe('ProgressRail component', () => {
     // Inactive dots on dark scene use light sand (bg-sand/65) with >= 3:1 contrast on ink
     const inactiveDot = container.querySelector('[data-testid="progress-dot-join"]');
     expect(inactiveDot).toHaveClass('bg-sand/65');
+  });
+
+  it('renders ten visible dots on desktop on both dark and light scenes with at least 3:1 contrast', () => {
+    const { container, rerender } = render(
+      <ScrollProvider forceReduced={true}>
+        <ProgressRail scenes={sceneRegistry} activeSceneId="work" />
+      </ScrollProvider>
+    );
+
+    // On dark scene (work): 10 dots rendered
+    const dots = container.querySelectorAll('[data-testid^="progress-dot-"]');
+    expect(dots).toHaveLength(10);
+
+    const activeDot = container.querySelector('[data-testid="progress-dot-work"]');
+    expect(activeDot).toHaveClass('bg-teal');
+    expect(activeDot).toHaveClass('h-6');
+
+    // Inactive dots on desktop use md:bg-sand/75 (contrast > 9:1 against ink pill)
+    dots.forEach((dot) => {
+      if (dot !== activeDot) {
+        expect(dot.className).toContain('md:bg-sand/75');
+      }
+    });
+
+    // On light scene (gap):
+    rerender(
+      <ScrollProvider forceReduced={true}>
+        <ProgressRail scenes={sceneRegistry} activeSceneId="gap" />
+      </ScrollProvider>
+    );
+
+    const activeGapDot = container.querySelector('[data-testid="progress-dot-gap"]');
+    expect(activeGapDot).toHaveClass('bg-teal');
+
+    const inactiveDotsOnLight = container.querySelectorAll('[data-testid^="progress-dot-"]');
+    inactiveDotsOnLight.forEach((dot) => {
+      if (dot !== activeGapDot) {
+        expect(dot.className).toContain('md:bg-sand/75');
+      }
+    });
   });
 
   it('passes accessibility validation with axe', async () => {

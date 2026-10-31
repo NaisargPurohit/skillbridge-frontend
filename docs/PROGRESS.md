@@ -184,6 +184,7 @@
     - **Coin Counter Tick & Pop**: Small coin chip starts at 100 SkillCoins. When Accepted is reached at 0.80 progress, a '+20 SkillCoins' reward pop appears with bounce overshoot, and tabular numerals tick from 100 to 120 between 0.80 and 0.95 progress. Matches platform virtual token rules: 20 SkillCoins earned per accepted task, points with no cash value.
     - **Safe Mobile Padding (360px - 430px)**: Container utilizes `pr-14` (56px) on mobile viewports so that no card, text, panel or button sits under or overlaps the fixed 44px right progress rail.
     - **Reduced Motion & buildStatic**: Full unpinned static state shows poster background, stepper at Accepted (step 4), complete 14-day heatmap, flame icon, and coin counter at 120 with '+20 SkillCoins' pop.
+    - **Text Contrast Hardening & Desktop Rail Dots**: Strengthened S5 background overlay with base ink layer (bg-ink/75) and ink gradient (from-ink/95 to-ink/85); lowered S5 procedural bridge arch opacity and height away from text area; upgraded all secondary/eyebrow text tokens to >= 4.5:1 contrast against dark ink. Fixed desktop progress rail dots by setting inactive dot styling to md:bg-sand/75 (>= 9:1 contrast against the dark pill on desktop) with active marker highlighted, ensuring all 10 scene dots are distinctly visible.
 
 ---
 

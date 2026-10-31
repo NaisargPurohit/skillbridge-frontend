@@ -9,10 +9,21 @@
       "start": 0,
       "digits": 4,
       "ext": "webp",
-      "desktop": { "folder": "desktop", "width": 1920, "height": 1080 },
-      "mobile": { "folder": "mobile", "width": 768, "height": 1024 },
+      "desktop": {
+        "folder": "desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "mobile": {
+        "folder": "mobile",
+        "width": 768,
+        "height": 1024
+      },
       "poster": "/story/s0/poster.webp",
-      "focal": [0.5, 0.5],
+      "focal": [
+        0.5,
+        0.5
+      ],
       "alt": "SkillBridge suspension bridge emerging in twilight, connecting academic learning to verified campus micro-work.",
       "bg": "#0B1F1D"
     },
@@ -23,10 +34,21 @@
       "start": 0,
       "digits": 4,
       "ext": "webp",
-      "desktop": { "folder": "desktop", "width": 1920, "height": 1080 },
-      "mobile": { "folder": "mobile", "width": 768, "height": 1024 },
+      "desktop": {
+        "folder": "desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "mobile": {
+        "folder": "mobile",
+        "width": 768,
+        "height": 1024
+      },
       "poster": "/story/s1/poster.webp",
-      "focal": [0.5, 0.4],
+      "focal": [
+        0.5,
+        0.4
+      ],
       "alt": "Visual split showing textbook theory on one side and practical campus project work on the other.",
       "bg": "#FAF7F2"
     },
@@ -35,7 +57,10 @@
       "mp4": "/story/s2/loop.mp4",
       "webm": "/story/s2/loop.webm",
       "poster": "/story/s2/poster.webp",
-      "focal": [0.5, 0.5],
+      "focal": [
+        0.5,
+        0.5
+      ],
       "alt": "Golden SkillCoin gently rotating with warm amber light, representing your 100 coin welcome balance.",
       "bg": "#0B1F1D"
     },
@@ -46,10 +71,21 @@
       "start": 0,
       "digits": 4,
       "ext": "webp",
-      "desktop": { "folder": "desktop", "width": 1920, "height": 1080 },
-      "mobile": { "folder": "mobile", "width": 768, "height": 1024 },
+      "desktop": {
+        "folder": "desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "mobile": {
+        "folder": "mobile",
+        "width": 768,
+        "height": 1024
+      },
       "poster": "/story/s3/poster.webp",
-      "focal": [0.4, 0.5],
+      "focal": [
+        0.4,
+        0.5
+      ],
       "alt": "Semantic skill radar matching student skills precisely with campus organisation requirements.",
       "bg": "#FAF7F2"
     },
@@ -60,10 +96,21 @@
       "start": 0,
       "digits": 4,
       "ext": "webp",
-      "desktop": { "folder": "desktop", "width": 1920, "height": 1080 },
-      "mobile": { "folder": "mobile", "width": 768, "height": 1024 },
+      "desktop": {
+        "folder": "desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "mobile": {
+        "folder": "mobile",
+        "width": 768,
+        "height": 1024
+      },
       "poster": "/story/s4/poster.webp",
-      "focal": [0.5, 0.5],
+      "focal": [
+        0.5,
+        0.5
+      ],
       "alt": "Glass Scope Clarity Card outlining strict deliverable boundaries, hourly caps, and clear expectations.",
       "bg": "#0B1F1D"
     },
@@ -74,12 +121,23 @@
       "start": 0,
       "digits": 4,
       "ext": "webp",
-      "desktop": { "folder": "desktop", "width": 1920, "height": 1080 },
-      "mobile": { "folder": "mobile", "width": 768, "height": 1024 },
+      "desktop": {
+        "folder": "desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "mobile": {
+        "folder": "mobile",
+        "width": 768,
+        "height": 1024
+      },
       "poster": "/story/s5/poster.webp",
-      "focal": [0.5, 0.5],
+      "focal": [
+        0.5,
+        0.5
+      ],
       "alt": "Active task progress ring advancing with each milestone and maintaining a weekly streak counter.",
-      "bg": "#FAF7F2"
+      "bg": "#0B1F1D"
     },
     "s6": {
       "type": "sequence",
@@ -88,10 +146,21 @@
       "start": 0,
       "digits": 4,
       "ext": "webp",
-      "desktop": { "folder": "desktop", "width": 1920, "height": 1080 },
-      "mobile": { "folder": "mobile", "width": 768, "height": 1024 },
+      "desktop": {
+        "folder": "desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "mobile": {
+        "folder": "mobile",
+        "width": 768,
+        "height": 1024
+      },
       "poster": "/story/s6/poster.webp",
-      "focal": [0.5, 0.5],
+      "focal": [
+        0.5,
+        0.5
+      ],
       "alt": "Two sealed review envelopes unlocking simultaneously only after both student and requester submit feedback.",
       "bg": "#0B1F1D"
     },
@@ -102,10 +171,21 @@
       "start": 0,
       "digits": 4,
       "ext": "webp",
-      "desktop": { "folder": "desktop", "width": 1920, "height": 1080 },
-      "mobile": { "folder": "mobile", "width": 768, "height": 1024 },
+      "desktop": {
+        "folder": "desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "mobile": {
+        "folder": "mobile",
+        "width": 768,
+        "height": 1024
+      },
       "poster": "/story/s7/poster.webp",
-      "focal": [0.5, 0.5],
+      "focal": [
+        0.5,
+        0.5
+      ],
       "alt": "Digital Impact Passport stamped with verified campus organisation credentials and earned skills.",
       "bg": "#FAF7F2"
     },
@@ -116,10 +196,21 @@
       "start": 0,
       "digits": 4,
       "ext": "webp",
-      "desktop": { "folder": "desktop", "width": 1920, "height": 1080 },
-      "mobile": { "folder": "mobile", "width": 768, "height": 1024 },
+      "desktop": {
+        "folder": "desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "mobile": {
+        "folder": "mobile",
+        "width": 768,
+        "height": 1024
+      },
       "poster": "/story/s8/poster.webp",
-      "focal": [0.5, 0.5],
+      "focal": [
+        0.5,
+        0.5
+      ],
       "alt": "SkillBridge store displaying coin expenditure options: premium features, mentorship, and paid-task stakes.",
       "bg": "#0B1F1D"
     },
@@ -130,10 +221,21 @@
       "start": 0,
       "digits": 4,
       "ext": "webp",
-      "desktop": { "folder": "desktop", "width": 1920, "height": 1080 },
-      "mobile": { "folder": "mobile", "width": 768, "height": 1024 },
+      "desktop": {
+        "folder": "desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "mobile": {
+        "folder": "mobile",
+        "width": 768,
+        "height": 1024
+      },
       "poster": "/story/s9/poster.webp",
-      "focal": [0.5, 0.5],
+      "focal": [
+        0.5,
+        0.5
+      ],
       "alt": "Illuminated bridge pathway extending into real-world career opportunities and verified alumni paths.",
       "bg": "#FAF7F2"
     }

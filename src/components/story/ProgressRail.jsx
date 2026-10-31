@@ -15,7 +15,8 @@ import { sceneRegistry as defaultRegistry } from './sceneRegistry.js';
  * - Touch targets at least 44px x 44px.
  * - Mobile (< md): slim vertical strip with visual width at most 12px,
  *   no backdrop blur, 44px transparent hit areas, and contrast-safe dot colors (>= 3:1).
- * - Desktop (>= md): fixed frosted pill on the right (layout stays the same).
+ * - Desktop (>= md): fixed frosted pill on the right with all 10 scene dots clearly visible
+ *   on both light and dark scenes (>= 3:1 contrast) and the active one highlighted.
  */
 export function ProgressRail({ scenes = defaultRegistry, activeSceneId, className = '' }) {
   const { scrollTo } = useLenis();
@@ -98,7 +99,7 @@ export function ProgressRail({ scenes = defaultRegistry, activeSceneId, classNam
         aria-label="Story scenes"
         data-testid="progress-rail"
         data-theme={effectiveIsLight ? 'light' : 'dark'}
-        className={`fixed right-0 md:right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-0.5 md:gap-1 rounded-full border-0 md:border md:border-sand/15 bg-transparent md:bg-ink/75 p-0 md:p-1.5 backdrop-blur-none md:backdrop-blur-md shadow-none md:shadow-soft ${className}`}
+        className={`fixed right-0 md:right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-0.5 md:gap-1 rounded-full border-0 md:border md:border-sand/20 bg-transparent md:bg-ink/75 p-0 md:p-1.5 backdrop-blur-none md:backdrop-blur-md shadow-none md:shadow-soft ${className}`}
       >
         <ol className="flex flex-col items-center gap-0.5 list-none p-0 m-0">
           {scenes.map((scene) => {
@@ -118,11 +119,11 @@ export function ProgressRail({ scenes = defaultRegistry, activeSceneId, classNam
                     className={`block rounded-full transition-all duration-300 ${
                       isActive
                         ? effectiveIsLight
-                          ? 'h-6 w-2.5 bg-teal shadow-soft ring-2 ring-ink/30 md:bg-teal md:ring-teal-soft/40'
-                          : 'h-6 w-2.5 bg-teal shadow-soft ring-2 ring-teal-soft/60 md:bg-teal md:ring-teal-soft/40'
+                          ? 'h-6 w-2.5 bg-teal shadow-soft ring-2 ring-ink/30 md:bg-teal md:ring-teal-soft/60'
+                          : 'h-6 w-2.5 bg-teal shadow-soft ring-2 ring-teal-soft/60 md:bg-teal md:ring-teal-soft/60'
                         : effectiveIsLight
-                          ? 'h-2 w-2 bg-ink/60 group-hover:bg-ink group-hover:scale-125 md:bg-sand/35 md:group-hover:bg-sand/80'
-                          : 'h-2 w-2 bg-sand/65 group-hover:bg-sand group-hover:scale-125 md:bg-sand/35 md:group-hover:bg-sand/80'
+                          ? 'h-2 w-2 bg-ink/60 group-hover:bg-ink group-hover:scale-125 md:bg-sand/75 md:ring-1 md:ring-sand/30 md:group-hover:bg-sand md:group-hover:scale-125'
+                          : 'h-2 w-2 bg-sand/65 group-hover:bg-sand group-hover:scale-125 md:bg-sand/75 md:ring-1 md:ring-sand/30 md:group-hover:bg-sand md:group-hover:scale-125'
                     }`}
                   />
 
