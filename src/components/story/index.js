@@ -10,4 +10,8 @@ export { HeroScene, HeroNavbar } from './scenes/HeroScene.jsx';
 export { GapScene } from './scenes/GapScene.jsx';
 export { JoinScene } from './scenes/JoinScene.jsx';
 export { MatchScene } from './scenes/MatchScene.jsx';
+export { ScopeCardScene } from './scenes/ScopeCardScene.jsx';
+export { WorkScene } from './scenes/WorkScene.jsx';
+export { TimelineStepper } from './TimelineStepper.jsx';
+export { StreakCalendar } from '../../features/dashboard/components/StreakCalendar.jsx';
 export { PlaceholderScene } from './scenes/PlaceholderScene.jsx';

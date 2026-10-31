@@ -15,7 +15,7 @@
 | **F8**  | Scene S2, Join and 100 SkillCoins                         | **Done** | 2026-10-31 | Scene S2 (Join) on light sand background: reusable Coin SVG with bridge emblem and soft highlight, mock sign-up card with name, email and role chips filling in one by one, wallet chip with aria-hidden counter & screen-reader final value span, GSAP timeline with 24 coins (14 mobile) dropping via power2.in, settle bounce and fade, proxy object counter tween 0 to 100 with snap 1, and static layout under reduced motion. |
 | **F9**  | Scene S3, See exactly why you match                       | **Done** | 2026-10-31 | Scene S3 (Match) on ink background: heading with supporting sentence, 3 mock task cards staggering in with rotation (Green Task leaf badge on one, highlighted card with ProgressRing 0 to 82% & tabular numerals counter), 4 reason chips in real ordered list items, pre-blurred 'How to reach 90%' panel with lock icon & SkillCoins caption, and full reduced-motion static final layout. |
 | **F10** | Scene S4, The Scope Clarity Card                          | **Done** | 2026-10-31 | Scene S4 (Scope Card) on sand background: heading 'A task that says exactly what it needs.', reusable ScopeCardPreview component with title 'Redesign the eco-club poster', deliverable, 3 acceptance criteria with checkboxes, skills with levels, effort 6 hours, due date, compensation 'Volunteer', revision limit 2, SDG 12 chip and Green Task leaf badge. Description list (<dl>, <dt>, <dd>) structure with zero layout shift (clip-path reveal), sequential SVG checkbox check-draw animation, 'Ready to publish' stamp with overshoot, side note callout, safe mobile padding (pr-14) preventing overlap with the 44px progress rail, and buildStatic reduced-motion support. |
-| **F11** | Scene S5, Do the work and keep the streak                 | Pending  |            |                                                                                      |
+| **F11** | Scene S5, Do the work and keep the streak                 | **Done** | 2026-10-31 | Pinned scroll-scrubbed scene with SceneMedia (afternoon to evening) and dark gradient overlay, left heading 'Do the work. Keep the streak.', right glass-style panel with TimelineStepper (Applied, Assigned, Submitted, Revision, Accepted), reusable StreakCalendar mini heatmap (14 days lighting up one by one with growing flame icon beside 'Day 7', hidden active dates text alternative, checkmark icons for non-color accessibility), coin counter ticking 100 to 120 on Acceptance with '+20 SkillCoins' pop, phone safe padding (pr-14) clearing the 44px right progress rail, and buildStatic reduced-motion support. |
 | **F12** | Scene S6, Both sides review, neither sees first           | Pending  |            |                                                                                      |
 | **F13** | Scene S7, The Impact Passport                             | Pending  |            |                                                                                      |
 | **F14** | Scene S8, Spend coins, unlock more                        | Pending  |            |                                                                                      |
@@ -177,9 +177,30 @@
     - **Centered Block Layout & Mobile Progress Rail Safety (360px - 430px)**: Card and side note unified into one centered block grid (`lg:grid-cols-[minmax(0,700px)_minmax(280px,340px)] justify-center mx-auto`) with the card clearly wider on desktop (700px at 1440px) and stacked in one column on mobile. The scene incorporates dedicated safe padding (`pr-14` = 56px on mobile viewports) directly via Tailwind classes, ensuring cards, text, buttons, and stamp components strictly clear the fixed 44px right progress rail without relying on `!important` in `globals.css`.
     - **Reduced Motion & buildStatic**: Under `prefers-reduced-motion`, all elements render statically with filled card fields, ticked checkboxes, rotated stamp, and visible side note without scroll pins.
 
+18. **Scene S5 (Do the work and keep the streak) Architecture (F11)**:
+    - **Theme & Sequence Scrubbing (`src/components/story/scenes/WorkScene.jsx`)**: Dark ink background with dark gradient overlay over afternoon-to-evening sequence (sceneId `s5`), ensuring WCAG 2.2 AA text contrast while preserving visual progression. Linear 0 to 1 scrub drives `media.setProgress(p)`.
+    - **Workflow Stepper with F1 Reuse (`src/components/story/TimelineStepper.jsx`)**: Reuses foundational `Stepper` primitive with 5 canonical steps: Applied, Assigned, Submitted, Revision, Accepted. Advances from 0.10 to 0.80 progress, highlighting the active step with `aria-current="step"` and marking previous steps with checkmarks without React re-render jank.
+    - **Reusable StreakCalendar Heatmap (`src/features/dashboard/components/StreakCalendar.jsx`)**: 14-day mini heatmap grid for landing story and future student dashboard (F20). Accessible design does not rely on color alone (incorporates SVG checkmark icons and radial pattern overlays on active days). Features accessible text alternative via a hidden `<ul data-testid="streak-active-dates-list">` with 14 active date items. As scrub progresses from 0.20 to 0.70, days light up sequentially and the flame icon grows beside the 'Day 7' streak count.
+    - **Coin Counter Tick & Pop**: Small coin chip starts at 100 SkillCoins. When Accepted is reached at 0.80 progress, a '+20 SkillCoins' reward pop appears with bounce overshoot, and tabular numerals tick from 100 to 120 between 0.80 and 0.95 progress. Matches platform virtual token rules: 20 SkillCoins earned per accepted task, points with no cash value.
+    - **Safe Mobile Padding (360px - 430px)**: Container utilizes `pr-14` (56px) on mobile viewports so that no card, text, panel or button sits under or overlaps the fixed 44px right progress rail.
+    - **Reduced Motion & buildStatic**: Full unpinned static state shows poster background, stepper at Accepted (step 4), complete 14-day heatmap, flame icon, and coin counter at 120 with '+20 SkillCoins' pop.
+
 ---
 
 ## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
+
+### Scene S5: Do the work and keep the streak (F11)
+- [x] **Dark Gradient Background Sequence**: SceneMedia for 'work' scrubs afternoon-to-evening sequence under a dark gradient overlay ensuring clear readability.
+- [x] **Heading & Story Text**: Real `<h2>` heading 'Do the work. Keep the streak.' with descriptive paragraph on verified milestones and virtual SkillCoin rewards.
+- [x] **Glass-Style Panel**: Translucent panel with backdrop blur containing TimelineStepper, StreakCalendar, and coin reward panel.
+- [x] **TimelineStepper Progression**: Advances from Applied to Accepted between 0.10 and 0.80 progress; Accepted step highlighted with `aria-current="step"` at progress 1.0.
+- [x] **StreakCalendar Heatmap**: 14-day mini heatmap grid with flame icon growing beside 'Day 7' count; days light up sequentially between 0.20 and 0.70.
+- [x] **Non-Color Accessible Active Indicators**: Active days feature distinct checkmark icons and radial micro-patterns, not color alone.
+- [x] **Hidden Active Dates Alternative**: Full hidden `<ul>` list of active dates for screen reader parity.
+- [x] **Coin Counter Tick & Pop**: Ticks from 100 to 120 SkillCoins between 0.80 and 0.95 with tactile '+20 SkillCoins' pop on task acceptance.
+- [x] **Mobile Progress Rail Safety**: Mobile layout incorporates dedicated `pr-14` (56px) right padding; verified zero collision with 44px progress rail at 360-430px.
+- [x] **Reduced Motion Mode**: `buildStatic` renders unpinned static layout with stepper at Accepted, complete 14-day heatmap, and coin counter at 120.
+- [x] **Accessibility**: 100% axe compliance with zero violations.
 
 ### Scene S4: The Scope Clarity Card (F10)
 - [x] **Light Sand Background**: Scene renders on `#FAF7F2` with dark ink typography and soft ambient glow.
