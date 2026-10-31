@@ -115,7 +115,7 @@ export function drawPlaceholderFrame(target, options = {}) {
     bg = BRAND_COLORS.ink,
     isDev = typeof process !== 'undefined'
       ? process.env?.NODE_ENV !== 'production'
-      : (import.meta.env?.DEV ?? true),
+      : (import.meta.env ? Boolean(import.meta.env.DEV) : true),
   } = options;
 
   const t = totalFrames > 1 ? Math.min(1, Math.max(0, frameIndex / (totalFrames - 1))) : 0;
@@ -184,7 +184,7 @@ export function drawPlaceholderFrame(target, options = {}) {
   ctx.shadowBlur = 0; // reset shadow
 
   // 4. In development only: HUD badge in bottom corner
-  if (isDev) {
+  if (!import.meta.env?.PROD && isDev) {
     const badgeText = `${sceneId.toUpperCase()} • Frame ${frameIndex + 1}/${totalFrames} (${Math.round(t * 100)}%)`;
     ctx.font = '600 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
     const textMetrics = ctx.measureText(badgeText);

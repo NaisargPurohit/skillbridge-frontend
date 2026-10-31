@@ -37,10 +37,10 @@ function getCoinTrajectory(index, total) {
  * - Left: heading 'Join and get 100 SkillCoins.', sub-copy, and small note.
  * - Right: mock sign-up card (static HTML, not a real form) with name,
  *   email and role chips that fill in one by one, and a wallet chip in
- *   the top-right of the card.
+ *   the top-right of the card with tabular numerals and wide layout for '100 SkillCoins'.
  * - Timeline: 24 coins (14 on mobile) drop from above with random x,
  *   rotation and stagger using an accelerating ease (power2.in), settle
- *   with a small bounce into the wallet chip and fade.
+ *   with a small bounce into the wallet coin icon (without covering the label) and fade.
  * - Proxy counter rolls 0 to 100 in sync with tabular numerals.
  * - Counter text exposes final value to screen readers once (aria-live off
  *   during animation, final value in a visually hidden span).
@@ -99,7 +99,7 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
             style={reduced ? { opacity: 1, transform: 'none' } : undefined}
           >
             {/* Card Header & Wallet Chip */}
-            <div className="flex items-center justify-between border-b border-ink/5 pb-5">
+            <div className="flex items-center justify-between gap-3 border-b border-ink/5 pb-5">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-surface-muted">
                   Sign Up
@@ -110,29 +110,29 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
               </div>
 
               {/* Wallet Chip in top-right */}
-              <div className="relative">
+              <div className="relative shrink-0">
                 <div
-                  className="join-wallet-chip inline-flex items-center rounded-chip border border-amber/40 bg-amber/15 px-3 py-1 font-bold text-[#B45309] shadow-soft"
+                  className="join-wallet-chip relative z-10 inline-flex min-w-[9.75rem] items-center justify-center rounded-chip border border-amber/40 bg-amber/15 px-3.5 py-1.5 font-bold text-[#B45309] shadow-soft whitespace-nowrap select-none"
                   aria-label="Wallet: 100 SkillCoins"
                 >
                   {/* Final value exposed to screen readers once */}
                   <VisuallyHidden>100 SkillCoins</VisuallyHidden>
 
                   {/* Animated visual presentation, aria-hidden to prevent live announcements while rolling */}
-                  <span aria-hidden="true" className="flex items-center gap-1.5">
+                  <span aria-hidden="true" className="flex items-center gap-1.5 whitespace-nowrap">
                     <Coin size={18} className="shrink-0" />
                     <span className="join-wallet-counter font-display tabular-nums text-base font-bold text-ink">
                       {reduced ? 100 : 0}
                     </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
-                      Coins
+                    <span className="text-xs font-semibold text-amber-800 whitespace-nowrap">
+                      SkillCoins
                     </span>
                   </span>
                 </div>
 
                 {/* Floating Coins Layer (origin at center of wallet coin) */}
                 <div
-                  className="join-coins-layer pointer-events-none absolute right-4 top-4 h-0 w-0"
+                  className="join-coins-layer pointer-events-none absolute left-[22px] top-1/2 z-0 h-0 w-0 -translate-y-1/2"
                   aria-hidden="true"
                 >
                   {coinIndices.map((i) => (
@@ -156,9 +156,6 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
                   Full Name
                 </span>
                 <div className="relative flex h-11 items-center rounded-xl border border-ink/15 bg-sand/30 px-3.5">
-                  <span className="join-placeholder absolute text-sm text-surface-muted/50">
-                    e.g. Asha Patel
-                  </span>
                   <span
                     className="join-val-name absolute font-body text-sm font-semibold text-ink"
                     style={reduced ? { opacity: 1, transform: 'none' } : undefined}
@@ -174,9 +171,6 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
                   Campus Email
                 </span>
                 <div className="relative flex h-11 items-center rounded-xl border border-ink/15 bg-sand/30 px-3.5">
-                  <span className="join-placeholder absolute text-sm text-surface-muted/50">
-                    student@university.edu
-                  </span>
                   <span
                     className="join-val-email absolute font-body text-sm font-semibold text-ink"
                     style={reduced ? { opacity: 1, transform: 'none' } : undefined}

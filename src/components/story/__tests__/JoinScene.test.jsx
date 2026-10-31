@@ -160,6 +160,48 @@ describe('JoinScene (S2: Join and 100 SkillCoins)', () => {
     expect(screen.getByText('Student')).toBeVisible();
   });
 
+  it('renders field text exactly once without duplicate overlapping placeholder elements', () => {
+    const { container } = render(
+      <ScrollProvider forceReduced={true}>
+        <JoinScene scene={{ id: 'join', manifestId: 's2' }} />
+      </ScrollProvider>
+    );
+
+    // No duplicate placeholder layers
+    expect(container.querySelectorAll('.join-placeholder')).toHaveLength(0);
+
+    // Name and email exist exactly once in the card
+    const nameMatches = screen.getAllByText('Asha Patel');
+    expect(nameMatches).toHaveLength(1);
+
+    const emailMatches = screen.getAllByText('asha.patel@university.edu');
+    expect(emailMatches).toHaveLength(1);
+  });
+
+  it('wallet chip displays "100 SkillCoins" with tabular numbers and keeps falling coins anchored away from the label', () => {
+    const { container } = render(
+      <ScrollProvider forceReduced={true}>
+        <JoinScene scene={{ id: 'join', manifestId: 's2' }} reduced={true} />
+      </ScrollProvider>
+    );
+
+    const walletChip = container.querySelector('.join-wallet-chip');
+    expect(walletChip).toBeInTheDocument();
+    expect(walletChip).toHaveClass('min-w-[9.75rem]');
+
+    // Contains tabular numerals and "SkillCoins" label
+    const counter = walletChip.querySelector('.join-wallet-counter');
+    expect(counter).toHaveClass('tabular-nums');
+    expect(counter.textContent).toBe('100');
+    expect(walletChip).toHaveTextContent('SkillCoins');
+
+    // Coins layer is anchored to the left at the coin icon, not covering the text label
+    const coinsLayer = container.querySelector('.join-coins-layer');
+    expect(coinsLayer).toBeInTheDocument();
+    expect(coinsLayer).toHaveClass('left-[22px]');
+    expect(coinsLayer).not.toHaveClass('right-4');
+  });
+
   it('passes accessibility validation with axe', async () => {
     const { container } = render(
       <ScrollProvider forceReduced={true}>
