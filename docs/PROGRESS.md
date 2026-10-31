@@ -16,7 +16,7 @@
 | **F9**  | Scene S3, See exactly why you match                       | **Done** | 2026-10-31 | Scene S3 (Match) on ink background: heading with supporting sentence, 3 mock task cards staggering in with rotation (Green Task leaf badge on one, highlighted card with ProgressRing 0 to 82% & tabular numerals counter), 4 reason chips in real ordered list items, pre-blurred 'How to reach 90%' panel with lock icon & SkillCoins caption, and full reduced-motion static final layout. |
 | **F10** | Scene S4, The Scope Clarity Card                          | **Done** | 2026-10-31 | Scene S4 (Scope Card) on sand background: heading 'A task that says exactly what it needs.', reusable ScopeCardPreview component with title 'Redesign the eco-club poster', deliverable, 3 acceptance criteria with checkboxes, skills with levels, effort 6 hours, due date, compensation 'Volunteer', revision limit 2, SDG 12 chip and Green Task leaf badge. Description list (<dl>, <dt>, <dd>) structure with zero layout shift (clip-path reveal), sequential SVG checkbox check-draw animation, 'Ready to publish' stamp with overshoot, side note callout, safe mobile padding (pr-14) preventing overlap with the 44px progress rail, and buildStatic reduced-motion support. |
 | **F11** | Scene S5, Do the work and keep the streak                 | **Done** | 2026-10-31 | Pinned scroll-scrubbed scene with SceneMedia (afternoon to evening) and dark gradient overlay, left heading 'Do the work. Keep the streak.', right glass-style panel with TimelineStepper (Applied, Assigned, Submitted, Revision, Accepted), reusable StreakCalendar mini heatmap (14 days lighting up one by one with growing flame icon beside 'Day 7', hidden active dates text alternative, checkmark icons for non-color accessibility), coin counter ticking 100 to 120 on Acceptance with '+20 SkillCoins' pop, phone safe padding (pr-14) clearing the 44px right progress rail, and buildStatic reduced-motion support. |
-| **F12** | Scene S6, Both sides review, neither sees first           | Pending  |            |                                                                                      |
+| **F12** | Scene S6, Both sides review, neither sees first           | **Done** | 2026-10-31 | Pinned scroll-scrubbed scene with SceneMedia (s6), heading 'Both sides review. Neither sees first.', two review cards side by side ('Asha reviews the club' and 'The club reviews Asha') starting face down with lock icon, 'Hidden until both are in', and placeholder dashes (zero real review text or rating numbers in DOM), submission progress stars filling in on hidden backs (0.20 to 0.45), 'Both submitted' badge (0.45 to 0.58), simultaneous 3D rotateY flip (0.60 to 0.80) revealing ratings and tags, coin chip pop '+5 SkillCoins' for 4+ rating (0.80 to 0.95), caption 'Reviews stay hidden until both are submitted, or 7 days pass.', safe mobile padding (pr-14) clearing the 44px rail at 360-430px, and buildStatic reduced-motion support. |
 | **F13** | Scene S7, The Impact Passport                             | Pending  |            |                                                                                      |
 | **F14** | Scene S8, Spend coins, unlock more                        | Pending  |            |                                                                                      |
 | **F15** | Scene S9, Build your bridge (finish) and footer           | Pending  |            |                                                                                      |
@@ -185,10 +185,34 @@
     - **Safe Mobile Padding (360px - 430px)**: Container utilizes `pr-14` (56px) on mobile viewports so that no card, text, panel or button sits under or overlaps the fixed 44px right progress rail.
     - **Reduced Motion & buildStatic**: Full unpinned static state shows poster background, stepper at Accepted (step 4), complete 14-day heatmap, flame icon, and coin counter at 120 with '+20 SkillCoins' pop.
     - **Text Contrast Hardening & Desktop Rail Dots**: Strengthened S5 background overlay with base ink layer (bg-ink/75) and ink gradient (from-ink/95 to-ink/85); lowered S5 procedural bridge arch opacity and height away from text area; upgraded all secondary/eyebrow text tokens to >= 4.5:1 contrast against dark ink. Fixed desktop progress rail dots by setting inactive dot styling to md:bg-sand/75 (>= 9:1 contrast against the dark pill on desktop) with active marker highlighted, ensuring all 10 scene dots are distinctly visible.
+19. **Scene S6 (Both sides review, neither sees first) Architecture (F12)**:
+    - **Double-Blind Review Cards (`src/components/story/scenes/ReviewScene.jsx`)**: Left & right review cards ('Asha reviews the club' & 'The club reviews Asha') with dark translucent glass styling (`bg-ink/85`, `border-sand/20`). Both cards start face down with a lock icon, status 'Hidden until both are in', and placeholder dashes (`——— ————`), strictly containing zero real review text or rating numbers in the DOM during the hidden state.
+    - **Submission Progress Stars**: 5 placeholder star icons on each hidden back fill sequentially (progress 0.20 to 0.45) as a submission progress indicator, with accessible `role="img"` and `aria-label`.
+    - **'Both submitted' Badge**: Small badge fades and scales in at 0.45 to 0.58 progress confirming mutual completion before the reveal.
+    - **Simultaneous 3D rotateY Flip**: Both cards flip simultaneously in 3D (`rotateY: 0 -> 180deg`) between 0.60 and 0.80 progress, using transform only with `backface-visibility: hidden` revealing 5.0 ratings, criteria breakdowns (clarity, responsiveness, fairness / quality, communication, timeliness), and short tags.
+    - **Coin Pop Reward**: Coin chip pops with '+5 SkillCoins' (`scale: 0 -> 1` with bounce overshoot) between 0.80 and 0.95 progress for 4+ star rating, with clear note that SkillCoins are points with no cash value.
+    - **Caption**: Real caption 'Reviews stay hidden until both are submitted, or 7 days pass.' visible below the cards.
+    - **Mobile Safety Padding (360px - 430px)**: The scene incorporates `pr-14` (56px) right padding so that neither card, text, nor button sits under or overlaps the fixed 44px right progress rail. Cards stack vertically on phone width.
+    - **Reduced Motion & buildStatic**: Under `prefers-reduced-motion`, timeline cross-fades rather than flipping, and `buildStatic` sets both cards face up with ratings visible, 'Both submitted' badge visible, and '+5 SkillCoins' coin pop visible.
 
 ---
 
 ## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
+
+### Scene S6: Both sides review, neither sees first (F12)
+- [x] **Dark Ink Background & Overlay**: SceneMedia for scene s6 renders behind dark tint layer and gradient overlay ensuring >= 4.5:1 text contrast.
+- [x] **Heading & Story Text**: Real `<h2>` heading 'Both sides review. Neither sees first.' with descriptive paragraph on double-blind review protection.
+- [x] **Two Review Cards**: 'Asha reviews the club' and 'The club reviews Asha' side-by-side on desktop, stacking on phone width.
+- [x] **Face-Down Hidden State**: Both cards start face down with lock icon, 'Hidden until both are in', and placeholder dashes (zero real review text or numbers in DOM).
+- [x] **Submission Progress Stars**: Stars fill in sequentially on each hidden back between 0.20 and 0.45 as submission progress indicator.
+- [x] **'Both submitted' Badge**: Small badge appears between 0.45 and 0.58 progress confirming mutual submission.
+- [x] **Simultaneous 3D rotateY Flip**: Both cards flip simultaneously in 3D (transform only with backface-visibility hidden) between 0.60 and 0.80 progress.
+- [x] **Criteria Scores & Short Tags**: Revealed cards show 5.0 overall rating, criteria breakdowns (clarity, responsiveness, fairness / quality, communication, timeliness), and short tags.
+- [x] **Coin Pop Reward**: Coin chip pops with '+5 SkillCoins' between 0.80 and 0.95 for 4+ rating; points with no cash value.
+- [x] **Caption**: Exact caption 'Reviews stay hidden until both are submitted, or 7 days pass.' visible below the cards.
+- [x] **Mobile Progress Rail Safety**: Mobile layout incorporates dedicated `pr-14` (56px) right padding; zero overlap with the 44px rail at 360-430px.
+- [x] **Reduced Motion Mode**: Timeline cross-fades instead of flipping; `buildStatic` renders face-up cards, ratings, coin pop, and badge unpinned.
+- [x] **Accessibility**: 100% axe compliance with zero violations.
 
 ### Scene S5: Do the work and keep the streak (F11)
 - [x] **Dark Gradient Background Sequence**: SceneMedia for 'work' scrubs afternoon-to-evening sequence under a dark gradient overlay ensuring clear readability.

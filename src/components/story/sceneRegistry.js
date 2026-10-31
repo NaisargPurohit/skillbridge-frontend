@@ -14,6 +14,11 @@ import {
   buildStatic as workBuildStatic,
 } from './scenes/WorkScene.jsx';
 import {
+  ReviewScene,
+  build as reviewBuild,
+  buildStatic as reviewBuildStatic,
+} from './scenes/ReviewScene.jsx';
+import {
   PlaceholderScene,
   build as placeholderBuild,
   buildStatic as placeholderBuildStatic,
@@ -139,17 +144,9 @@ export const sceneRegistry = [
     description: 'Double-blind reviews ensuring fair ratings and authentic feedback.',
     desktopLength: 150,
     mobileLength: 90,
-    component: createPlaceholderComponent({
-      id: 'review',
-      title: 'Both sides review, neither sees first',
-      theme: 'dark',
-      bg: BRAND_COLORS.ink,
-      description: 'Double-blind reviews ensuring fair ratings and authentic feedback.',
-      desktopLength: 150,
-      mobileLength: 90,
-    }),
-    build: placeholderBuild,
-    buildStatic: placeholderBuildStatic,
+    component: ReviewScene,
+    build: reviewBuild,
+    buildStatic: reviewBuildStatic,
     theme: 'dark',
     bg: BRAND_COLORS.ink,
   },
