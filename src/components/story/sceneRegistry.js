@@ -4,6 +4,11 @@ import { GapScene, build as gapBuild, buildStatic as gapBuildStatic } from './sc
 import { JoinScene, build as joinBuild, buildStatic as joinBuildStatic } from './scenes/JoinScene.jsx';
 import { MatchScene, build as matchBuild, buildStatic as matchBuildStatic } from './scenes/MatchScene.jsx';
 import {
+  ScopeCardScene,
+  build as scopeCardBuild,
+  buildStatic as scopeCardBuildStatic,
+} from './scenes/ScopeCardScene.jsx';
+import {
   PlaceholderScene,
   build as placeholderBuild,
   buildStatic as placeholderBuildStatic,
@@ -103,19 +108,11 @@ export const sceneRegistry = [
     description: 'Fixed 2-5 hour boundaries, crystal-clear deliverables, zero guesswork.',
     desktopLength: 200,
     mobileLength: 120,
-    component: createPlaceholderComponent({
-      id: 'scopecard',
-      title: 'The Scope Clarity Card',
-      theme: 'dark',
-      bg: BRAND_COLORS.ink,
-      description: 'Fixed 2-5 hour boundaries, crystal-clear deliverables, zero guesswork.',
-      desktopLength: 200,
-      mobileLength: 120,
-    }),
-    build: placeholderBuild,
-    buildStatic: placeholderBuildStatic,
-    theme: 'dark',
-    bg: BRAND_COLORS.ink,
+    component: ScopeCardScene,
+    build: scopeCardBuild,
+    buildStatic: scopeCardBuildStatic,
+    theme: 'light',
+    bg: BRAND_COLORS.sand,
   },
   {
     id: 'work',
