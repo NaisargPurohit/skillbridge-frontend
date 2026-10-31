@@ -208,6 +208,7 @@
 - [x] **End-to-End Scroll Experience**: Page scrolls smoothly across all 10 scenes from Hero to Finish with alternating dark ink and light sand backgrounds.
 - [x] **Single H1 Rule**: Strictly one `<h1>` ('Skills meet real work.') on the page, with every scene containing an `<h2>`.
 - [x] **Progress Rail & Navigation**: 10 buttons with tooltips and `aria-label`, active `aria-current="step"`, and smooth jump via `lenis.scrollTo`.
+- [x] **Progress Rail Mobile Optimization**: On screens below `md`, rail renders as a slim vertical strip (visual width <= 10px, no backdrop blur or frosted pill) with 44px transparent touch targets at `right-0`. Scene text containers have 56px right padding on mobile so content is never overlapped or blurred. Theme-aware dynamic contrast ensures >= 3:1 visibility on both dark and light scenes. Desktop layout remains unchanged.
 - [x] **Hero Reveal & Parallax**: SplitText animation reveals headline lines, and background LoopVideo shifts subtly with parallax on scroll.
 - [x] **Preloader Lifecycle**: Preloader displays glowing brand mark, resolves within 2.5s or on resource load, and triggers `ScrollTrigger.refresh()`.
 - [x] **Reduced Motion Support**: Completely unpins all scenes, skips preloader, and presents clean static layout without scroll trapping.
