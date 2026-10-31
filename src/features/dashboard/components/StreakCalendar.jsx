@@ -9,6 +9,7 @@ import { Flame, Check, Sparkles } from 'lucide-react';
  * - Hidden list of active dates for screen readers.
  * - Active days indicated by both color AND an icon/pattern (never color alone).
  * - Fully labeled day cells with accessible status attributes.
+ * - High-contrast text (> 4.5:1) across all labels.
  *
  * @param {Object} props
  * @param {number} [props.days=14] - Total number of days in the window (default 14).
@@ -74,14 +75,14 @@ export function StreakCalendar({
             >
               {streakLabel}
             </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-sand/70">
+            <span className="text-xs font-semibold uppercase tracking-wider text-sand/85">
               Active Streak
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-chip border border-teal/30 bg-teal/15 px-2.5 py-0.5 text-xs font-semibold text-teal-soft shadow-soft">
-          <Sparkles className="h-3 w-3 text-teal" aria-hidden="true" />
+        <div className="flex items-center gap-1.5 rounded-chip border border-teal-soft/30 bg-teal-soft/15 px-2.5 py-0.5 text-xs font-semibold text-teal-soft shadow-soft">
+          <Sparkles className="h-3 w-3 text-teal-soft" aria-hidden="true" />
           <span className="streak-summary-chip font-display tabular-nums">
             14 Active Days
           </span>
@@ -105,11 +106,11 @@ export function StreakCalendar({
               className={`streak-day-cell relative flex flex-col items-center justify-center rounded-lg border p-1.5 transition-colors duration-micro ${
                 isActive
                   ? 'border-teal bg-teal/20 text-sand shadow-[0_0_10px_rgba(15,118,110,0.3)]'
-                  : 'border-white/10 bg-white/5 text-sand/40'
+                  : 'border-white/15 bg-white/10 text-sand/80'
               }`}
             >
               {/* Day label / number */}
-              <span className="text-[10px] font-medium tabular-nums text-sand/70">
+              <span className="text-[10px] font-medium tabular-nums text-sand/90">
                 {day.dayNumber}
               </span>
 

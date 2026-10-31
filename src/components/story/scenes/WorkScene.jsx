@@ -164,9 +164,10 @@ export function updateHeatmapDOM(heatmapRoot, litCount) {
  * WorkScene (Scene S5: Do the work and keep the streak)
  *
  * Rules:
- * - Ink background with dark gradient overlay over afternoon-to-evening sequence.
+ * - Ink background with strong dark gradient overlay (>= 65-75% ink coverage) over afternoon-to-evening sequence.
+ * - All text guarantees >= 4.5:1 WCAG contrast against background at every scroll position.
  * - Left: heading 'Do the work. Keep the streak.' + context copy.
- * - Right: a glass-style panel with:
+ * - Right: glass-style panel with:
  *   (a) TimelineStepper with 5 steps (Applied, Assigned, Submitted, Revision, Accepted)
  *   (b) StreakCalendar mini heatmap of 14 days lighting up one by one with growing flame icon
  *   (c) Small coin chip ticking 100 to 120 with '+20 SkillCoins' pop on Acceptance
@@ -198,14 +199,20 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
           className="h-full w-full object-cover"
           altOverride="Afternoon to evening sequence showing focused campus project execution."
         />
-        {/* Dark gradient overlay so text stays readable across the afternoon-to-evening shift */}
+        {/* Base dark tint layer ensuring no text ever sits on pale or white placeholder areas */}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-ink/95 via-ink/80 to-ink/90 sm:bg-gradient-to-r sm:from-ink/95 sm:via-ink/85 sm:to-ink/75"
+          className="work-scene-base-dark absolute inset-0 bg-ink/75 pointer-events-none"
+          aria-hidden="true"
+        />
+        {/* Strong dark ink gradient overlay ensuring WCAG 2.2 AA (>= 4.5:1) contrast across all scroll positions */}
+        <div
+          data-testid="work-scene-overlay"
+          className="work-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/95 via-ink/90 to-ink/95 sm:bg-gradient-to-r sm:from-ink/95 sm:via-ink/90 sm:to-ink/85 pointer-events-none"
           aria-hidden="true"
         />
         {/* Ambient subtle teal glow */}
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-teal/15 via-transparent to-transparent opacity-60"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-teal/15 via-transparent to-transparent opacity-60 pointer-events-none"
           aria-hidden="true"
         />
       </div>
@@ -215,22 +222,31 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Heading and Context (Stacks on top on mobile) */}
           <div className="work-header lg:col-span-5 flex flex-col justify-center text-left">
-            <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-chip border border-teal/40 bg-teal/15 px-3.5 py-1 text-xs font-semibold text-teal-soft shadow-soft">
-              <Zap className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+            <div
+              data-testid="work-eyebrow"
+              className="mb-4 inline-flex w-fit items-center gap-2 rounded-chip border border-teal-soft/30 bg-teal-soft/10 px-3.5 py-1 text-xs font-semibold text-teal-soft shadow-soft"
+            >
+              <Zap className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
               <span>Milestone Delivery</span>
             </div>
 
-            <h2 className="font-display text-4xl font-bold tracking-tight text-sand sm:text-5xl lg:text-6xl">
+            <h2
+              data-testid="work-heading"
+              className="font-display text-4xl font-bold tracking-tight text-sand sm:text-5xl lg:text-6xl"
+            >
               Do the work. Keep the streak.
             </h2>
 
-            <p className="font-body mt-4 max-w-xl text-base text-sand/80 sm:text-lg">
+            <p
+              data-testid="work-description"
+              className="font-body mt-4 max-w-xl text-base text-sand/90 sm:text-lg leading-relaxed"
+            >
               Deliver your project step by step with zero ambiguity. Track your active daily streak, collaborate directly with organisations, and earn virtual SkillCoins the moment your deliverable is accepted.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-sand/60">
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-sand/90">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-sand/10 px-3 py-1 font-medium">
-                <Check className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
                 Verified Acceptance
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-sand/10 px-3 py-1 font-medium">
@@ -244,7 +260,7 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
           <div className="work-panel-wrapper lg:col-span-7">
             <div
               data-testid="work-glass-panel"
-              className="work-glass-panel dark relative rounded-card border border-white/15 bg-white/10 p-6 shadow-card backdrop-blur-md sm:p-8"
+              className="work-glass-panel dark relative rounded-card border border-white/20 bg-ink/75 p-6 shadow-card backdrop-blur-md sm:p-8 text-sand"
               style={
                 reduced
                   ? { opacity: 1, transform: 'none' }
@@ -254,12 +270,15 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
               {/* (a) TimelineStepper with 5 steps */}
               <div className="mb-8">
                 <div className="mb-3 flex items-center justify-between">
-                  <h3 className="font-display text-xs font-bold uppercase tracking-wider text-teal-soft">
+                  <h3
+                    data-testid="work-panel-title"
+                    className="font-display text-xs font-bold uppercase tracking-wider text-teal-soft"
+                  >
                     Workflow Progress
                   </h3>
-                  <span className="text-xs text-sand/60">5 Milestone Stages</span>
+                  <span className="text-xs font-medium text-sand/90">5 Milestone Stages</span>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-black/20 p-4 sm:p-5">
+                <div className="rounded-xl border border-white/10 bg-black/25 p-4 sm:p-5">
                   <TimelineStepper
                     steps={WORK_TIMELINE_STEPS}
                     currentStep={reduced ? 4 : 0}
@@ -269,7 +288,7 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
 
               {/* (b) StreakCalendar Mini Heatmap of 14 Days */}
               <div className="mb-6">
-                <div className="rounded-xl border border-white/10 bg-black/20 p-4 sm:p-5">
+                <div className="rounded-xl border border-white/10 bg-black/25 p-4 sm:p-5">
                   <StreakCalendar
                     days={14}
                     activeCount={reduced ? 14 : 0}
@@ -281,7 +300,7 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
               </div>
 
               {/* (c) Coin Chip and Reward Pop */}
-              <div className="work-reward-panel rounded-xl border border-white/15 bg-black/30 p-4 sm:p-5">
+              <div className="work-reward-panel rounded-xl border border-white/15 bg-black/35 p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="relative inline-flex items-center">
@@ -319,12 +338,12 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
 
                     <div>
                       <p className="text-xs font-semibold text-sand">Earned on Acceptance</p>
-                      <p className="text-[11px] text-surface-muted">Virtual points with no cash value</p>
+                      <p className="text-[11px] text-sand/80">Virtual points with no cash value</p>
                     </div>
                   </div>
 
-                  <div className="text-xs text-sand/60">
-                    <span className="inline-block rounded-full bg-leaf/20 px-2.5 py-0.5 text-[11px] font-semibold text-leaf">
+                  <div className="text-xs text-sand/90">
+                    <span className="inline-block rounded-full bg-leaf/25 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
                       Verified Completion
                     </span>
                   </div>

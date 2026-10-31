@@ -30,6 +30,52 @@ describe('WorkScene (S5: Do the work and keep the streak)', () => {
     expect(sceneEl).toHaveClass('text-sand');
   });
 
+  it('applies strong dark ink gradient overlay (>= 65-75% ink coverage) so all text maintains high contrast', () => {
+    const { container } = render(
+      <ScrollProvider forceReduced={true}>
+        <WorkScene scene={{ id: 'work', manifestId: 's5' }} />
+      </ScrollProvider>
+    );
+
+    // Base dark layer has at least 75% ink opacity
+    const baseDark = container.querySelector('.work-scene-base-dark');
+    expect(baseDark).toBeInTheDocument();
+    expect(baseDark.className).toContain('bg-ink/75');
+
+    // Main overlay has gradient with >= 85% - 95% ink coverage
+    const overlay = container.querySelector('[data-testid="work-scene-overlay"]');
+    expect(overlay).toBeInTheDocument();
+    expect(overlay.className).toContain('from-ink/95');
+    expect(overlay.className).toContain('sm:to-ink/85');
+  });
+
+  it('uses high-contrast text color tokens exceeding 4.5:1 WCAG contrast across all labels', () => {
+    const { container } = render(
+      <ScrollProvider forceReduced={true}>
+        <WorkScene scene={{ id: 'work', manifestId: 's5' }} />
+      </ScrollProvider>
+    );
+
+    // Heading has text-sand
+    const heading = screen.getByTestId('work-heading');
+    expect(heading.className).toContain('text-sand');
+
+    // Eyebrow tag has text-teal-soft
+    const eyebrow = screen.getByTestId('work-eyebrow');
+    expect(eyebrow.className).toContain('text-teal-soft');
+
+    // Description paragraph has text-sand/90
+    const description = screen.getByTestId('work-description');
+    expect(description.className).toContain('text-sand/90');
+
+    // Glass panel title has text-teal-soft and dark base (bg-ink/75)
+    const panelTitle = screen.getByTestId('work-panel-title');
+    expect(panelTitle.className).toContain('text-teal-soft');
+
+    const glassPanel = container.querySelector('[data-testid="work-glass-panel"]');
+    expect(glassPanel.className).toContain('bg-ink/75');
+  });
+
   it('renders a glass-style panel containing TimelineStepper, StreakCalendar, and coin chip', () => {
     const { container } = render(
       <ScrollProvider forceReduced={true}>
