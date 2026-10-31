@@ -191,6 +191,9 @@
 - [x] **Screen Reader Safety**: Visual counter is `aria-hidden="true"`, final value rendered in a visually hidden span with no `aria-live` interruptions.
 - [x] **Reduced Motion Mode**: Shows filled card, wallet at 100, and note visible without pins or motion.
 - [x] **Accessibility**: Single h2 in scene, valid landmarks, 100% axe compliance.
+- [x] **Single Text Layer**: Removed duplicate placeholder spans in mock form fields so name and email appear exactly once, readable at every scroll position forwards and backwards.
+- [x] **Unclipped Wallet Chip & Tabular Numerals**: Wallet chip expanded with min-width (9.75rem), tabular numerals, and "SkillCoins" label; coins layer anchored to the coin icon on the left so falling coins never cover the label.
+- [x] **Production Dev Frame Badge Guard**: Confirmed dev frame badge is guarded with `!import.meta.env?.PROD && isDev` and eliminated in production builds.
 
 ### Scene S1: The Gap (F7)
 - [x] **Scroll-Scrubbed Sequence**: Scrolling forward and backward scrubs the 60-frame sequence (or canvas placeholder) synchronously with page scroll.
