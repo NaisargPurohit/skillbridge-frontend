@@ -75,8 +75,8 @@ export function ScopeCardPreview({
       className={`scope-card relative w-full rounded-card border border-ink/10 bg-white p-5 sm:p-7 md:p-8 shadow-card ${className}`}
       style={reduced ? { opacity: 1, transform: 'none' } : undefined}
     >
-      {/* Top Header: Chips Bar */}
-      <div className="scope-field-header mb-4 flex flex-wrap items-center justify-between gap-2.5">
+      {/* Top Header: Chips Bar with reserved right space so stamp never overlaps text */}
+      <div className="scope-field-header mb-4 flex flex-wrap items-center justify-between gap-2.5 pr-28 sm:pr-36">
         <div className="flex flex-wrap items-center gap-2">
           {/* Green Task Leaf Badge */}
           <span
@@ -97,7 +97,7 @@ export function ScopeCardPreview({
           </span>
         </div>
 
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-surface-muted">
+        <span className="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider text-surface-muted">
           Verified Scope #SC-402
         </span>
       </div>
@@ -237,11 +237,11 @@ export function ScopeCardPreview({
         </div>
       </dl>
 
-      {/* 'Ready to publish' stamp */}
+      {/* 'Ready to publish' stamp positioned at top-right edge so it never covers any field */}
       {showStamp && (
         <div
           data-testid="ready-to-publish-stamp"
-          className="scope-stamp pointer-events-none absolute -bottom-3.5 right-3 sm:-bottom-5 sm:right-6 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-teal bg-white/95 px-3.5 py-1.5 text-teal shadow-card backdrop-blur-sm sm:px-5 sm:py-2.5"
+          className="scope-stamp pointer-events-none absolute -top-3.5 right-2 sm:-top-5 sm:right-5 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-teal bg-white/95 px-3 py-1.5 text-teal shadow-card backdrop-blur-sm sm:px-4 sm:py-2"
           style={
             reduced
               ? { opacity: 1, transform: 'rotate(-8deg) scale(1)' }

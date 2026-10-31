@@ -31,8 +31,8 @@ describe('ScopeCardScene (S4: The Scope Clarity Card)', () => {
     expect(sceneEl).toHaveClass('text-ink');
   });
 
-  it('renders all required scope fields in the DOM', () => {
-    render(
+  it('renders all required scope fields in the DOM in exact order', () => {
+    const { container } = render(
       <ScrollProvider forceReduced={true}>
         <ScopeCardScene scene={{ id: 'scopecard', manifestId: 's4' }} />
       </ScrollProvider>
@@ -83,6 +83,18 @@ describe('ScopeCardScene (S4: The Scope Clarity Card)', () => {
 
     // 10. Green Task leaf badge
     expect(screen.getByText('Green Task')).toBeInTheDocument();
+
+    // Verify ordering of description list keys in the DOM
+    const dts = Array.from(container.querySelectorAll('dt')).map((dt) => dt.textContent.trim());
+    expect(dts).toEqual([
+      'Deliverable',
+      'Acceptance Criteria',
+      'Skills with Levels',
+      'Effort',
+      'Due Date',
+      'Compensation',
+      'Revision Limit',
+    ]);
   });
 
   it('field labels are real label/value pairs using a semantic description list (<dl>, <dt>, <dd>)', () => {
@@ -100,15 +112,6 @@ describe('ScopeCardScene (S4: The Scope Clarity Card)', () => {
 
     expect(dts.length).toBeGreaterThanOrEqual(7);
     expect(dds.length).toBeGreaterThanOrEqual(7);
-
-    const labelTexts = Array.from(dts).map((dt) => dt.textContent.trim());
-    expect(labelTexts).toContain('Deliverable');
-    expect(labelTexts).toContain('Acceptance Criteria');
-    expect(labelTexts).toContain('Skills with Levels');
-    expect(labelTexts).toContain('Effort');
-    expect(labelTexts).toContain('Due Date');
-    expect(labelTexts).toContain('Compensation');
-    expect(labelTexts).toContain('Revision Limit');
   });
 
   it('renders side note: "No card, no task. Clear scope means fewer disputes."', () => {
@@ -123,7 +126,7 @@ describe('ScopeCardScene (S4: The Scope Clarity Card)', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders "Ready to publish" stamp component', () => {
+  it('stamp does not overlap the revision limit field, sits at the top-right header edge', () => {
     const { container } = render(
       <ScrollProvider forceReduced={true}>
         <ScopeCardScene scene={{ id: 'scopecard', manifestId: 's4' }} />
@@ -133,6 +136,33 @@ describe('ScopeCardScene (S4: The Scope Clarity Card)', () => {
     const stamp = container.querySelector('[data-testid="ready-to-publish-stamp"]');
     expect(stamp).not.toBeNull();
     expect(stamp).toHaveTextContent(/Ready to publish/i);
+
+    // Verify the stamp is positioned in the top-right corner, away from the bottom metadata grid
+    expect(stamp.className).toContain('-top-');
+    expect(stamp.className).not.toContain('-bottom-');
+
+    // Verify revision limit field is unobstructed in the bottom metadata grid
+    const revisionField = container.querySelector('.scope-value-revisions');
+    expect(revisionField).not.toBeNull();
+    expect(revisionField).toHaveTextContent('2 revisions');
+    expect(revisionField.closest('.scope-meta-item')).toBeInTheDocument();
+    // Revision field is not inside or overlapped by the stamp
+    expect(stamp.contains(revisionField)).toBe(false);
+  });
+
+  it('card and side note form one centered block grid with wide desktop card and stacked mobile layout', () => {
+    const { container } = render(
+      <ScrollProvider forceReduced={true}>
+        <ScopeCardScene scene={{ id: 'scopecard', manifestId: 's4' }} />
+      </ScrollProvider>
+    );
+
+    const gridBlock = container.querySelector('.scope-scene .grid');
+    expect(gridBlock).not.toBeNull();
+    expect(gridBlock.className).toContain('justify-center');
+    expect(gridBlock.className).toContain('mx-auto');
+    expect(gridBlock.className).toContain('grid-cols-1');
+    expect(gridBlock.className).toContain('lg:grid-cols-[minmax(0,700px)_minmax(280px,340px)]');
   });
 
   it('timeline animation: checkboxes start unticked and end ticked at progress 1', () => {

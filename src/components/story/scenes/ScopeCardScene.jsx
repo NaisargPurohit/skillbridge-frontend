@@ -26,6 +26,7 @@ import { ScopeCardPreview, DEFAULT_SCOPE_TASK } from '../../../features/tasks/co
  *   - at the end a 'Ready to publish' stamp rotates in with a gentle overshoot
  * - Side note fades in: 'No card, no task. Clear scope means fewer disputes.'
  * - Mobile: single column; safe padding ensuring at 360-430px no content touches the right rail; buildStatic shows fully filled card.
+ * - One centered block: grid centered on page with card about 640-720px on desktop, stacked on mobile.
  * - Field labels are real label/value pairs (description list).
  * - No height animation; space reserved from start.
  */
@@ -61,10 +62,10 @@ export function ScopeCardScene({ scene: _scene, isMobile: _isMobile = false, red
           </p>
         </div>
 
-        {/* Content Layout: Single Column on Mobile, Responsive Grid on Desktop */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Main Column: Large ScopeCardPreview */}
-          <div className="lg:col-span-8">
+        {/* Content Layout: One Centered Block (Grid Centered on the Page) */}
+        <div className="mx-auto grid w-full grid-cols-1 items-start justify-center gap-8 lg:grid-cols-[minmax(0,700px)_minmax(280px,340px)] lg:gap-10">
+          {/* Main Column: Large ScopeCardPreview (clearly wider on desktop, ~640-720px) */}
+          <div className="w-full">
             <ScopeCardPreview
               task={DEFAULT_SCOPE_TASK}
               reduced={reduced}
@@ -73,7 +74,7 @@ export function ScopeCardScene({ scene: _scene, isMobile: _isMobile = false, red
           </div>
 
           {/* Side Column: Side Note Callout */}
-          <div className="flex flex-col justify-start lg:col-span-4 lg:pt-4">
+          <div className="flex w-full flex-col justify-start lg:pt-4">
             <aside
               data-testid="scope-side-note"
               className="scope-side-note rounded-card border border-teal/20 bg-teal-soft/30 p-5 shadow-soft backdrop-blur-sm sm:p-6"
