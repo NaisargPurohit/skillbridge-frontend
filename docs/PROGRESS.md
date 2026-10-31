@@ -14,7 +14,7 @@
 | **F7**  | Scene S1, The Gap                                         | **Done** | 2026-10-31 | Pinned scroll-scrubbed scene with SceneMedia (ScrollSequence), SVG overlay with CSS var bank anchors (--bank-left-x/y), markers ('Asha', 'Campus club'), arch bridge path & planks animation via stroke-dashoffset, cliff/water procedural fallback, real h2 & paragraphs narrative sequencing (0.08, 0.28, 0.50, 0.68, 0.95), and static stacked layout under reduced motion. |
 | **F8**  | Scene S2, Join and 100 SkillCoins                         | **Done** | 2026-10-31 | Scene S2 (Join) on light sand background: reusable Coin SVG with bridge emblem and soft highlight, mock sign-up card with name, email and role chips filling in one by one, wallet chip with aria-hidden counter & screen-reader final value span, GSAP timeline with 24 coins (14 mobile) dropping via power2.in, settle bounce and fade, proxy object counter tween 0 to 100 with snap 1, and static layout under reduced motion. |
 | **F9**  | Scene S3, See exactly why you match                       | **Done** | 2026-10-31 | Scene S3 (Match) on ink background: heading with supporting sentence, 3 mock task cards staggering in with rotation (Green Task leaf badge on one, highlighted card with ProgressRing 0 to 82% & tabular numerals counter), 4 reason chips in real ordered list items, pre-blurred 'How to reach 90%' panel with lock icon & SkillCoins caption, and full reduced-motion static final layout. |
-| **F10** | Scene S4, The Scope Clarity Card                          | Pending  |            |                                                                                      |
+| **F10** | Scene S4, The Scope Clarity Card                          | **Done** | 2026-10-31 | Scene S4 (Scope Card) on sand background: heading 'A task that says exactly what it needs.', reusable ScopeCardPreview component with title 'Redesign the eco-club poster', deliverable, 3 acceptance criteria with checkboxes, skills with levels, effort 6 hours, due date, compensation 'Volunteer', revision limit 2, SDG 12 chip and Green Task leaf badge. Description list (<dl>, <dt>, <dd>) structure with zero layout shift (clip-path reveal), sequential SVG checkbox check-draw animation, 'Ready to publish' stamp with overshoot, side note callout, safe mobile padding (pr-14) preventing overlap with the 44px progress rail, and buildStatic reduced-motion support. |
 | **F11** | Scene S5, Do the work and keep the streak                 | Pending  |            |                                                                                      |
 | **F12** | Scene S6, Both sides review, neither sees first           | Pending  |            |                                                                                      |
 | **F13** | Scene S7, The Impact Passport                             | Pending  |            |                                                                                      |
@@ -167,10 +167,30 @@
     - **Reason Chips in Semantic List**: Four reason chips implemented as real `<li>` elements in a semantic `<ul>` list: 'Meets 4 of 5 required skills', 'Figma 3 of 3', 'Missing: Illustrator' (warning amber badge), and 'You have 8 free hours, 6 needed'. Chips slide in sequentially between 0.60 and 0.85 progress.
     - **Blurred Premium Panel**: Panel titled 'How to reach 90%' featuring a small lock icon in amber and caption 'Full breakdown is a premium feature, unlocked with SkillCoins.' Uses a pre-blurred layer with backdrop blur and fades in via opacity between 0.85 and 1.00, strictly avoiding performance-costly dynamic blur filter animations.
     - **Reduced Motion & buildStatic**: Unpins all animations, immediately setting cards, ring at 82%, chips, and blurred panel to their visible final states.
+17. **Scene S4 (The Scope Clarity Card) Architecture (F10)**:
+    - **Reusable ScopeCardPreview Component (`src/features/tasks/components/ScopeCardPreview.jsx`)**: Displays complete verified Scope Clarity Card for the Eco-Club poster task with title 'Redesign the eco-club poster', deliverable, three acceptance criteria with checkboxes, required skills with levels, effort 6 hours, due date, compensation 'Volunteer', revision limit 2, SDG 12 chip, and Green Task leaf badge. Reusable later for the real Task Detail page (F18).
+    - **Semantic Description List (<dl>, <dt>, <dd>)**: Implements real label/value pairs for all 7 scope fields inside a semantic `<dl>` grid container, strictly adhering to W3C description list hierarchy without nested invalid `div > div` structures, ensuring 100% axe and WCAG compliance.
+    - **Zero Layout Shift (CLS = 0) Animation**: Space is reserved upfront for every field. Fields reveal in order using horizontal `clip-path: inset(0% 100% 0% 0%) -> inset(0% 0% 0% 0%)` typing masks combined with opacity, eliminating layout shifts and container reflows.
+    - **Sequential SVG Checkbox Check-Draw**: Each criterion features an accessible `role="checkbox"` container with SVG checkmark path (`strokeDasharray: 24`, `strokeDashoffset: 24 -> 0`). Checkboxes start empty at progress 0, tick sequentially between 0.50 and 0.70 with live accessible `aria-checked` state synchronization, and reverse smoothly when scrolling backward.
+    - **Tactile 'Ready to publish' Stamp**: Angled stamp featuring double-bordered dashed styling and 'READY TO PUBLISH' uppercase typography. Rotates and scales down with gentle overshoot (`ease: back.out(1.8)`) between 0.86 and 0.94 progress.
+    - **Semantic Side Note Callout**: `<aside>` element fading in from 0.90 to 1.00 carrying the exact required quote: 'No card, no task. Clear scope means fewer disputes.' with shield icon and guarantee micro-copy.
+    - **Mobile Progress Rail Safety (360px - 430px)**: The scene incorporates dedicated safe padding (`pr-14` = 56px on mobile viewports) directly via Tailwind classes, ensuring cards, text, buttons, and stamp components strictly clear the fixed 44px right progress rail without relying on `!important` in `globals.css`.
+    - **Reduced Motion & buildStatic**: Under `prefers-reduced-motion`, all elements render statically with filled card fields, ticked checkboxes, rotated stamp, and visible side note without scroll pins.
 
 ---
 
 ## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
+
+### Scene S4: The Scope Clarity Card (F10)
+- [x] **Light Sand Background**: Scene renders on `#FAF7F2` with dark ink typography and soft ambient glow.
+- [x] **Semantic Heading & Structure**: Renders `<h2>` 'A task that says exactly what it needs.' and description list `<dl>`, `<dt>`, `<dd>` for all fields.
+- [x] **All 10 Scope Fields**: Title, deliverable, 3 criteria, skills with levels, 6 hours effort, due date, volunteer compensation, 2 revisions limit, SDG 12 chip, and Green Task badge.
+- [x] **Zero Layout Shift Reveal**: Fields reveal via clip-path masks and opacity with zero height changes or reflow shifts.
+- [x] **SVG Checkbox Tick Sequence**: Checkboxes start empty at progress 0, tick sequentially between 0.50 and 0.70, and end ticked at progress 1.
+- [x] **Stamp Overshoot**: 'Ready to publish' stamp scales and rotates in with tactile overshoot (`back.out(1.8)`).
+- [x] **Side Note Callout**: 'No card, no task. Clear scope means fewer disputes.' fades in cleanly.
+- [x] **Mobile Progress Rail Safety**: Mobile layout is single column with `pr-14` (56px) right padding; verified clear of the 44px rail between 360px and 430px.
+- [x] **Reduced Motion Mode**: `buildStatic` sets all fields visible, stamp visible, side note visible, and all checkboxes ticked without pinning.
 
 ### Scene S3: See exactly why you match (F9)
 - [x] **Dark Ink Background**: Scene renders on `#0B1F1D` with high-contrast text-sand typography and emerald accents.
