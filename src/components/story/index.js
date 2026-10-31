@@ -9,4 +9,5 @@ export { Coin } from './Coin.jsx';
 export { HeroScene, HeroNavbar } from './scenes/HeroScene.jsx';
 export { GapScene } from './scenes/GapScene.jsx';
 export { JoinScene } from './scenes/JoinScene.jsx';
+export { MatchScene } from './scenes/MatchScene.jsx';
 export { PlaceholderScene } from './scenes/PlaceholderScene.jsx';
