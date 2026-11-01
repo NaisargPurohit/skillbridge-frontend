@@ -24,6 +24,11 @@ import {
   buildStatic as passportBuildStatic,
 } from './scenes/PassportScene.jsx';
 import {
+  PremiumScene,
+  build as premiumBuild,
+  buildStatic as premiumBuildStatic,
+} from './scenes/PremiumScene.jsx';
+import {
   PlaceholderScene,
   build as placeholderBuild,
   buildStatic as placeholderBuildStatic,
@@ -175,17 +180,9 @@ export const sceneRegistry = [
     description: 'Spend virtual SkillCoins on priority listings, analytics, and perks.',
     desktopLength: 150,
     mobileLength: 90,
-    component: createPlaceholderComponent({
-      id: 'premium',
-      title: 'Spend coins, unlock more',
-      theme: 'dark',
-      bg: BRAND_COLORS.ink,
-      description: 'Spend virtual SkillCoins on priority listings, analytics, and perks.',
-      desktopLength: 150,
-      mobileLength: 90,
-    }),
-    build: placeholderBuild,
-    buildStatic: placeholderBuildStatic,
+    component: PremiumScene,
+    build: premiumBuild,
+    buildStatic: premiumBuildStatic,
     theme: 'dark',
     bg: BRAND_COLORS.ink,
   },
