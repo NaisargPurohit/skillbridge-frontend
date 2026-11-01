@@ -57,7 +57,7 @@ export function PassportScene({ scene }) {
     <div
       ref={rootRef}
       data-testid="passport-scene"
-      className="passport-scene relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-ink pl-4 pr-14 py-16 text-sand selection:bg-teal-soft selection:text-teal sm:px-6 sm:py-24 lg:px-8"
+      className="passport-scene relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-ink pl-4 pr-14 py-4 text-sand selection:bg-teal-soft selection:text-teal sm:px-6 sm:py-6 lg:px-8 lg:py-8"
     >
       {/* 1. Background: SceneMedia for 'passport' scene (s7) */}
       <div className="absolute inset-0 z-0 h-full w-full pointer-events-none">
@@ -85,13 +85,13 @@ export function PassportScene({ scene }) {
         />
       </div>
 
-      {/* 2. Content Container */}
-      <div className="relative z-10 mx-auto w-full max-w-4xl">
-        {/* Header Section */}
-        <div className="passport-header mx-auto max-w-2xl text-center">
+      {/* 2. Content Container: Two columns on desktop (>=1024px), single column on tablet/phone */}
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
+        {/* Left Column (Desktop) / Top (Mobile): Heading & Eyebrow & Description */}
+        <div className="passport-header flex flex-col justify-center text-center lg:text-left lg:col-span-5">
           <div
             data-testid="passport-eyebrow"
-            className="mb-4 inline-flex items-center gap-2 rounded-chip border border-teal-soft/30 bg-teal-soft/10 px-3.5 py-1 text-xs font-semibold text-teal-soft shadow-soft"
+            className="mb-2.5 sm:mb-4 inline-flex items-center gap-2 self-center lg:self-start rounded-chip border border-teal-soft/30 bg-teal-soft/10 px-3 py-1 text-xs font-semibold text-teal-soft shadow-soft"
           >
             <Award className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
             <span>Permanent Campus Record</span>
@@ -99,23 +99,23 @@ export function PassportScene({ scene }) {
 
           <h2
             data-testid="passport-heading"
-            className="font-display text-4xl font-bold tracking-tight text-sand sm:text-5xl lg:text-6xl"
+            className="font-display text-3xl font-bold tracking-tight text-sand sm:text-4xl lg:text-5xl"
           >
             Your verified Impact Passport.
           </h2>
 
           <p
             data-testid="passport-description"
-            className="font-body mt-4 text-base text-sand/90 sm:text-lg leading-relaxed max-w-xl mx-auto"
+            className="font-body mt-2 sm:mt-4 text-sm text-sand/90 sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0"
           >
             Every completed micro-task builds your portable record of real work. Verified endorsements and tangible campus contributions, permanently yours.
           </p>
         </div>
 
-        {/* 3. Reusable PassportCard Wrapper */}
-        <div className="mt-8 sm:mt-10 mx-auto max-w-2xl">
-          <div className="passport-card-wrapper transition-transform">
-            <PassportCard />
+        {/* Right Column (Desktop) / Bottom (Mobile): Reusable PassportCard Wrapper */}
+        <div className="w-full lg:col-span-7">
+          <div className="passport-card-wrapper transition-transform mx-auto max-w-xl lg:max-w-none">
+            <PassportCard compact={true} />
           </div>
         </div>
       </div>
@@ -143,13 +143,13 @@ export function build(ctx) {
 
   // Set initial states via GSAP
   if (cardWrapper) {
-    gsap.set(cardWrapper, { y: 60, opacity: 0 });
+    gsap.set(cardWrapper, { y: 30, rotationX: 4 });
   }
 
   // If reduced motion is requested, show final state directly without animations
   if (reduced) {
     if (cardWrapper) {
-      gsap.set(cardWrapper, { y: 0, opacity: 1, transform: 'none' });
+      gsap.set(cardWrapper, { y: 0, opacity: 1, rotationX: 0, transform: 'none' });
     }
     if (cardRoot) {
       updatePassportTotalsDOM(cardRoot, { tasks: 3, hours: 14, greenTasks: 2 });
@@ -174,13 +174,13 @@ export function build(ctx) {
     gsap.set(shineEl, { xPercent: -150 });
   }
 
-  // 1. Card rises and settles into place (0.00 -> 0.30)
+  // 1. Card rises and tilts slightly into place (0.00 -> 0.30)
   if (cardWrapper) {
     timeline.to(
       cardWrapper,
       {
         y: 0,
-        opacity: 1,
+        rotationX: 0,
         duration: 0.30,
         ease: 'power2.out',
       },

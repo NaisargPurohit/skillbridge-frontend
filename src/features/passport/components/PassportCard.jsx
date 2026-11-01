@@ -44,7 +44,7 @@ export const DEFAULT_PASSPORT_BADGES = [
   {
     id: 'first-task',
     label: 'First task',
-    description: 'Completed first campus micro-work',
+    description: 'Completed first micro-work',
     icon: CheckCircle2,
     variant: 'amber',
   },
@@ -73,7 +73,6 @@ export const DEFAULT_PASSPORT_BADGES = [
 
 /**
  * Reusable PassportCard component representing a verified student Impact Passport.
- * Reusable on the landing story (Scene S7) and the dedicated passport route (/passport/:id).
  *
  * @param {Object} props
  * @param {string} [props.name='Asha Patel'] - Student holder name.
@@ -84,6 +83,7 @@ export const DEFAULT_PASSPORT_BADGES = [
  * @param {Array} [props.badges=DEFAULT_PASSPORT_BADGES] - Earned skill and milestone badges.
  * @param {string} [props.disclaimer='Hours are estimates from task cards.'] - Non-measured disclaimer.
  * @param {boolean} [props.showDownload=true] - Render visual 'Download PDF' action button.
+ * @param {boolean} [props.compact=false] - Tightened layout for landing scene viewport constraints.
  * @param {string} [props.className=''] - Additional CSS classes.
  */
 export function PassportCard({
@@ -95,12 +95,15 @@ export function PassportCard({
   badges = DEFAULT_PASSPORT_BADGES,
   disclaimer = 'Hours are estimates from task cards.',
   showDownload = true,
+  compact = false,
   className = '',
 }) {
   return (
     <div
       data-testid="passport-card"
-      className={`passport-card relative w-full overflow-hidden rounded-card border border-sand/20 bg-ink/90 p-5 sm:p-7 text-sand shadow-2xl backdrop-blur-md ${className}`.trim()}
+      className={`passport-card relative w-full overflow-hidden rounded-card border border-sand/20 bg-ink/90 text-sand shadow-2xl backdrop-blur-md ${
+        compact ? 'p-3.5 sm:p-5' : 'p-5 sm:p-7'
+      } ${className}`.trim()}
     >
       {/* Subtle decorative background watermark */}
       <div className="absolute -right-8 -bottom-8 pointer-events-none opacity-5" aria-hidden="true">
@@ -108,36 +111,46 @@ export function PassportCard({
       </div>
 
       {/* 1. Header: Student identity & verification badge */}
-      <div className="border-b border-sand/15 pb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
-            <Award className="h-6 w-6 text-sand" aria-hidden="true" />
+      <div
+        className={`border-b border-sand/15 flex flex-wrap items-center justify-between gap-2.5 ${
+          compact ? 'pb-3' : 'pb-5'
+        }`}
+      >
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div
+            className={`flex shrink-0 items-center justify-center rounded-chip bg-teal text-sand shadow-soft ${
+              compact ? 'h-9 w-9 sm:h-10 sm:w-10' : 'h-11 w-11 sm:h-12 sm:w-12'
+            }`}
+          >
+            <Award className={compact ? 'h-5 w-5 text-sand' : 'h-6 w-6 text-sand'} aria-hidden="true" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-teal-soft">
-                Verified Impact Passport
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-soft">
+                Verified Record
               </span>
-              <span className="inline-flex items-center rounded-full bg-teal-soft/10 px-2 py-0.5 text-[10px] font-semibold text-teal-soft border border-teal-soft/20">
+              <span className="inline-flex items-center rounded-full bg-teal-soft/10 px-1.5 py-0.25 text-[9px] font-semibold text-teal-soft border border-teal-soft/20">
                 Official
               </span>
             </div>
             <h3
               data-testid="passport-holder-name"
-              className="font-display text-xl sm:text-2xl font-bold text-sand"
+              className={`font-display font-bold text-sand truncate ${
+                compact ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'
+              }`}
             >
               {name}
             </h3>
-            <p className="text-xs text-sand/70">
+            <p className="text-[10px] sm:text-xs text-sand/70 truncate">
               {university} · <span className="font-mono text-teal-soft/90">{passportId}</span>
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="inline-flex items-center gap-1.5 rounded-chip border border-leaf/40 bg-leaf/20 px-3 py-1 text-xs font-bold text-emerald-300 shadow-soft">
-            <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-            <span>Organisation Verified</span>
+        <div className="flex items-center shrink-0">
+          <span className="inline-flex items-center gap-1 rounded-chip border border-leaf/40 bg-leaf/20 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-bold text-emerald-300 shadow-soft">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+            <span>Verified</span>
           </span>
         </div>
       </div>
@@ -145,107 +158,112 @@ export function PassportCard({
       {/* 2. Totals Bar: 3 Summary Counters (Tasks, Estimated Hours, Green Tasks) */}
       <div
         data-testid="passport-totals"
-        className="mt-5 grid grid-cols-3 gap-2 sm:gap-4 rounded-xl border border-sand/10 bg-sand/5 p-3.5 text-center"
+        className={`grid grid-cols-3 gap-1.5 sm:gap-3 rounded-lg border border-sand/10 bg-sand/5 text-center ${
+          compact ? 'mt-2.5 p-2 sm:p-2.5' : 'mt-4 p-3.5'
+        }`}
       >
         {/* Completed Tasks */}
-        <div className="flex flex-col items-center justify-center border-r border-sand/10 pr-2">
-          <div className="flex items-baseline gap-1">
-            <span
-              data-testid="passport-total-tasks"
-              className="passport-total-tasks font-display text-2xl sm:text-3xl font-extrabold text-sand tabular-nums"
-            >
-              {totals.tasks}
-            </span>
-          </div>
-          <span className="mt-0.5 text-[11px] sm:text-xs font-medium text-sand/80">
+        <div className="flex flex-col items-center justify-center border-r border-sand/10 pr-1 sm:pr-2">
+          <span
+            data-testid="passport-total-tasks"
+            className={`passport-total-tasks font-display font-extrabold text-sand tabular-nums ${
+              compact ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'
+            }`}
+          >
+            {totals.tasks}
+          </span>
+          <span className="text-[9px] sm:text-[11px] font-medium text-sand/80 truncate">
             Completed Tasks
           </span>
         </div>
 
         {/* Estimated Hours (plain, non-measured wording) */}
-        <div className="flex flex-col items-center justify-center border-r border-sand/10 px-2">
-          <div className="flex items-baseline">
+        <div className="flex flex-col items-center justify-center border-r border-sand/10 px-1 sm:px-2">
+          <div className="flex items-baseline justify-center">
             <span
               data-testid="passport-total-hours"
-              className="passport-total-hours font-display text-2xl sm:text-3xl font-extrabold text-teal-soft tabular-nums"
+              className={`passport-total-hours font-display font-extrabold text-teal-soft tabular-nums ${
+                compact ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'
+              }`}
             >
               {totals.hours}
             </span>
-            <span className="font-display text-sm sm:text-base font-bold text-teal-soft ml-0.5">
+            <span className="font-display text-xs sm:text-sm font-bold text-teal-soft ml-0.5">
               h
             </span>
           </div>
-          <span className="mt-0.5 text-[11px] sm:text-xs font-medium text-sand/80">
+          <span className="text-[9px] sm:text-[11px] font-medium text-sand/80 truncate">
             Estimated Hours
           </span>
         </div>
 
         {/* Green Tasks */}
-        <div className="flex flex-col items-center justify-center pl-2">
-          <div className="flex items-center gap-1">
-            <Leaf className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+        <div className="flex flex-col items-center justify-center pl-1 sm:pl-2">
+          <div className="flex items-center justify-center gap-1">
+            <Leaf className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
             <span
               data-testid="passport-total-green"
-              className="passport-total-green font-display text-2xl sm:text-3xl font-extrabold text-emerald-300 tabular-nums"
+              className={`passport-total-green font-display font-extrabold text-emerald-300 tabular-nums ${
+                compact ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'
+              }`}
             >
               {totals.greenTasks}
             </span>
           </div>
-          <span className="mt-0.5 text-[11px] sm:text-xs font-medium text-sand/80">
+          <span className="text-[9px] sm:text-[11px] font-medium text-sand/80 truncate">
             Green Tasks
           </span>
         </div>
       </div>
 
-      {/* 3. Three Completed Tasks List with organisation and SDG chips */}
-      <div className="mt-6">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-sand/70 mb-3">
-          Completed &amp; Endorsed Micro-Tasks ({tasks.length})
-        </h4>
+      {/* 3. Three Completed Tasks List: One-line compact rows */}
+      <div className={compact ? 'mt-2.5' : 'mt-5'}>
+        <div className="flex items-center justify-between mb-1.5">
+          <h4 className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sand/70">
+            Completed Tasks ({tasks.length})
+          </h4>
+          <span className="text-[10px] text-teal-soft/80 hidden sm:inline">Verified by Campus Orgs</span>
+        </div>
 
-        <div data-testid="passport-tasks-list" className="space-y-2.5">
+        <div data-testid="passport-tasks-list" className="space-y-1.5 sm:space-y-2">
           {tasks.map((task) => (
             <div
               key={task.id}
               data-testid={`passport-task-item-${task.id}`}
-              className="rounded-lg border border-sand/15 bg-sand/[0.04] p-3 sm:p-3.5 transition-colors hover:border-sand/30"
+              className="flex items-center justify-between gap-2 rounded-md border border-sand/15 bg-sand/[0.04] px-2.5 py-1.5 sm:px-3 sm:py-2 transition-colors hover:border-sand/30"
             >
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-display text-sm font-bold text-sand truncate">
-                      {task.title}
-                    </span>
-                    {task.isGreen && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-leaf/20 border border-leaf/30 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-                        <Leaf className="h-2.5 w-2.5" aria-hidden="true" />
-                        <span>Green Task</span>
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 text-xs text-sand/75">
-                    Endorsed by <span className="font-medium text-sand/90">{task.organisation}</span>
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 flex-wrap sm:shrink-0">
-                  {/* SDG Chip */}
-                  <span className="inline-flex items-center rounded-chip border border-amber/30 bg-amber/15 px-2 py-0.5 text-[11px] font-semibold text-amber shadow-soft">
-                    {task.sdg}
+              {/* Left: Task title, Green indicator, and Organisation */}
+              <div className="min-w-0 flex-1 flex items-center gap-1.5">
+                <span className="font-display text-xs sm:text-sm font-semibold text-sand truncate">
+                  {task.title}
+                </span>
+                {task.isGreen && (
+                  <span
+                    className="inline-flex items-center gap-0.5 shrink-0 rounded-full bg-leaf/20 border border-leaf/30 px-1.5 py-0.25 text-[9px] font-semibold text-emerald-300"
+                    title="Green Task"
+                  >
+                    <Leaf className="h-2 w-2" aria-hidden="true" />
+                    <span className="hidden sm:inline">Green</span>
                   </span>
+                )}
+                <span className="text-[10px] sm:text-[11px] text-sand/65 truncate hidden md:inline">
+                  · {task.organisation}
+                </span>
+              </div>
 
-                  {/* Estimated effort badge */}
-                  <span className="inline-flex items-center gap-1 rounded-chip border border-teal-soft/20 bg-teal-soft/10 px-2 py-0.5 text-[11px] font-semibold text-teal-soft">
-                    <Clock className="h-3 w-3 text-teal-soft" aria-hidden="true" />
-                    <span>{task.estimatedHours}h est.</span>
-                  </span>
-
-                  {/* Verified check */}
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400">
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Verified</span>
-                  </span>
-                </div>
+              {/* Right: Organisation (on mobile), SDG Chip, and Hours badge */}
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="text-[9px] text-sand/60 truncate max-w-[85px] md:hidden">
+                  {task.organisation}
+                </span>
+                <span className="inline-flex items-center rounded-chip border border-amber/30 bg-amber/15 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-amber shadow-soft">
+                  {task.sdg}
+                </span>
+                <span className="inline-flex items-center gap-0.5 rounded-chip border border-teal-soft/20 bg-teal-soft/10 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-teal-soft">
+                  <Clock className="h-2.5 w-2.5 text-teal-soft" aria-hidden="true" />
+                  <span>{task.estimatedHours}h est.</span>
+                </span>
+                <Check className="h-3 w-3 text-emerald-400 shrink-0 hidden sm:block" aria-label="Verified" />
               </div>
             </div>
           ))}
@@ -253,14 +271,14 @@ export function PassportCard({
       </div>
 
       {/* 4. Badges Rack (First task, Five-star, Green task, 7-day streak) with shine sweep */}
-      <div className="mt-6 border-t border-sand/15 pt-5">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-sand/70 mb-3">
-          Earned Badges &amp; Credentials ({badges.length})
+      <div className={`border-t border-sand/15 ${compact ? 'mt-2.5 pt-2' : 'mt-5 pt-4'}`}>
+        <h4 className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sand/70 mb-1.5">
+          Earned Badges ({badges.length})
         </h4>
 
         <div
           data-testid="passport-badges-rack"
-          className="passport-badges-rack relative overflow-hidden rounded-xl border border-sand/15 bg-sand/[0.03] p-3 sm:p-4"
+          className="passport-badges-rack relative overflow-hidden rounded-lg border border-sand/15 bg-sand/[0.03] p-1.5 sm:p-2.5"
         >
           {/* Shine sweep overlay layer (translated via GSAP in timeline) */}
           <div
@@ -270,18 +288,18 @@ export function PassportCard({
             aria-hidden="true"
           />
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
             {badges.map((badge) => {
               const IconComp = badge.icon;
               return (
                 <div
                   key={badge.id}
                   data-testid={`passport-badge-${badge.id}`}
-                  className="passport-badge relative flex flex-col items-center justify-center rounded-lg border border-sand/15 bg-sand/[0.05] p-2.5 text-center transition-transform"
+                  className="passport-badge relative flex flex-col items-center justify-center rounded-md border border-sand/15 bg-sand/[0.05] p-1 sm:p-1.5 text-center transition-transform"
                 >
-                  <div className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-sand/10 border border-sand/20">
+                  <div className="mb-0.5 flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-sand/10 border border-sand/20">
                     <IconComp
-                      className={`h-4 w-4 ${
+                      className={`h-3 w-3 sm:h-3.5 sm:w-3.5 ${
                         badge.variant === 'leaf'
                           ? 'text-emerald-400'
                           : badge.variant === 'flame'
@@ -291,8 +309,12 @@ export function PassportCard({
                       aria-hidden="true"
                     />
                   </div>
-                  <span className="text-xs font-bold text-sand">{badge.label}</span>
-                  <span className="text-[10px] text-sand/65 line-clamp-1">{badge.description}</span>
+                  <span className="text-[10px] sm:text-xs font-bold text-sand truncate w-full">
+                    {badge.label}
+                  </span>
+                  {!compact && (
+                    <span className="text-[9px] text-sand/65 line-clamp-1">{badge.description}</span>
+                  )}
                 </div>
               );
             })}
@@ -301,29 +323,33 @@ export function PassportCard({
       </div>
 
       {/* 5. Footer: Disclaimer and Visual 'Download PDF' Action Button */}
-      <div className="mt-6 border-t border-sand/15 pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        {/* Mandatory Disclaimer (always visible) */}
+      <div
+        className={`border-t border-sand/15 flex items-center justify-between gap-2 flex-wrap ${
+          compact ? 'mt-2.5 pt-2' : 'mt-4 pt-3'
+        }`}
+      >
+        {/* Mandatory Disclaimer (always visible at all scroll positions) */}
         <div
           data-testid="passport-disclaimer"
-          className="passport-disclaimer flex items-center gap-1.5 text-xs text-sand/75"
+          className="passport-disclaimer flex items-center gap-1.5 text-[10px] sm:text-xs text-sand/75"
         >
-          <Info className="h-3.5 w-3.5 text-teal-soft shrink-0" aria-hidden="true" />
+          <Info className="h-3 w-3 text-teal-soft shrink-0" aria-hidden="true" />
           <span>{disclaimer}</span>
         </div>
 
         {/* Download PDF button (visual button only for landing demo) */}
         {showDownload && (
-          <div className="shrink-0 self-end sm:self-auto">
+          <div className="shrink-0">
             <button
               type="button"
               data-testid="passport-download-btn"
               aria-label="Download verified Impact Passport PDF (Demo)"
-              className="passport-download-btn inline-flex items-center gap-2 rounded-chip border border-teal-soft/40 bg-teal px-4 py-2 text-xs font-bold text-sand shadow-soft hover:bg-teal/90 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-soft"
+              className="passport-download-btn inline-flex items-center gap-1.5 rounded-chip border border-teal-soft/40 bg-teal px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-bold text-sand shadow-soft hover:bg-teal/90 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-soft"
               onClick={(e) => {
                 e.preventDefault();
               }}
             >
-              <Download className="h-3.5 w-3.5 text-sand" aria-hidden="true" />
+              <Download className="h-3 w-3 text-sand" aria-hidden="true" />
               <span>Download PDF</span>
             </button>
           </div>

@@ -70,17 +70,47 @@ describe('PassportScene (S7: Your verified Impact Passport)', () => {
     expect(screen.getByTestId('passport-badge-streak')).toHaveTextContent('7-day streak');
   });
 
-  it('renders the mandatory non-measured disclaimer "Hours are estimates from task cards." and keeps it visible', () => {
-    render(
+  it('renders the mandatory non-measured disclaimer "Hours are estimates from task cards." and keeps it visible at progress 0 and 1', () => {
+    const { container } = render(
+      <ScrollProvider forceReduced={false}>
+        <PassportScene scene={{ id: 'passport', manifestId: 's7' }} />
+      </ScrollProvider>
+    );
+
+    const q = gsap.utils.selector(container);
+    const tl = gsap.timeline();
+    PassportScene.build({ timeline: tl, q, root: container, isMobile: false, gsap });
+
+    const disclaimer = screen.getByTestId('passport-disclaimer');
+    expect(disclaimer).toBeInTheDocument();
+    expect(disclaimer).toHaveTextContent('Hours are estimates from task cards.');
+
+    // Present and visible at progress 0
+    tl.progress(0);
+    expect(disclaimer).toBeVisible();
+
+    // Present and visible at progress 1
+    tl.progress(1);
+    expect(disclaimer).toBeVisible();
+  });
+
+  it('implements responsive two-column desktop layout (lg:grid-cols-12) and compact passport card inside scene', () => {
+    const { container } = render(
       <ScrollProvider forceReduced={true}>
         <PassportScene scene={{ id: 'passport', manifestId: 's7' }} />
       </ScrollProvider>
     );
 
-    const disclaimer = screen.getByTestId('passport-disclaimer');
-    expect(disclaimer).toBeInTheDocument();
-    expect(disclaimer).toHaveTextContent('Hours are estimates from task cards.');
-    expect(disclaimer).toBeVisible();
+    const gridContainer = container.querySelector('.relative.z-10.mx-auto.grid');
+    expect(gridContainer).toBeInTheDocument();
+    expect(gridContainer).toHaveClass('grid-cols-1');
+    expect(gridContainer).toHaveClass('lg:grid-cols-12');
+
+    const leftCol = container.querySelector('.passport-header');
+    expect(leftCol).toHaveClass('lg:col-span-5');
+
+    const rightCol = container.querySelector('.passport-card-wrapper').parentElement;
+    expect(rightCol).toHaveClass('lg:col-span-7');
   });
 
   it('totals end at their final values (3 tasks, 14 estimated hours, 2 green tasks) at progress 1 in GSAP timeline', () => {
@@ -200,3 +230,4 @@ describe('PassportScene (S7: Your verified Impact Passport)', () => {
     expect(results).toHaveNoViolations();
   });
 });
+

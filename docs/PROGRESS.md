@@ -204,6 +204,7 @@
     - **Mandatory Footer Disclaimer**: Statically rendered disclaimer 'Hours are estimates from task cards.' with info icon, always visible at every scroll position and under reduced motion.
     - **Mobile Safety Padding (360px - 430px)**: The scene incorporates `pr-14` (56px) right padding so that neither card, text, nor button sits under or overlaps the fixed 44px right progress rail. Card fits within phone width without horizontal scrolling.
     - **Reduced Motion & buildStatic**: Under `prefers-reduced-motion`, animations are bypassed and `buildStatic` sets the card in place with final counter values (3, 14, 2), visible badges, rest-state download button, and disclaimer.
+    - **Viewport Fit Optimization (Desktop 2-Column & Mobile Compact)**: Refactored Scene S7 to a two-column layout on desktop (`lg:grid-cols-12` with `lg:col-span-5` heading and `lg:col-span-7` card) and single-column on tablet/phone. Added optional `compact` prop to `PassportCard` with one-line task rows, compact header/totals, and tightened padding, ensuring the entire card (header, totals, 3 tasks, 4 badges, footer disclaimer, and Download PDF button) completely fits inside the pinned viewport at both 1366x650 and 390x700 without page scrolling while pinned.
 
 ---
 
@@ -221,6 +222,7 @@
 - [x] **Always-Visible Footer Disclaimer**: Exact disclaimer 'Hours are estimates from task cards.' visible at all scroll positions.
 - [x] **Mobile Progress Rail Safety**: Dedicated `pr-14` (56px) safe padding avoids the 44px rail at 360-430px with zero horizontal scroll.
 - [x] **Reduced Motion Mode**: `buildStatic` renders unpinned card with completed totals, all badges visible, and disclaimer present.
+- [x] **Viewport Fit (1366x650 & 390x700)**: Two-column desktop grid and compact one-line task rows ensure all elements fit within pinned viewport height.
 - [x] **Accessibility**: 100% axe compliance with zero violations.
 
 ### Scene S6: Both sides review, neither sees first (F12)
