@@ -53,7 +53,7 @@ export function getPlaceholderGradient(sceneId = 's0', _type = 'poster', bg = BR
  * @returns {object}
  */
 export function getPlaceholderScene(sceneId = 's0', type = 'sequence') {
-  const isLight = ['s1', 's3', 's7', 's9'].includes(sceneId);
+  const isLight = ['s1', 's3', 's9'].includes(sceneId);
   const bg = isLight ? BRAND_COLORS.sand : BRAND_COLORS.ink;
 
   if (type === 'loop' || sceneId === 's2') {

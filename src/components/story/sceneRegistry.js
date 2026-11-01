@@ -19,6 +19,11 @@ import {
   buildStatic as reviewBuildStatic,
 } from './scenes/ReviewScene.jsx';
 import {
+  PassportScene,
+  build as passportBuild,
+  buildStatic as passportBuildStatic,
+} from './scenes/PassportScene.jsx';
+import {
   PlaceholderScene,
   build as placeholderBuild,
   buildStatic as placeholderBuildStatic,
@@ -153,23 +158,15 @@ export const sceneRegistry = [
   {
     id: 'passport',
     manifestId: 's7',
-    title: 'The Impact Passport',
+    title: 'Your verified Impact Passport',
     description: 'Permanent, verifiable credentials highlighting completed micro-projects.',
     desktopLength: 150,
     mobileLength: 90,
-    component: createPlaceholderComponent({
-      id: 'passport',
-      title: 'The Impact Passport',
-      theme: 'light',
-      bg: BRAND_COLORS.sand,
-      description: 'Permanent, verifiable credentials highlighting completed micro-projects.',
-      desktopLength: 150,
-      mobileLength: 90,
-    }),
-    build: placeholderBuild,
-    buildStatic: placeholderBuildStatic,
-    theme: 'light',
-    bg: BRAND_COLORS.sand,
+    component: PassportScene,
+    build: passportBuild,
+    buildStatic: passportBuildStatic,
+    theme: 'dark',
+    bg: BRAND_COLORS.ink,
   },
   {
     id: 'premium',
