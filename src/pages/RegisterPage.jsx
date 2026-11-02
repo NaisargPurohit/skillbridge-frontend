@@ -1,44 +1,94 @@
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
 import { useAuth } from '../features/auth/useAuth.js';
+import { applyServerValidationErrors } from '../features/auth/utils/validationErrors.js';
+import { CaptchaField } from '../features/auth/components/CaptchaField.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Input } from '../components/ui/Input.jsx';
-import { Sparkles, UserPlus } from 'lucide-react';
+import { Coin } from '../components/story/Coin.jsx';
+import { Sparkles, UserPlus, Info } from 'lucide-react';
+
+const registerSchema = z.object({
+  name: z.string().min(2, 'Full name must be at least 2 characters long'),
+  email: z.string().email('Please enter a valid campus email address'),
+  password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters long')
+    .regex(/[a-zA-Z]/, 'Password must contain at least one letter')
+    .regex(/[0-9]/, 'Password must contain at least one number'),
+  college: z.string().min(1, 'Please enter your college or institution'),
+  role: z.enum(['student', 'requester'], {
+    errorMap: () => ({ message: 'Please select a valid role' }),
+  }),
+  captchaToken: z.string().optional(),
+});
 
 export function RegisterPage() {
-  const { register } = useAuth();
+  const { register: registerUser } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [role, setRole] = useState('student');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  // Role query parameter preselection: default to student, preselect requester if ?role=requester
+  const roleQueryParam = searchParams.get('role');
+  const initialRole = roleQueryParam === 'requester' ? 'requester' : 'student';
+
   const [formError, setFormError] = useState('');
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!name || !email || !password) {
-      setFormError('Please fill out all required fields.');
-      return;
-    }
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      password: '',
+      college: '',
+      role: initialRole,
+      captchaToken: '',
+    },
+    mode: 'onTouched',
+  });
 
+  const selectedRole = watch('role');
+
+  // Keep form in sync if search param changes
+  useEffect(() => {
+    if (roleQueryParam === 'requester' || roleQueryParam === 'student') {
+      setValue('role', roleQueryParam);
+    }
+  }, [roleQueryParam, setValue]);
+
+  const onSubmit = async (values) => {
     setFormError('');
-    setIsSubmitting(true);
 
     try {
-      await register({ name, email, password, role });
+      await registerUser({
+        name: values.name.trim(),
+        email: values.email.trim(),
+        password: values.password,
+        college: values.college.trim(),
+        role: values.role,
+        captchaToken: values.captchaToken || undefined,
+      });
       navigate('/dashboard', { replace: true });
     } catch (err) {
-      setFormError(err.message || 'Registration failed. Please try again.');
-    } finally {
-      setIsSubmitting(false);
+      applyServerValidationErrors(err, setError, setFormError, {
+        defaultMessage: 'Registration failed. Please check the details provided.',
+      });
     }
   };
 
   return (
-    <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-card border border-teal/20 bg-white p-8 shadow-soft">
+    <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-md rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
         <div className="mb-6 text-center">
           <div className="bg-teal mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip text-sand shadow-soft">
             <Sparkles className="h-6 w-6" aria-hidden="true" />
@@ -47,28 +97,45 @@ export function RegisterPage() {
             Join SkillBridge
           </h1>
           <p className="font-body mt-1.5 text-sm text-surface-muted">
-            Create an account to complete micro-tasks and earn your first 100 SkillCoins.
+            Create an account to complete verified micro-tasks and build your impact passport.
           </p>
+        </div>
+
+        {/* 100 SkillCoins & No Cash Value Callout */}
+        <div className="mb-6 flex items-start gap-3 rounded-card border border-amber/30 bg-amber/10 p-3.5 text-xs text-[#B45309]">
+          <div className="shrink-0 pt-0.5">
+            <Coin size={24} ariaHidden />
+          </div>
+          <div className="space-y-1">
+            <p className="font-semibold text-ink">
+              New accounts receive 100 SkillCoins on sign up!
+            </p>
+            <p className="text-[#92400E]">
+              SkillCoins are campus micro-work recognition points with <strong>no cash value</strong> that cannot be bought or redeemed for money.
+            </p>
+          </div>
         </div>
 
         {formError && (
           <div
             role="alert"
-            className="mb-4 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger"
+            className="mb-4 flex items-center gap-2 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger"
           >
-            {formError}
+            <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{formError}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
           <Input
             label="Full Name"
             id="register-name"
             type="text"
+            autoComplete="name"
             required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
             placeholder="Maya Lin"
+            error={errors.name?.message}
+            {...register('name')}
           />
 
           <Input
@@ -77,9 +144,9 @@ export function RegisterPage() {
             type="email"
             autoComplete="email"
             required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
             placeholder="you@campus.edu"
+            error={errors.email?.message}
+            {...register('email')}
           />
 
           <Input
@@ -88,59 +155,80 @@ export function RegisterPage() {
             type="password"
             autoComplete="new-password"
             required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
+            placeholder="At least 8 chars with letter & number"
+            hint="Must be at least 8 characters with at least one letter and one number."
+            error={errors.password?.message}
+            {...register('password')}
           />
 
+          <Input
+            label="College or Institution"
+            id="register-college"
+            type="text"
+            autoComplete="organization"
+            required
+            placeholder="e.g. BMS College of Engineering"
+            error={errors.college?.message}
+            {...register('college')}
+          />
+
+          {/* Role Choice: Student or Requester only */}
           <fieldset className="space-y-1.5">
             <legend className="font-body text-xs font-semibold uppercase tracking-wider text-surface-muted">
-              I am joining as a
+              I am joining as a <span className="text-danger" aria-hidden="true">*</span>
             </legend>
             <div className="grid grid-cols-2 gap-3">
               <label
-                className={`flex cursor-pointer items-center justify-center rounded-card border p-3 text-xs font-semibold transition-all ${
-                  role === 'student'
+                className={`flex cursor-pointer items-center justify-center rounded-card border p-3 text-xs font-semibold transition-all focus-within:ring-2 focus-within:ring-teal ${
+                  selectedRole === 'student'
                     ? 'border-teal bg-teal-soft text-teal'
                     : 'border-teal/20 bg-sand text-surface-muted hover:border-teal/50'
                 }`}
               >
                 <input
                   type="radio"
-                  name="role"
                   value="student"
-                  checked={role === 'student'}
-                  onChange={(e) => setRole(e.target.value)}
                   className="sr-only"
+                  {...register('role')}
                 />
                 Student
               </label>
 
               <label
-                className={`flex cursor-pointer items-center justify-center rounded-card border p-3 text-xs font-semibold transition-all ${
-                  role === 'requester'
+                className={`flex cursor-pointer items-center justify-center rounded-card border p-3 text-xs font-semibold transition-all focus-within:ring-2 focus-within:ring-teal ${
+                  selectedRole === 'requester'
                     ? 'border-teal bg-teal-soft text-teal'
                     : 'border-teal/20 bg-sand text-surface-muted hover:border-teal/50'
                 }`}
               >
                 <input
                   type="radio"
-                  name="role"
                   value="requester"
-                  checked={role === 'requester'}
-                  onChange={(e) => setRole(e.target.value)}
                   className="sr-only"
+                  {...register('role')}
                 />
                 Campus Org / Requester
               </label>
             </div>
+            {errors.role?.message && (
+              <p role="alert" className="mt-1 text-xs font-medium text-danger">
+                {errors.role.message}
+              </p>
+            )}
           </fieldset>
+
+          {/* CaptchaField: hidden when VITE_CAPTCHA_PROVIDER is 'off' */}
+          <CaptchaField
+            onChange={(token) => setValue('captchaToken', token)}
+            error={errors.captchaToken?.message}
+          />
 
           <Button
             type="submit"
             variant="primary"
             className="w-full"
             isLoading={isSubmitting}
+            disabled={isSubmitting}
             rightIcon={<UserPlus className="h-4 w-4" />}
           >
             Create Account &amp; Receive 100 Coins
@@ -149,7 +237,7 @@ export function RegisterPage() {
 
         <div className="mt-6 text-center text-xs text-surface-muted">
           Already registered?{' '}
-          <Link to="/login" className="font-semibold text-teal hover:underline">
+          <Link to="/login" className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal">
             Sign in here
           </Link>
         </div>
@@ -159,4 +247,3 @@ export function RegisterPage() {
 }
 
 export default RegisterPage;
-

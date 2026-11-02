@@ -44,6 +44,7 @@ export const queryKeys = {
   },
   wallet: {
     root: ['wallet'],
+    history: ['wallet', 'history'],
   },
   notifications: {
     all: ['notifications'],

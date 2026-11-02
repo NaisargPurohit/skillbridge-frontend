@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { SkipLink } from '../components/ui/SkipLink.jsx';
-import { CoinChip } from '../components/ui/CoinChip.jsx';
 import { PremiumBadge } from '../components/ui/PremiumBadge.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
+import { NavbarCoinChip } from '../features/wallet/index.js';
 import { useAuth } from '../features/auth/useAuth.js';
 import { useRole } from '../features/auth/useRole.js';
 import {
@@ -31,7 +31,7 @@ import {
  * - Accessible mobile navigation drawer
  */
 export function AppLayout() {
-  const { user, coins, isPremium, logout } = useAuth();
+  const { user, isPremium, logout } = useAuth();
   const { role, isRequester, isAdmin } = useRole();
   const location = useLocation();
   const navigate = useNavigate();
@@ -227,11 +227,7 @@ export function AppLayout() {
           {/* Right Header Actions */}
           <div className="flex items-center gap-3 sm:gap-4">
             {/* CoinChip Balance — students only */}
-            {!isRequester && !isAdmin && (
-              <Link to="/wallet" aria-label={`Wallet balance: ${coins} SkillCoins`}>
-                <CoinChip amount={coins} size="sm" />
-              </Link>
-            )}
+            {!isRequester && !isAdmin && <NavbarCoinChip />}
 
             {/* Premium Indicator — students only */}
             {isPremium && !isRequester && !isAdmin && <PremiumBadge size="sm" />}
