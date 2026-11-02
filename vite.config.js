@@ -17,6 +17,43 @@ export default defineConfig({
     port: 3000,
     host: true,
   },
+  build: {
+    target: 'es2020',
+    cssCodeSplit: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
+              return 'vendor-react';
+            }
+            if (id.includes('recharts')) {
+              return 'vendor-recharts';
+            }
+            if (id.includes('gsap')) {
+              return 'vendor-gsap';
+            }
+            if (id.includes('lucide-react')) {
+              return 'vendor-lucide';
+            }
+            if (id.includes('@tanstack')) {
+              return 'vendor-query';
+            }
+            if (id.includes('clsx') || id.includes('tailwind-merge') || id.includes('zod')) {
+              return 'vendor-utils';
+            }
+            return 'vendor-common';
+          }
+          if (id.includes('src/components/story/scenes/')) {
+            const match = id.match(/src\/components\/story\/scenes\/(\w+)\.jsx/);
+            if (match) {
+              return `scene-${match[1].toLowerCase()}`;
+            }
+          }
+        },
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',

@@ -4,11 +4,13 @@
  * Registers GSAP plugins once across the entire application lifecycle.
  * Configures default ScrollTrigger settings:
  * - invalidateOnRefresh: true (recomputes start/end values on resize/refresh)
+ *
+ * Performance optimization:
+ * - Flip plugin deferred since it is not needed above the fold.
  */
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Flip } from 'gsap/Flip';
 import { splitText } from './splitText.js';
 
 // Attach dummy plugin register method so gsap.registerPlugin accepts SplitText
@@ -17,13 +19,24 @@ if (typeof SplitTextPlugin.register !== 'function') {
   SplitTextPlugin.register = () => {};
 }
 
-// Register plugins once
-gsap.registerPlugin(ScrollTrigger, Flip, SplitTextPlugin);
+// Register above-the-fold critical plugins
+gsap.registerPlugin(ScrollTrigger, SplitTextPlugin);
 
 // Set global ScrollTrigger defaults per specification
 ScrollTrigger.defaults({
   invalidateOnRefresh: true,
 });
 
-export { gsap, ScrollTrigger, Flip, splitText as SplitText };
+// Deferred Flip loader
+let _Flip = null;
+export async function getFlip() {
+  if (!_Flip) {
+    const mod = await import('gsap/Flip');
+    _Flip = mod.Flip;
+    gsap.registerPlugin(_Flip);
+  }
+  return _Flip;
+}
+
+export { gsap, ScrollTrigger, _Flip as Flip, splitText as SplitText };
 export default gsap;

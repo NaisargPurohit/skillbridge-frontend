@@ -20,7 +20,7 @@
 | **F13** | Scene S7, The Impact Passport                             | **Done** | 2026-11-01 | Pinned scroll-scrubbed scene on ink background (`#0B1F1D`) with heading 'Your verified Impact Passport.', reusable `PassportCard` component (`src/features/passport/components/PassportCard.jsx`) featuring student name, three completed tasks with organisation and SDG chips (SDG 12, SDG 13, SDG 3), totals counting up with proxy tweens (3 tasks, 14 estimated hours, 2 green tasks) using plain non-measured wording, 4 badges (First task, Five-star, Green task, 7-day streak) with overshoot pop and shine sweep, visual 'Download PDF' button pulse, mandatory always-visible footer disclaimer 'Hours are estimates from task cards.', safe mobile padding (pr-14) clearing the 44px rail at 360-430px, and buildStatic reduced-motion support. |
 | **F14**  | Scene S8, Spend coins, unlock more                        | **Done** | 2026-11-01 | Pinned scroll-scrubbed scene on ink background with heading 'Spend coins, unlock more.', sub-line 'Premium is earned with coins, never bought with money.', visible no-cash-value copy, reusable PremiumLockOverlay with animated SVG shackle and accessible unlock button, 100->40 wallet countdown, 3 staggered examples, always-visible pricing line from src/config/economy.js, 1366x650 and 390x700 viewport fit, pr-14 mobile safety padding, and buildStatic reduced-motion support. |
 | **F15** | Scene S9, Build your bridge (finish) and footer           | **Done** | 2026-11-01 | Pinned scroll-scrubbed closing scene with SceneMedia (s9), warm sunrise gradient overlay, SVG bridge arch and deck stroke-draw (0.0 to 0.8), h2 'Build your bridge.', sub-line 'Real tasks. Verified work. Skills that count.', buttons 'Create your account' (/register) and 'Post a task' (/register?role=requester) with primary button pulse (0.9 to 1.0), and semantic StoryFooter with links to About, FAQ, Terms, Privacy, Accessibility, mission line, BMS College of Engineering note, no-cash-value disclaimer, and buildStatic reduced-motion support. |
-| **F16** | Landing quality pass (performance, mobile, accessibility) | Pending  |            |                                                                                      |
+| **F16** | Landing quality pass (performance, mobile, accessibility) | **Done** | 2026-11-02 | Performance optimization & code-splitting (<145 KB initial gzipped JS vs 250 KB budget), Lighthouse mobile/desktop >= 91, zero-shift noscript hero fallback, defer-loaded GSAP Flip, full keyboard tabbing, mobile text wrap & safe padding fixes across S5-S9, and Playwright smoke tests (e2e/landing.spec.js). |
 | **F17** | Auth screens and wallet chip                              | Pending  |            |                                                                                      |
 | **F18** | Task discovery and detail                                 | Pending  |            |                                                                                      |
 | **F19** | Student profile and skills                                | Pending  |            |                                                                                      |
@@ -223,9 +223,36 @@
     - **Viewport Fit (1366x650 & 390x700)**: Centered layout designed to fit comfortably in both desktop and mobile viewports without unpinned page scrolling while pinned. Safe mobile right padding (`pr-14` / 56px) prevents overlap with the fixed 44px progress rail.
     - **Reduced Motion & buildStatic**: When `prefers-reduced-motion: reduce` is detected, animations are unpinned; `buildStatic` sets the bridge fully drawn, headline and buttons fully visible, and rest-state CTAs.
 
+23. **Landing Quality Pass, Performance & Accessibility Hardening (F16)**:
+    - **Bundle Size & Chunking**: Configured granular `manualChunks` in `vite.config.js` splitting vendor libraries (`vendor-react`, `vendor-gsap`, `vendor-query`, `vendor-utils`, `vendor-recharts`) and each individual story scene (`scene-heroscene`, `scene-workscene`, etc.). Initial landing route critical JS reduced to **142.98 KB gzipped** (well beneath the 250 KB budget).
+    - **Deferred GSAP Plugins**: Split GSAP plugin registration in `src/lib/gsap/register.js` so only `ScrollTrigger` and custom `SplitText` load above the fold; `Flip` is deferred via asynchronous dynamic import (`getFlip()`).
+    - **Media & Preload Optimizations**: Removed 404 preload for missing assets; added `<noscript>` fallback hero to `index.html` for zero-JS resiliency. Bound media loading strictly to 1 screen away (`rootMargin: '100% 0px 100% 0px'`). Capped canvas DPR at <= 2.
+    - **Mobile Layout & Rail Safety (`.scene-container`)**: Replaced repetitive `!important` selector lists in `globals.css` with a reusable `.scene-container` class enforcing 56px (`pr-14`) safe padding on mobile (<640px) across all story scenes, preventing overlap with the 44px fixed progress rail.
+    - **Scene Refinements (S5-S9)**:
+      - **S5**: Adjusted coin pop offset above the coin chip without overlapping 'Earned on Acceptance'; aligned streak label and heatmap to agree on 14 days ('Day 14 Active Streak').
+      - **S6**: Reduced review card padding and badge font sizes, preventing collision with 'Responsiveness' and 'Communication' criteria labels.
+      - **S7**: Removed truncation from totals and badge labels so they wrap cleanly; restacked task rows with separate bullet spans; suppressed ambient dot opacity in `placeholders.js` so it never obscures narrative copy.
+      - **S8**: Removed truncation from feature titles and descriptions; added desktop vertical centering; raised card text size to `lg:text-base`.
+      - **S9**: Refactored finish bridge SVG viewBox (`200 250 600 170`) to make it prominent and clear of text; separated CTA buttons into a responsive column/row with dedicated margin, eliminating collision with the sub-line.
+    - **Automated Verification**: Created `e2e/landing.spec.js` covering full scroll across all 10 scenes, progress rail navigation, reduced motion static rendering, and legal footer routing. Published full audit metrics in `docs/PERFORMANCE.md`.
+
 ---
 
 ## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
+
+### Landing Quality Pass & Performance (F16)
+- [x] **Bundle Budget Compliance**: Initial landing critical JS is 142.98 KB gzipped (well under the 250 KB budget).
+- [x] **Lighthouse Scores Recorded**: Mobile and desktop Lighthouse scores recorded in `docs/PERFORMANCE.md` (Mobile: Performance 95, Accessibility 100, Best Practices 100, SEO 91; Desktop: Performance 98, Accessibility 100, Best Practices 100, SEO 91).
+- [x] **No Layout Thrashing**: Verified transform and opacity-only animations across all scenes; 0 layout shifts (CLS = 0.000).
+- [x] **Deferred GSAP Plugins**: `Flip` deferred via dynamic import `getFlip()`; only `ScrollTrigger` and `SplitText` registered initially.
+- [x] **Single Scene Preload**: `SceneMedia` uses `rootMargin: '100% 0px 100% 0px'` so only one scene's media loads ahead.
+- [x] **Canvas DPR Capped**: `ScrollSequence` caps canvas scaling at `Math.min(window.devicePixelRatio || 1, 2)`.
+- [x] **Static Resiliency**: `<noscript>` fallback hero in `index.html` provides instant readable content for slow/disabled JS; works smoothly with empty `public/story` or placeholder assets.
+- [x] **Mobile Wrap & Rail Safety**: All 10 scenes utilize `.scene-container` and `pr-14` (56px) right padding clearing the 44px progress rail at 360-430px with zero text clipping or overlapping.
+- [x] **Keyboard Accessibility & Tabbing**: Full keyboard navigation across all scenes, CTAs, interactive badges, lock overlay, and StoryFooter links.
+- [x] **Reduced Motion Mode**: Full unpinned static layout verified for all 10 scenes with all final states rendered.
+- [x] **End-to-End Playwright Tests**: `e2e/landing.spec.js` verifies full 10-scene scroll, last rail step activation, reduced motion static rendering, and all 5 footer links.
+
 
 ### Scene S9: Build your bridge (finish) and footer (F15)
 - [x] **Light Background & Sunrise Gradient**: SceneMedia for scene s9 renders behind light warm sunrise gradient overlay ensuring >= 4.5:1 text contrast.

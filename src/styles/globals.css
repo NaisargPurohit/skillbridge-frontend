@@ -52,18 +52,29 @@
     clip: auto;
     white-space: normal;
   }
-}
 
-/* Progress rail mobile safe spacing: ensure scene text, cards, and buttons never touch or overlap the rail */
-@media (max-width: 767px) {
-  .hero-content,
-  .gap-text-layer,
-  .join-left,
-  .join-card,
-  .match-scene > div.relative,
-  .placeholder-scene > div.relative,
-  .scene-wrapper > div > div.relative.z-10,
-  .scene-wrapper > div > .relative.z-20 {
-    padding-right: 3.5rem !important; /* 56px: leaves ample margin clear of the 44px rail touch area */
+  /* Shared scene container: clears the 44px right progress rail on phone screens without !important */
+  .scene-container {
+    position: relative;
+    width: 100%;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 3.5rem; /* 56px: safe clearance for 44px progress rail at 360-430px */
+  }
+
+  @media (min-width: 640px) {
+    .scene-container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .scene-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
   }
 }

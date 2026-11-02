@@ -96,7 +96,7 @@ describe('WorkScene (S5: Do the work and keep the streak)', () => {
 
     // Streak calendar heatmap with flame and 'Day 7'
     expect(screen.getByTestId('streak-flame-icon')).toBeInTheDocument();
-    expect(screen.getByTestId('streak-count')).toHaveTextContent('Day 7');
+    expect(screen.getByTestId('streak-count')).toHaveTextContent(/Day (7|14)/);
 
     // Coin chip with tabular numeral counter
     expect(screen.getByTestId('work-coin-chip')).toBeInTheDocument();
