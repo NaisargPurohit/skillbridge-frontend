@@ -218,7 +218,7 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
       </div>
 
       {/* 2. Content Container: Left Heading + Right Glass-Style Panel */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl">
+      <div className="scene-container relative z-10 mx-auto w-full max-w-6xl">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Heading and Context (Stacks on top on mobile) */}
           <div className="work-header lg:col-span-5 flex flex-col justify-center text-left">
@@ -292,8 +292,8 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
                   <StreakCalendar
                     days={14}
                     activeCount={reduced ? 14 : 0}
-                    streakCount={7}
-                    streakLabel="Day 7"
+                    streakCount={14}
+                    streakLabel="Day 14"
                     reduced={reduced}
                   />
                 </div>
@@ -324,10 +324,10 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
                       {/* '+20 SkillCoins' pop */}
                       <div
                         data-testid="coin-reward-pop"
-                        className="coin-pop absolute -top-8 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 rounded-full border border-amber/60 bg-amber px-2.5 py-0.5 text-xs font-bold text-ink shadow-[0_4px_16px_rgba(245,158,11,0.55)] whitespace-nowrap"
+                        className="coin-pop absolute -top-7 left-0 inline-flex items-center gap-1 rounded-full border border-amber/60 bg-amber px-2.5 py-0.5 text-xs font-bold text-ink shadow-[0_4px_16px_rgba(245,158,11,0.55)] whitespace-nowrap"
                         style={
                           reduced
-                            ? { opacity: 1, transform: 'translateX(-50%) scale(1)' }
+                            ? { opacity: 1, transform: 'scale(1)' }
                             : { opacity: 0, transform: 'translateX(-50%) scale(0)' }
                         }
                       >

@@ -138,7 +138,7 @@ export function ReviewScene({ scene }) {
               {/* Hidden Locked Back Face (Initial Face-Down) */}
               <div
                 data-testid="review-card-back-0"
-                className="review-card-back absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-card border border-sand/20 bg-ink/85 p-6 sm:p-7 flex flex-col justify-between shadow-xl backdrop-blur-md"
+                className="review-card-back absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-card border border-sand/20 bg-ink/85 p-4 sm:p-7 flex flex-col justify-between shadow-xl backdrop-blur-md"
                 style={{
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
@@ -215,7 +215,7 @@ export function ReviewScene({ scene }) {
               {/* Revealed Front Face (Ratings) */}
               <div
                 data-testid="review-card-front-0"
-                className="review-card-front absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-card border border-teal/40 bg-ink/90 p-6 sm:p-7 flex flex-col justify-between shadow-2xl backdrop-blur-md"
+                className="review-card-front absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-card border border-teal/40 bg-ink/90 p-4 sm:p-7 flex flex-col justify-between shadow-2xl backdrop-blur-md"
                 style={{
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
@@ -243,11 +243,11 @@ export function ReviewScene({ scene }) {
                   className="my-auto space-y-3 py-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-sand">Clarity</span>
+                    <span className="text-xs sm:text-sm font-medium text-sand">Clarity</span>
                     <div className="flex items-center gap-2">
                       <div className="flex text-amber" aria-hidden="true">
                         {[1, 2, 3, 4, 5].map((i) => (
-                          <Star key={i} className="h-4 w-4 fill-amber text-amber" />
+                          <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber text-amber" />
                         ))}
                       </div>
                       <span className="text-xs font-bold text-sand tabular-nums">5.0</span>
@@ -255,11 +255,11 @@ export function ReviewScene({ scene }) {
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-sand">Responsiveness</span>
+                    <span className="text-xs sm:text-sm font-medium text-sand">Responsiveness</span>
                     <div className="flex items-center gap-2">
                       <div className="flex text-amber" aria-hidden="true">
                         {[1, 2, 3, 4, 5].map((i) => (
-                          <Star key={i} className="h-4 w-4 fill-amber text-amber" />
+                          <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber text-amber" />
                         ))}
                       </div>
                       <span className="text-xs font-bold text-sand tabular-nums">5.0</span>
@@ -267,11 +267,11 @@ export function ReviewScene({ scene }) {
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-sand">Fairness</span>
+                    <span className="text-xs sm:text-sm font-medium text-sand">Fairness</span>
                     <div className="flex items-center gap-2">
                       <div className="flex text-amber" aria-hidden="true">
                         {[1, 2, 3, 4, 5].map((i) => (
-                          <Star key={i} className="h-4 w-4 fill-amber text-amber" />
+                          <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber text-amber" />
                         ))}
                       </div>
                       <span className="text-xs font-bold text-sand tabular-nums">5.0</span>
@@ -306,7 +306,7 @@ export function ReviewScene({ scene }) {
               {/* Hidden Locked Back Face (Initial Face-Down) */}
               <div
                 data-testid="review-card-back-1"
-                className="review-card-back absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-card border border-sand/20 bg-ink/85 p-6 sm:p-7 flex flex-col justify-between shadow-xl backdrop-blur-md"
+                className="review-card-back absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-card border border-sand/20 bg-ink/85 p-4 sm:p-7 flex flex-col justify-between shadow-xl backdrop-blur-md"
                 style={{
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
@@ -383,7 +383,7 @@ export function ReviewScene({ scene }) {
               {/* Revealed Front Face (Ratings) */}
               <div
                 data-testid="review-card-front-1"
-                className="review-card-front absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-card border border-teal/40 bg-ink/90 p-6 sm:p-7 flex flex-col justify-between shadow-2xl backdrop-blur-md"
+                className="review-card-front absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-card border border-teal/40 bg-ink/90 p-4 sm:p-7 flex flex-col justify-between shadow-2xl backdrop-blur-md"
                 style={{
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
@@ -411,11 +411,11 @@ export function ReviewScene({ scene }) {
                   className="my-auto space-y-3 py-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-sand">Quality</span>
+                    <span className="text-xs sm:text-sm font-medium text-sand">Quality</span>
                     <div className="flex items-center gap-2">
                       <div className="flex text-amber" aria-hidden="true">
                         {[1, 2, 3, 4, 5].map((i) => (
-                          <Star key={i} className="h-4 w-4 fill-amber text-amber" />
+                          <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber text-amber" />
                         ))}
                       </div>
                       <span className="text-xs font-bold text-sand tabular-nums">5.0</span>
@@ -423,11 +423,11 @@ export function ReviewScene({ scene }) {
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-sand">Communication</span>
+                    <span className="text-xs sm:text-sm font-medium text-sand">Communication</span>
                     <div className="flex items-center gap-2">
                       <div className="flex text-amber" aria-hidden="true">
                         {[1, 2, 3, 4, 5].map((i) => (
-                          <Star key={i} className="h-4 w-4 fill-amber text-amber" />
+                          <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber text-amber" />
                         ))}
                       </div>
                       <span className="text-xs font-bold text-sand tabular-nums">5.0</span>
@@ -435,11 +435,11 @@ export function ReviewScene({ scene }) {
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-sand">Timeliness</span>
+                    <span className="text-xs sm:text-sm font-medium text-sand">Timeliness</span>
                     <div className="flex items-center gap-2">
                       <div className="flex text-amber" aria-hidden="true">
                         {[1, 2, 3, 4, 5].map((i) => (
-                          <Star key={i} className="h-4 w-4 fill-amber text-amber" />
+                          <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber text-amber" />
                         ))}
                       </div>
                       <span className="text-xs font-bold text-sand tabular-nums">5.0</span>

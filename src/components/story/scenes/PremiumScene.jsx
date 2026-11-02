@@ -102,7 +102,7 @@ export function PremiumScene({ scene, _isMobile = false }) {
       </div>
 
       {/* 2. Content Container: Two columns on desktop (>=1024px), single column on mobile */}
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-10">
+      <div className="scene-container relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-10 my-auto">
         {/* Left Column (Desktop) / Top (Mobile): Heading, Sub-line, Wallet & Pricing */}
         <div className="premium-header flex flex-col justify-center text-center lg:text-left lg:col-span-5">
           <div
@@ -175,7 +175,7 @@ export function PremiumScene({ scene, _isMobile = false }) {
           {/* Mandatory Pricing Line: Always visible from first frame to last */}
           <div
             data-testid="premium-pricing-line"
-            className="premium-pricing-line mt-3 sm:mt-4 rounded-lg border border-sand/15 bg-sand/[0.03] p-2 sm:p-2.5 text-left text-[10px] sm:text-xs text-sand/85 leading-relaxed"
+            className="premium-pricing-line mt-3 sm:mt-4 rounded-lg border border-sand/15 bg-sand/[0.03] p-2 sm:p-2.5 text-left text-xs sm:text-sm text-sand/85 leading-relaxed"
           >
             <div className="flex items-start gap-1.5">
               <Info className="h-3.5 w-3.5 text-amber shrink-0 mt-0.5" aria-hidden="true" />
@@ -214,23 +214,23 @@ export function PremiumScene({ scene, _isMobile = false }) {
                     <div
                       key={item.id}
                       data-testid={`premium-example-${item.id}`}
-                      className="premium-example-item flex items-center justify-between gap-2.5 rounded-lg border border-sand/15 bg-sand/[0.04] p-2.5 sm:p-3 transition-colors hover:border-sand/30"
+                      className="premium-example-item flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-sand/15 bg-sand/[0.04] p-2.5 sm:p-3 transition-colors hover:border-sand/30"
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-md bg-amber/15 border border-amber/30 text-amber">
+                      <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                        <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-md bg-amber/15 border border-amber/30 text-amber mt-0.5 sm:mt-0">
                           <IconComp className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                         </div>
                         <div className="min-w-0">
-                          <h4 className="font-display text-xs sm:text-sm font-bold text-sand truncate">
+                          <h4 className="font-display text-xs sm:text-sm lg:text-base font-bold text-sand leading-snug break-words">
                             {item.title}
                           </h4>
-                          <p className="font-body text-[10px] sm:text-[11px] text-sand/70 truncate">
+                          <p className="font-body text-[11px] sm:text-xs lg:text-sm text-sand/80 leading-normal break-words mt-0.5">
                             {item.description}
                           </p>
                         </div>
                       </div>
 
-                      <div className="shrink-0">
+                      <div className="shrink-0 self-start sm:self-auto pl-9 sm:pl-0">
                         <span className="inline-flex items-center rounded-chip border border-teal-soft/30 bg-teal-soft/10 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-teal-soft">
                           {item.tag}
                         </span>

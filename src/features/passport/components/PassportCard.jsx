@@ -172,7 +172,7 @@ export function PassportCard({
           >
             {totals.tasks}
           </span>
-          <span className="text-[9px] sm:text-[11px] font-medium text-sand/80 truncate">
+          <span className="text-[9px] sm:text-[11px] font-medium text-sand/80 text-center leading-tight break-words">
             Completed Tasks
           </span>
         </div>
@@ -192,7 +192,7 @@ export function PassportCard({
               h
             </span>
           </div>
-          <span className="text-[9px] sm:text-[11px] font-medium text-sand/80 truncate">
+          <span className="text-[9px] sm:text-[11px] font-medium text-sand/80 text-center leading-tight break-words">
             Estimated Hours
           </span>
         </div>
@@ -210,7 +210,7 @@ export function PassportCard({
               {totals.greenTasks}
             </span>
           </div>
-          <span className="text-[9px] sm:text-[11px] font-medium text-sand/80 truncate">
+          <span className="text-[9px] sm:text-[11px] font-medium text-sand/80 text-center leading-tight break-words">
             Green Tasks
           </span>
         </div>
@@ -230,11 +230,11 @@ export function PassportCard({
             <div
               key={task.id}
               data-testid={`passport-task-item-${task.id}`}
-              className="flex items-center justify-between gap-2 rounded-md border border-sand/15 bg-sand/[0.04] px-2.5 py-1.5 sm:px-3 sm:py-2 transition-colors hover:border-sand/30"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 rounded-md border border-sand/15 bg-sand/[0.04] px-2.5 py-2 sm:px-3 sm:py-2 transition-colors hover:border-sand/30"
             >
               {/* Left: Task title, Green indicator, and Organisation */}
-              <div className="min-w-0 flex-1 flex items-center gap-1.5">
-                <span className="font-display text-xs sm:text-sm font-semibold text-sand truncate">
+              <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
+                <span className="font-display text-xs sm:text-sm font-semibold text-sand">
                   {task.title}
                 </span>
                 {task.isGreen && (
@@ -246,16 +246,14 @@ export function PassportCard({
                     <span className="hidden sm:inline">Green</span>
                   </span>
                 )}
-                <span className="text-[10px] sm:text-[11px] text-sand/65 truncate hidden md:inline">
-                  · {task.organisation}
+                <span className="text-sand/40 mr-1" aria-hidden="true">·</span>
+                <span className="text-[10px] sm:text-[11px] text-sand/65">
+                  {task.organisation}
                 </span>
               </div>
 
-              {/* Right: Organisation (on mobile), SDG Chip, and Hours badge */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-[9px] text-sand/60 truncate max-w-[85px] md:hidden">
-                  {task.organisation}
-                </span>
+              {/* Right: SDG Chip and Hours badge */}
+              <div className="flex items-center gap-1.5 shrink-0 self-start sm:self-auto">
                 <span className="inline-flex items-center rounded-chip border border-amber/30 bg-amber/15 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-amber shadow-soft">
                   {task.sdg}
                 </span>
@@ -309,7 +307,7 @@ export function PassportCard({
                       aria-hidden="true"
                     />
                   </div>
-                  <span className="text-[10px] sm:text-xs font-bold text-sand truncate w-full">
+                  <span className="text-[9px] sm:text-xs font-bold text-sand text-center leading-tight break-words w-full">
                     {badge.label}
                   </span>
                   {!compact && (

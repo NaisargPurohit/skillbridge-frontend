@@ -40,7 +40,7 @@ export function MatchScene({ scene: _scene, isMobile: _isMobile = false, reduced
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl">
+      <div className="scene-container relative z-10 mx-auto w-full max-w-6xl">
         {/* Header: Heading and supporting sentence */}
         <div className="match-header mb-10 text-center sm:mb-12">
           <div className="mb-4 inline-flex items-center gap-2 rounded-chip border border-teal/30 bg-teal/15 px-3.5 py-1 text-xs font-semibold text-teal-soft shadow-soft">

@@ -24,8 +24,8 @@ import { Flame, Check, Sparkles } from 'lucide-react';
 export function StreakCalendar({
   days = 14,
   activeCount,
-  streakCount = 7,
-  streakLabel = 'Day 7',
+  streakCount = 14,
+  streakLabel = 'Day 14',
   customDays,
   reduced = false,
   className = '',
@@ -59,7 +59,7 @@ export function StreakCalendar({
       className={`streak-calendar w-full ${className}`.trim()}
     >
       {/* Header: Flame Icon + Streak Count ('Day 7') + Active Days Summary */}
-      <div className="streak-header mb-4 flex items-center justify-between gap-3">
+      <div className="streak-header mb-4 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div className="flex items-center gap-2.5">
           <div className="streak-flame-wrapper flex items-center justify-center rounded-full bg-amber/15 p-1.5 ring-1 ring-amber/30">
             <Flame

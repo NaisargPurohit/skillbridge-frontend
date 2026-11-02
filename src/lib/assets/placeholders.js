@@ -122,6 +122,7 @@ export function drawPlaceholderFrame(target, options = {}) {
   const t = totalFrames > 1 ? Math.min(1, Math.max(0, frameIndex / (totalFrames - 1))) : 0;
   const isLight = bg === BRAND_COLORS.sand || bg.toLowerCase() === '#faf7f2';
   const isWorkScene = sceneId === 's5' || sceneId === 'work';
+  const isPassportScene = sceneId === 's7' || sceneId === 'passport';
 
   // 1. Draw base sky gradient (shifts angle and focal point as t advances)
   const gradAngleX = width * (0.3 + 0.4 * t);
@@ -172,7 +173,7 @@ export function drawPlaceholderFrame(target, options = {}) {
   const bridgeProgress = Math.min(1, t * 1.2);
   const archStart = width * 0.15;
   const archEnd = width * (0.15 + 0.7 * bridgeProgress);
-  const archHeightMultiplier = isWorkScene ? 0.08 : 0.22;
+  const archHeightMultiplier = isWorkScene ? 0.08 : (isPassportScene ? 0.12 : 0.22);
   const archPeak = horizonY - height * archHeightMultiplier * Math.sin(Math.min(1, t * 1.1) * Math.PI);
 
   ctx.beginPath();
@@ -190,8 +191,8 @@ export function drawPlaceholderFrame(target, options = {}) {
 
   ctx.beginPath();
   ctx.arc(pulseX, pulseY, Math.max(isWorkScene ? 4 : 6, Math.round(width * (isWorkScene ? 0.005 : 0.008))), 0, Math.PI * 2);
-  ctx.fillStyle = isWorkScene ? 'rgba(245, 158, 11, 0.35)' : BRAND_COLORS.amber;
-  if (!isWorkScene) {
+  ctx.fillStyle = isWorkScene ? 'rgba(245, 158, 11, 0.35)' : (isPassportScene ? 'rgba(245, 158, 11, 0.2)' : BRAND_COLORS.amber);
+  if (!isWorkScene && !isPassportScene) {
     ctx.shadowColor = BRAND_COLORS.amber;
     ctx.shadowBlur = 15;
   }

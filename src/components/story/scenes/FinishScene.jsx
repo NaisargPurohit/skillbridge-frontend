@@ -65,13 +65,13 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
         </div>
 
         {/* 2. Content Container: Perfectly centered and sized for viewport fit */}
-        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+        <div className="scene-container relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
           {/* Decorative SVG Bridge (Linking back to S1 The Gap) */}
-          <div className="finish-bridge-container mb-3 sm:mb-5 w-full max-w-xl">
+          <div className="finish-bridge-container mb-2 sm:mb-4 w-full max-w-lg sm:max-w-xl">
             <svg
               data-testid="finish-bridge-svg"
-              viewBox="0 0 1000 480"
-              className="w-full h-24 sm:h-36 lg:h-44 drop-shadow-sm overflow-visible"
+              viewBox="200 250 600 170"
+              className="w-full h-20 sm:h-28 lg:h-36 drop-shadow-sm overflow-visible"
               aria-hidden="true"
             >
               <defs>
@@ -151,7 +151,7 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
 
             <p
               data-testid="finish-subline"
-              className="finish-subline font-body mt-2 sm:mt-3 text-base sm:text-xl font-medium text-ink/80 leading-relaxed"
+              className="finish-subline font-body mt-2 mb-2 sm:mt-3 sm:mb-0 text-base sm:text-xl font-medium text-ink/80 leading-relaxed"
             >
               Real tasks. Verified work. Skills that count.
             </p>
@@ -160,7 +160,7 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
           {/* Call to Action Buttons */}
           <div
             data-testid="finish-buttons-group"
-            className="finish-buttons-group mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
+            className="finish-buttons-group mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto"
           >
             <Link to="/register">
               <Button
@@ -239,10 +239,10 @@ export function build(ctx) {
     gsap.set(bridgePlanks, { opacity: 0 });
   }
   if (textGroup) {
-    gsap.set(textGroup, { opacity: 0, y: 25 });
+    gsap.set(textGroup, { opacity: 0, y: 12 });
   }
   if (buttonsGroup) {
-    gsap.set(buttonsGroup, { opacity: 0, y: 20 });
+    gsap.set(buttonsGroup, { opacity: 0, y: 10 });
   }
 
   // 1. Sequence and Bridge Stroke-Draw (0.00 -> 0.80)

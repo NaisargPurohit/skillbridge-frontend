@@ -75,7 +75,7 @@ export function PassportScene({ scene }) {
         {/* Dark gradient overlay */}
         <div
           data-testid="passport-scene-overlay"
-          className="passport-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/95 via-ink/85 to-ink/95 pointer-events-none"
+          className="passport-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/95 via-ink/85 to-ink/95 lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/90 lg:to-ink/75 pointer-events-none"
           aria-hidden="true"
         />
         {/* Subtle leaf ambient glow honoring the green passport theme on ink */}
@@ -86,7 +86,7 @@ export function PassportScene({ scene }) {
       </div>
 
       {/* 2. Content Container: Two columns on desktop (>=1024px), single column on tablet/phone */}
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
+      <div className="scene-container relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
         {/* Left Column (Desktop) / Top (Mobile): Heading & Eyebrow & Description */}
         <div className="passport-header flex flex-col justify-center text-center lg:text-left lg:col-span-5">
           <div
