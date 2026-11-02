@@ -19,7 +19,7 @@
 | **F12** | Scene S6, Both sides review, neither sees first           | **Done** | 2026-10-31 | Pinned scroll-scrubbed scene with SceneMedia (s6), heading 'Both sides review. Neither sees first.', two review cards side by side ('Asha reviews the club' and 'The club reviews Asha') starting face down with lock icon, 'Hidden until both are in', and placeholder dashes (zero real review text or rating numbers in DOM), submission progress stars filling in on hidden backs (0.20 to 0.45), 'Both submitted' badge (0.45 to 0.58), simultaneous 3D rotateY flip (0.60 to 0.80) revealing ratings and tags, coin chip pop '+5 SkillCoins' for 4+ rating (0.80 to 0.95), caption 'Reviews stay hidden until both are submitted, or 7 days pass.', safe mobile padding (pr-14) clearing the 44px rail at 360-430px, and buildStatic reduced-motion support. |
 | **F13** | Scene S7, The Impact Passport                             | **Done** | 2026-11-01 | Pinned scroll-scrubbed scene on ink background (`#0B1F1D`) with heading 'Your verified Impact Passport.', reusable `PassportCard` component (`src/features/passport/components/PassportCard.jsx`) featuring student name, three completed tasks with organisation and SDG chips (SDG 12, SDG 13, SDG 3), totals counting up with proxy tweens (3 tasks, 14 estimated hours, 2 green tasks) using plain non-measured wording, 4 badges (First task, Five-star, Green task, 7-day streak) with overshoot pop and shine sweep, visual 'Download PDF' button pulse, mandatory always-visible footer disclaimer 'Hours are estimates from task cards.', safe mobile padding (pr-14) clearing the 44px rail at 360-430px, and buildStatic reduced-motion support. |
 | **F14**  | Scene S8, Spend coins, unlock more                        | **Done** | 2026-11-01 | Pinned scroll-scrubbed scene on ink background with heading 'Spend coins, unlock more.', sub-line 'Premium is earned with coins, never bought with money.', visible no-cash-value copy, reusable PremiumLockOverlay with animated SVG shackle and accessible unlock button, 100->40 wallet countdown, 3 staggered examples, always-visible pricing line from src/config/economy.js, 1366x650 and 390x700 viewport fit, pr-14 mobile safety padding, and buildStatic reduced-motion support. |
-| **F15** | Scene S9, Build your bridge (finish) and footer           | Pending  |            |                                                                                      |
+| **F15** | Scene S9, Build your bridge (finish) and footer           | **Done** | 2026-11-01 | Pinned scroll-scrubbed closing scene with SceneMedia (s9), warm sunrise gradient overlay, SVG bridge arch and deck stroke-draw (0.0 to 0.8), h2 'Build your bridge.', sub-line 'Real tasks. Verified work. Skills that count.', buttons 'Create your account' (/register) and 'Post a task' (/register?role=requester) with primary button pulse (0.9 to 1.0), and semantic StoryFooter with links to About, FAQ, Terms, Privacy, Accessibility, mission line, BMS College of Engineering note, no-cash-value disclaimer, and buildStatic reduced-motion support. |
 | **F16** | Landing quality pass (performance, mobile, accessibility) | Pending  |            |                                                                                      |
 | **F17** | Auth screens and wallet chip                              | Pending  |            |                                                                                      |
 | **F18** | Task discovery and detail                                 | Pending  |            |                                                                                      |
@@ -215,9 +215,31 @@
     - **Viewport Fit (1366x650 Desktop & 390x700 Mobile)**: Responsive 2-column layout on desktop (`lg:grid-cols-12` with text on left and panel on right) and single column on mobile, designed to fit inside the pinned viewport without unpinned page scrolling. Mobile layout incorporates `pr-14` (56px) right padding clearing the 44px rail at 360-430px.
     - **Reduced Motion & buildStatic**: When `reduce` is enabled, timeline animations are bypassed; `buildStatic` sets shackle open, overlay hidden, panel unblurred, wallet balance at 40, all 3 examples visible, and pricing line clearly rendered.
 
+22. **Scene S9 (Build your bridge) & StoryFooter Architecture (F15)**:
+    - **Closing Scene S9 (`src/components/story/scenes/FinishScene.jsx`)**: Light sand background (`#FAF7F2`) with `SceneMedia` (`s9`, crane-up at sunrise) and warm gradient overlay ensuring text contrast >= 4.5:1 across all scroll positions.
+    - **SVG Bridge Completion**: Reuses the SVG arch and deck path from Scene S1, animating stroke draw (`strokeDashoffset: 1000 -> 0`) and suspension planks between 0.00 and 0.80 progress to create a circular visual narrative closure back to the opening scene.
+    - **Narrative Reveal & CTAs**: Real semantic `<h2>` heading 'Build your bridge.' and sub-line 'Real tasks. Verified work. Skills that count.' reveal between 0.50 and 0.80. Action buttons 'Create your account' (routing to `/register`) and 'Post a task' (routing to `/register?role=requester`) reveal between 0.80 and 1.00, with the primary button gently pulsing once at 0.90-1.00. Focusable and accessible with proper `tabindex` and `aria-hidden` attributes.
+    - **Dedicated Semantic StoryFooter (`src/components/story/StoryFooter.jsx`)**: Positioned cleanly after `<main>` in `LandingPage.jsx`, featuring the brand mark, decorative SVG bridge motif, mission statement, institutional attribution ("SkillBridge is a student project at BMS College of Engineering"), all five real legal/informational links (`/about`, `/faq`, `/terms`, `/privacy`, `/accessibility`), and virtual token no-cash-value notice.
+    - **Viewport Fit (1366x650 & 390x700)**: Centered layout designed to fit comfortably in both desktop and mobile viewports without unpinned page scrolling while pinned. Safe mobile right padding (`pr-14` / 56px) prevents overlap with the fixed 44px progress rail.
+    - **Reduced Motion & buildStatic**: When `prefers-reduced-motion: reduce` is detected, animations are unpinned; `buildStatic` sets the bridge fully drawn, headline and buttons fully visible, and rest-state CTAs.
+
 ---
 
 ## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
+
+### Scene S9: Build your bridge (finish) and footer (F15)
+- [x] **Light Background & Sunrise Gradient**: SceneMedia for scene s9 renders behind light warm sunrise gradient overlay ensuring >= 4.5:1 text contrast.
+- [x] **Heading & Sub-line**: Real `<h2>` 'Build your bridge.' and sub-line 'Real tasks. Verified work. Skills that count.'
+- [x] **SVG Bridge Stroke Draw**: SVG bridge arch and deck animate stroke-draw from 0.0 to 0.8, completing the bridge from Scene S1.
+- [x] **Dual Action Buttons**: 'Create your account' (`/register`) and 'Post a task' (`/register?role=requester`) reveal between 0.8 and 1.0.
+- [x] **Primary Button Pulse**: 'Create your account' gently pulses once between 0.90 and 1.00.
+- [x] **Keyboard Operability & Tabindex**: Buttons remain reachable and keyboard operable with correct focus states and aria attributes.
+- [x] **Normal Page Footer**: Semantic `<footer role="contentinfo">` with links to About, FAQ, Terms, Privacy, and Accessibility.
+- [x] **Footer Mission & Note**: Displays mission line, 'SkillBridge is a student project at BMS College of Engineering', and zero-cash-value disclaimer.
+- [x] **Viewport Fit (1366x650 & 390x700)**: Pinned scene content fits inside pinned viewport without page scrolling.
+- [x] **Mobile Progress Rail Safety**: Dedicated `pr-14` (56px) safe padding avoids the 44px rail at 360-430px.
+- [x] **Reduced Motion Mode**: `buildStatic` renders unpinned static layout with bridge complete and buttons visible.
+- [x] **Accessibility**: 100% axe compliance with zero violations.
 
 ### Scene S8: Spend coins, unlock more (F14)
 - [x] **Dark Ink Background & Overlay**: SceneMedia for scene s8 renders behind dark tint layer and gradient overlay ensuring >= 4.5:1 text contrast.

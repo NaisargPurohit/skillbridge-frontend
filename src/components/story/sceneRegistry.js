@@ -29,6 +29,11 @@ import {
   buildStatic as premiumBuildStatic,
 } from './scenes/PremiumScene.jsx';
 import {
+  FinishScene,
+  build as finishBuild,
+  buildStatic as finishBuildStatic,
+} from './scenes/FinishScene.jsx';
+import {
   PlaceholderScene,
   build as placeholderBuild,
   buildStatic as placeholderBuildStatic,
@@ -38,7 +43,7 @@ import { BRAND_COLORS } from '../../lib/assets/placeholders.js';
 /**
  * Helper to produce a component bound to scene metadata for placeholders.
  */
-function createPlaceholderComponent(sceneMeta) {
+function _createPlaceholderComponent(sceneMeta) {
   const Component = function BoundPlaceholderScene(props) {
     return React.createElement(PlaceholderScene, {
       ...props,
@@ -193,17 +198,11 @@ export const sceneRegistry = [
     description: 'Step into meaningful campus contribution and launch your professional future.',
     desktopLength: 200,
     mobileLength: 120,
-    component: createPlaceholderComponent({
-      id: 'finish',
-      title: 'Build your bridge',
-      theme: 'light',
-      bg: BRAND_COLORS.sand,
-      description: 'Step into meaningful campus contribution and launch your professional future.',
-      desktopLength: 200,
-      mobileLength: 120,
-    }),
-    build: placeholderBuild,
-    buildStatic: placeholderBuildStatic,
+    component: function FinishSceneWithoutFooter(props) {
+      return React.createElement(FinishScene, { ...props, includeFooter: false });
+    },
+    build: finishBuild,
+    buildStatic: finishBuildStatic,
     theme: 'light',
     bg: BRAND_COLORS.sand,
   },

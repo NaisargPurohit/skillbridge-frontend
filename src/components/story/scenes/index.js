@@ -7,4 +7,5 @@ export { WorkScene } from './WorkScene.jsx';
 export { ReviewScene } from './ReviewScene.jsx';
 export { PassportScene } from './PassportScene.jsx';
 export { PremiumScene } from './PremiumScene.jsx';
+export { FinishScene } from './FinishScene.jsx';
 export { PlaceholderScene } from './PlaceholderScene.jsx';
