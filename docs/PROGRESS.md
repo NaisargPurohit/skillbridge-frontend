@@ -31,7 +31,7 @@
 | **F24** | Impact Passport page                                      | Pending  |            |                                                                                      |
 | **F25** | Premium screens                                           | Pending  |            |                                                                                      |
 | **F26** | Chatbot widget                                            | Pending  |            |                                                                                      |
-| **F27** | Static, legal and trust pages                             | Pending  |            |                                                                                      |
+| **F27** | Static, legal and trust pages                             | **Done** | 2026-11-03 | Built /about (5-step workflow, no-cash-value & fairness, no payments/uploads), /faq (accessible WAI-ARIA accordion from src/content/faq.json), /terms (honor code, AI verification, moderation), /privacy (retention schedule from GET /api/privacy/retention), /accessibility (WCAG 2.2 AA target), /contact with marked TODO address, and polished 404. All footer links verified. |
 | **F28** | Final QA and deployment                                   | Pending  |            |                                                                                      |
 
 ---
@@ -248,6 +248,16 @@
     - **Wallet History Screen (src/pages/WalletPage.jsx)**: Created dedicated /wallet route consuming GET /api/wallet and GET /api/wallet/history. Features high-contrast metric cards (available balance, locked stake, lifetime earnings), a prominent warning notice reiterating that SkillCoins have no cash value and cannot be redeemed for cash or goods, and a comprehensive transaction history table with tabular numerals, status badges, and formatted dates.
     - **Session Invalidation & Cache Cleanup**: logout() in AuthContext.jsx clears the TanStack query cache via queryClient.clear() upon user sign-out, eliminating cross-user data leakage and stale cached queries.
     - **Form Styling & Dev-Only Quick Sign-In (F17 follow-up)**: Added explicit light/dark variants to shared form components (Input, Select, Textarea) with high-contrast text-ink labels, visible borders, dark text, and [color-scheme:light] autofill protection; restricted quick sign-in mock buttons strictly to development mode with mocks enabled so they are tree-shaken from production builds.
+25. **Static, Legal, and Trust Pages Architecture & Cookie Policy (F27)**:
+    - **Cookie Notice Decision**: SkillBridge strictly uses a single essential, secure, HTTP-only session cookie (`credentials: 'include'`) for user authentication. The platform sets zero third-party tracking, analytics, or advertising cookies. Under ePrivacy Directive and GDPR Article 5(3), strictly necessary authentication cookies do not require prior consent or a cookie banner. Therefore, no intrusive cookie banner is rendered. This policy is explicitly documented on `/privacy`.
+    - **Shared Knowledge Base (`src/content/faq.json`)**: Established single source of truth for platform Q&As matching backend knowledge base. Structured into 4 categories (SkillCoins & Economy, Tasks & Workflow, Reviews & Academic Integrity, Impact Passport & Verification).
+    - **Accessible Accordion (`src/pages/FaqPage.jsx`)**: Built WAI-ARIA accordion pattern with `aria-expanded`, `aria-controls`, `role="region"`, and `aria-labelledby`. Supports full keyboard arrow navigation (Up/Down/Home/End) and instant keyword/category filtering.
+    - **Economy Configuration Integration**: All static and legal pages reference `src/config/economy.js` for tokens (`INITIAL_WELCOME_COINS` = 100, `TASK_COMPLETED_REWARD` = 20, `RATING_BONUS_REWARD` = 5, `PAID_WORK_CLAIM_STAKE` = 30, `PREMIUM_7_DAYS_COST` = 60, `PREMIUM_30_DAYS_COST` = 150) rather than hardcoded figures.
+    - **Explicit Non-Features**: Clear disclosures in `/about` and `/terms` that SkillBridge never processes financial payments and never provides direct file uploads (external links to Google Docs, GitHub, Figma only).
+    - **Honor Code & AI Policy**: `/terms` requires that all AI-generated drafts must be reviewed and verified by the student before submission, with moderator removal authority for honor code violations.
+    - **Privacy Retention Schedule (`GET /api/privacy/retention`)**: `/privacy` fetches data retention schedules dynamically with robust static fallbacks; distinguishes public Impact Passport URLs from authenticated student dashboards.
+    - **Polished 404 & Contact Page**: Refactored `NotFound.jsx` with accessible navigation links; built `/contact` with light-variant form controls (`variant="light"`), validation, and marked campus office address placeholder.
+    - **Placeholder Tracking**: Recorded active TODO for campus office room address in `docs/PROGRESS.md`.
 
 ---
 
@@ -425,6 +435,25 @@
 - [x] **Scene Switching**: Switching between S0, S1, S3, S4, S5, S7, and S9 swaps theme palettes (ink vs sand) and updates the development HUD badge.
 - [x] **Loop Video Safeguards**: Scene S2 demonstrates loop container with off-screen pause and poster fallback.
 - [x] **Unified Container**: SceneMedia container dynamically selects between canvas sequence, loop video, and poster.
+
+---
+
+### Static, Legal & Trust Pages (F27)
+- [x] **/about (How It Works)**: 5-step workflow (Explore & Match, Apply & Stake, Do the Work, Two-Way Blind Review, Impact Passport), plain language explanation of SkillCoins and premium fairness, explicit limitations (no financial payments, no file uploads).
+- [x] **/faq (Knowledge Base Accordion)**: WAI-ARIA accessible accordion rendering from `src/content/faq.json` with keyboard navigation (Up/Down/Home/End/Enter/Space), category filtering, and keyword search.
+- [x] **/terms (Terms of Service)**: Academic honor code, virtual token terms (no cash value), AI draft verification mandate, 7-day reciprocal blind reviews, and moderator content removal rights.
+- [x] **/privacy (Privacy Policy)**: Educational privacy rules, dynamic data retention fetched from `GET /api/privacy/retention` with static fallbacks, profile-view behaviour (public passport vs private dashboard), and export/deletion instructions.
+- [x] **/accessibility (Accessibility Statement)**: WCAG 2.2 AA target statement, key technical measures, documented known gaps (canvas sequence text fallbacks), and accessibility feedback channel.
+- [x] **/contact**: Responsive contact form with light-variant components (`variant="light"`), validation, direct department inboxes, and marked placeholder address with visible TODO.
+- [x] **Polished 404 (NotFound)**: Compass motif, accessible 404 status badge, and recovery navigation to Home, Tasks, and FAQ.
+- [x] **Footer Routing**: All footer links across `StoryFooter` and `PublicLayout` resolve to active pages.
+- [x] **Cookie Notice Policy**: Documented rationale for zero cookie banners based on single strictly necessary HTTP-only authentication cookie.
+
+---
+
+## Active TODOs (Placeholders to be Replaced)
+
+- [ ] `TODO: Replace with official campus office room address`: In `src/pages/ContactPage.jsx`, the campus office address is set to `BMS College of Engineering, Bull Temple Road, Basavanagudi, Bengaluru, Karnataka 560019`. Needs final campus room/office assignment prior to production launch.
 
 ---
 

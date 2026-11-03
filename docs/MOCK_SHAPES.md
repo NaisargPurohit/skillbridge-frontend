@@ -330,3 +330,24 @@ SkillCoins have no cash value.
 }
 ```
 
+
+---
+
+## Privacy (`/api/privacy/*`)
+
+### `GET /api/privacy/retention`
+Retrieves data retention policies and durations for account data, passport records, applications, logs, and communication artifacts.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "activeAccounts": "Retained while account is active plus 365 days after last login",
+    "passportRecords": "5 years after graduation or last activity for verification",
+    "taskApplications": "Deleted 30 days after task assignment concludes",
+    "auditLogs": "90 days for security review and anomaly detection",
+    "messages": "180 days after project signoff"
+  }
+}
+```

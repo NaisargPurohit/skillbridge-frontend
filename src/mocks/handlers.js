@@ -553,5 +553,17 @@ export const handlers = [
         : MOCK_STREAK,
     });
   }),
+  // GET /api/privacy/retention (Prompt F27)
+  http.get('*/api/privacy/retention', () => {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        activeAccounts: 'Retained while account is active plus 365 days after last login',
+        passportRecords: '5 years after graduation or last activity for verification',
+        taskApplications: 'Deleted 30 days after task assignment concludes',
+        auditLogs: '90 days for security review and anomaly detection',
+        messages: '180 days after project signoff',
+      },
+    });
+  }),
 ];
-

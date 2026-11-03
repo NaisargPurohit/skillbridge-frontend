@@ -1,0 +1,94 @@
+{
+  "categories": [
+    {
+      "id": "economy",
+      "name": "SkillCoins & Economy",
+      "items": [
+        {
+          "id": "coins-cash-value",
+          "question": "Do SkillCoins have real cash value?",
+          "answer": "No. SkillCoins are virtual campus recognition tokens with zero cash value. They cannot be bought, sold, traded, or redeemed for real money. SkillCoins can only be earned by completing verified campus micro-tasks and spent on platform features."
+        },
+        {
+          "id": "coins-earning",
+          "question": "How do students earn SkillCoins?",
+          "answer": "Every student receives 100 SkillCoins upon signup. When you complete an assigned task and the requester accepts your deliverable, you earn +20 SkillCoins. If you receive a rating of 4 stars or higher, you earn a +5 SkillCoin quality bonus."
+        },
+        {
+          "id": "coins-paid-stake",
+          "question": "What is the paid-task stake?",
+          "answer": "Paid-work tasks require a 30-coin stake to apply. This stake ensures serious applications. If you are not selected for the task, your 30 coins are returned in full to your wallet."
+        },
+        {
+          "id": "coins-premium",
+          "question": "What does Premium cost and how does it work?",
+          "answer": "Premium membership unlocks advanced task filters, priority alerts, and detailed skill match analytics. Premium costs 60 SkillCoins for 7 days or 150 SkillCoins for 30 days. Premium is earned strictly through campus contributions and cannot be purchased with real money."
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "name": "Tasks & Workflow",
+      "items": [
+        {
+          "id": "workflow-steps",
+          "question": "How does the task workflow operate?",
+          "answer": "The workflow follows five clear steps: 1) Explore verified tasks with bounded scopes; 2) Apply with your skills; 3) Do the work according to agreed acceptance criteria; 4) Submit deliverables and complete a two-way blind review; 5) Receive verified endorsements on your Impact Passport."
+        },
+        {
+          "id": "workflow-hours",
+          "question": "How are task hours determined?",
+          "answer": "Hours are estimates from task cards agreed upon before work starts. They represent the anticipated effort for the deliverable rather than time-clock tracking. There is no hourly monitoring or clock-punching."
+        },
+        {
+          "id": "workflow-uploads",
+          "question": "Can I upload files directly to SkillBridge?",
+          "answer": "No. SkillBridge does not support direct file uploads. All deliverables must be submitted via external links, such as Google Drive, GitHub repositories, Figma files, or published web links."
+        },
+        {
+          "id": "workflow-payments",
+          "question": "Does SkillBridge handle monetary payments?",
+          "answer": "No. SkillBridge does not process payments or financial transactions. All rewards on the platform are awarded in virtual SkillCoins."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "Reviews & Academic Integrity",
+      "items": [
+        {
+          "id": "trust-blind-reviews",
+          "question": "How does two-way blind feedback work?",
+          "answer": "Feedback is blind and two-way. Neither the student nor the organisation can see each other's review or rating until both sides have submitted, or after 7 days elapse. This eliminates retaliation and guarantees authentic evaluations."
+        },
+        {
+          "id": "trust-ai-policy",
+          "question": "May I use AI assistance for task deliverables?",
+          "answer": "AI tools may only be used for preliminary drafts or research when permitted by the task scope. All AI drafts must be thoroughly reviewed, edited, and verified by the student. You are personally responsible for the integrity and accuracy of your final submission."
+        },
+        {
+          "id": "trust-moderation",
+          "question": "Who moderates task listings and reviews?",
+          "answer": "Campus administrators and moderators actively monitor the platform. Moderators may remove content, tasks, or accounts that violate campus standards or the academic honor code."
+        }
+      ]
+    },
+    {
+      "id": "passport",
+      "name": "Impact Passport & Verification",
+      "items": [
+        {
+          "id": "passport-verification",
+          "question": "What is the Impact Passport?",
+          "answer": "The Impact Passport is a verified record of your completed campus micro-work. Each completed task is endorsed by a verified campus organisation with details on deliverables, estimated hours, and SDG impact."
+        },
+        {
+          "id": "passport-privacy",
+          "question": "Who can view my Impact Passport and profile?",
+          "answer": "Your public Impact Passport is visible only when you choose to share its public link. Your private dashboard, application drafts, and wallet details are accessible only to your authenticated session."
+        }
+      ]
+    }
+  ]
+}
+

@@ -27,6 +27,7 @@ const FaqPage = lazy(() => import('../pages/FaqPage.jsx'));
 const TermsPage = lazy(() => import('../pages/TermsPage.jsx'));
 const PrivacyPage = lazy(() => import('../pages/PrivacyPage.jsx'));
 const AccessibilityPage = lazy(() => import('../pages/AccessibilityPage.jsx'));
+const ContactPage = lazy(() => import('../pages/ContactPage.jsx'));
 const NotFound = lazy(() => import('../pages/NotFound.jsx'));
 const UiDevShowcase = lazy(() => import('../pages/UiDevShowcase.jsx'));
 const ScrollDevPage = lazy(() => import('../pages/ScrollDevPage.jsx'));
@@ -114,6 +115,10 @@ export const routes = [
           {
             path: '/accessibility',
             element: withSuspense(AccessibilityPage),
+          },
+          {
+            path: '/contact',
+            element: withSuspense(ContactPage),
           },
           {
             path: '/passport/:id',
