@@ -460,3 +460,176 @@ SkillCoins have no cash value.
 }
 ```
 
+
+---
+
+## Skills & Student Profile (`/api/skills` and `/api/students/*`)
+
+### `GET /api/skills`
+Returns controlled vocabulary array of skills available for profile SkillPicker.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": [
+    "Excel",
+    "Figma",
+    "Graphic Design",
+    "Data Visualization",
+    "Data Entry",
+    "Writing",
+    "Editing",
+    "Transcription",
+    "Research",
+    "Python",
+    "Public Speaking",
+    "Social Media",
+    "Translation",
+    "Photography",
+    "Project Management",
+    "UX Design",
+    "Content Strategy",
+    "Illustration",
+    "JavaScript",
+    "Video Editing",
+    "Community Outreach",
+    "Event Planning",
+    "Copywriting",
+    "Market Research",
+    "Audio Production"
+  ]
+}
+```
+
+### `GET /api/students/me`
+Returns full private profile data for the authenticated student (including `email` and privacy toggle states).
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "usr_std_01",
+    "name": "Maya Lin",
+    "email": "student@skillbridge.edu",
+    "role": "student",
+    "isPremium": false,
+    "coins": 120,
+    "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+    "bio": "Third-year Environmental Science student interested in data visualisation and campus sustainability.",
+    "streak": 5,
+    "completedTasksCount": 8,
+    "university": "State University",
+    "passportId": "pass_maya_01",
+    "skills": [
+      { "skill": "Excel", "level": 3 },
+      { "skill": "Data Visualization", "level": 2 },
+      { "skill": "Research", "level": 3 }
+    ],
+    "interests": "Campus sustainability, climate metrics, open data, renewable energy",
+    "sdgInterests": [12, 13, 7],
+    "weeklyHours": 8,
+    "links": [
+      "https://github.com/mayalin-env",
+      "https://mayalin.portfolio.dev"
+    ],
+    "hideFromSearch": false,
+    "passportPublic": true
+  }
+}
+```
+
+### `PUT /api/students/me`
+Updates student profile fields. Enforces validations:
+- `bio`: max 500 characters
+- `skills`: max 15 skills, controlled vocabulary only, proficiency levels 1-5, no duplicate skills
+- `links`: max 5 links, each validated to start with `http://` or `https://`
+- `hideFromSearch` / `passportPublic`: boolean privacy toggles
+
+**Request Body**:
+```json
+{
+  "bio": "Updated bio text...",
+  "skills": [
+    { "skill": "Excel", "level": 4 },
+    { "skill": "Python", "level": 3 }
+  ],
+  "interests": "Renewable energy, data science",
+  "sdgInterests": [7, 13],
+  "weeklyHours": 10,
+  "links": ["https://github.com/mayalin-env"],
+  "hideFromSearch": false,
+  "passportPublic": true
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": { ...updatedStudent }
+}
+```
+
+**Failure Response (422 Unprocessable Entity)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Validation failed. Please correct the highlighted errors.",
+    "details": {
+      "bio": ["Bio cannot exceed 500 characters."],
+      "skills": ["You can add at most 15 skills."],
+      "links": ["All links must begin with http:// or https://"]
+    }
+  }
+}
+```
+
+### `GET /api/students/:id`
+Returns public profile view for campus requesters and students.
+**STRICT RULE: Email is NEVER included in public responses.**
+If `hideFromSearch` is true and the viewer is not the profile owner, returns 404 neutral message.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "usr_std_01",
+    "name": "Maya Lin",
+    "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+    "bio": "Third-year Environmental Science student interested in data visualisation and campus sustainability.",
+    "skills": [
+      { "skill": "Excel", "level": 3 },
+      { "skill": "Data Visualization", "level": 2 },
+      { "skill": "Research", "level": 3 }
+    ],
+    "interests": "Campus sustainability, climate metrics, open data, renewable energy",
+    "sdgInterests": [12, 13, 7],
+    "weeklyHours": 8,
+    "links": [
+      "https://github.com/mayalin-env",
+      "https://mayalin.portfolio.dev"
+    ],
+    "streak": 5,
+    "completedTasksCount": 8,
+    "university": "State University",
+    "passportId": "pass_maya_01",
+    "passportPublic": true
+  }
+}
+```
+
+**Response (404 Not Found)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "This profile is private or does not exist."
+  }
+}
+```

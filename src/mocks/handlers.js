@@ -12,6 +12,34 @@
 
 import { http, HttpResponse } from 'msw';
 
+export const CONTROLLED_SKILLS = [
+  'Excel',
+  'Figma',
+  'Graphic Design',
+  'Data Visualization',
+  'Data Entry',
+  'Writing',
+  'Editing',
+  'Transcription',
+  'Research',
+  'Python',
+  'Public Speaking',
+  'Social Media',
+  'Translation',
+  'Photography',
+  'Project Management',
+  'UX Design',
+  'Content Strategy',
+  'Illustration',
+  'JavaScript',
+  'Video Editing',
+  'Community Outreach',
+  'Event Planning',
+  'Copywriting',
+  'Market Research',
+  'Audio Production',
+];
+
 export const MOCK_STUDENT = {
   id: 'usr_std_01',
   name: 'Maya Lin',
@@ -25,6 +53,42 @@ export const MOCK_STUDENT = {
   completedTasksCount: 8,
   university: 'State University',
   passportId: 'pass_maya_01',
+  skills: [
+    { skill: 'Excel', level: 3 },
+    { skill: 'Data Visualization', level: 2 },
+    { skill: 'Research', level: 3 },
+  ],
+  interests: 'Campus sustainability, climate metrics, open data, renewable energy',
+  sdgInterests: [12, 13, 7],
+  weeklyHours: 8,
+  links: [
+    'https://github.com/mayalin-env',
+    'https://mayalin.portfolio.dev',
+  ],
+  hideFromSearch: false,
+  passportPublic: true,
+};
+
+export const MOCK_HIDDEN_STUDENT = {
+  id: 'usr_std_hidden',
+  name: 'Alex Rivera',
+  email: 'alex@skillbridge.edu',
+  role: 'student',
+  isPremium: false,
+  coins: 60,
+  avatarUrl: null,
+  bio: 'Private student testing privacy mode.',
+  streak: 2,
+  completedTasksCount: 1,
+  university: 'State University',
+  passportId: 'pass_alex_02',
+  skills: [{ skill: 'Python', level: 2 }],
+  interests: 'Machine Learning',
+  sdgInterests: [9],
+  weeklyHours: 5,
+  links: ['https://github.com/alexrivera'],
+  hideFromSearch: true,
+  passportPublic: false,
 };
 
 export const MOCK_REQUESTER = {
@@ -1118,6 +1182,212 @@ export const handlers = [
       data: currentMockUser?.streak
         ? { ...MOCK_STREAK, currentStreak: currentMockUser.streak }
         : MOCK_STREAK,
+    });
+  }),
+
+  // GET /api/skills (Controlled vocabulary for SkillPicker)
+  http.get('*/api/skills', () => {
+    return HttpResponse.json({
+      success: true,
+      data: CONTROLLED_SKILLS,
+    });
+  }),
+
+  // GET /api/students/me (Full private profile for logged-in student)
+  http.get('*/api/students/me', () => {
+    if (!currentMockUser) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'UNAUTHORIZED',
+            message: 'Authentication required. Please sign in.',
+          },
+        },
+        { status: 401 }
+      );
+    }
+    return HttpResponse.json({
+      success: true,
+      data: currentMockUser,
+    });
+  }),
+
+  // PUT /api/students/me (Update student profile)
+  http.put('*/api/students/me', async ({ request }) => {
+    if (!currentMockUser) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'UNAUTHORIZED',
+            message: 'Authentication required. Please sign in.',
+          },
+        },
+        { status: 401 }
+      );
+    }
+
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const errors = {};
+
+    // 1. bio validation (max 500)
+    if (body.bio !== undefined) {
+      if (typeof body.bio === 'string' && body.bio.length > 500) {
+        errors.bio = ['Bio cannot exceed 500 characters.'];
+      }
+    }
+
+    // 2. skills validation (max 15, no duplicates, controlled list only, level 1-5)
+    if (body.skills !== undefined) {
+      if (!Array.isArray(body.skills)) {
+        errors.skills = ['Skills must be an array.'];
+      } else {
+        if (body.skills.length > 15) {
+          errors.skills = ['You can add at most 15 skills.'];
+        } else {
+          const seen = new Set();
+          for (const item of body.skills) {
+            const skillName = typeof item === 'string' ? item : item?.skill;
+            if (!skillName) continue;
+            const lower = skillName.trim().toLowerCase();
+            if (seen.has(lower)) {
+              errors.skills = ['Duplicate skills are not allowed.'];
+              break;
+            }
+            seen.add(lower);
+
+            // Controlled list validation
+            const inControlled = CONTROLLED_SKILLS.some(
+              (s) => s.toLowerCase() === lower
+            );
+            if (!inControlled) {
+              errors.skills = [`"${skillName}" is not in the approved skills list.`];
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    // 3. links validation (max 5, valid http/https URLs)
+    if (body.links !== undefined) {
+      if (!Array.isArray(body.links)) {
+        errors.links = ['Links must be an array.'];
+      } else {
+        if (body.links.length > 5) {
+          errors.links = ['You can add at most 5 links.'];
+        } else {
+          for (const link of body.links) {
+            if (typeof link !== 'string' || (!link.startsWith('http://') && !link.startsWith('https://'))) {
+              errors.links = ['All links must begin with http:// or https://'];
+              break;
+            }
+            try {
+              new URL(link);
+            } catch {
+              errors.links = ['Please provide valid URL addresses.'];
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    if (Object.keys(errors).length > 0) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Validation failed. Please correct the highlighted errors.',
+            details: errors,
+          },
+        },
+        { status: 422 }
+      );
+    }
+
+    // Merge updates into currentMockUser
+    currentMockUser = {
+      ...currentMockUser,
+      ...body,
+    };
+
+    return HttpResponse.json({
+      success: true,
+      data: currentMockUser,
+    });
+  }),
+
+  // GET /api/students/:id (Public profile for requesters & students)
+  // NEVER returns email!
+  http.get('*/api/students/:id', ({ params }) => {
+    const { id } = params;
+
+    let student = null;
+    if (id === 'me' || (currentMockUser && currentMockUser.id === id)) {
+      student = currentMockUser;
+    } else if (id === MOCK_STUDENT.id) {
+      student = MOCK_STUDENT;
+    } else if (id === MOCK_HIDDEN_STUDENT.id) {
+      student = MOCK_HIDDEN_STUDENT;
+    }
+
+    if (!student) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'This profile is private or does not exist.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    // Hidden profile check: if hidden and viewer is not this student, return 404 neutral message
+    if (student.hideFromSearch && (!currentMockUser || currentMockUser.id !== student.id)) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'This profile is private or does not exist.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    // Public view only - NEVER INCLUDE EMAIL!
+    const publicProfile = {
+      id: student.id,
+      name: student.name,
+      avatarUrl: student.avatarUrl,
+      bio: student.bio,
+      skills: student.skills || [],
+      interests: student.interests || '',
+      sdgInterests: student.sdgInterests || [],
+      weeklyHours: student.weeklyHours || 0,
+      links: student.links || [],
+      streak: student.streak || 0,
+      completedTasksCount: student.completedTasksCount || 0,
+      university: student.university || 'State University',
+      passportId: student.passportId,
+      passportPublic: student.passportPublic ?? false,
+    };
+
+    return HttpResponse.json({
+      success: true,
+      data: publicProfile,
     });
   }),
 ];

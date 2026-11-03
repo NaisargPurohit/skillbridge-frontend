@@ -56,5 +56,12 @@ export const queryKeys = {
   passport: {
     detail: (id) => ['passport', id],
   },
+  skills: {
+    all: ['skills'],
+  },
+  students: {
+    me: ['students', 'me'],
+    detail: (id) => ['students', 'detail', id],
+  },
 };
 

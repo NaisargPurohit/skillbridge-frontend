@@ -1,218 +1,477 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
+import {
+  ExternalLink,
+  Save,
+  CheckCircle,
+  AlertCircle,
+  Clock,
+  GraduationCap,
+} from 'lucide-react';
+import { apiClient } from '../lib/api/client.js';
+import { queryKeys } from '../lib/api/query.js';
 import { useAuth } from '../features/auth/useAuth.js';
 import { useRole } from '../features/auth/useRole.js';
-import { CoinChip } from '../components/ui/CoinChip.jsx';
-import { PremiumBadge } from '../components/ui/PremiumBadge.jsx';
+import { Textarea } from '../components/ui/Textarea.jsx';
+import { Input } from '../components/ui/Input.jsx';
+import { Button } from '../components/ui/Button.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
-import { Mail, GraduationCap, Flame, Building2, Shield } from 'lucide-react';
+import { Skeleton } from '../components/ui/Skeleton.jsx';
+import {
+  CompletenessBar,
+  ProfileSkillsManager,
+  SdgSelector,
+  LinksEditor,
+  WeeklyHoursSlider,
+  PrivacyToggles,
+  getProfileDraft,
+  setProfileDraft,
+  clearProfileDraft,
+} from '../features/profile/index.js';
 
 export function ProfilePage() {
-  const { user, coins, isPremium } = useAuth();
+  const queryClient = useQueryClient();
+  const { user } = useAuth();
   const { role, isRequester, isAdmin } = useRole();
 
-  return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          {isRequester ? 'Organisation Profile' : 'User Profile'}
-        </h1>
-        <p className="mt-1 font-body text-sm text-surface-muted">
-          {isRequester
-            ? 'Your campus organisation details and coordinator profile.'
-            : 'Your campus identity and verification details.'}
-        </p>
-      </div>
+  // Non-student role handling (organisation coordinator or admin)
+  const isStudent = !isRequester && !isAdmin;
 
-      <div className="rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-          {user?.avatarUrl ? (
-            <img
-              src={user.avatarUrl}
-              alt={user?.name || 'User avatar'}
-              className="h-20 w-20 rounded-full border-2 border-teal object-cover shadow-soft"
-            />
-          ) : (
-            <div className="bg-teal flex h-20 w-20 items-center justify-center rounded-full text-2xl font-bold text-sand shadow-soft">
-              {(user?.name || 'U')[0]}
-            </div>
-          )}
+  // Fetch full student profile from /api/students/me
+  const {
+    data: studentData,
+    isLoading,
+    isError,
+    error: loadError,
+    refetch,
+  } = useQuery({
+    queryKey: queryKeys.students.me,
+    queryFn: async () => { const res = await apiClient.get('/api/students/me'); return res?.data ?? res; },
+    enabled: isStudent,
+  });
 
-          <div className="flex-1 space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-2xl font-bold text-ink">{user?.name}</h2>
-              {role && (
+  // Local form state
+  const [formData, setFormData] = useState({
+    bio: '',
+    skills: [],
+    interests: '',
+    sdgInterests: [],
+    weeklyHours: 8,
+    links: [],
+    hideFromSearch: false,
+    passportPublic: true,
+  });
+
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [saveSuccessMessage, setSaveSuccessMessage] = useState('');
+  const [hasUnsavedDraft, setHasUnsavedDraft] = useState(false);
+  const initialDataLoadedRef = useRef(false);
+
+  // Initialize form data from server or memory draft
+  useEffect(() => {
+    if (studentData && !initialDataLoadedRef.current) {
+      const memoryDraft = getProfileDraft();
+      if (memoryDraft) {
+        setFormData({
+          bio: memoryDraft.bio ?? studentData.bio ?? '',
+          skills: memoryDraft.skills ?? studentData.skills ?? [],
+          interests: memoryDraft.interests ?? studentData.interests ?? '',
+          sdgInterests: memoryDraft.sdgInterests ?? studentData.sdgInterests ?? [],
+          weeklyHours: memoryDraft.weeklyHours ?? studentData.weeklyHours ?? 8,
+          links: memoryDraft.links ?? studentData.links ?? [],
+          hideFromSearch: studentData.hideFromSearch ?? false,
+          passportPublic: studentData.passportPublic ?? true,
+        });
+        setHasUnsavedDraft(true);
+      } else {
+        setFormData({
+          bio: studentData.bio ?? '',
+          skills: studentData.skills ?? [],
+          interests: studentData.interests ?? '',
+          sdgInterests: studentData.sdgInterests ?? [],
+          weeklyHours: studentData.weeklyHours ?? 8,
+          links: studentData.links ?? [],
+          hideFromSearch: studentData.hideFromSearch ?? false,
+          passportPublic: studentData.passportPublic ?? true,
+        });
+      }
+      initialDataLoadedRef.current = true;
+    }
+  }, [studentData]);
+
+  // Sync state changes to in-memory draft
+  const updateFormField = (field, value) => {
+    setFormData((prev) => {
+      const updated = { ...prev, [field]: value };
+      // Save draft strictly in memory only (no localStorage)
+      setProfileDraft(updated);
+      setHasUnsavedDraft(true);
+      return updated;
+    });
+
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+    setSaveSuccessMessage('');
+  };
+
+  // Mutation for saving profile (PUT /api/students/me)
+  const saveMutation = useMutation({
+    mutationFn: async (payload) => { const res = await apiClient.put('/api/students/me', payload); return res?.data ?? res; },
+    onSuccess: (updated) => {
+      clearProfileDraft();
+      setHasUnsavedDraft(false);
+      setFieldErrors({});
+      setSaveSuccessMessage('Profile saved successfully! Your changes are live.');
+      queryClient.setQueryData(queryKeys.students.me, updated);
+      queryClient.invalidateQueries(queryKeys.students.all);
+      queryClient.invalidateQueries(queryKeys.auth.me);
+    },
+    onError: (err) => {
+      if (err?.code === 'VALIDATION_ERROR' && err?.details) {
+        // Map details array to string messages
+        const formatted = {};
+        Object.entries(err.details).forEach(([key, val]) => {
+          formatted[key] = Array.isArray(val) ? val.join(' ') : String(val);
+        });
+        setFieldErrors(formatted);
+      } else {
+        setFieldErrors({
+          form: err?.message || 'Failed to save profile. Please try again.',
+        });
+      }
+    },
+  });
+
+  // Privacy toggle mutation (updates toggle state immediately on server)
+  const privacyMutation = useMutation({
+    mutationFn: async (patch) => { const res = await apiClient.put('/api/students/me', patch); return res?.data ?? res; },
+    onSuccess: (updated) => {
+      setFormData((prev) => ({
+        ...prev,
+        hideFromSearch: updated.hideFromSearch ?? prev.hideFromSearch,
+        passportPublic: updated.passportPublic ?? prev.passportPublic,
+      }));
+      queryClient.setQueryData(queryKeys.students.me, updated);
+      queryClient.invalidateQueries(queryKeys.students.all);
+      setSaveSuccessMessage('Privacy settings updated.');
+    },
+    onError: (err) => {
+      setFieldErrors({
+        privacy: err?.message || 'Failed to update privacy settings.',
+      });
+    },
+  });
+
+  const handleToggleHideSearch = (newVal) => {
+    privacyMutation.mutate({ hideFromSearch: newVal });
+  };
+
+  const handleTogglePassportPublic = (newVal) => {
+    privacyMutation.mutate({ passportPublic: newVal });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSaveSuccessMessage('');
+    setFieldErrors({});
+
+    // Client-side quick check
+    if (formData.bio.length > 500) {
+      setFieldErrors({ bio: 'Bio must not exceed 500 characters.' });
+      return;
+    }
+    if (formData.skills.length > 15) {
+      setFieldErrors({ skills: 'Maximum of 15 skills allowed.' });
+      return;
+    }
+    if (formData.links.length > 5) {
+      setFieldErrors({ links: 'Maximum of 5 links allowed.' });
+      return;
+    }
+
+    saveMutation.mutate({
+      bio: formData.bio,
+      skills: formData.skills,
+      interests: formData.interests,
+      sdgInterests: formData.sdgInterests,
+      weeklyHours: formData.weeklyHours,
+      links: formData.links,
+    });
+  };
+
+  // View for Requester / Admin users (Organisation details or platform oversight)
+  if (!isStudent) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-6">
+        <div>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink dark:text-sand sm:text-3xl">
+            {isRequester ? 'Organisation Profile' : 'Platform Administration'}
+          </h1>
+          <p className="mt-1 font-body text-sm text-surface-muted dark:text-sand/70">
+            {isRequester
+              ? 'Campus organisation details and task coordinator credentials.'
+              : 'System administrator oversight.'}
+          </p>
+        </div>
+
+        <div className="rounded-card border border-teal/20 bg-white p-6 shadow-soft dark:border-teal-soft/20 dark:bg-[#132B29] sm:p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            {user?.avatarUrl ? (
+              <img
+                src={user.avatarUrl}
+                alt={user?.name || 'Avatar'}
+                className="h-20 w-20 rounded-full border-2 border-teal object-cover shadow-soft"
+              />
+            ) : (
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-teal text-2xl font-bold text-sand shadow-soft">
+                {(user?.name || 'U')[0]}
+              </div>
+            )}
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-display text-xl font-bold text-ink dark:text-sand">{user?.name}</h2>
                 <Badge variant="teal" size="sm" className="capitalize">
                   {role}
                 </Badge>
-              )}
-              {isPremium && !isRequester && !isAdmin && <PremiumBadge size="sm" />}
-            </div>
-
-            <p className="font-body text-sm text-surface-muted max-w-xl">
-              {user?.bio ||
-                (isRequester
-                  ? 'Campus organisation coordinator managing micro-tasks and student deliverables.'
-                  : isAdmin
-                  ? 'System administrator overseeing campus verifications and community guidelines.'
-                  : 'Campus micro-worker building a verified record of community impact.')}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 text-xs text-surface-muted pt-1">
-              <span className="flex items-center gap-1">
-                <Mail className="h-3.5 w-3.5 text-teal" />
-                {user?.email}
-              </span>
-              {isRequester ? (
-                <>
-                  <span className="flex items-center gap-1">
-                    <Building2 className="h-3.5 w-3.5 text-teal" />
-                    {user?.organization || 'University Green Initiative'}
-                  </span>
-                  {user?.department && (
-                    <span className="flex items-center gap-1">
-                      <span>&bull;</span>
-                      <span>{user.department}</span>
-                    </span>
-                  )}
-                </>
-              ) : isAdmin ? (
-                <span className="flex items-center gap-1">
-                  <Shield className="h-3.5 w-3.5 text-teal" />
-                  Campus Administration
-                </span>
-              ) : (
-                <span className="flex items-center gap-1">
-                  <GraduationCap className="h-3.5 w-3.5 text-teal" />
-                  {user?.university || 'Campus Network'}
-                </span>
-              )}
+              </div>
+              <p className="text-xs text-surface-muted dark:text-sand/70">
+                {isRequester ? user?.organization || 'University Green Initiative' : 'Campus Governance'}
+              </p>
             </div>
           </div>
-
-          {!isRequester && !isAdmin && (
-            <div className="flex sm:flex-col items-center gap-3">
-              <CoinChip amount={coins} size="md" />
-              <div className="flex items-center gap-1 rounded-chip bg-amber/15 px-2.5 py-1 text-xs font-bold text-[#B45309]">
-                <Flame className="h-3.5 w-3.5 text-amber" />
-                <span>{user?.streak || 5} Days</span>
-              </div>
-            </div>
-          )}
         </div>
       </div>
+    );
+  }
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
-          <h3 className="font-display text-base font-bold text-ink">Account &amp; Permissions</h3>
-          <p className="mt-1 text-xs text-surface-muted">
-            Roles and permissions are verified by campus administrators.
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-6" role="status" aria-label="Loading profile...">
+        <div className="space-y-2">
+          <Skeleton className="h-8 w-64" />
+          <Skeleton className="h-4 w-96" />
+        </div>
+        <Skeleton className="h-28 w-full rounded-card" />
+        <Skeleton className="h-64 w-full rounded-card" />
+      </div>
+    );
+  }
+
+  // Error state
+  if (isError) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-4 rounded-card border border-danger/30 bg-white p-6 shadow-soft dark:bg-[#132B29]">
+        <div className="flex items-center gap-2 text-danger">
+          <AlertCircle className="h-5 w-5" />
+          <h2 className="font-display text-lg font-bold">Failed to load profile</h2>
+        </div>
+        <p className="text-sm text-surface-muted dark:text-sand/70">
+          {loadError?.message || 'An error occurred while fetching your profile details.'}
+        </p>
+        <Button variant="outline" size="sm" onClick={() => refetch()}>
+          Retry
+        </Button>
+      </div>
+    );
+  }
+
+  const studentId = studentData?.id || user?.id || 'usr_std_01';
+  const passportId = studentData?.passportId || user?.passportId;
+
+  return (
+    <div className="mx-auto max-w-4xl space-y-6 pb-12">
+      {/* Header and Public Profile Preview Link */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink dark:text-sand sm:text-3xl">
+            Student Profile &amp; Skills
+          </h1>
+          <p className="mt-1 font-body text-sm text-surface-muted dark:text-sand/70">
+            Manage your verified capabilities, weekly availability, and privacy settings.
           </p>
-          <div className="mt-4 space-y-2 text-xs">
-            <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-              <span className="text-surface-muted">Current Role</span>
-              <span className="font-semibold text-ink capitalize">{role || 'student'}</span>
-            </div>
-            <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-              <span className="text-surface-muted">Account Status</span>
-              <span className="font-semibold text-leaf">Active &amp; Verified</span>
-            </div>
-            {!isRequester && !isAdmin && (
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-surface-muted">Membership Tier</span>
-                <span className="font-semibold text-ink">
-                  {isPremium ? 'SkillBridge Premium' : 'Standard Student'}
-                </span>
-              </div>
-            )}
-            {isRequester && (
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-surface-muted">Partner Type</span>
-                <span className="font-semibold text-ink">Registered Campus Organisation</span>
-              </div>
-            )}
-            {isAdmin && (
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-surface-muted">Administrative Access</span>
-                <span className="font-semibold text-ink">Full Campus Oversight</span>
-              </div>
-            )}
-          </div>
         </div>
 
-        {isRequester ? (
-          <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
-            <h3 className="font-display text-base font-bold text-ink">Organisation Details</h3>
-            <p className="mt-1 text-xs text-surface-muted">
-              Campus entity registered to post micro-tasks.
-            </p>
-            <div className="mt-4 space-y-2 text-xs">
-              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-                <span className="text-surface-muted">Organisation Name</span>
-                <span className="font-semibold text-ink">
-                  {user?.organization || 'University Green Initiative'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-                <span className="text-surface-muted">Department</span>
-                <span className="font-semibold text-ink">
-                  {user?.department || 'Sustainability Office'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-surface-muted">Verification Status</span>
-                <span className="font-semibold text-leaf">Verified by Campus Organisations</span>
-              </div>
-            </div>
-          </div>
-        ) : isAdmin ? (
-          <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
-            <h3 className="font-display text-base font-bold text-ink">Platform Administration</h3>
-            <p className="mt-1 text-xs text-surface-muted">
-              Campus governance and moderation authority.
-            </p>
-            <div className="mt-4 space-y-2 text-xs">
-              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-                <span className="text-surface-muted">Admin Role</span>
-                <span className="font-semibold text-ink">Campus Moderator &amp; Administrator</span>
-              </div>
-              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-                <span className="text-surface-muted">Scope</span>
-                <span className="font-semibold text-ink">All University Departments</span>
-              </div>
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-surface-muted">Verification Status</span>
-                <span className="font-semibold text-leaf">Active Administrator</span>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
-            <h3 className="font-display text-base font-bold text-ink">Impact Records</h3>
-            <p className="mt-1 text-xs text-surface-muted">
-              Completed micro-tasks and verified deliverables.
-            </p>
-            <div className="mt-4 space-y-2 text-xs">
-              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-                <span className="text-surface-muted">Verified Tasks Completed</span>
-                <span className="font-semibold text-ink">{user?.completedTasksCount || 8}</span>
-              </div>
-              <div className="flex items-center justify-between border-b border-teal/10 pb-2">
-                <span className="text-surface-muted">Impact Passport ID</span>
-                <span className="font-mono font-semibold text-teal">
-                  {user?.passportId || 'pass_maya_01'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-surface-muted">Verification Status</span>
-                <span className="font-semibold text-leaf">Verified Campus Student</span>
-              </div>
-            </div>
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to={`/students/${studentId}`}
+            className="inline-flex items-center gap-1.5 rounded-chip border border-teal/30 bg-white px-3.5 py-2 text-xs font-semibold text-teal shadow-soft transition-colors hover:bg-teal-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal dark:border-teal-soft/30 dark:bg-[#132B29] dark:text-teal-soft dark:hover:bg-teal-soft/10"
+          >
+            <span>View Public Profile</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
+
+      {/* Profile Completeness Bar */}
+      <CompletenessBar profile={formData} />
+
+      {/* Global Notifications */}
+      {saveSuccessMessage && (
+        <div
+          role="status"
+          className="flex items-center gap-2 rounded-md border border-leaf/30 bg-leaf/10 p-3.5 text-xs font-semibold text-leaf dark:border-leaf/40 dark:bg-leaf/20"
+        >
+          <CheckCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{saveSuccessMessage}</span>
+        </div>
+      )}
+
+      {fieldErrors.form && (
+        <div
+          role="alert"
+          className="flex items-center gap-2 rounded-md border border-danger/30 bg-danger/10 p-3.5 text-xs font-semibold text-danger"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{fieldErrors.form}</span>
+        </div>
+      )}
+
+      {/* Main Profile Form */}
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="space-y-6 rounded-card border border-teal/15 bg-white p-6 shadow-soft dark:border-teal-soft/20 dark:bg-[#132B29] sm:p-8">
+          {/* Identity Info Banner */}
+          <div className="flex flex-col gap-4 border-b border-teal/10 pb-6 sm:flex-row sm:items-center dark:border-teal-soft/10">
+            {studentData?.avatarUrl ? (
+              <img
+                src={studentData.avatarUrl}
+                alt={studentData.name}
+                className="h-16 w-16 rounded-full border-2 border-teal object-cover shadow-soft"
+              />
+            ) : (
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-teal text-xl font-bold text-sand shadow-soft">
+                {(studentData?.name || 'S')[0]}
+              </div>
+            )}
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-display text-xl font-bold text-ink dark:text-sand">
+                  {studentData?.name}
+                </h2>
+                <Badge variant="teal" size="sm">
+                  Verified Student
+                </Badge>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 text-xs text-surface-muted dark:text-sand/70">
+                <span className="flex items-center gap-1">
+                  <GraduationCap className="h-3.5 w-3.5 text-teal dark:text-teal-soft" />
+                  {studentData?.university || 'Campus Network'}
+                </span>
+                <span>&bull;</span>
+                <span className="text-teal font-medium dark:text-teal-soft">
+                  {studentData?.email} (Private to you)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Bio Field (max 500 with counter) */}
+          <div className="space-y-1">
+            <Textarea
+              label="Bio"
+              maxLength={500}
+              rows={4}
+              variant="light"
+              value={formData.bio}
+              onChange={(e) => updateFormField('bio', e.target.value)}
+              placeholder="Tell campus organisations about your academic interests, background, and what kinds of tasks you want to tackle..."
+              error={fieldErrors.bio}
+              hint="Max 500 characters. Keep it focused on your skills and community goals."
+            />
+          </div>
+
+          {/* Skills Picker Section (max 15, level 1-5, no duplicates) */}
+          <ProfileSkillsManager
+            skills={formData.skills}
+            onChange={(newSkills) => updateFormField('skills', newSkills)}
+            error={fieldErrors.skills}
+          />
+
+          {/* Topic Interests Field */}
+          <div className="space-y-1">
+            <Input
+              label="Topic Interests"
+              variant="light"
+              value={formData.interests}
+              onChange={(e) => updateFormField('interests', e.target.value)}
+              placeholder="e.g. Campus sustainability, climate metrics, open data, renewable energy"
+              error={fieldErrors.interests}
+              hint="Comma-separated topics to help match relevant campus projects."
+            />
+          </div>
+
+          {/* SDG Interests Chips (1 to 17) */}
+          <SdgSelector
+            value={formData.sdgInterests}
+            onChange={(newSdgs) => updateFormField('sdgInterests', newSdgs)}
+            error={fieldErrors.sdgInterests}
+          />
+
+          {/* Weekly Hours Availability Slider */}
+          <WeeklyHoursSlider
+            value={formData.weeklyHours}
+            onChange={(newHours) => updateFormField('weeklyHours', newHours)}
+            error={fieldErrors.weeklyHours}
+          />
+
+          {/* External Links Editor (up to 5 links, validated http or https) */}
+          <LinksEditor
+            links={formData.links}
+            onChange={(newLinks) => updateFormField('links', newLinks)}
+            error={fieldErrors.links}
+          />
+        </div>
+
+        {/* Privacy Toggles Section */}
+        <PrivacyToggles
+          hideFromSearch={formData.hideFromSearch}
+          passportPublic={formData.passportPublic}
+          passportId={passportId}
+          onToggleHideSearch={handleToggleHideSearch}
+          onTogglePassportPublic={handleTogglePassportPublic}
+          isUpdating={privacyMutation.isPending}
+        />
+        {fieldErrors.privacy && (
+          <p role="alert" className="text-xs font-medium text-danger">
+            {fieldErrors.privacy}
+          </p>
+        )}
+
+        {/* Bottom Save Bar */}
+        <div className="sticky bottom-4 z-20 flex flex-col gap-3 rounded-card border border-teal/20 bg-white/95 p-4 shadow-soft-lg backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between dark:border-teal-soft/20 dark:bg-[#132B29]/95">
+          <div className="flex items-center gap-2 text-xs text-surface-muted dark:text-sand/70">
+            {hasUnsavedDraft ? (
+              <span className="flex items-center gap-1.5 font-medium text-amber">
+                <Clock className="h-4 w-4" aria-hidden="true" />
+                <span>Unsaved draft in memory</span>
+              </span>
+            ) : (
+              <span className="flex items-center gap-1.5 font-medium text-leaf">
+                <CheckCircle className="h-4 w-4" aria-hidden="true" />
+                <span>All changes saved to server</span>
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Button
+              type="submit"
+              variant="primary"
+              size="md"
+              isLoading={saveMutation.isPending}
+              disabled={saveMutation.isPending}
+              className="w-full sm:w-auto"
+            >
+              <Save className="mr-1.5 h-4 w-4" aria-hidden="true" />
+              Save Profile
+            </Button>
+          </div>
+        </div>
+      </form>
     </div>
   );
 }
 
 export default ProfilePage;
-
