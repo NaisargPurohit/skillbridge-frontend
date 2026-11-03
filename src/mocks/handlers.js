@@ -153,8 +153,34 @@ export const MOCK_STREAK = {
   freezesRemaining: 1,
 };
 
+export const MOCK_TRANSACTIONS = [
+  {
+    id: 'tx_01',
+    type: 'earned',
+    amount: 20,
+    description: 'Completed: Audit Campus Food Waste Data',
+    date: '2026-10-22T16:00:00Z',
+    relatedTaskId: 'proj_01',
+  },
+  {
+    id: 'tx_02',
+    type: 'bonus',
+    amount: 100,
+    description: 'Welcome bonus for completing student onboarding',
+    date: '2026-10-15T09:00:00Z',
+  },
+  {
+    id: 'tx_03',
+    type: 'spent',
+    amount: -30,
+    description: 'Paid-task stake: Transcribe Biology Lab Oral History Interviews',
+    date: '2026-10-20T12:30:00Z',
+  },
+];
+
 // Current mock session state
 let currentMockUser = { ...MOCK_STUDENT };
+let mockWalletBalance = null;
 
 /**
  * Helper to update current mock user in tests or dev tools
@@ -165,6 +191,15 @@ export function setMockUser(user) {
 
 export function resetMockUser() {
   currentMockUser = { ...MOCK_STUDENT };
+  mockWalletBalance = null;
+}
+
+export function setMockWalletBalance(balance) {
+  mockWalletBalance = balance;
+}
+
+export function resetMockWallet() {
+  mockWalletBalance = null;
 }
 
 export const handlers = [
@@ -192,6 +227,20 @@ export const handlers = [
           },
         },
         { status: 400 }
+      );
+    }
+
+    // Invalid credentials check
+    if (body.password === 'WrongPassword' || email === 'invalid@skillbridge.edu') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'INVALID_CREDENTIALS',
+            message: 'Invalid email or password. Please try again.',
+          },
+        },
+        { status: 401 }
       );
     }
 
@@ -233,6 +282,45 @@ export const handlers = [
           error: {
             code: 'VALIDATION_ERROR',
             message: 'Name, email, and password are required to create an account.',
+            details: {
+              name: !body.name ? ['Full name is required'] : [],
+              email: !body.email ? ['Email is required'] : [],
+              password: !body.password ? ['Password is required'] : [],
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    // Existing email simulation for server validation error test
+    if (body.email === 'existing@skillbridge.edu') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'An account with this email address already exists.',
+            details: {
+              email: ['An account with this email address already exists.'],
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    // Server-side college validation
+    if (!body.college) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'College or institution is required.',
+            details: {
+              college: ['College or institution is required.'],
+            },
           },
         },
         { status: 400 }
@@ -247,6 +335,8 @@ export const handlers = [
       id: `usr_${Date.now()}`,
       name: body.name,
       email: body.email,
+      college: body.college,
+      university: body.college,
       role,
       coins: 100, // 100 welcome coins as per Scene S2
     };
@@ -260,6 +350,85 @@ export const handlers = [
       },
       { status: 201 }
     );
+  }),
+
+  // POST /api/auth/forgot-password
+  http.post('*/api/auth/forgot-password', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    if (!body.email) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Email address is required.',
+            details: {
+              email: ['Email address is required.'],
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        message: 'If an account exists for this email, a password reset link has been sent.',
+      },
+    });
+  }),
+
+  // POST /api/auth/reset-password
+  http.post('*/api/auth/reset-password', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    if (!body.token || body.token === 'invalid-token') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'INVALID_TOKEN',
+            message: 'The password reset link is invalid or has expired. Please request a new one.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!body.password || body.password.length < 8) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Password must be at least 8 characters long.',
+            details: {
+              password: ['Password must be at least 8 characters long.'],
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        message: 'Password has been reset successfully. You can now sign in.',
+      },
+    });
   }),
 
   // POST /api/auth/logout
@@ -339,37 +508,26 @@ export const handlers = [
 
   // GET /api/wallet
   http.get('*/api/wallet', () => {
-    const coins = currentMockUser ? currentMockUser.coins : 120;
+    const coins = mockWalletBalance !== null
+      ? mockWalletBalance
+      : (currentMockUser ? currentMockUser.coins : 120);
     return HttpResponse.json({
       success: true,
       data: {
         balance: coins,
         pendingBalance: 20,
         lifetimeEarned: coins + 120,
-        transactions: [
-          {
-            id: 'tx_01',
-            type: 'earned',
-            amount: 20,
-            description: 'Completed: Audit Campus Food Waste Data',
-            date: '2026-10-22T16:00:00Z',
-            relatedTaskId: 'proj_01',
-          },
-          {
-            id: 'tx_02',
-            type: 'bonus',
-            amount: 100,
-            description: 'Welcome bonus for completing student onboarding',
-            date: '2026-10-15T09:00:00Z',
-          },
-          {
-            id: 'tx_03',
-            type: 'spent',
-            amount: -30,
-            description: 'Paid-task stake: Transcribe Biology Lab Oral History Interviews',
-            date: '2026-10-20T12:30:00Z',
-          },
-        ],
+        transactions: MOCK_TRANSACTIONS,
+      },
+    });
+  }),
+
+  // GET /api/wallet/history
+  http.get('*/api/wallet/history', () => {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        transactions: MOCK_TRANSACTIONS,
       },
     });
   }),

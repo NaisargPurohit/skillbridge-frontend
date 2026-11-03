@@ -42,7 +42,11 @@ export function AuthProvider({ children }) {
   });
 
   const login = useCallback(async ({ email, password }) => {
-    const res = await apiClient.post('/api/auth/login', { email, password });
+    const res = await apiClient.post(
+      '/api/auth/login',
+      { email, password },
+      { skipErrorToast: true }
+    );
     if (res?.user) {
       queryClient.setQueryData(queryKeys.auth.me, res.user);
     }
@@ -50,26 +54,47 @@ export function AuthProvider({ children }) {
     return res;
   }, []);
 
-  const register = useCallback(async ({ name, email, password, role }) => {
-    const res = await apiClient.post('/api/auth/register', {
-      name,
-      email,
-      password,
-      role,
-    });
+  const register = useCallback(async ({ name, email, password, college, role, captchaToken }) => {
+    const res = await apiClient.post(
+      '/api/auth/register',
+      {
+        name,
+        email,
+        password,
+        college,
+        role,
+        captchaToken,
+      },
+      { skipErrorToast: true }
+    );
     if (res?.user) {
       queryClient.setQueryData(queryKeys.auth.me, res.user);
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
     return res;
+  }, []);
+
+  const forgotPassword = useCallback(async ({ email }) => {
+    return await apiClient.post(
+      '/api/auth/forgot-password',
+      { email },
+      { skipErrorToast: true }
+    );
+  }, []);
+
+  const resetPassword = useCallback(async ({ token, password }) => {
+    return await apiClient.post(
+      '/api/auth/reset-password',
+      { token, password },
+      { skipErrorToast: true }
+    );
   }, []);
 
   const logout = useCallback(async () => {
     try {
       await apiClient.post('/api/auth/logout', {});
     } finally {
-      queryClient.setQueryData(queryKeys.auth.me, null);
-      await queryClient.invalidateQueries();
+      queryClient.clear();
     }
   }, []);
 
@@ -83,6 +108,8 @@ export function AuthProvider({ children }) {
     error,
     login,
     register,
+    forgotPassword,
+    resetPassword,
     logout,
     refreshUser: refetch,
   };

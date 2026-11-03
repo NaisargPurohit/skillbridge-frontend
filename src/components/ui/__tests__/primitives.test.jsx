@@ -85,6 +85,48 @@ describe('UI Primitives Accessibility & Rendering', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it('Input renders light variant with readable text-ink label class and dark text', async () => {
+    const { container } = render(
+      <Input
+        variant="light"
+        label="Campus Email Address"
+        placeholder="you@campus.edu"
+        hint="University domain only"
+        rightLabel={<a href="#forgot">Forgot?</a>}
+      />
+    );
+    const label = screen.getByText('Campus Email Address');
+    expect(label).toHaveClass('text-ink');
+    expect(label).not.toHaveClass('dark:text-sand');
+
+    const input = screen.getByPlaceholderText('you@campus.edu');
+    expect(input).toHaveClass('text-ink');
+    expect(input).toHaveClass('bg-white');
+    expect(input).toHaveClass('border-surface-border');
+
+    expect(screen.getByText('Forgot?')).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('Input renders dark variant with text-sand label and dark surface classes', async () => {
+    const { container } = render(
+      <Input
+        variant="dark"
+        label="Dark Field"
+        placeholder="Search..."
+        hint="Dark hint"
+      />
+    );
+    const label = screen.getByText('Dark Field');
+    expect(label).toHaveClass('text-sand');
+
+    const input = screen.getByPlaceholderText('Search...');
+    expect(input).toHaveClass('text-sand');
+    expect(input).toHaveClass('bg-[#132B29]');
+    expect(input).toHaveClass('border-teal-soft/20');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it('Textarea connects label and maxLength with axe compliance', async () => {
     const { container } = render(
       <Textarea label="Bio" hint="Tell us about yourself" maxLength={100} value="Hello" readOnly />

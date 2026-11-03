@@ -12,6 +12,8 @@ const AppLayout = lazy(() => import('../layouts/AppLayout.jsx'));
 const LandingPage = lazy(() => import('../pages/LandingPage.jsx'));
 const LoginPage = lazy(() => import('../pages/LoginPage.jsx'));
 const RegisterPage = lazy(() => import('../pages/RegisterPage.jsx'));
+const ForgotPasswordPage = lazy(() => import('../pages/ForgotPasswordPage.jsx'));
+const ResetPasswordPage = lazy(() => import('../pages/ResetPasswordPage.jsx'));
 const TasksPage = lazy(() => import('../pages/TasksPage.jsx'));
 const TaskDetailPage = lazy(() => import('../pages/TaskDetailPage.jsx'));
 const DashboardPage = lazy(() => import('../pages/DashboardPage.jsx'));
@@ -84,6 +86,14 @@ export const routes = [
           {
             path: '/register',
             element: withSuspense(RegisterPage),
+          },
+          {
+            path: '/forgot-password',
+            element: withSuspense(ForgotPasswordPage),
+          },
+          {
+            path: '/reset-password',
+            element: withSuspense(ResetPasswordPage),
           },
           {
             path: '/about',

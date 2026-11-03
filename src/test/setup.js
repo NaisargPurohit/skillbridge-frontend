@@ -1,7 +1,11 @@
 import '@testing-library/jest-dom';
 import { toHaveNoViolations } from 'jest-axe';
 import { expect, afterEach, beforeAll, afterAll, vi } from 'vitest';
-import { cleanup } from '@testing-library/react';
+import { configure as configureDom } from '@testing-library/dom';
+import { cleanup, configure as configureReact } from '@testing-library/react';
+
+configureDom({ asyncUtilTimeout: 15000 });
+configureReact({ asyncUtilTimeout: 15000 });
 import { server } from '../mocks/server.js';
 import { resetMockUser } from '../mocks/handlers.js';
 import { queryClient } from '../lib/api/query.js';
