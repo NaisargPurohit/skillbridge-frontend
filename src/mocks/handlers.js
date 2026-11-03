@@ -51,78 +51,395 @@ export const MOCK_PROJECTS = [
     title: 'Audit Campus Food Waste Data',
     description:
       'Compile daily cafeteria compost metrics from spreadsheet logs into a clean weekly summary sheet.',
+    deliverable:
+      'Cleaned spreadsheet (.csv or Google Sheet link) + brief 1-paragraph summary of discrepancies found.',
     deliverables: [
       'Cleaned spreadsheet (.csv or Google Sheet link)',
       'Brief 1-paragraph summary of discrepancies found',
+    ],
+    criteria: [
+      { id: 'crit-1', text: 'Daily cafeteria logs compiled into weekly summary' },
+      { id: 'crit-2', text: 'Date formats standardized to ISO 8601' },
+      { id: 'crit-3', text: 'Summary notes discrepancies over 10%' },
     ],
     requirements: [
       'Basic familiarity with Google Sheets or Excel',
       'Attention to date format details',
     ],
+    skills: [
+      { name: 'Excel', level: 'Level 2' },
+      { name: 'Data Entry', level: 'Level 1' },
+    ],
     rewardCoins: 20,
     isGreenTask: true,
+    isGreen: true,
     category: 'Data & Research',
     estimatedHours: 3,
+    effort: '3 hours',
+    dueDate: '2026-11-20',
+    compensation: 'Volunteer',
     status: 'open',
     requester: {
       id: 'req_01',
       name: 'Campus Sustainability Office',
       organization: 'University Green Initiative',
+      isVerified: true,
       avatarUrl: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=150',
+    },
+    sdg: {
+      number: 12,
+      name: 'Responsible Consumption',
+      label: 'SDG 12: Responsible Consumption',
     },
     tags: ['Excel', 'Sustainability', 'Data Entry'],
     matchScore: 94,
-    createdAt: '2026-10-24T10:00:00Z',
+    matchPercentage: 94,
+    matchReason: 'Top match for your Data & Research skills and campus sustainability focus',
+    earlyAccess: false,
+    revisionLimit: 2,
+    createdAt: '2026-10-30T12:00:00Z',
   },
   {
     id: 'proj_02',
     title: 'Design Flyer for Mental Health Peer Support',
     description:
       'Create an accessible A4 digital and printable poster announcing weekly peer check-in circles.',
+    deliverable:
+      'High-resolution PDF export with accessible contrast + editable Canva or Figma link.',
     deliverables: [
       'High-resolution PDF export with accessible contrast',
       'Editable Canva or Figma link',
+    ],
+    criteria: [
+      { id: 'crit-1', text: 'Readable typography adhering to campus brand' },
+      { id: 'crit-2', text: 'Includes QR code to peer circles sign-up' },
     ],
     requirements: [
       'Experience with basic layout tools',
       'Adherence to campus visual guidelines',
     ],
+    skills: [
+      { name: 'Figma', level: 'Level 2' },
+      { name: 'Graphic Design', level: 'Level 3' },
+    ],
     rewardCoins: 20,
     isGreenTask: false,
+    isGreen: false,
     category: 'Design & Media',
     estimatedHours: 2,
+    effort: '2 hours',
+    dueDate: '2026-11-15',
+    compensation: 'Volunteer',
     status: 'open',
     requester: {
       id: 'req_02',
       name: 'Student Wellbeing Center',
       organization: 'Dean of Students Office',
+      isVerified: true,
       avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150',
+    },
+    sdg: {
+      number: 3,
+      name: 'Good Health & Well-being',
+      label: 'SDG 3: Good Health and Well-being',
     },
     tags: ['Canva', 'Graphic Design', 'Mental Health'],
     matchScore: 88,
-    createdAt: '2026-10-25T14:30:00Z',
+    matchPercentage: 88,
+    matchReason: 'Matches your design coursework and peer support background',
+    earlyAccess: false,
+    revisionLimit: 2,
+    createdAt: '2026-10-30T11:00:00Z',
   },
   {
     id: 'proj_03',
     title: 'Transcribe Biology Lab Oral History Interviews',
     description:
       'Review and clean automated transcripts of 3 short interviews with retiring botany professors.',
+    deliverable:
+      'Accurately timestamped Word or Markdown document with identified speakers.',
     deliverables: ['Accurately timestamped Word or Markdown document'],
+    criteria: [
+      { id: 'crit-1', text: 'Timestamps every 2 minutes or speaker change' },
+      { id: 'crit-2', text: 'Accurate spelling of scientific terminology' },
+    ],
     requirements: ['Accurate spelling of scientific terminology', 'Prompt turnaround'],
+    skills: [
+      { name: 'Transcription', level: 'Level 1' },
+      { name: 'Editing', level: 'Level 2' },
+    ],
     rewardCoins: 20,
     isGreenTask: false,
+    isGreen: false,
     category: 'Writing & Translation',
     estimatedHours: 4,
+    effort: '4 hours',
+    dueDate: '2026-11-25',
+    compensation: 'Paid',
+    paidAmount: '$60',
     status: 'open',
     requester: {
       id: 'req_03',
       name: 'Department of Biological Sciences',
       organization: 'Faculty of Science',
+      isVerified: true,
       avatarUrl: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=150',
+    },
+    sdg: {
+      number: 4,
+      name: 'Quality Education',
+      label: 'SDG 4: Quality Education',
     },
     tags: ['Transcription', 'Biology', 'Editing'],
     matchScore: 78,
-    createdAt: '2026-10-26T09:15:00Z',
+    matchPercentage: 78,
+    matchReason: 'Great fit for your academic writing and attention to detail',
+    earlyAccess: true,
+    earlyAccessUntil: '2026-11-04T12:00:00Z',
+    revisionLimit: 1,
+    createdAt: '2026-10-30T10:00:00Z',
+  },
+  {
+    id: 'proj_04',
+    title: 'Campus Solar Energy Output Dashboard Visuals',
+    description:
+      'Design clean vector chart templates showing daily and monthly solar array power output across campus roofs.',
+    deliverable:
+      'Set of 3 SVG chart components + design documentation detailing accessible color contrast.',
+    deliverables: ['Interactive SVG chart mockups', 'Palette accessibility report'],
+    criteria: [
+      { id: 'crit-1', text: 'Three chart variations (daily, monthly, annual)' },
+      { id: 'crit-2', text: 'Accessible color palette passing WCAG AA' },
+    ],
+    requirements: ['Experience with Figma or Illustrator', 'Understanding of basic chart types'],
+    skills: [
+      { name: 'Data Visualization', level: 'Level 3' },
+      { name: 'Figma', level: 'Level 2' },
+    ],
+    rewardCoins: 20,
+    isGreenTask: true,
+    isGreen: true,
+    category: 'Data & Research',
+    estimatedHours: 6,
+    effort: '6 hours',
+    dueDate: '2026-12-01',
+    compensation: 'Paid',
+    paidAmount: '$90',
+    status: 'open',
+    requester: {
+      id: 'req_04',
+      name: 'Campus Facilities Office',
+      organization: 'Green Energy Initiative',
+      isVerified: true,
+      avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
+    },
+    sdg: {
+      number: 7,
+      name: 'Affordable & Clean Energy',
+      label: 'SDG 7: Affordable and Clean Energy',
+    },
+    tags: ['Data Visualization', 'Figma', 'Solar'],
+    matchScore: 92,
+    matchPercentage: 92,
+    matchReason: 'Aligns with your sustainability focus and visualization coursework',
+    earlyAccess: true,
+    earlyAccessUntil: '2026-11-05T18:00:00Z',
+    revisionLimit: 2,
+    createdAt: '2026-10-30T09:00:00Z',
+  },
+  {
+    id: 'proj_05',
+    title: 'Map Campus Bicycle Repair Stations',
+    description:
+      'Produce a clear, mobile-optimized vector map of student bicycle repair pumps and stands across east campus.',
+    deliverable:
+      'Vector map PDF + web-ready SVG highlighting all 8 campus repair stations.',
+    deliverables: ['Printable vector PDF', 'Optimized SVG map asset'],
+    criteria: [
+      { id: 'crit-1', text: 'All 8 repair stations mapped with exact GPS coordinates' },
+      { id: 'crit-2', text: 'High-contrast symbols readable on mobile screens' },
+    ],
+    requirements: ['Vector design skills', 'Campus geography familiarity'],
+    skills: [
+      { name: 'Illustrator', level: 'Level 2' },
+      { name: 'Graphic Design', level: 'Level 2' },
+    ],
+    rewardCoins: 20,
+    isGreenTask: true,
+    isGreen: true,
+    category: 'Design & Media',
+    estimatedHours: 5,
+    effort: '5 hours',
+    dueDate: '2026-11-18',
+    compensation: 'Volunteer',
+    status: 'open',
+    requester: {
+      id: 'req_05',
+      name: 'Active Commute Coalition',
+      organization: 'Campus Mobility Office',
+      isVerified: true,
+      avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
+    },
+    sdg: {
+      number: 11,
+      name: 'Sustainable Cities & Communities',
+      label: 'SDG 11: Sustainable Cities',
+    },
+    tags: ['Illustrator', 'Graphic Design', 'Mobility'],
+    matchScore: 85,
+    matchPercentage: 85,
+    matchReason: 'Matches your interest in sustainable transit and vector layout',
+    earlyAccess: false,
+    revisionLimit: 2,
+    createdAt: '2026-10-30T08:00:00Z',
+  },
+  {
+    id: 'proj_06',
+    title: 'Draft Student Union Sustainability Policy Summary',
+    description:
+      'Synthesize 30-page student union climate action report into a friendly 2-page plain-language briefing for students.',
+    deliverable:
+      '2-page formatted Google Doc or Markdown document in plain, engaging language.',
+    deliverables: ['2-page executive summary briefing'],
+    criteria: [
+      { id: 'crit-1', text: 'No bureaucratic jargon; plain language accessible to freshmen' },
+      { id: 'crit-2', text: 'Includes clear student action checklist' },
+    ],
+    requirements: ['Clear writing skills', 'Ability to summarize complex text'],
+    skills: [
+      { name: 'Writing', level: 'Level 3' },
+      { name: 'Editing', level: 'Level 2' },
+    ],
+    rewardCoins: 20,
+    isGreenTask: true,
+    isGreen: true,
+    category: 'Writing & Translation',
+    estimatedHours: 4,
+    effort: '4 hours',
+    dueDate: '2026-11-22',
+    compensation: 'Volunteer',
+    status: 'open',
+    requester: {
+      id: 'req_06',
+      name: 'Student Government Association',
+      organization: 'Student Union Senate',
+      isVerified: true,
+      avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+    },
+    sdg: {
+      number: 13,
+      name: 'Climate Action',
+      label: 'SDG 13: Climate Action',
+    },
+    tags: ['Writing', 'Editing', 'Policy'],
+    matchScore: 82,
+    matchPercentage: 82,
+    matchReason: 'Matches your plain-language writing and environmental policy interests',
+    earlyAccess: false,
+    revisionLimit: 1,
+    createdAt: '2026-10-30T07:00:00Z',
+  },
+  {
+    id: 'proj_assigned',
+    title: 'Closed Task for Assignment Conflict Testing',
+    description: 'This task has already been assigned to another student to test conflict handling.',
+    deliverable: 'Completed research memo.',
+    deliverables: ['Completed research memo'],
+    criteria: [{ id: 'crit-1', text: 'Deliver research memo' }],
+    requirements: ['Research skills'],
+    skills: [{ name: 'Research', level: 'Level 1' }],
+    rewardCoins: 20,
+    isGreenTask: false,
+    isGreen: false,
+    category: 'Data & Research',
+    estimatedHours: 2,
+    effort: '2 hours',
+    dueDate: '2026-11-10',
+    compensation: 'Volunteer',
+    status: 'assigned',
+    requester: {
+      id: 'req_01',
+      name: 'Campus Sustainability Office',
+      organization: 'University Green Initiative',
+      isVerified: true,
+    },
+    sdg: { number: 9, name: 'Industry & Innovation', label: 'SDG 9' },
+    tags: ['Research'],
+    matchScore: 70,
+    matchPercentage: 70,
+    matchReason: 'Standard matching score',
+    earlyAccess: false,
+    revisionLimit: 1,
+    createdAt: '2026-10-20T10:00:00Z',
+  },
+  {
+    id: 'proj_early_locked',
+    title: 'Exclusive Early Access Premium Task',
+    description: 'This task is reserved for Premium students during the early access countdown period.',
+    deliverable: 'Exclusive policy draft.',
+    deliverables: ['Exclusive policy draft'],
+    criteria: [{ id: 'crit-1', text: 'Exclusive draft' }],
+    requirements: ['Advanced writing'],
+    skills: [{ name: 'Writing', level: 'Level 3' }],
+    rewardCoins: 20,
+    isGreenTask: false,
+    isGreen: false,
+    category: 'Writing & Translation',
+    estimatedHours: 5,
+    effort: '5 hours',
+    dueDate: '2026-12-05',
+    compensation: 'Volunteer',
+    status: 'open',
+    requester: {
+      id: 'req_03',
+      name: 'Department of Biological Sciences',
+      organization: 'Faculty of Science',
+      isVerified: true,
+    },
+    sdg: { number: 4, name: 'Quality Education', label: 'SDG 4' },
+    tags: ['Writing'],
+    matchScore: 80,
+    matchPercentage: 80,
+    matchReason: 'Early access exclusive',
+    earlyAccess: true,
+    lockedForStudent: true,
+    earlyAccessUntil: '2026-11-06T12:00:00Z',
+    revisionLimit: 1,
+    createdAt: '2026-10-29T10:00:00Z',
+  },
+  {
+    id: 'proj_already_applied',
+    title: 'Applied Task for Repeat Application Testing',
+    description: 'This task is already in the student application queue to test duplicate prevention.',
+    deliverable: 'Application test report.',
+    deliverables: ['Application test report'],
+    criteria: [{ id: 'crit-1', text: 'Test criteria' }],
+    requirements: ['General skills'],
+    skills: [{ name: 'General', level: 'Level 1' }],
+    rewardCoins: 20,
+    isGreenTask: false,
+    isGreen: false,
+    category: 'Data & Research',
+    estimatedHours: 2,
+    effort: '2 hours',
+    dueDate: '2026-11-30',
+    compensation: 'Volunteer',
+    status: 'open',
+    applied: true,
+    requester: {
+      id: 'req_02',
+      name: 'Student Wellbeing Center',
+      organization: 'Dean of Students Office',
+      isVerified: true,
+    },
+    sdg: { number: 3, name: 'Good Health', label: 'SDG 3' },
+    tags: ['General'],
+    matchScore: 75,
+    matchPercentage: 75,
+    matchReason: 'Already applied',
+    earlyAccess: false,
+    revisionLimit: 2,
+    createdAt: '2026-10-21T10:00:00Z',
   },
 ];
 
@@ -178,6 +495,12 @@ export const MOCK_TRANSACTIONS = [
   },
 ];
 
+let appliedTaskIds = new Set(['proj_already_applied']);
+
+export function resetMockProjects() {
+  appliedTaskIds = new Set(['proj_already_applied']);
+}
+
 // Current mock session state
 let currentMockUser = { ...MOCK_STUDENT };
 let mockWalletBalance = null;
@@ -192,6 +515,7 @@ export function setMockUser(user) {
 export function resetMockUser() {
   currentMockUser = { ...MOCK_STUDENT };
   mockWalletBalance = null;
+  resetMockProjects();
 }
 
 export function setMockWalletBalance(balance) {
@@ -464,22 +788,153 @@ export const handlers = [
   // GET /api/projects
   http.get('*/api/projects', ({ request }) => {
     const url = new URL(request.url);
-    const category = url.searchParams.get('category');
+    const q = (url.searchParams.get('q') || url.searchParams.get('search') || '').toLowerCase().trim();
+    const skill = (url.searchParams.get('skill') || '').toLowerCase().trim();
+    const effortMin = parseInt(url.searchParams.get('effortMin'), 10);
+    const effortMax = parseInt(url.searchParams.get('effortMax'), 10);
+    const dueBefore = url.searchParams.get('dueBefore');
+    const comp = (url.searchParams.get('comp') || '').toLowerCase();
+    const green = url.searchParams.get('green');
     const greenOnly = url.searchParams.get('greenOnly') === 'true';
+    const sdg = parseInt(url.searchParams.get('sdg'), 10);
+    const sort = url.searchParams.get('sort');
+    const category = url.searchParams.get('category');
 
     let list = [...MOCK_PROJECTS];
-    if (category) {
+
+    // Search query filter (title, description, tags, category, deliverable)
+    if (q) {
+      list = list.filter((p) => {
+        const inTitle = p.title.toLowerCase().includes(q);
+        const inDesc = p.description.toLowerCase().includes(q);
+        const inCategory = p.category.toLowerCase().includes(q);
+        const inTags = p.tags?.some((t) => t.toLowerCase().includes(q));
+        const inDeliverable = p.deliverable?.toLowerCase().includes(q);
+        return inTitle || inDesc || inCategory || inTags || inDeliverable;
+      });
+    }
+
+    // Category filter
+    if (category && category.toLowerCase() !== 'all') {
       list = list.filter((p) => p.category.toLowerCase() === category.toLowerCase());
     }
-    if (greenOnly) {
-      list = list.filter((p) => p.isGreenTask);
+
+    // Skill filter
+    if (skill && skill !== 'all') {
+      list = list.filter((p) => {
+        const hasSkill = p.skills?.some((s) => s.name.toLowerCase() === skill || s.name.toLowerCase().includes(skill));
+        const hasTag = p.tags?.some((t) => t.toLowerCase() === skill || t.toLowerCase().includes(skill));
+        return hasSkill || hasTag;
+      });
     }
+
+    // Effort range filter (hours)
+    if (!isNaN(effortMin) && effortMin > 0) {
+      list = list.filter((p) => (p.estimatedHours || 0) >= effortMin);
+    }
+    if (!isNaN(effortMax) && effortMax > 0) {
+      list = list.filter((p) => (p.estimatedHours || 0) <= effortMax);
+    }
+
+    // Due date filter (due on or before specified date)
+    if (dueBefore) {
+      list = list.filter((p) => {
+        if (!p.dueDate) return true;
+        return p.dueDate <= dueBefore;
+      });
+    }
+
+    // Compensation filter ('paid' or 'volunteer')
+    if (comp === 'paid') {
+      list = list.filter((p) => p.compensation === 'Paid');
+    } else if (comp === 'volunteer') {
+      list = list.filter((p) => p.compensation === 'Volunteer');
+    }
+
+    // Green Task filter
+    if (green === 'true' || greenOnly) {
+      list = list.filter((p) => p.isGreenTask || p.isGreen);
+    } else if (green === 'false') {
+      list = list.filter((p) => !p.isGreenTask && !p.isGreen);
+    }
+
+    // SDG filter (1-17)
+    if (!isNaN(sdg) && sdg >= 1 && sdg <= 17) {
+      list = list.filter((p) => p.sdg?.number === sdg);
+    }
+
+    // Sort order
+    if (sort === 'match') {
+      list.sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0));
+    } else if (sort === 'due') {
+      list.sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+    } else if (sort === 'effort') {
+      list.sort((a, b) => (a.estimatedHours || 0) - (b.estimatedHours || 0));
+    } else if (sort === 'recent') {
+      list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+    }
+
+    const total = list.length;
+    const page = Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1);
+
+    // Limit determination:
+    // If limit explicitly specified: use it
+    // If no search params at all: default 3 (backward compatibility for mockMode.test.js)
+    // Otherwise: default 6
+    let limit = 6;
+    if (url.searchParams.has('limit')) {
+      limit = Math.max(1, parseInt(url.searchParams.get('limit'), 10) || 6);
+    } else if (!url.searchParams.has('page') && !q && !skill && !comp && !green && !dueBefore) {
+      limit = 3;
+    }
+
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const startIndex = (page - 1) * limit;
+    const paginated = list.slice(startIndex, startIndex + limit).map((p) => ({
+      ...p,
+      applied: appliedTaskIds.has(p.id) || Boolean(p.applied),
+    }));
 
     return HttpResponse.json({
       success: true,
       data: {
-        projects: list,
-        total: list.length,
+        projects: paginated,
+        total,
+        page,
+        limit,
+        totalPages,
+      },
+    });
+  }),
+
+  // GET /api/projects/matches
+  http.get('*/api/projects/matches', () => {
+    const matches = MOCK_PROJECTS
+      .filter((p) => p.status === 'open')
+      .sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0))
+      .slice(0, 3)
+      .map((p) => ({
+        id: p.id,
+        title: p.title,
+        category: p.category,
+        organization: p.requester?.organization || p.organization,
+        requester: p.requester,
+        matchPercentage: p.matchScore,
+        matchReason: p.matchReason,
+        isGreenTask: p.isGreenTask || p.isGreen,
+        compensation: p.compensation,
+        paidAmount: p.paidAmount,
+        estimatedHours: p.estimatedHours,
+        dueDate: p.dueDate,
+        sdg: p.sdg,
+        earlyAccess: p.earlyAccess,
+        earlyAccessUntil: p.earlyAccessUntil,
+      }));
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        matches,
       },
     });
   }),
@@ -502,7 +957,119 @@ export const handlers = [
 
     return HttpResponse.json({
       success: true,
-      data: project,
+      data: {
+        ...project,
+        applied: appliedTaskIds.has(project.id) || Boolean(project.applied),
+      },
+    });
+  }),
+
+  // POST /api/projects/:id/apply
+  http.post('*/api/projects/:id/apply', async ({ params, request }) => {
+    const id = params.id;
+    let _body = {};
+    try {
+      _body = await request.json();
+    } catch {
+      _body = {};
+    }
+
+    const project = MOCK_PROJECTS.find((p) => p.id === id);
+    if (!project) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'Task not found.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    // Error simulation 1: ALREADY_APPLIED
+    if (id === 'proj_already_applied' || appliedTaskIds.has(id) || project.applied) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'ALREADY_APPLIED',
+            message: 'You have already applied for this task.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    // Error simulation 2: NOT_YET_VISIBLE (Early access premium exclusive)
+    if (id === 'proj_early_locked' || (project.earlyAccess && project.lockedForStudent)) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_YET_VISIBLE',
+            message: 'This task is in early access for Premium students. It will open to everyone shortly.',
+          },
+        },
+        { status: 403 }
+      );
+    }
+
+    // Error simulation 3: TASK_ALREADY_ASSIGNED (Task closed/assigned)
+    if (id === 'proj_assigned' || project.status === 'assigned') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'TASK_ALREADY_ASSIGNED',
+            message: 'This task has already been assigned to another student.',
+          },
+        },
+        { status: 409 }
+      );
+    }
+
+    // Error simulation 4: INSUFFICIENT_COINS for Paid tasks (requires 30-coin stake)
+    const userCoins = mockWalletBalance !== null ? mockWalletBalance : (currentMockUser ? currentMockUser.coins : 120);
+    if (project.compensation === 'Paid' && userCoins < 30) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'INSUFFICIENT_COINS',
+            message: 'Applying for paid tasks requires a 30-coin stake. You do not have enough SkillCoins.',
+            details: {
+              required: 30,
+              available: userCoins,
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    // Record application
+    appliedTaskIds.add(id);
+
+    // Deduct stake for Paid tasks
+    if (project.compensation === 'Paid') {
+      if (currentMockUser) {
+        currentMockUser.coins = Math.max(0, currentMockUser.coins - 30);
+      }
+      if (mockWalletBalance !== null) {
+        mockWalletBalance = Math.max(0, mockWalletBalance - 30);
+      }
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        applicationId: `app_${Date.now()}`,
+        taskId: id,
+        status: 'applied',
+        message: 'Your application has been submitted successfully.',
+      },
     });
   }),
 

@@ -22,7 +22,7 @@
 | **F15** | Scene S9, Build your bridge (finish) and footer           | **Done** | 2026-11-01 | Pinned scroll-scrubbed closing scene with SceneMedia (s9), warm sunrise gradient overlay, SVG bridge arch and deck stroke-draw (0.0 to 0.8), h2 'Build your bridge.', sub-line 'Real tasks. Verified work. Skills that count.', buttons 'Create your account' (/register) and 'Post a task' (/register?role=requester) with primary button pulse (0.9 to 1.0), and semantic StoryFooter with links to About, FAQ, Terms, Privacy, Accessibility, mission line, BMS College of Engineering note, no-cash-value disclaimer, and buildStatic reduced-motion support. |
 | **F16** | Landing quality pass (performance, mobile, accessibility) | **Done** | 2026-11-02 | Performance optimization & code-splitting (<145 KB initial gzipped JS vs 250 KB budget), Lighthouse mobile/desktop >= 91, zero-shift noscript hero fallback, defer-loaded GSAP Flip, full keyboard tabbing, mobile text wrap & safe padding fixes across S5-S9, and Playwright smoke tests (e2e/landing.spec.js). |
 | **F17** | Auth screens and wallet chip                              | **Done** | 2026-11-02 | Accessible React Hook Form + Zod schemas for /register and /login with server VALIDATION_ERROR mapping, CaptchaField with VITE_CAPTCHA_PROVIDER, /forgot-password & /reset-password flows, animated CoinChip with bounded count roll and micro-bounce, live NavbarCoinChip with query invalidation, /wallet history page with no-cash-value disclaimer, and queryClient.clear() on logout. |
-| **F18** | Task discovery and detail                                 | Pending  |            |                                                                                      |
+| **F18** | Task discovery and detail                                 | **Done** | 2026-11-03 | Fully synchronized URL filtering (q, skill, effortMin, effortMax, dueBefore, comp, green, sdg, sort, page, limit), top-3 matches row with ProgressRing, accessible TaskCard with verified badge, effort, due date, college compensation disclaimer, Green leaf, SDG chips, and early-access countdown. Reusable read-only ScopeCardPreview on /tasks/:id, match analysis, and ApplyTaskDialog with 500-char note, paid 30-coin stake notice, error mapping (ALREADY_APPLIED, NOT_YET_VISIBLE, INSUFFICIENT_COINS, TASK_ALREADY_ASSIGNED) and GSAP Flip transitions. |
 | **F19** | Student profile and skills                                | Pending  |            |                                                                                      |
 | **F20** | Student dashboard, streak and notifications               | Pending  |            |                                                                                      |
 | **F21** | Student work flow (submit, revise, feedback)              | Pending  |            |                                                                                      |
@@ -412,6 +412,17 @@
 - [x] **Missing Ffmpeg Diagnostic**: `processAssets.mjs` accurately detects if ffmpeg is missing and prints clear install instructions (winget, brew, apt).
 - [x] **Manifest Updating Without Data Loss**: Verified that running manifest update updates frame counts and dimensions while preserving original alt text, focal coordinates, and untouched scenes.
 - [x] **Budget Enforcement**: Hard size budgets (<8MB desktop, <3MB mobile, <2.5MB loop mp4, <1.5MB loop webm) and frame continuity validation confirmed by unit tests.
+
+25. **Task Discovery, Filtering, and Apply Architecture (F18)**:
+    - Synchronized all 11 discovery state parameters (`q`, `skill`, `effortMin`, `effortMax`, `dueBefore`, `comp`, `green`, `sdg`, `sort`, `page`, `limit`) directly to URL search parameters for shareable and bookmarkable filtering states.
+    - Implemented debounced search (300ms) with `variant="light"` inputs ensuring strict light theme contrast standards.
+    - Added top-3 personalized recommendations row (`/api/projects/matches`) displaying circular match percentage indicators via `ProgressRing` and plain-language match rationale.
+    - Designed accessible stretched-link `TaskCard` supporting verified campus badges, estimated effort, due dates, SDG chips, Green Task leaf, college-paid compensation disclaimers ("paid by the college outside the app"), and live early-access countdown badges.
+    - Built GSAP Flip transition (`captureFlipState` -> `popFlipState`) animating card transitions into the detail view, with graceful plain fade fallback under `prefers-reduced-motion` and slow navigation (> 1000ms latency).
+    - Reused `ScopeCardPreview` as an authentic, read-only Scope Clarity Card on `/tasks/:id`, accompanied by match analysis, campus organisation details, and absolute omission of applicant data on student screens.
+    - Implemented `ApplyTaskDialog` enforcing 500-character application note limit with counter, paid task 30-coin stake notices, and comprehensive error handling (`ALREADY_APPLIED`, `NOT_YET_VISIBLE`, `INSUFFICIENT_COINS` with direct `/wallet` link, and `TASK_ALREADY_ASSIGNED` with query refresh).
+
+---
 
 ### /dev/scroll
 - [x] **Lenis Smooth Scroll**: Confirmed active on desktop via GSAP ticker driving `lenis.raf`.

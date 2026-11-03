@@ -146,9 +146,17 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 
 ### `GET /api/projects`
 **Query Parameters**:
-- `category` (optional)
-- `search` (optional)
-- `greenOnly` (optional boolean)
+- `q` (optional text search over title, description, category, tags, deliverable)
+- `skill` (optional skill name filter)
+- `effortMin` (optional integer, minimum hours)
+- `effortMax` (optional integer, maximum hours)
+- `dueBefore` (optional ISO date string YYYY-MM-DD)
+- `comp` (optional: `paid` | `volunteer`)
+- `green` (optional boolean: `true` | `false`)
+- `sdg` (optional integer 1-17)
+- `sort` (optional: `recent` | `match` | `due` | `effort`)
+- `page` (optional integer, default 1)
+- `limit` (optional integer, default 6)
 
 **Response (200 OK)**:
 ```json
@@ -160,77 +168,199 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
         "id": "proj_01",
         "title": "Audit Campus Food Waste Data",
         "description": "Compile daily cafeteria compost metrics from spreadsheet logs into a clean weekly summary sheet.",
+        "deliverable": "Cleaned spreadsheet (.csv or Google Sheet link) + brief 1-paragraph summary of discrepancies found.",
+        "deliverables": [
+          "Cleaned spreadsheet (.csv or Google Sheet link)",
+          "Brief 1-paragraph summary of discrepancies found"
+        ],
+        "criteria": [
+          { "id": "crit-1", "text": "Daily cafeteria logs compiled into weekly summary" },
+          { "id": "crit-2", "text": "Date formats standardized to ISO 8601" }
+        ],
+        "skills": [
+          { "name": "Excel", "level": "Level 2" },
+          { "name": "Data Entry", "level": "Level 1" }
+        ],
         "rewardCoins": 20,
         "isGreenTask": true,
         "category": "Data & Research",
         "estimatedHours": 3,
+        "effort": "3 hours",
+        "dueDate": "2026-11-20",
+        "compensation": "Volunteer",
         "status": "open",
+        "applied": false,
+        "earlyAccess": false,
+        "matchScore": 94,
+        "matchPercentage": 94,
+        "matchReason": "Top match for your Data & Research skills and campus sustainability focus",
         "requester": {
           "id": "req_01",
           "name": "Campus Sustainability Office",
           "organization": "University Green Initiative",
+          "isVerified": true,
           "avatarUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=150"
         },
-        "tags": ["Excel", "Sustainability", "Data Entry"],
-        "matchScore": 94,
-        "createdAt": "2026-10-24T10:00:00Z"
-      },
-      {
-        "id": "proj_02",
-        "title": "Design Flyer for Mental Health Peer Support",
-        "description": "Create an accessible A4 digital and printable poster announcing weekly peer check-in circles.",
-        "rewardCoins": 20,
-        "isGreenTask": false,
-        "category": "Design & Media",
-        "estimatedHours": 2,
-        "status": "open",
-        "requester": {
-          "id": "req_02",
-          "name": "Student Wellbeing Center",
-          "organization": "Dean of Students Office",
-          "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150"
-        },
-        "tags": ["Canva", "Graphic Design", "Mental Health"],
-        "matchScore": 88,
-        "createdAt": "2026-10-25T14:30:00Z"
+        "sdg": {
+          "number": 12,
+          "name": "Responsible Consumption",
+          "label": "SDG 12: Responsible Consumption"
+        }
       }
     ],
-    "total": 2
+    "total": 6,
+    "page": 1,
+    "limit": 6,
+    "totalPages": 1
   }
 }
 ```
 
-### `GET /api/projects/:id`
+### `GET /api/projects/matches`
+Returns top 3 match recommendations for the current student.
+
 **Response (200 OK)**:
 ```json
 {
   "success": true,
   "data": {
-    "id": "proj_01",
-    "title": "Audit Campus Food Waste Data",
-    "description": "Compile daily cafeteria compost metrics from spreadsheet logs into a clean weekly summary sheet.",
-    "deliverables": [
-      "Cleaned spreadsheet (.csv or Google Sheet link)",
-      "Brief 1-paragraph summary of discrepancies found"
+    "matches": [
+      {
+        "id": "proj_01",
+        "title": "Audit Campus Food Waste Data",
+        "category": "Data & Research",
+        "organization": "University Green Initiative",
+        "matchPercentage": 94,
+        "matchReason": "Top match for your Data & Research skills and campus sustainability focus",
+        "isGreenTask": true,
+        "compensation": "Volunteer",
+        "estimatedHours": 3,
+        "dueDate": "2026-11-20",
+        "sdg": { "number": 12, "name": "Responsible Consumption" }
+      }
+    ]
+  }
+}
+```
+
+### `GET /api/projects/:id`
+Returns full task details including Scope Clarity Card specifications. Never returns applicant personal data on student views.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "proj_03",
+    "title": "Transcribe Biology Lab Oral History Interviews",
+    "description": "Review and clean automated transcripts of 3 short interviews with retiring botany professors.",
+    "deliverable": "Accurately timestamped Word or Markdown document with identified speakers.",
+    "criteria": [
+      { "id": "crit-1", "text": "Timestamps every 2 minutes or speaker change" },
+      { "id": "crit-2", "text": "Accurate spelling of scientific terminology" }
     ],
-    "requirements": [
-      "Basic familiarity with Google Sheets or Excel",
-      "Attention to date format details"
+    "skills": [
+      { "name": "Transcription", "level": "Level 1" },
+      { "name": "Editing", "level": "Level 2" }
     ],
     "rewardCoins": 20,
-    "isGreenTask": true,
-    "category": "Data & Research",
-    "estimatedHours": 3,
+    "isGreenTask": false,
+    "category": "Writing & Translation",
+    "estimatedHours": 4,
+    "effort": "4 hours",
+    "dueDate": "2026-11-25",
+    "compensation": "Paid",
+    "paidAmount": "$60",
     "status": "open",
+    "applied": false,
+    "earlyAccess": true,
+    "earlyAccessUntil": "2026-11-04T12:00:00Z",
+    "revisionLimit": 1,
+    "matchScore": 78,
+    "matchPercentage": 78,
+    "matchReason": "Great fit for your academic writing and attention to detail",
     "requester": {
-      "id": "req_01",
-      "name": "Campus Sustainability Office",
-      "organization": "University Green Initiative",
-      "avatarUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=150"
+      "id": "req_03",
+      "name": "Department of Biological Sciences",
+      "organization": "Faculty of Science",
+      "isVerified": true
     },
-    "tags": ["Excel", "Sustainability", "Data Entry"],
-    "matchScore": 94,
-    "createdAt": "2026-10-24T10:00:00Z"
+    "sdg": {
+      "number": 4,
+      "name": "Quality Education",
+      "label": "SDG 4: Quality Education"
+    }
+  }
+}
+```
+
+### `POST /api/projects/:id/apply`
+Submit student application note (max 500 characters). For Paid tasks, requires a 30-coin stake deducted from user's balance.
+
+**Request Body**:
+```json
+{
+  "note": "I have experience with transcription and academic editing from my botany coursework."
+}
+```
+
+**Response (200 OK - Success)**:
+```json
+{
+  "success": true,
+  "data": {
+    "applicationId": "app_1730000000000",
+    "taskId": "proj_03",
+    "status": "applied",
+    "message": "Your application has been submitted successfully."
+  }
+}
+```
+
+**Response (400 Bad Request - ALREADY_APPLIED)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "ALREADY_APPLIED",
+    "message": "You have already applied for this task."
+  }
+}
+```
+
+**Response (400 Bad Request - INSUFFICIENT_COINS)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "INSUFFICIENT_COINS",
+    "message": "Applying for paid tasks requires a 30-coin stake. You do not have enough SkillCoins.",
+    "details": {
+      "required": 30,
+      "available": 10
+    }
+  }
+}
+```
+
+**Response (403 Forbidden - NOT_YET_VISIBLE)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "NOT_YET_VISIBLE",
+    "message": "This task is in early access for Premium students. It will open to everyone shortly."
+  }
+}
+```
+
+**Response (409 Conflict - TASK_ALREADY_ASSIGNED)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "TASK_ALREADY_ASSIGNED",
+    "message": "This task has already been assigned to another student."
   }
 }
 ```

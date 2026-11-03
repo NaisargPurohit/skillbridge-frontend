@@ -1,0 +1,195 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiClient } from '../../../lib/api/client.js';
+import { queryKeys } from '../../../lib/api/query.js';
+import { Dialog } from '../../../components/ui/Dialog.jsx';
+import { Button } from '../../../components/ui/Button.jsx';
+import { Textarea } from '../../../components/ui/Textarea.jsx';
+import { useToast } from '../../../components/ui/Toast.jsx';
+import { AlertCircle, Coins, ArrowRight } from 'lucide-react';
+
+/**
+ * ApplyTaskDialog Component
+ *
+ * Accessible modal dialog enabling students to apply for a micro-task.
+ * Handles:
+ * - 500-character maximum application note with character counter
+ * - Paid task 30-coin stake requirement banner
+ * - API error code mapping: ALREADY_APPLIED, NOT_YET_VISIBLE, INSUFFICIENT_COINS, TASK_ALREADY_ASSIGNED
+ * - Query invalidation after mutation
+ *
+ * @param {Object} props
+ * @param {boolean} props.isOpen - Dialog open state
+ * @param {Function} props.onClose - Dialog close handler
+ * @param {Object} props.task - Target task
+ */
+export function ApplyTaskDialog({ isOpen, onClose, task }) {
+  const [note, setNote] = useState('');
+  const [apiError, setApiError] = useState(null);
+  const queryClient = useQueryClient();
+  const toast = useToast();
+
+  const isPaid = task?.compensation === 'Paid';
+
+  const applyMutation = useMutation({
+    mutationFn: async () => {
+      setApiError(null);
+      return apiClient.post(`/api/projects/${task.id}/apply`, {
+        note: note.trim(),
+      });
+    },
+    onSuccess: (data) => {
+      toast.success(
+        data?.message || 'Your application has been submitted successfully.',
+        'Application Submitted'
+      );
+      // Invalidate relevant queries to update server state
+      queryClient.invalidateQueries(queryKeys.projects.detail(task.id));
+      queryClient.invalidateQueries(queryKeys.projects.all);
+      queryClient.invalidateQueries(queryKeys.wallet.root);
+
+      setNote('');
+      setApiError(null);
+      onClose();
+    },
+    onError: (err) => {
+      const code = err?.code || 'GENERIC_ERROR';
+      const message = err?.message || 'An error occurred while submitting your application.';
+
+      setApiError({ code, message });
+
+      // In case of TASK_ALREADY_ASSIGNED, refresh task detail immediately
+      if (code === 'TASK_ALREADY_ASSIGNED') {
+        queryClient.invalidateQueries(queryKeys.projects.detail(task.id));
+        queryClient.invalidateQueries(queryKeys.projects.all);
+      }
+    },
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    applyMutation.mutate();
+  };
+
+  const handleClose = () => {
+    if (!applyMutation.isPending) {
+      setApiError(null);
+      onClose();
+    }
+  };
+
+  if (!task) return null;
+
+  return (
+    <Dialog
+      isOpen={isOpen}
+      onClose={handleClose}
+      title={`Apply for ${task.title}`}
+      description="Submit a short note explaining why you're a good fit for this verified campus task."
+      size="md"
+    >
+      <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+        {/* Paid task 30-coin stake callout */}
+        {isPaid && (
+          <div
+            data-testid="paid-stake-notice"
+            className="flex items-start gap-2.5 rounded-card border border-amber/35 bg-amber/15 p-3.5 text-xs text-amber-950"
+          >
+            <Coins className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" aria-hidden="true" />
+            <div className="space-y-0.5">
+              <p className="font-bold">Paid Task Stake Requirement</p>
+              <p className="font-medium text-amber-900 leading-relaxed">
+                This uses a 30-coin stake that is returned if you are not selected.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Note input with max 500 character counter */}
+        <div className="space-y-1">
+          <Textarea
+            variant="light"
+            id="apply-note-input"
+            label="Application note"
+            rows={4}
+            maxLength={500}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder="Briefly describe your relevant coursework, tools you use, and when you can complete this task..."
+            hint="Explain your background and why you are interested (max 500 characters)."
+          />
+          <div className="flex justify-end text-xs text-surface-muted pr-1">
+            <span
+              data-testid="note-char-counter"
+              className={note.length >= 480 ? 'font-bold text-amber-700' : ''}
+            >
+              {note.length} / 500
+            </span>
+          </div>
+        </div>
+
+        {/* Structured error handling display */}
+        {apiError && (
+          <div
+            role="alert"
+            data-testid={`apply-error-${apiError.code.toLowerCase()}`}
+            className="rounded-card border border-danger/25 bg-danger/10 p-3 text-xs text-danger flex items-start gap-2"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="space-y-1 text-left flex-1">
+              <p className="font-bold">
+                {apiError.code === 'ALREADY_APPLIED' && 'Application Already Submitted'}
+                {apiError.code === 'NOT_YET_VISIBLE' && 'Early Access Period Active'}
+                {apiError.code === 'INSUFFICIENT_COINS' && 'Insufficient SkillCoin Balance'}
+                {apiError.code === 'TASK_ALREADY_ASSIGNED' && 'Task No Longer Available'}
+                {!['ALREADY_APPLIED', 'NOT_YET_VISIBLE', 'INSUFFICIENT_COINS', 'TASK_ALREADY_ASSIGNED'].includes(apiError.code) && 'Submission Error'}
+              </p>
+              <p className="leading-relaxed">{apiError.message}</p>
+
+              {/* Special link for INSUFFICIENT_COINS */}
+              {apiError.code === 'INSUFFICIENT_COINS' && (
+                <div className="pt-1">
+                  <Link
+                    to="/wallet"
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1 font-bold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                  >
+                    <span>Ways to earn coins</span>
+                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Dialog Action Buttons inside the form */}
+        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-teal/10">
+          <Button
+            variant="outline"
+            size="sm"
+            type="button"
+            onClick={handleClose}
+            disabled={applyMutation.isPending}
+          >
+            Cancel
+          </Button>
+
+          <Button
+            variant="primary"
+            size="sm"
+            type="submit"
+            data-testid="submit-apply-button"
+            isLoading={applyMutation.isPending}
+            disabled={applyMutation.isPending}
+          >
+            Submit Application
+          </Button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}
+
+export default ApplyTaskDialog;

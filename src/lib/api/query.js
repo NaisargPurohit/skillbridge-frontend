@@ -41,6 +41,7 @@ export const queryKeys = {
     all: ['projects'],
     list: (filters = {}) => ['projects', 'list', filters],
     detail: (id) => ['projects', 'detail', id],
+    matches: ['projects', 'matches'],
   },
   wallet: {
     root: ['wallet'],
