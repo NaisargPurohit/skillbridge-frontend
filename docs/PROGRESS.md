@@ -30,7 +30,7 @@
 | **F23** | Admin console                                             | Pending  |            |                                                                                      |
 | **F24** | Impact Passport page                                      | Pending  |            |                                                                                      |
 | **F25** | Premium screens                                           | Pending  |            |                                                                                      |
-| **F26** | Chatbot widget                                            | Pending  |            |                                                                                      |
+| **F26** | Chatbot widget                                            | **Done** | 2026-11-03 | Accessible floating help chat widget mounted across all routes except landing hero, with WAI-ARIA region/log, 500-char message limit, suggested questions, typing indicator, 'From our FAQ' attribution, graceful AI_UNAVAILABLE / AI_QUOTA / RATE_LIMITED error handling, DELETE /api/ai/chat/:sessionId clear action, and safe plain-text rendering with URL detection. |
 | **F27** | Static, legal and trust pages                             | **Done** | 2026-11-03 | Built /about (5-step workflow, no-cash-value & fairness, no payments/uploads), /faq (accessible WAI-ARIA accordion from src/content/faq.json), /terms (honor code, AI verification, moderation), /privacy (retention schedule from GET /api/privacy/retention), /accessibility (WCAG 2.2 AA target), /contact with marked TODO address, and polished 404. All footer links verified. |
 | **F28** | Final QA and deployment                                   | Pending  |            |                                                                                      |
 
@@ -261,6 +261,14 @@
 
 ---
 
+26. **Help Chatbot Widget Architecture & Safe Text Rendering (F26)**:
+    - **Global Mounting & Landing Hero Suppression**: Mounted in Root app component (`src/routes/index.jsx`) to provide persistent support across public and authenticated screens. On the landing page (`/`), scroll detection suppresses the widget while the hero scene is in view, revealing it only after scrolling into Scene S1.
+    - **Mobile Viewport & Rail Protection (390px)**: The chat panel uses responsive right positioning (`right-12 sm:right-6`) and capped width (`max-w-[calc(100vw-3.75rem)]`), ensuring the right 48px remains unobstructed so the fixed 44px progress rail and page controls on 390px screens are never blocked.
+    - **WAI-ARIA Accessibility**: The panel is rendered as a labelled region with heading ID (`aria-labelledby="chat-widget-title"`), while the message stream uses `role="log"` and `aria-live="polite"`. Esc closes the panel, and focus strictly returns to the floating trigger button via reference preservation.
+    - **Safe Plain-Text Output**: In strict compliance with security rules, model output is never rendered as HTML. `formatSafeText` tokenizes plain text and maps recognized URLs and platform routes (`/faq`, `/about`, etc.) to React Link/anchor elements without `dangerouslySetInnerHTML`.
+    - **Ephemeral Session Management**: Session IDs are stored strictly in memory or `sessionStorage` (`sb_chat_session_id`), never in cookies or local storage. 'Clear chat' triggers `DELETE /api/ai/chat/:sessionId` and resets the conversational state.
+    - **Resilient Fallback Handling**: Network or quota exceptions (`AI_UNAVAILABLE`, `AI_QUOTA`, `RATE_LIMITED`) are caught and surfaced as friendly in-chat guidance with direct links to `/faq` and `/contact`, avoiding disruptive global toast overlays.
+
 ## Manual Verification Checklist (/dev/scroll, /dev/media & Asset Scripts)
 
 ### Auth Screens, Password Recovery & Wallet Chip (F17)
@@ -437,6 +445,16 @@
 - [x] **Unified Container**: SceneMedia container dynamically selects between canvas sequence, loop video, and poster.
 
 ---
+
+### Help Chatbot Widget (F26)
+- [x] **Global Route Availability**: Floating button renders across public, auth, and dashboard pages; automatically hidden on the landing hero scene until scrolled past.
+- [x] **Interaction & Live Log**: Displays user and assistant messages with role headers, animated typing indicator during API dispatch, and 500-character input limit with live character counter.
+- [x] **'From our FAQ' Attribution**: Automatically detects and highlights FAQ-sourced responses with a distinct teal badge.
+- [x] **Error Recovery**: Handles simulated or real `AI_UNAVAILABLE`, `AI_QUOTA`, and `RATE_LIMITED` states with clear in-panel recovery messages.
+- [x] **Chat Clearing**: 'Clear chat' action calls `DELETE /api/ai/chat/:sessionId`, resets session storage ID, and restores initial assistant greeting.
+- [x] **Keyboard & Screen Reader Safety**: Full Esc-to-close handling with focus restoration to the floating trigger button; passes 100% axe audit.
+- [x] **Safe Text Output**: Validated that malicious HTML/script payloads returned by mock or external APIs render purely as inert text nodes without execution.
+- [x] **390px Screen Safety**: Verified that the widget panel at `right-12` and `max-w-[calc(100vw-3.75rem)]` completely avoids overlapping the right progress rail on phone viewports.
 
 ### Static, Legal & Trust Pages (F27)
 - [x] **/about (How It Works)**: 5-step workflow (Explore & Match, Apply & Stake, Do the Work, Two-Way Blind Review, Impact Passport), plain language explanation of SkillCoins and premium fairness, explicit limitations (no financial payments, no file uploads).

@@ -351,3 +351,88 @@ Retrieves data retention policies and durations for account data, passport recor
   }
 }
 ```
+
+---
+
+## AI Chat Assistant (`/api/ai/chat/*`)
+
+### `POST /api/ai/chat`
+Sends a message to the AI assistant with an ephemeral session ID.
+
+**Request Body**:
+```json
+{
+  "message": "How do SkillCoins work?",
+  "sessionId": "sess_1730000000_abc123"
+}
+```
+
+**Response (200 OK - Standard Model Response)**:
+```json
+{
+  "success": true,
+  "data": {
+    "reply": "SkillBridge connects you with verified campus tasks where you earn SkillCoins.",
+    "source": "model",
+    "sessionId": "sess_1730000000_abc123"
+  }
+}
+```
+
+**Response (200 OK - Sourced from FAQ)**:
+```json
+{
+  "success": true,
+  "data": {
+    "reply": "SkillCoins have no cash value and cannot be bought. You receive 100 coins on signup, +20 on an accepted task, and +5 for ratings of 4 or more.",
+    "source": "faq",
+    "sessionId": "sess_1730000000_abc123"
+  }
+}
+```
+
+**Error Responses**:
+- `503 Service Unavailable`:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "AI_UNAVAILABLE",
+    "message": "AI assistant is temporarily unavailable. Please refer to our /faq or contact support."
+  }
+}
+```
+- `429 Too Many Requests (Quota)`:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "AI_QUOTA",
+    "message": "AI generation quota exceeded. Please check our /faq for assistance."
+  }
+}
+```
+- `429 Too Many Requests (Rate Limited)`:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "RATE_LIMITED",
+    "message": "You are sending messages too quickly. Please wait a moment."
+  }
+}
+```
+
+### `DELETE /api/ai/chat/:sessionId`
+Clears chat history and conversational context for the given session ID.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "cleared": true,
+    "sessionId": "sess_1730000000_abc123"
+  }
+}
+```

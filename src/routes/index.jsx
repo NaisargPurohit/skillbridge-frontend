@@ -3,6 +3,7 @@ import { createBrowserRouter, Outlet } from 'react-router-dom';
 import { AppProviders } from '../app/AppProviders.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute.jsx';
+import { ChatWidget } from '../features/chat/index.js';
 
 // Lazy-loaded Layouts
 const PublicLayout = lazy(() => import('../layouts/PublicLayout.jsx'));
@@ -59,11 +60,13 @@ function withSuspense(Component) {
 
 /**
  * Root app wrapper ensuring AppProviders wrap the entire application tree.
+ * Renders the global ChatWidget across all pages (except landing hero).
  */
 function Root() {
   return (
     <AppProviders>
       <Outlet />
+      <ChatWidget />
     </AppProviders>
   );
 }
