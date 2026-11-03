@@ -247,6 +247,7 @@
     - **Navbar CoinChip & Live Balance Sync (src/features/wallet/components/NavbarCoinChip.jsx)**: Replaced static navbar coin chip with an authenticated component querying GET /api/wallet. Rendered only for student accounts, maintaining live synchronization with task rewards, stakes, and unlock events.
     - **Wallet History Screen (src/pages/WalletPage.jsx)**: Created dedicated /wallet route consuming GET /api/wallet and GET /api/wallet/history. Features high-contrast metric cards (available balance, locked stake, lifetime earnings), a prominent warning notice reiterating that SkillCoins have no cash value and cannot be redeemed for cash or goods, and a comprehensive transaction history table with tabular numerals, status badges, and formatted dates.
     - **Session Invalidation & Cache Cleanup**: logout() in AuthContext.jsx clears the TanStack query cache via queryClient.clear() upon user sign-out, eliminating cross-user data leakage and stale cached queries.
+    - **Form Styling & Dev-Only Quick Sign-In (F17 follow-up)**: Added explicit light/dark variants to shared form components (Input, Select, Textarea) with high-contrast text-ink labels, visible borders, dark text, and [color-scheme:light] autofill protection; restricted quick sign-in mock buttons strictly to development mode with mocks enabled so they are tree-shaken from production builds.
 
 ---
 

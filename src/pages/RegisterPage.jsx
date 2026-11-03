@@ -90,13 +90,13 @@ export function RegisterPage() {
     <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-8 sm:py-12">
       <div className="w-full max-w-md rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
         <div className="mb-6 text-center">
-          <div className="bg-teal mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip text-sand shadow-soft">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
             <Sparkles className="h-6 w-6" aria-hidden="true" />
           </div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
             Join SkillBridge
           </h1>
-          <p className="font-body mt-1.5 text-sm text-surface-muted">
+          <p className="mt-1.5 font-body text-sm text-surface-muted">
             Create an account to complete verified micro-tasks and build your impact passport.
           </p>
         </div>
@@ -128,6 +128,7 @@ export function RegisterPage() {
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
           <Input
+            variant="light"
             label="Full Name"
             id="register-name"
             type="text"
@@ -139,6 +140,7 @@ export function RegisterPage() {
           />
 
           <Input
+            variant="light"
             label="Campus Email Address"
             id="register-email"
             type="email"
@@ -150,6 +152,7 @@ export function RegisterPage() {
           />
 
           <Input
+            variant="light"
             label="Password"
             id="register-password"
             type="password"
@@ -162,6 +165,7 @@ export function RegisterPage() {
           />
 
           <Input
+            variant="light"
             label="College or Institution"
             id="register-college"
             type="text"
@@ -174,15 +178,15 @@ export function RegisterPage() {
 
           {/* Role Choice: Student or Requester only */}
           <fieldset className="space-y-1.5">
-            <legend className="font-body text-xs font-semibold uppercase tracking-wider text-surface-muted">
-              I am joining as a <span className="text-danger" aria-hidden="true">*</span>
+            <legend className="font-body text-xs font-semibold uppercase tracking-wider text-ink">
+              I am joining as a <span className="font-bold text-danger" aria-hidden="true">*</span>
             </legend>
             <div className="grid grid-cols-2 gap-3">
               <label
                 className={`flex cursor-pointer items-center justify-center rounded-card border p-3 text-xs font-semibold transition-all focus-within:ring-2 focus-within:ring-teal ${
                   selectedRole === 'student'
                     ? 'border-teal bg-teal-soft text-teal'
-                    : 'border-teal/20 bg-sand text-surface-muted hover:border-teal/50'
+                    : 'border-teal/20 bg-sand text-ink hover:border-teal/50'
                 }`}
               >
                 <input
@@ -198,7 +202,7 @@ export function RegisterPage() {
                 className={`flex cursor-pointer items-center justify-center rounded-card border p-3 text-xs font-semibold transition-all focus-within:ring-2 focus-within:ring-teal ${
                   selectedRole === 'requester'
                     ? 'border-teal bg-teal-soft text-teal'
-                    : 'border-teal/20 bg-sand text-surface-muted hover:border-teal/50'
+                    : 'border-teal/20 bg-sand text-ink hover:border-teal/50'
                 }`}
               >
                 <input
@@ -217,7 +221,7 @@ export function RegisterPage() {
             )}
           </fieldset>
 
-          {/* CaptchaField: hidden when VITE_CAPTCHA_PROVIDER is 'off' */}
+          {/* Captcha Field (renders widget when VITE_CAPTCHA_PROVIDER is set, null when 'off' or unset) */}
           <CaptchaField
             onChange={(token) => setValue('captchaToken', token)}
             error={errors.captchaToken?.message}
@@ -236,8 +240,11 @@ export function RegisterPage() {
         </form>
 
         <div className="mt-6 text-center text-xs text-surface-muted">
-          Already registered?{' '}
-          <Link to="/login" className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal">
+          Already have an account?{' '}
+          <Link
+            to="/login"
+            className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+          >
             Sign in here
           </Link>
         </div>

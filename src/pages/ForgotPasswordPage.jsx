@@ -48,13 +48,13 @@ export function ForgotPasswordPage() {
     <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-8 sm:py-12">
       <div className="w-full max-w-md rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
         <div className="mb-6 text-center">
-          <div className="bg-teal mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip text-sand shadow-soft">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
             <KeyRound className="h-6 w-6" aria-hidden="true" />
           </div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
             Reset Your Password
           </h1>
-          <p className="font-body mt-1.5 text-sm text-surface-muted">
+          <p className="mt-1.5 font-body text-sm text-surface-muted">
             Enter your campus email address and we will send you a link to reset your password.
           </p>
         </div>
@@ -97,6 +97,7 @@ export function ForgotPasswordPage() {
 
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
               <Input
+                variant="light"
                 label="Campus Email Address"
                 id="forgot-email"
                 type="email"
@@ -120,7 +121,10 @@ export function ForgotPasswordPage() {
 
             <div className="mt-6 text-center text-xs text-surface-muted">
               Remember your password?{' '}
-              <Link to="/login" className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal">
+              <Link
+                to="/login"
+                className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+              >
                 Back to sign in
               </Link>
             </div>
@@ -132,4 +136,3 @@ export function ForgotPasswordPage() {
 }
 
 export default ForgotPasswordPage;
-

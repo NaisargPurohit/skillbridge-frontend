@@ -276,6 +276,64 @@ describe('Auth Flow: Register, Login, and Logout', () => {
       // Verify query cache is cleared
       expect(queryClient.getQueryData(['test-key'])).toBeUndefined();
     });
+
+    it('renders labels and inputs with readable light styling and text-ink color', async () => {
+      setMockUser(null);
+      const router = createMemoryRouter(routes, {
+        initialEntries: ['/login'],
+      });
+
+      render(<RouterProvider router={router} />);
+
+      await screen.findByRole('heading', { name: /welcome back to skillbridge/i }, { timeout: 8000 });
+
+      const emailLabel = screen.getByText(/campus email address/i);
+      expect(emailLabel).toHaveClass('text-ink');
+      expect(emailLabel).not.toHaveClass('dark:text-sand');
+
+      const passwordLabel = screen.getByText(/^password/i);
+      expect(passwordLabel).toHaveClass('text-ink');
+      expect(passwordLabel).not.toHaveClass('dark:text-sand');
+
+      const emailInput = screen.getByLabelText(/campus email address/i);
+      expect(emailInput).toHaveClass('text-ink');
+      expect(emailInput).toHaveClass('bg-white');
+
+      const passwordInput = screen.getByLabelText(/^password/i);
+      expect(passwordInput).toHaveClass('text-ink');
+      expect(passwordInput).toHaveClass('bg-white');
+    });
+
+    it('renders quick sign-in mock buttons in dev/mock mode, but hides them when DEV is false', async () => {
+      setMockUser(null);
+      const router = createMemoryRouter(routes, {
+        initialEntries: ['/login'],
+      });
+
+      const { unmount } = render(<RouterProvider router={router} />);
+      await screen.findByRole('heading', { name: /welcome back to skillbridge/i }, { timeout: 8000 });
+
+      // In dev mode with mock mode enabled:
+      expect(screen.getByTestId('quick-sign-in-section')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /student/i })).toBeInTheDocument();
+
+      unmount();
+
+      // When DEV is false (production build):
+      const originalDev = import.meta.env.DEV;
+      try {
+        import.meta.env.DEV = false;
+        const routerProd = createMemoryRouter(routes, {
+          initialEntries: ['/login'],
+        });
+        render(<RouterProvider router={routerProd} />);
+        await screen.findByRole('heading', { name: /welcome back to skillbridge/i }, { timeout: 8000 });
+        expect(screen.queryByTestId('quick-sign-in-section')).toBeNull();
+        expect(screen.queryByRole('button', { name: /^student$/i })).toBeNull();
+      } finally {
+        import.meta.env.DEV = originalDev;
+      }
+    });
   });
 });
 

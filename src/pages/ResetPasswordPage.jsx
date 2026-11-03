@@ -74,7 +74,7 @@ export function ResetPasswordPage() {
     <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-8 sm:py-12">
       <div className="w-full max-w-md rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
         <div className="mb-6 text-center">
-          <div className="bg-teal mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip text-sand shadow-soft">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
             <Lock className="h-6 w-6" aria-hidden="true" />
           </div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
@@ -146,6 +146,7 @@ export function ResetPasswordPage() {
 
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
               <Input
+                variant="light"
                 label="New Password"
                 id="reset-password"
                 type="password"
@@ -158,6 +159,7 @@ export function ResetPasswordPage() {
               />
 
               <Input
+                variant="light"
                 label="Confirm New Password"
                 id="reset-confirm-password"
                 type="password"
@@ -180,7 +182,10 @@ export function ResetPasswordPage() {
             </form>
 
             <div className="mt-6 text-center text-xs text-surface-muted">
-              <Link to="/login" className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal">
+              <Link
+                to="/login"
+                className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+              >
                 Back to sign in
               </Link>
             </div>
@@ -192,4 +197,3 @@ export function ResetPasswordPage() {
 }
 
 export default ResetPasswordPage;
-
