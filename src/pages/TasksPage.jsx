@@ -93,7 +93,7 @@ export function TasksPage() {
         <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           Discover Micro-Tasks
         </h1>
-        <p className="mt-1 font-body text-xs sm:text-sm text-surface-muted max-w-2xl">
+        <p className="mt-1 font-body text-xs sm:text-sm text-[#4B5563] max-w-2xl">
           Verified, fixed-scope tasks for campus and community organisations. Complete tasks to earn
           virtual SkillCoins (no cash value) and build your Impact Passport.
         </p>
@@ -108,7 +108,7 @@ export function TasksPage() {
       {/* Main Task List Section */}
       <section aria-label="Available tasks" className="space-y-4">
         {/* Results summary header */}
-        <div className="flex items-center justify-between text-xs text-surface-muted">
+        <div className="flex items-center justify-between text-xs text-[#4B5563]">
           <span>
             {isLoading ? (
               'Searching available tasks...'
@@ -163,7 +163,7 @@ export function TasksPage() {
           >
             <AlertCircle className="mx-auto h-10 w-10 text-danger" aria-hidden="true" />
             <h2 className="mt-3 font-display text-lg font-bold text-ink">Unable to Load Tasks</h2>
-            <p className="mt-1 font-body text-xs sm:text-sm text-surface-muted max-w-md mx-auto">
+            <p className="mt-1 font-body text-xs sm:text-sm text-[#4B5563] max-w-md mx-auto">
               We encountered a problem loading available tasks. Please check your network connection
               and try again.
             </p>
@@ -238,7 +238,7 @@ export function TasksPage() {
                 className={`flex h-9 w-9 items-center justify-center rounded-card text-xs font-semibold transition-colors ${
                   p === page
                     ? 'bg-teal text-white shadow-soft'
-                    : 'bg-white border border-teal/20 text-surface-muted hover:border-teal hover:text-ink'
+                    : 'bg-white border border-teal/20 text-[#4B5563] hover:border-teal hover:text-ink'
                 }`}
               >
                 {p}

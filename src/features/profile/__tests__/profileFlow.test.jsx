@@ -138,16 +138,27 @@ describe('Student Profile & Skills Flow (Prompt F19)', () => {
       expect(screen.getByText(/verified student/i)).toBeInTheDocument();
 
       // Bio loaded
+      await waitFor(() => {
+        expect(screen.getByLabelText(/bio/i).value).toContain('Third-year Environmental Science student');
+      });
       const bioTextarea = screen.getByLabelText(/bio/i);
-      expect(bioTextarea.value).toContain('Third-year Environmental Science student');
 
       // Completeness bar
       expect(screen.getByRole('progressbar')).toBeInTheDocument();
+      // Public profile preview link uses user id from /api/me
+      const publicLink = screen.getByRole('link', { name: /view public profile/i });
+      expect(publicLink).toHaveAttribute('href', '/students/usr_std_01');
+
+      // Form inputs and textareas use light surface styling
+      expect(bioTextarea.className).toContain('bg-white');
+      expect(bioTextarea.className).toContain('text-ink');
 
       // Skills chips rendered
       expect(screen.getByText('Excel')).toBeInTheDocument();
       expect(screen.getByText('Data Visualization')).toBeInTheDocument();
       expect(screen.getByText('Research')).toBeInTheDocument();
+      // Skill chip shows explicit level text
+      expect(screen.getAllByText(/level 3/i).length).toBeGreaterThanOrEqual(1);
 
       // SDGs rendered
       expect(screen.getByRole('button', { name: /12 responsible consumption/i })).toHaveAttribute(
@@ -207,7 +218,7 @@ describe('Student Profile & Skills Flow (Prompt F19)', () => {
       });
 
       // Removing a skill
-      const removeExcelBtn = screen.getByRole('button', { name: /remove excel skill/i });
+      const removeExcelBtn = screen.getByRole('button', { name: /remove excel/i });
       fireEvent.click(removeExcelBtn);
 
       await waitFor(() => {

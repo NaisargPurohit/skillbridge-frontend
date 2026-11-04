@@ -45,14 +45,14 @@ export function SdgSelector({ value = [], onChange, error }) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-ink dark:text-sand">
+          <h3 className="text-sm font-semibold text-ink">
             SDG Focus Areas
           </h3>
-          <p className="text-xs text-surface-muted dark:text-sand/70">
+          <p className="text-xs text-[#4B5563]">
             Select the UN Sustainable Development Goals you are interested in contributing towards.
           </p>
         </div>
-        <span className="text-xs font-semibold tabular-nums text-teal dark:text-teal-soft">
+        <span className="text-xs font-semibold tabular-nums text-[#0B5C55]">
           {selectedSet.size} selected
         </span>
       </div>
@@ -72,15 +72,15 @@ export function SdgSelector({ value = [], onChange, error }) {
               aria-pressed={isSelected}
               className={`inline-flex items-center gap-1.5 rounded-chip px-3 py-1.5 text-xs font-medium transition-all duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
                 isSelected
-                  ? 'bg-teal text-white shadow-soft dark:bg-teal-soft dark:text-ink'
-                  : 'border border-surface-border bg-white text-ink hover:border-teal/40 dark:border-teal-soft/20 dark:bg-[#132B29] dark:text-sand dark:hover:border-teal-soft/40'
+                  ? 'bg-teal text-white shadow-soft font-semibold'
+                  : 'border border-surface-border bg-white text-ink hover:border-teal/40'
               }`}
             >
               <span
                 className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
                   isSelected
-                    ? 'bg-white/20 text-white dark:bg-ink/20 dark:text-ink'
-                    : 'bg-sand text-teal dark:bg-[#0B1F1D] dark:text-teal-soft'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-sand text-[#0B5C55]'
                 }`}
               >
                 {sdg.number}
@@ -101,4 +101,3 @@ export function SdgSelector({ value = [], onChange, error }) {
 }
 
 export default SdgSelector;
-

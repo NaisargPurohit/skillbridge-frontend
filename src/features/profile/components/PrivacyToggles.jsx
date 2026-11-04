@@ -25,47 +25,50 @@ export function PrivacyToggles({
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="font-display text-base font-bold text-ink dark:text-sand">
+        <h2 className="font-display text-base font-bold text-ink">
           Privacy &amp; Visibility Controls
-        </h3>
-        <p className="text-xs text-surface-muted dark:text-sand/70">
+        </h2>
+        <p className="text-xs text-[#4B5563]">
           Control how your profile and verified work appear across campus. Changes update immediately.
         </p>
       </div>
 
-      <div className="space-y-4 rounded-card border border-teal/15 bg-white p-5 shadow-soft dark:border-teal-soft/20 dark:bg-[#132B29]">
+      <div className="space-y-4 rounded-card border border-teal/15 bg-white p-5 shadow-soft">
         {/* Toggle 1: Hide my profile from search */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-soft text-teal dark:bg-teal-soft/20 dark:text-teal-soft">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-teal/20 bg-teal-soft text-[#0B5C55]">
               <EyeOff className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="space-y-1">
               <label
                 htmlFor="toggle-hide-search"
-                className="text-sm font-semibold text-ink dark:text-sand"
+                className="text-sm font-semibold text-ink"
               >
                 Hide my profile from search
               </label>
-              <p className="text-xs text-surface-muted dark:text-sand/70">
+              <p className="text-xs text-[#4B5563] leading-relaxed">
                 When enabled, campus organisations cannot discover your profile by browsing the student directory.
                 Your profile remains completely private until you actively submit an application to a task.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 self-end sm:self-center">
+          <div className="flex items-center gap-2.5 self-end sm:self-center shrink-0">
             {isUpdating && <Loader2 className="h-4 w-4 animate-spin text-teal" />}
+            <span className="text-xs font-bold text-ink" aria-hidden="true">
+              {hideFromSearch ? 'On' : 'Off'}
+            </span>
             <button
               id="toggle-hide-search"
               type="button"
               role="switch"
               aria-checked={hideFromSearch}
-              aria-label="Hide my profile from search"
+              aria-label={`Hide my profile from search: ${hideFromSearch ? 'On' : 'Off'}`}
               disabled={isUpdating}
               onClick={() => onToggleHideSearch?.(!hideFromSearch)}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:cursor-not-allowed disabled:opacity-50 ${
-                hideFromSearch ? 'bg-teal' : 'bg-surface-border dark:bg-surface-border/60'
+                hideFromSearch ? 'bg-teal' : 'bg-surface-border'
               }`}
             >
               <span
@@ -78,22 +81,22 @@ export function PrivacyToggles({
           </div>
         </div>
 
-        <div className="border-t border-teal/10 dark:border-teal-soft/10" />
+        <div className="border-t border-teal/10" />
 
         {/* Toggle 2: Make my Impact Passport public */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-soft text-teal dark:bg-teal-soft/20 dark:text-teal-soft">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-teal/20 bg-teal-soft text-[#0B5C55]">
               <Share2 className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="space-y-1">
               <label
                 htmlFor="toggle-passport-public"
-                className="text-sm font-semibold text-ink dark:text-sand"
+                className="text-sm font-semibold text-ink"
               >
                 Make my Impact Passport public
               </label>
-              <p className="text-xs text-surface-muted dark:text-sand/70">
+              <p className="text-xs text-[#4B5563] leading-relaxed">
                 Allows anyone with your unique passport link to view your verified task history,
                 completed organisation hours, and SDG contributions without requiring a login.
               </p>
@@ -103,7 +106,7 @@ export function PrivacyToggles({
                     to={`/passport/${passportId}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline dark:text-teal-soft"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline"
                   >
                     <span>View your public passport</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -113,18 +116,21 @@ export function PrivacyToggles({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 self-end sm:self-center">
+          <div className="flex items-center gap-2.5 self-end sm:self-center shrink-0">
             {isUpdating && <Loader2 className="h-4 w-4 animate-spin text-teal" />}
+            <span className="text-xs font-bold text-ink" aria-hidden="true">
+              {passportPublic ? 'On' : 'Off'}
+            </span>
             <button
               id="toggle-passport-public"
               type="button"
               role="switch"
               aria-checked={passportPublic}
-              aria-label="Make my Impact Passport public"
+              aria-label={`Make my Impact Passport public: ${passportPublic ? 'On' : 'Off'}`}
               disabled={isUpdating}
               onClick={() => onTogglePassportPublic?.(!passportPublic)}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:cursor-not-allowed disabled:opacity-50 ${
-                passportPublic ? 'bg-teal' : 'bg-surface-border dark:bg-surface-border/60'
+                passportPublic ? 'bg-teal' : 'bg-surface-border'
               }`}
             >
               <span
@@ -142,4 +148,3 @@ export function PrivacyToggles({
 }
 
 export default PrivacyToggles;
-

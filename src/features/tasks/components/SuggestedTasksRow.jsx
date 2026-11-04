@@ -39,7 +39,7 @@ export function SuggestedTasksRow() {
             Suggested for you
           </h2>
         </div>
-        <span className="text-xs font-medium text-surface-muted">
+        <span className="text-xs font-medium text-[#4B5563]">
           Based on your profile skills &amp; SDG focus
         </span>
       </div>
@@ -88,41 +88,36 @@ export function SuggestedTasksRow() {
                       <div className="flex items-center gap-1.5">
                         {match.isGreenTask && (
                           <span
-                            className="inline-flex items-center text-leaf"
+                            className="inline-flex items-center text-leaf shrink-0"
                             title="Green Task"
                           >
                             <Leaf className="h-3.5 w-3.5" aria-label="Green Task" />
                           </span>
                         )}
-                        <span className="text-[11px] font-semibold text-surface-muted truncate">
+                        <span className="text-xs font-semibold text-ink/85 truncate">
                           {org}
                         </span>
                       </div>
-                      <h3 className="mt-0.5 font-display text-sm font-bold text-ink group-hover:text-teal transition-colors line-clamp-2">
+
+                      <h3 className="mt-1 font-display text-sm font-bold text-ink group-hover:text-teal transition-colors line-clamp-1">
                         {match.title}
                       </h3>
+
+                      <p data-testid={`match-reason-${match.id}`} className="mt-0.5 font-body text-xs text-[#4B5563] line-clamp-1 leading-relaxed">
+                        {match.matchReason}
+                      </p>
                     </div>
                   </div>
-
-                  {/* One-line reason */}
-                  {match.matchReason && (
-                    <p
-                      data-testid={`match-reason-${match.id}`}
-                      className="mt-3 rounded-card bg-sand/80 px-2.5 py-1.5 font-body text-xs text-ink/80 italic leading-snug border border-teal/10"
-                    >
-                      &ldquo;{match.matchReason}&rdquo;
-                    </p>
-                  )}
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-teal/10 pt-2.5 text-xs">
-                  <span className="inline-flex items-center gap-1 font-medium text-surface-muted">
-                    <Clock className="h-3 w-3 text-teal" aria-hidden="true" />
+                <div className="mt-3 flex items-center justify-between border-t border-teal/10 pt-2.5 text-xs text-[#4B5563]">
+                  <span className="inline-flex items-center gap-1 font-medium text-ink">
+                    <Clock className="h-3 w-3 text-teal shrink-0" aria-hidden="true" />
                     <span>Est. {match.estimatedHours || 3}h</span>
                   </span>
 
                   <span className="inline-flex items-center gap-1 font-semibold text-teal group-hover:translate-x-0.5 transition-transform">
-                    <span>Details</span>
+                    <span>View Task</span>
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </span>
                 </div>
@@ -136,4 +131,3 @@ export function SuggestedTasksRow() {
 }
 
 export default SuggestedTasksRow;
-

@@ -116,6 +116,11 @@ describe('Tasks Discovery & Detail Flow (Prompt F18)', () => {
       expect(screen.getByTestId('match-reason-proj_01')).toHaveTextContent(
         /top match for your data & research skills/i
       );
+
+      // Progress rings with accessible labels rendered for each suggested card
+      const progressBars = screen.getAllByRole('progressbar', { name: /match score/i });
+      expect(progressBars.length).toBe(3);
+      expect(screen.getByRole('progressbar', { name: /skill match score: 94%/i })).toBeInTheDocument();
     });
 
     it('synchronizes filters and search queries with URL parameters', async () => {
@@ -249,7 +254,7 @@ describe('Tasks Discovery & Detail Flow (Prompt F18)', () => {
       });
 
       // 1. Scope Clarity Card content
-      expect(screen.getByRole('heading', { level: 3, name: 'Audit Campus Food Waste Data' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Audit Campus Food Waste Data' })).toBeInTheDocument();
       expect(screen.getByText(/cleaned spreadsheet/i)).toBeInTheDocument();
       expect(screen.getByTestId('green-task-badge')).toBeInTheDocument();
       expect(screen.getByTestId('sdg-chip')).toHaveTextContent(/sdg 12/i);

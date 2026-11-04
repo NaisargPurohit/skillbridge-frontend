@@ -5,7 +5,6 @@ import { apiClient } from '../../../lib/api/client.js';
 import { queryKeys } from '../../../lib/api/query.js';
 import { SkillPicker } from '../../../components/ui/SkillPicker.jsx';
 import { Button } from '../../../components/ui/Button.jsx';
-import { Badge } from '../../../components/ui/Badge.jsx';
 
 const LEVEL_LABELS = {
   1: 'Beginner',
@@ -32,7 +31,10 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
   // Fetch approved skills list
   const { data: controlledSkills = [], isLoading: isLoadingSkills } = useQuery({
     queryKey: queryKeys.skills.all,
-    queryFn: async () => { const res = await apiClient.get('/api/skills'); return Array.isArray(res) ? res : (res?.data || []); },
+    queryFn: async () => {
+      const res = await apiClient.get('/api/skills');
+      return Array.isArray(res) ? res : (res?.data || []);
+    },
     staleTime: 1000 * 60 * 10,
   });
 
@@ -98,16 +100,16 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-ink dark:text-sand">
+          <h3 className="text-sm font-semibold text-ink">
             Skills &amp; Proficiency
           </h3>
-          <p className="text-xs text-surface-muted dark:text-sand/70">
+          <p className="text-xs text-[#4B5563]">
             Select up to 15 skills from the approved vocabulary with proficiency levels 1 to 5.
           </p>
         </div>
         <span
           className={`text-xs font-bold tabular-nums ${
-            isMaxReached ? 'text-amber' : 'text-teal dark:text-teal-soft'
+            isMaxReached ? 'text-amber-800' : 'text-[#0B5C55]'
           }`}
           aria-live="polite"
         >
@@ -120,22 +122,22 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
         <div
           role="region"
           aria-label="Your Added Skills"
-          className="flex flex-wrap items-center gap-2 rounded-md border border-teal/15 bg-white p-3.5 shadow-soft dark:border-teal-soft/20 dark:bg-[#132B29]"
+          className="flex flex-wrap items-center gap-2 rounded-md border border-teal/15 bg-white p-3.5 shadow-soft"
         >
           {skills.map((item) => (
             <div
               key={item.skill}
-              className="flex items-center gap-1.5 rounded-chip border border-teal/30 bg-teal-soft/50 py-1 pl-3 pr-1.5 text-xs text-ink transition-colors dark:border-teal-soft/30 dark:bg-teal-soft/10 dark:text-sand"
+              className="flex items-center gap-2 rounded-chip border border-teal/30 bg-teal-soft/40 py-1 pl-3 pr-1.5 text-xs text-ink transition-colors"
             >
-              <span className="font-semibold">{item.skill}</span>
-              <Badge variant="teal" size="sm" className="tabular-nums text-[10px]">
-                Level {item.level} ({LEVEL_LABELS[item.level] || 'Proficient'})
-              </Badge>
+              <span className="font-semibold text-ink">{item.skill}</span>
+              <span className="rounded-chip border border-teal/20 bg-white px-2 py-0.5 text-[11px] font-bold text-[#0B5C55] tabular-nums shadow-xs">
+                Level {item.level} ({LEVEL_LABELS[item.level] || `${item.level} of 5`})
+              </span>
               <button
                 type="button"
                 onClick={() => handleRemoveSkill(item.skill)}
-                aria-label={`Remove ${item.skill} skill`}
-                className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-surface-muted hover:bg-teal/20 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal dark:text-sand/70 dark:hover:text-sand"
+                aria-label={`Remove ${item.skill}`}
+                className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-[#4B5563] hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -143,7 +145,7 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
           ))}
         </div>
       ) : (
-        <div className="rounded-md border border-dashed border-surface-border bg-white/50 p-4 text-center text-xs text-surface-muted dark:border-teal-soft/20 dark:bg-transparent dark:text-sand/70">
+        <div className="rounded-md border border-dashed border-surface-border bg-sand/30 p-4 text-center text-xs text-[#4B5563]">
           No skills added yet. Choose your skills below to match with campus micro-tasks.
         </div>
       )}
@@ -155,6 +157,7 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
             key={pickerKey}
             list={controlledSkills}
             value={currentSelection}
+            variant="light"
             onChange={(val) => {
               setCurrentSelection(val);
               setLocalError('');
@@ -163,10 +166,10 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
             disabled={isLoadingSkills}
           />
 
-          <div className="flex justify-end">
+          <div className="flex flex-col items-end">
             <Button
               type="button"
-              variant="outline"
+              variant="primary"
               size="sm"
               onClick={handleAddSkill}
               disabled={!currentSelection.skill || isMaxReached}
@@ -175,10 +178,15 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
               <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
               Add Skill to Profile
             </Button>
+            {!currentSelection.skill && !isMaxReached && (
+              <p className="mt-1.5 text-xs text-[#4B5563] text-right">
+                Select or search an approved skill above to add it to your profile.
+              </p>
+            )}
           </div>
         </div>
       ) : (
-        <div className="rounded-md border border-amber/30 bg-amber/10 p-3 text-xs text-[#B45309] dark:text-amber">
+        <div className="rounded-md border border-amber/35 bg-amber/10 p-3 text-xs text-amber-900 font-medium">
           You have reached the maximum limit of 15 skills. Remove an existing skill to add another.
         </div>
       )}
@@ -195,4 +203,3 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
 }
 
 export default ProfileSkillsManager;
-

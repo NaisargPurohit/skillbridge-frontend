@@ -206,17 +206,17 @@ export function ProfilePage() {
     return (
       <div className="mx-auto max-w-4xl space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink dark:text-sand sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {isRequester ? 'Organisation Profile' : 'Platform Administration'}
           </h1>
-          <p className="mt-1 font-body text-sm text-surface-muted dark:text-sand/70">
+          <p className="mt-1 font-body text-sm text-[#4B5563]">
             {isRequester
               ? 'Campus organisation details and task coordinator credentials.'
               : 'System administrator oversight.'}
           </p>
         </div>
 
-        <div className="rounded-card border border-teal/20 bg-white p-6 shadow-soft dark:border-teal-soft/20 dark:bg-[#132B29] sm:p-8">
+        <div className="rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             {user?.avatarUrl ? (
               <img
@@ -231,12 +231,12 @@ export function ProfilePage() {
             )}
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-xl font-bold text-ink dark:text-sand">{user?.name}</h2>
+                <h2 className="font-display text-xl font-bold text-ink">{user?.name}</h2>
                 <Badge variant="teal" size="sm" className="capitalize">
                   {role}
                 </Badge>
               </div>
-              <p className="text-xs text-surface-muted dark:text-sand/70">
+              <p className="text-xs text-[#4B5563]">
                 {isRequester ? user?.organization || 'University Green Initiative' : 'Campus Governance'}
               </p>
             </div>
@@ -263,12 +263,12 @@ export function ProfilePage() {
   // Error state
   if (isError) {
     return (
-      <div className="mx-auto max-w-4xl space-y-4 rounded-card border border-danger/30 bg-white p-6 shadow-soft dark:bg-[#132B29]">
+      <div className="mx-auto max-w-4xl space-y-4 rounded-card border border-danger/30 bg-white p-6 shadow-soft">
         <div className="flex items-center gap-2 text-danger">
           <AlertCircle className="h-5 w-5" />
           <h2 className="font-display text-lg font-bold">Failed to load profile</h2>
         </div>
-        <p className="text-sm text-surface-muted dark:text-sand/70">
+        <p className="text-sm text-[#4B5563]">
           {loadError?.message || 'An error occurred while fetching your profile details.'}
         </p>
         <Button variant="outline" size="sm" onClick={() => refetch()}>
@@ -278,31 +278,34 @@ export function ProfilePage() {
     );
   }
 
-  const studentId = studentData?.id || user?.id || 'usr_std_01';
-  const passportId = studentData?.passportId || user?.passportId;
+  // User ID from /api/me (via useAuth hook) with studentData fallback
+  const studentId = user?.id || studentData?.id;
+  const passportId = user?.passportId || studentData?.passportId || user?.id || studentData?.id;
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-12">
       {/* Header and Public Profile Preview Link */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink dark:text-sand sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             Student Profile &amp; Skills
           </h1>
-          <p className="mt-1 font-body text-sm text-surface-muted dark:text-sand/70">
+          <p className="mt-1 font-body text-sm text-[#4B5563]">
             Manage your verified capabilities, weekly availability, and privacy settings.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            to={`/students/${studentId}`}
-            className="inline-flex items-center gap-1.5 rounded-chip border border-teal/30 bg-white px-3.5 py-2 text-xs font-semibold text-teal shadow-soft transition-colors hover:bg-teal-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal dark:border-teal-soft/30 dark:bg-[#132B29] dark:text-teal-soft dark:hover:bg-teal-soft/10"
-          >
-            <span>View Public Profile</span>
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
+        {studentId && (
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              to={`/students/${studentId}`}
+              className="inline-flex items-center gap-1.5 rounded-chip border border-teal/30 bg-white px-3.5 py-2 text-xs font-semibold text-teal shadow-soft transition-colors hover:bg-teal-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+            >
+              <span>View Public Profile</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* Profile Completeness Bar */}
@@ -312,7 +315,7 @@ export function ProfilePage() {
       {saveSuccessMessage && (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-md border border-leaf/30 bg-leaf/10 p-3.5 text-xs font-semibold text-leaf dark:border-leaf/40 dark:bg-leaf/20"
+          className="flex items-center gap-2 rounded-md border border-leaf/30 bg-leaf/10 p-3.5 text-xs font-semibold text-leaf"
         >
           <CheckCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{saveSuccessMessage}</span>
@@ -331,9 +334,9 @@ export function ProfilePage() {
 
       {/* Main Profile Form */}
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="space-y-6 rounded-card border border-teal/15 bg-white p-6 shadow-soft dark:border-teal-soft/20 dark:bg-[#132B29] sm:p-8">
+        <div className="space-y-6 rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
           {/* Identity Info Banner */}
-          <div className="flex flex-col gap-4 border-b border-teal/10 pb-6 sm:flex-row sm:items-center dark:border-teal-soft/10">
+          <div className="flex flex-col gap-4 border-b border-teal/15 pb-6 sm:flex-row sm:items-center">
             {studentData?.avatarUrl ? (
               <img
                 src={studentData.avatarUrl}
@@ -347,20 +350,20 @@ export function ProfilePage() {
             )}
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-xl font-bold text-ink dark:text-sand">
+                <h2 className="font-display text-xl font-bold text-ink">
                   {studentData?.name}
                 </h2>
                 <Badge variant="teal" size="sm">
                   Verified Student
                 </Badge>
               </div>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-surface-muted dark:text-sand/70">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-[#4B5563]">
                 <span className="flex items-center gap-1">
-                  <GraduationCap className="h-3.5 w-3.5 text-teal dark:text-teal-soft" />
-                  {studentData?.university || 'Campus Network'}
+                  <GraduationCap className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                  <span>{studentData?.university || 'Campus Network'}</span>
                 </span>
                 <span>&bull;</span>
-                <span className="text-teal font-medium dark:text-teal-soft">
+                <span className="text-[#0B5C55] font-semibold">
                   {studentData?.email} (Private to you)
                 </span>
               </div>
@@ -434,21 +437,21 @@ export function ProfilePage() {
           isUpdating={privacyMutation.isPending}
         />
         {fieldErrors.privacy && (
-          <p role="alert" className="text-xs font-medium text-danger">
+          <p role="alert" className="text-xs font-semibold text-danger">
             {fieldErrors.privacy}
           </p>
         )}
 
         {/* Bottom Save Bar */}
-        <div className="sticky bottom-4 z-20 flex flex-col gap-3 rounded-card border border-teal/20 bg-white/95 p-4 shadow-soft-lg backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between dark:border-teal-soft/20 dark:bg-[#132B29]/95">
-          <div className="flex items-center gap-2 text-xs text-surface-muted dark:text-sand/70">
+        <div className="sticky bottom-4 z-20 flex flex-col gap-3 rounded-card border border-teal/20 bg-white/95 p-4 shadow-soft-lg backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2 text-xs">
             {hasUnsavedDraft ? (
-              <span className="flex items-center gap-1.5 font-medium text-amber">
+              <span className="flex items-center gap-1.5 font-semibold text-[#92400E]">
                 <Clock className="h-4 w-4" aria-hidden="true" />
                 <span>Unsaved draft in memory</span>
               </span>
             ) : (
-              <span className="flex items-center gap-1.5 font-medium text-leaf">
+              <span className="flex items-center gap-1.5 font-semibold text-[#166534]">
                 <CheckCircle className="h-4 w-4" aria-hidden="true" />
                 <span>All changes saved to server</span>
               </span>

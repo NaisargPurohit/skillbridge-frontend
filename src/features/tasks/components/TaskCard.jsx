@@ -105,7 +105,7 @@ export function TaskCard({ task, className = '' }) {
         </h2>
 
         {/* Organisation with Verified Badge */}
-        <div className="mt-2 flex items-center gap-1.5 text-xs text-surface-muted">
+        <div className="mt-2 flex items-center gap-1.5 text-xs text-[#4B5563]">
           <span className="font-medium text-ink/80 truncate max-w-[240px]">{orgName}</span>
           {isVerified && (
             <span
@@ -120,7 +120,7 @@ export function TaskCard({ task, className = '' }) {
 
         {/* Description snippet */}
         {task.description && (
-          <p className="mt-3 font-body text-xs sm:text-sm text-surface-muted line-clamp-2 leading-relaxed">
+          <p className="mt-3 font-body text-xs sm:text-sm text-[#4B5563] line-clamp-2 leading-relaxed">
             {task.description}
           </p>
         )}
@@ -129,13 +129,13 @@ export function TaskCard({ task, className = '' }) {
       {/* Footer Meta Details */}
       <div className="relative z-0 mt-5 border-t border-teal/10 pt-4">
         {/* Meta row: Effort, Due date */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-surface-muted mb-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5563] mb-2.5">
           <span className="inline-flex items-center gap-1 font-medium text-ink">
             <Clock className="h-3.5 w-3.5 text-teal shrink-0" aria-hidden="true" />
             <span>Est. {task.estimatedHours || 3}h effort</span>
           </span>
 
-          <span className="inline-flex items-center gap-1 font-medium text-surface-muted">
+          <span className="inline-flex items-center gap-1 font-medium text-[#4B5563]">
             <Calendar className="h-3.5 w-3.5 text-teal shrink-0" aria-hidden="true" />
             <span>Due {formattedDate}</span>
           </span>
@@ -148,7 +148,7 @@ export function TaskCard({ task, className = '' }) {
             className={`inline-flex items-center gap-1 rounded-chip px-2.5 py-1 text-xs font-semibold ${
               isPaid
                 ? 'bg-amber/15 text-amber-900 border border-amber/30'
-                : 'bg-sand text-surface-muted border border-surface-border'
+                : 'bg-sand text-[#4B5563] border border-surface-border'
             }`}
           >
             {isPaid ? (

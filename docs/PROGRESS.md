@@ -430,6 +430,9 @@
     - **Public Profile View & Absolute Email Privacy (`/students/:id`)**: Built `/students/:id` public view for campus requesters and students. Renders public fields (name, university, bio, skills with proficiency badges, SDG chips, links, streak, and verified completed tasks count). Enforces the strict rule that **student email addresses are never returned or rendered on public views**. Hidden profiles (`hideFromSearch: true`) and non-existent IDs render a neutral 404 `EmptyState` ("Profile Not Available / This student profile is private or does not exist.").
     - **Direct Privacy Toggles**: Explains search visibility and public passport access in plain language. Toggling triggers immediate API mutations and reflects the server state.
 
+27. **UI Contrast, Skill Chips & Suggested Match Ring Fix**:
+    - Standardized profile and card surfaces to light container styling (`variant="light"`, visible borders, `text-ink` labels, and `#4B5563` secondary copy with contrast >= 4.5:1), surfaced readable "Level X" text and accessible remove buttons to skill chips, fixed SVG stroke inheritance on `ProgressRing` for suggested match arcs, added non-color-reliant "On"/"Off" privacy labels, and linked public profile routes directly to dynamic user IDs from `/api/me`.
+
 ---
 
 ### /dev/scroll

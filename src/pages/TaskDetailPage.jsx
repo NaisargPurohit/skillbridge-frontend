@@ -97,7 +97,7 @@ export function TaskDetailPage() {
         <div className="rounded-card border border-danger/25 bg-white p-8 shadow-soft">
           <AlertCircle className="mx-auto h-12 w-12 text-danger" aria-hidden="true" />
           <h1 className="mt-3 font-display text-xl font-bold text-ink">Task Not Found</h1>
-          <p className="mt-2 text-xs sm:text-sm text-surface-muted">
+          <p className="mt-2 text-xs sm:text-sm text-[#4B5563]">
             The requested micro-task could not be found, or you do not have permission to view it.
           </p>
           <div className="mt-6">
@@ -167,6 +167,7 @@ export function TaskDetailPage() {
             task={normalizedScopeTask}
             showStamp={true}
             reduced={false}
+            headingLevel="h1"
             className="border-teal/20"
           />
         </div>
@@ -196,7 +197,7 @@ export function TaskDetailPage() {
               </div>
 
               <div className="min-w-0">
-                <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
                   Alignment Score
                 </span>
                 <p className="font-display text-xl font-bold text-ink">
@@ -214,14 +215,14 @@ export function TaskDetailPage() {
               </p>
             )}
 
-            <div className="pt-2 text-xs text-surface-muted leading-relaxed">
+            <div className="pt-2 text-xs text-[#4B5563] leading-relaxed">
               Based on your skills profile, relevant coursework, and SDG interests.
             </div>
           </div>
 
           {/* Requester & Organisation Card (NEVER shows applicant data) */}
           <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-surface-muted">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#4B5563]">
               Campus Organisation
             </h3>
 
@@ -248,13 +249,13 @@ export function TaskDetailPage() {
                     <span className="sr-only">Verified Campus Organisation</span>
                   </span>
                 </div>
-                <p className="text-xs text-surface-muted truncate">
+                <p className="text-xs text-[#4B5563] truncate">
                   {task.requester?.name || 'Faculty & Staff Coordinator'}
                 </p>
               </div>
             </div>
 
-            <div className="border-t border-teal/10 pt-2 text-xs text-surface-muted flex items-center gap-1.5">
+            <div className="border-t border-teal/10 pt-2 text-xs text-[#4B5563] flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-teal shrink-0" />
               <span>Verified fixed-scope micro-task</span>
             </div>
@@ -297,7 +298,7 @@ export function TaskDetailPage() {
                 : 'Apply for Task'}
             </Button>
 
-            <p className="text-center text-[11px] text-surface-muted leading-tight">
+            <p className="text-center text-[11px] text-[#4B5563] leading-tight">
               {hasApplied
                 ? 'Your application is under review by the organisation.'
                 : isAssigned

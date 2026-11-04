@@ -26,17 +26,17 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
       <div className="flex items-center justify-between">
         <label
           htmlFor={`${id}-slider`}
-          className="flex items-center gap-1.5 text-sm font-semibold text-ink dark:text-sand"
+          className="flex items-center gap-1.5 text-sm font-semibold text-ink"
         >
-          <Clock className="h-4 w-4 text-teal dark:text-teal-soft" aria-hidden="true" />
+          <Clock className="h-4 w-4 text-teal" aria-hidden="true" />
           <span>Weekly Availability</span>
         </label>
-        <span className="text-sm font-bold tabular-nums text-teal dark:text-teal-soft">
+        <span className="text-sm font-bold tabular-nums text-[#0B5C55]">
           {numValue} {numValue === 1 ? 'hour' : 'hours'} / week
         </span>
       </div>
 
-      <div className="rounded-md border border-surface-border bg-white p-4 shadow-soft dark:border-teal-soft/20 dark:bg-[#132B29]">
+      <div className="rounded-md border border-teal/15 bg-sand/60 p-4 shadow-soft">
         <input
           id={`${id}-slider`}
           type="range"
@@ -52,7 +52,7 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
           className="h-2 w-full cursor-pointer appearance-none rounded-chip bg-teal/20 accent-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
         />
 
-        <div className="mt-2 flex justify-between text-[11px] font-semibold tabular-nums text-surface-muted dark:text-sand/60">
+        <div className="mt-2 flex justify-between text-[11px] font-semibold tabular-nums text-[#4B5563]">
           <span>1 hr</span>
           <span>10 hrs</span>
           <span>20 hrs</span>
@@ -60,7 +60,7 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
           <span>40 hrs</span>
         </div>
 
-        <p className="mt-2 text-xs text-surface-muted dark:text-sand/70">
+        <p className="mt-2 text-xs text-[#4B5563]">
           {getHoursDescription(numValue)}
         </p>
       </div>
@@ -75,4 +75,3 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
 }
 
 export default WeeklyHoursSlider;
-

@@ -81,16 +81,16 @@ export function LinksEditor({ links = [], onChange, error }) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-ink dark:text-sand">
+          <h3 className="text-sm font-semibold text-ink">
             External Links &amp; Profiles
           </h3>
-          <p className="text-xs text-surface-muted dark:text-sand/70">
+          <p className="text-xs text-[#4B5563]">
             Add up to 5 links (e.g. GitHub, portfolio, LinkedIn) validated with http:// or https://.
           </p>
         </div>
         <span
           className={`text-xs font-bold tabular-nums ${
-            isMaxReached ? 'text-amber' : 'text-teal dark:text-teal-soft'
+            isMaxReached ? 'text-amber-800' : 'text-[#0B5C55]'
           }`}
           aria-live="polite"
         >
@@ -112,7 +112,7 @@ export function LinksEditor({ links = [], onChange, error }) {
                     variant="light"
                     value={link}
                     onChange={(e) => handleUpdateLink(idx, e.target.value)}
-                    leftIcon={<Globe className="h-4 w-4 text-surface-muted" />}
+                    leftIcon={<Globe className="h-4 w-4 text-[#4B5563]" />}
                     error={isInvalid ? 'Must be a valid URL starting with http:// or https://' : undefined}
                     placeholder="https://..."
                   />
@@ -121,7 +121,7 @@ export function LinksEditor({ links = [], onChange, error }) {
                   type="button"
                   onClick={() => handleRemoveLink(idx)}
                   aria-label={`Remove link ${idx + 1}`}
-                  className="mt-6 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-surface-border text-surface-muted hover:border-danger hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger dark:border-teal-soft/20 dark:text-sand/70"
+                  className="mt-6 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-surface-border text-[#4B5563] hover:border-danger hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -130,44 +130,51 @@ export function LinksEditor({ links = [], onChange, error }) {
           })}
         </div>
       ) : (
-        <p className="text-xs text-surface-muted dark:text-sand/70">
+        <p className="text-xs text-[#4B5563]">
           No external links added. Showcase your GitHub, personal portfolio, or LinkedIn profile.
         </p>
       )}
 
       {/* Add New Link Field */}
       {!isMaxReached && (
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-          <div className="flex-1">
-            <Input
-              label="Add New Link"
-              variant="light"
-              value={newLink}
-              onChange={(e) => {
-                setNewLink(e.target.value);
-                setLocalError('');
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  handleAddLink();
-                }
-              }}
-              placeholder="https://github.com/your-username"
-              leftIcon={<Globe className="h-4 w-4 text-surface-muted" />}
-            />
+        <div className="space-y-1">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
+            <div className="flex-1">
+              <Input
+                label="Add New Link"
+                variant="light"
+                value={newLink}
+                onChange={(e) => {
+                  setNewLink(e.target.value);
+                  setLocalError('');
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddLink();
+                  }
+                }}
+                placeholder="https://github.com/your-username"
+                leftIcon={<Globe className="h-4 w-4 text-[#4B5563]" />}
+              />
+            </div>
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              onClick={handleAddLink}
+              disabled={!newLink.trim() || isMaxReached}
+              className="sm:mb-[2px]"
+            >
+              <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
+              Add Link
+            </Button>
           </div>
-          <Button
-            type="button"
-            variant="outline"
-            size="md"
-            onClick={handleAddLink}
-            disabled={!newLink.trim() || isMaxReached}
-            className="sm:mb-[2px]"
-          >
-            <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
-            Add Link
-          </Button>
+          {!newLink.trim() && !isMaxReached && (
+            <p className="text-xs text-[#4B5563]">
+              Enter a URL starting with http:// or https:// to add a link.
+            </p>
+          )}
         </div>
       )}
 
@@ -183,4 +190,3 @@ export function LinksEditor({ links = [], onChange, error }) {
 }
 
 export default LinksEditor;
-

@@ -119,7 +119,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
             placeholder="Briefly describe your relevant coursework, tools you use, and when you can complete this task..."
             hint="Explain your background and why you are interested (max 500 characters)."
           />
-          <div className="flex justify-end text-xs text-surface-muted pr-1">
+          <div className="flex justify-end text-xs text-[#4B5563] pr-1">
             <span
               data-testid="note-char-counter"
               className={note.length >= 480 ? 'font-bold text-amber-700' : ''}
@@ -153,7 +153,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
                   <Link
                     to="/wallet"
                     onClick={onClose}
-                    className="inline-flex items-center gap-1 font-bold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                    className="inline-flex items-center gap-1 font-bold text-[#0B5C55] hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
                   >
                     <span>Ways to earn coins</span>
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
