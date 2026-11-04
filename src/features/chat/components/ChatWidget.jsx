@@ -1,22 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, Link } from 'react-router-dom';
+import { ChatMessage } from './ChatMessage.jsx';
 import { sendChatMessage, clearChatSession } from '../api/chatApi.js';
 import { getChatSessionId, resetChatSessionId } from '../utils/session.js';
-import { ChatMessage } from './ChatMessage.jsx';
-import { Button } from '../../../components/ui/Button.jsx';
-import {
-  MessageSquare,
-  X,
-  Send,
-  RotateCcw,
-  Bot,
-  Sparkles,
-} from 'lucide-react';
+import { MessageSquare, X, Send, RotateCcw, Sparkles, Bot } from 'lucide-react';
 
 const SUGGESTED_QUESTIONS = [
   'How do SkillCoins work?',
-  'Can I upload files?',
   'How do blind reviews work?',
+  'What is the Impact Passport?',
   'How do I earn Premium?',
 ];
 
@@ -26,6 +18,24 @@ const INITIAL_MESSAGE = {
   text: 'Hello! I am your SkillBridge campus assistant. Ask me anything about tasks, SkillCoins, or your Impact Passport.',
   timestamp: Date.now(),
 };
+
+/**
+ * Maps error objects or network exceptions to friendly, safe user guidance.
+ * Strictly avoids exposing raw browser error messages (such as "Failed to fetch").
+ */
+function resolveFriendlyErrorMessage(err) {
+  if (err?.code === 'AI_UNAVAILABLE') {
+    return 'The AI assistant is temporarily unavailable. Please check our /faq or reach out via /contact.';
+  }
+  if (err?.code === 'AI_QUOTA') {
+    return 'AI assistance quota reached for this session. Please consult our /faq for key details.';
+  }
+  if (err?.code === 'RATE_LIMITED') {
+    return 'You are sending messages too quickly. Please wait a moment before sending your next question.';
+  }
+  // Map every non-ApiError failure (TypeError, network down, aborted request, NETWORK_ERROR, etc.)
+  return "I can't reach the help service right now. Please try again, or look in the [FAQ](/faq).";
+}
 
 export function ChatWidget() {
   const location = useLocation();
@@ -89,14 +99,14 @@ export function ChatWidget() {
     prevOpenRef.current = isOpen;
   }, [isOpen]);
 
-  // Auto-scroll to latest message
+  // Scroll to bottom on new messages
   useEffect(() => {
     if (isOpen && typeof messageEndRef.current?.scrollIntoView === 'function') {
       messageEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages, isSending, isOpen]);
+  }, [messages, isOpen, isSending]);
 
-  // If on landing page and hero is still in view, do not show widget
+  // Suppression on landing hero
   const shouldRender = location.pathname !== '/' || scrolledPastHero;
   if (!shouldRender) {
     return null;
@@ -130,24 +140,53 @@ export function ChatWidget() {
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err) {
-      let errorMessage = 'Something went wrong. Please check our FAQ or try again.';
-
-      if (err?.code === 'AI_UNAVAILABLE') {
-        errorMessage = 'The AI assistant is temporarily unavailable. Please check our /faq or reach out via /contact.';
-      } else if (err?.code === 'AI_QUOTA') {
-        errorMessage = 'AI assistance quota reached for this session. Please consult our /faq for key details.';
-      } else if (err?.code === 'RATE_LIMITED') {
-        errorMessage = 'You are sending messages too quickly. Please wait a moment before sending your next question.';
-      } else if (err?.message) {
-        errorMessage = err.message;
-      }
-
+      const errorMessage = resolveFriendlyErrorMessage(err);
       const errorAssistantMsg = {
         id: `err_${Date.now()}`,
         role: 'assistant',
         text: errorMessage,
         source: 'model',
         isError: true,
+        retryText: text,
+        timestamp: Date.now(),
+      };
+      setMessages((prev) => [...prev, errorAssistantMsg]);
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  const handleRetry = async (retryText, errorMsgId) => {
+    const textToSend = retryText || messages.filter((m) => m.role === 'user').slice(-1)[0]?.text;
+    if (!textToSend || isSending) return;
+
+    // Remove previous error message to prevent stacking
+    if (errorMsgId) {
+      setMessages((prev) => prev.filter((m) => m.id !== errorMsgId));
+    }
+
+    setIsSending(true);
+    const sessionId = getChatSessionId();
+
+    try {
+      const data = await sendChatMessage(textToSend, sessionId);
+      const assistantMsg = {
+        id: `ast_${Date.now()}`,
+        role: 'assistant',
+        text: data?.reply || 'I am sorry, I did not receive an answer. Please check our FAQ.',
+        source: data?.source || 'model',
+        timestamp: Date.now(),
+      };
+      setMessages((prev) => [...prev, assistantMsg]);
+    } catch (err) {
+      const errorMessage = resolveFriendlyErrorMessage(err);
+      const errorAssistantMsg = {
+        id: `err_${Date.now()}`,
+        role: 'assistant',
+        text: errorMessage,
+        source: 'model',
+        isError: true,
+        retryText: textToSend,
         timestamp: Date.now(),
       };
       setMessages((prev) => [...prev, errorAssistantMsg]);
@@ -171,7 +210,7 @@ export function ChatWidget() {
   return (
     <>
       {/* Floating Trigger Button */}
-      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+      <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
         <button
           ref={floatingBtnRef}
           type="button"
@@ -179,7 +218,7 @@ export function ChatWidget() {
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((prev) => !prev)}
-          className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-teal text-white shadow-soft transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-teal text-white shadow-soft transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-95 sm:h-14 sm:w-14"
         >
           {isOpen ? (
             <X className="h-6 w-6" aria-hidden="true" />
@@ -189,16 +228,16 @@ export function ChatWidget() {
         </button>
       </div>
 
-      {/* Chat Panel (Labelled Region, Never covers rail on 390px: right-12 leaves right 48px free) */}
+      {/* Chat Panel (Labelled Region, Never covers rail on 390px: right-12 leaves right 48px free; uses dvh for virtual keyboard) */}
       {isOpen && (
         <section
           aria-labelledby="chat-widget-title"
           aria-label="SkillBridge Help Chat"
           data-testid="chat-panel"
-          className="fixed bottom-20 right-12 sm:bottom-24 sm:right-6 z-40 flex flex-col w-[320px] sm:w-[380px] max-w-[calc(100vw-3.75rem)] h-[480px] sm:h-[540px] max-h-[75vh] rounded-card border border-teal/20 bg-sand text-ink shadow-elevated overflow-hidden animate-fade-in"
+          className="border-teal/20 shadow-elevated animate-fade-in fixed bottom-20 right-12 z-40 flex h-[min(480px,calc(100dvh-6rem))] max-h-[calc(100dvh-5.5rem)] w-[320px] max-w-[calc(100vw-3.75rem)] flex-col overflow-hidden rounded-card border bg-sand text-ink sm:bottom-24 sm:right-6 sm:h-[min(540px,calc(100dvh-7rem))] sm:w-[380px]"
         >
           {/* Header */}
-          <header className="flex items-center justify-between border-b border-teal/15 bg-white px-4 py-3">
+          <header className="border-teal/15 flex shrink-0 items-center justify-between border-b bg-white px-4 py-3">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-chip bg-teal-soft text-teal">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -234,8 +273,8 @@ export function ChatWidget() {
 
           {/* Suggested Questions (only if short message list) */}
           {messages.length <= 2 && (
-            <div className="border-b border-teal/10 bg-white/50 px-3 py-2">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-surface-muted block mb-1.5">
+            <div className="border-teal/10 shrink-0 border-b bg-white/50 px-3 py-2">
+              <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-surface-muted">
                 Suggested Questions
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -245,7 +284,7 @@ export function ChatWidget() {
                     type="button"
                     onClick={() => handleSendMessage(q)}
                     disabled={isSending}
-                    className="rounded-chip border border-teal/20 bg-white px-2.5 py-1 text-[11px] font-medium text-ink transition-colors hover:bg-teal-soft hover:text-teal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal disabled:opacity-50"
+                    className="border-teal/20 rounded-chip border bg-white px-2.5 py-1 text-[11px] font-medium text-ink transition-colors hover:bg-teal-soft hover:text-teal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal disabled:opacity-50"
                   >
                     {q}
                   </button>
@@ -259,10 +298,10 @@ export function ChatWidget() {
             role="log"
             aria-live="polite"
             aria-relevant="additions text"
-            className="flex-1 overflow-y-auto p-4 space-y-3"
+            className="flex-1 space-y-3 overflow-y-auto p-4"
           >
             {messages.map((msg) => (
-              <ChatMessage key={msg.id} message={msg} />
+              <ChatMessage key={msg.id} message={msg} onRetry={handleRetry} isSending={isSending} />
             ))}
 
             {/* Typing Indicator */}
@@ -275,10 +314,19 @@ export function ChatWidget() {
                 <div className="flex h-4 w-4 items-center justify-center rounded-full bg-teal text-white">
                   <Bot className="h-2.5 w-2.5" aria-hidden="true" />
                 </div>
-                <div className="flex items-center gap-1 rounded-card border border-teal/15 bg-white px-3 py-2 shadow-soft">
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-teal" style={{ animationDelay: '0ms' }} />
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-teal" style={{ animationDelay: '150ms' }} />
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-teal" style={{ animationDelay: '300ms' }} />
+                <div className="border-teal/15 flex items-center gap-1 rounded-card border bg-white px-3 py-2 shadow-soft">
+                  <span
+                    className="h-1.5 w-1.5 animate-bounce rounded-full bg-teal"
+                    style={{ animationDelay: '0ms' }}
+                  />
+                  <span
+                    className="h-1.5 w-1.5 animate-bounce rounded-full bg-teal"
+                    style={{ animationDelay: '150ms' }}
+                  />
+                  <span
+                    className="h-1.5 w-1.5 animate-bounce rounded-full bg-teal"
+                    style={{ animationDelay: '300ms' }}
+                  />
                   <span className="sr-only">AI Assistant is typing...</span>
                 </div>
               </div>
@@ -287,11 +335,11 @@ export function ChatWidget() {
           </div>
 
           {/* Disclaimer Note */}
-          <div className="border-t border-teal/10 bg-white/70 px-3 py-1.5 text-center text-[10px] text-surface-muted leading-tight">
+          <div className="border-teal/10 shrink-0 border-t bg-white/70 px-3 py-1.5 text-center text-[10px] leading-tight text-surface-muted">
             <span>AI can make mistakes. Check important details in the </span>
             <Link
               to="/faq"
-              className="font-semibold text-teal underline hover:text-teal/80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+              className="hover:text-teal/80 font-semibold text-teal underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
             >
               FAQ
             </Link>
@@ -304,18 +352,15 @@ export function ChatWidget() {
               e.preventDefault();
               handleSendMessage();
             }}
-            className="border-t border-teal/15 bg-white p-3 space-y-2"
+            className="border-teal/15 shrink-0 space-y-2 border-t bg-white p-3"
           >
             <div className="relative">
               <label htmlFor="chat-message-input" className="sr-only">
-                Your message
+                Your question for AI Help
               </label>
               <textarea
-                ref={inputRef}
                 id="chat-message-input"
-                rows={2}
-                maxLength={500}
-                placeholder="Ask about tasks, SkillCoins... (Enter to send)"
+                ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => {
@@ -325,25 +370,24 @@ export function ChatWidget() {
                   }
                 }}
                 disabled={isSending}
-                className="w-full resize-none rounded-chip border border-teal/20 bg-sand/40 px-3 py-2 text-xs text-ink placeholder:text-surface-muted focus:border-teal focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal disabled:opacity-50"
+                maxLength={500}
+                placeholder="Ask about tasks, SkillCoins, or verification..."
+                rows={2}
+                className="border-teal/20 bg-sand/30 w-full resize-none rounded-card border p-2.5 text-xs text-ink placeholder:text-surface-muted focus:border-teal focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal disabled:opacity-50 sm:text-sm"
               />
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-surface-muted">
-              <span className={input.length >= 480 ? 'font-bold text-danger' : ''}>
-                {input.length}/500
-              </span>
-
-              <Button
+              <span>{input.length}/500</span>
+              <button
                 type="submit"
-                variant="primary"
-                size="sm"
-                disabled={!input.trim() || input.length > 500 || isSending}
-                rightIcon={<Send className="h-3 w-3" />}
-                className="text-xs py-1 px-3"
+                disabled={isSending || !input.trim()}
+                aria-label="Send message to AI help"
+                className="hover:bg-teal-dark inline-flex items-center gap-1.5 rounded-chip bg-teal px-3 py-1.5 font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:opacity-40"
               >
-                Send
-              </Button>
+                <span>Send</span>
+                <Send className="h-3 w-3" aria-hidden="true" />
+              </button>
             </div>
           </form>
         </section>
@@ -353,4 +397,3 @@ export function ChatWidget() {
 }
 
 export default ChatWidget;
-

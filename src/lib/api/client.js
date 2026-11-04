@@ -27,6 +27,17 @@ export const API_EVENTS = {
   UNAUTHORIZED: 'skillbridge:unauthorized',
 };
 
+let devMockWarningEmitted = false;
+
+/**
+ * Checks whether a network error happened because mock service worker is not active in development.
+ */
+function isMockNotRunningDevFailure() {
+  if (!import.meta.env?.DEV) return false;
+  if (typeof window === 'undefined') return false;
+  return window.__MSW_ACTIVE__ !== true;
+}
+
 /**
  * Redirects the user to the login screen, preserving current location in returnTo.
  *
@@ -84,6 +95,19 @@ export function handleApiError(error, options = {}) {
     );
   }
 
+  // Suppress global error toast if request failed solely because mocks are not running in DEV
+  if (error.code === 'NETWORK_ERROR' && isMockNotRunningDevFailure()) {
+    if (!devMockWarningEmitted) {
+      devMockWarningEmitted = true;
+      console.warn(
+        '[SkillBridge Dev] API request failed because Mock Service Worker (MSW) is not running and no backend server responded. ' +
+          'Set VITE_USE_MOCKS=true in .env and ensure public/mockServiceWorker.js exists (npx msw init public/ --save). ' +
+          'Global error toasts for unmocked network failures are suppressed in development.'
+      );
+    }
+    return;
+  }
+
   // Emit generic API error event for global toast unless suppressed
   if (!options.skipErrorToast) {
     window.dispatchEvent(
@@ -130,10 +154,10 @@ export async function apiClient(endpoint, options = {}) {
   let response;
   try {
     response = await fetch(url, fetchOptions);
-  } catch (networkError) {
+  } catch {
     const error = new ApiError(
       'NETWORK_ERROR',
-      networkError.message || 'Network request failed. Please check your connection.',
+      'Unable to connect to the server. Please check your network connection.',
       null,
       0
     );
@@ -150,68 +174,75 @@ export async function apiClient(endpoint, options = {}) {
     } catch {
       payload = null;
     }
-  } else {
-    // Non-JSON response text
-    try {
-      const text = await response.text();
-      if (text) {
-        payload = { message: text };
-      }
-    } catch {
-      payload = null;
-    }
   }
 
-  // Handle envelope success
+  // Handle standard envelope { success: true, data: ... } or raw data
   if (response.ok) {
     if (payload && typeof payload === 'object' && 'success' in payload) {
       if (payload.success) {
         return payload.data;
       }
-      // Success is false despite 2xx status code
-      const code = payload.error?.code || 'UNEXPECTED_ERROR';
-      const message = payload.error?.message || 'Server indicated an error occurred.';
-      const details = payload.error?.details || null;
-      const error = new ApiError(code, message, details, response.status);
+      // Success is false despite HTTP 2xx
+      const error = new ApiError(
+        payload.error?.code || 'UNKNOWN_ERROR',
+        payload.error?.message || 'The server returned an unsuccessful response.',
+        payload.error?.details || null,
+        response.status
+      );
       handleApiError(error, options);
       throw error;
     }
-    return payload;
+    return payload !== null ? payload : response;
   }
 
-  // Handle failure HTTP status
-  let code = 'HTTP_ERROR';
-  let message = response.statusText || `Request failed with status ${response.status}`;
-  let details = null;
+  // Handle HTTP error statuses
+  const errorCode = payload?.error?.code || mapStatusToCode(response.status);
+  const errorMessage = payload?.error?.message || response.statusText || 'API request failed';
+  const errorDetails = payload?.error?.details || null;
 
-  if (payload && payload.error) {
-    code = payload.error.code || code;
-    message = payload.error.message || message;
-    details = payload.error.details || null;
-  } else if (response.status === 401) {
-    code = 'UNAUTHORIZED';
-    message = 'Authentication required. Please sign in.';
-  } else if (response.status === 403) {
-    code = 'FORBIDDEN';
-    message = 'You do not have permission to perform this action.';
-  } else if (response.status === 404) {
-    code = 'NOT_FOUND';
-    message = 'The requested resource was not found.';
-  }
-
-  const error = new ApiError(code, message, details, response.status);
+  const error = new ApiError(errorCode, errorMessage, errorDetails, response.status);
   handleApiError(error, options);
   throw error;
 }
 
-apiClient.get = (endpoint, options) => apiClient(endpoint, { ...options, method: 'GET' });
-apiClient.post = (endpoint, body, options) =>
+/**
+ * Maps standard HTTP status codes to machine-readable error codes.
+ *
+ * @param {number} status
+ * @returns {string}
+ */
+function mapStatusToCode(status) {
+  switch (status) {
+    case 400:
+      return 'VALIDATION_ERROR';
+    case 401:
+      return 'UNAUTHORIZED';
+    case 402:
+      return 'PREMIUM_REQUIRED';
+    case 403:
+      return 'FORBIDDEN';
+    case 404:
+      return 'NOT_FOUND';
+    case 409:
+      return 'CONFLICT';
+    case 429:
+      return 'RATE_LIMITED';
+    case 503:
+      return 'AI_UNAVAILABLE';
+    default:
+      return 'SERVER_ERROR';
+  }
+}
+
+// Convenience HTTP methods
+apiClient.get = (endpoint, options = {}) => apiClient(endpoint, { ...options, method: 'GET' });
+apiClient.post = (endpoint, body, options = {}) =>
   apiClient(endpoint, { ...options, method: 'POST', body });
-apiClient.put = (endpoint, body, options) =>
+apiClient.put = (endpoint, body, options = {}) =>
   apiClient(endpoint, { ...options, method: 'PUT', body });
-apiClient.patch = (endpoint, body, options) =>
+apiClient.patch = (endpoint, body, options = {}) =>
   apiClient(endpoint, { ...options, method: 'PATCH', body });
-apiClient.delete = (endpoint, options) => apiClient(endpoint, { ...options, method: 'DELETE' });
+apiClient.delete = (endpoint, options = {}) =>
+  apiClient(endpoint, { ...options, method: 'DELETE' });
 
 export default apiClient;
-

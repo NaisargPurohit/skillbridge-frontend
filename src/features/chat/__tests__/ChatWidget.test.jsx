@@ -46,7 +46,9 @@ describe('Help Chatbot Widget (Prompt F26)', () => {
     expect(log).toHaveAttribute('aria-live', 'polite');
 
     // Disclaimer note present
-    expect(screen.getByText(/AI can make mistakes\. Check important details in the/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/AI can make mistakes\. Check important details in the/i)
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /FAQ/i })).toBeInTheDocument();
 
     // jest-axe check on open widget
@@ -154,6 +156,84 @@ describe('Help Chatbot Widget (Prompt F26)', () => {
     });
   });
 
+  it('renders friendly message with link to /faq on network error (TypeError) and does not render "Failed to fetch"', async () => {
+    const user = userEvent.setup();
+
+    // Reject with network error / TypeError (simulates browser offline, DNS failure, connection refused)
+    server.use(
+      http.post('*/api/ai/chat', () => {
+        return HttpResponse.error();
+      })
+    );
+
+    const router = createMemoryRouter(routes, {
+      initialEntries: ['/about'],
+    });
+
+    render(<RouterProvider router={router} />);
+
+    const openBtn = await screen.findByRole('button', { name: /Open SkillBridge Help Chat/i });
+    await user.click(openBtn);
+
+    const input = screen.getByPlaceholderText(/Ask about tasks, SkillCoins/i);
+    await user.type(input, 'What are the task requirements?');
+    await user.click(screen.getByRole('button', { name: /Send/i }));
+
+    // User's message remains in the list
+    expect(screen.getByText('What are the task requirements?')).toBeInTheDocument();
+
+    // Friendly message renders
+    const panel = screen.getByRole('region', { name: /SkillBridge Help/i });
+    await waitFor(() => {
+      expect(
+        within(panel).getByText(/I can't reach the help service right now/i)
+      ).toBeInTheDocument();
+    });
+
+    // Link to /faq renders in the message and has correct href
+    const faqLinks = within(panel).getAllByRole('link', { name: /faq/i });
+    expect(faqLinks.length).toBeGreaterThanOrEqual(2); // One in error message, one in disclaimer note
+    const msgFaqLink = faqLinks.find((link) =>
+      link
+        .closest('.rounded-card')
+        ?.textContent.includes("I can't reach the help service right now")
+    );
+    expect(msgFaqLink).toBeDefined();
+    expect(msgFaqLink).toHaveAttribute('href', '/faq');
+
+    // Never renders raw browser "Failed to fetch"
+    expect(within(panel).queryByText(/Failed to fetch/i)).toBeNull();
+
+    // Try again action is available
+    const tryAgainBtn = within(panel).getByRole('button', { name: /Try again/i });
+    expect(tryAgainBtn).toBeInTheDocument();
+
+    // Retrying succeeds when connection is restored
+    server.use(
+      http.post('*/api/ai/chat', () => {
+        return HttpResponse.json({
+          success: true,
+          data: {
+            reply: 'Task requirements are listed on each task card.',
+            source: 'model',
+            sessionId: 'sess_retry_ok',
+          },
+        });
+      })
+    );
+
+    await user.click(tryAgainBtn);
+
+    await waitFor(() => {
+      expect(
+        within(panel).getByText(/Task requirements are listed on each task card\./i)
+      ).toBeInTheDocument();
+    });
+
+    // User message remains in the list
+    expect(screen.getByText('What are the task requirements?')).toBeInTheDocument();
+  });
+
   it('clears chat history and calls DELETE /api/ai/chat/:sessionId', async () => {
     const user = userEvent.setup();
     let deleteCalled = false;
@@ -213,7 +293,9 @@ describe('Help Chatbot Widget (Prompt F26)', () => {
     await user.keyboard('{Escape}');
 
     // Panel is closed
-    expect(screen.queryByRole('region', { name: /SkillBridge Help Chat/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('region', { name: /SkillBridge Help Chat/i })
+    ).not.toBeInTheDocument();
 
     // Focus returned to the button
     expect(openBtn).toHaveFocus();
@@ -228,7 +310,8 @@ describe('Help Chatbot Widget (Prompt F26)', () => {
         return HttpResponse.json({
           success: true,
           data: {
-            reply: '<script>window.pwned=true</script><img src="x" onerror="alert(1)"><b>Dangerous bold</b> Check /faq.',
+            reply:
+              '<script>window.pwned=true</script><img src="x" onerror="alert(1)"><b>Dangerous bold</b> Check /faq.',
             source: 'model',
             sessionId: 'sess_test',
           },
@@ -262,4 +345,3 @@ describe('Help Chatbot Widget (Prompt F26)', () => {
     expect(screen.getByRole('link', { name: '/faq' })).toBeInTheDocument();
   });
 });
-
