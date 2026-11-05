@@ -83,7 +83,7 @@ export function StatsTab() {
             value={formatCoins(metrics.circulatingCoins)}
             icon={<Coins className="h-5 w-5 text-amber" />}
           />
-          <span className="mt-1 block px-1 text-[11px] text-surface-muted">
+          <span className="mt-1.5 block px-1 text-xs font-medium text-ink/70">
             SkillCoins have no cash value.
           </span>
         </div>
