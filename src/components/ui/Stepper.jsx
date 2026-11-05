@@ -15,7 +15,9 @@ export function Stepper({
   currentStep = 0,
   ariaLabel = 'Progress steps',
   className = '',
+  variant = 'light',
 }) {
+  const isLight = variant === 'light';
   return (
     <nav aria-label={ariaLabel} className={`w-full ${className}`.trim()}>
       <ol className="flex items-center justify-between">
@@ -38,10 +40,12 @@ export function Stepper({
                 <div
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors duration-micro ${
                     isCompleted
-                      ? 'bg-teal text-sand'
+                      ? 'bg-teal text-white shadow-xs'
                       : isCurrent
-                        ? 'ring-teal/20 border-2 border-teal bg-teal-soft font-extrabold text-teal ring-4'
-                        : 'dark:border-teal-soft/20 border border-surface-border bg-white text-surface-muted dark:bg-[#132B29]'
+                        ? 'border-2 border-teal bg-teal-soft font-extrabold text-teal ring-4 ring-teal/20'
+                        : isLight
+                          ? 'border border-teal/20 bg-sand/60 text-[#4B5563]'
+                          : 'dark:border-teal-soft/20 border border-surface-border bg-white text-surface-muted dark:bg-[#132B29]'
                   }`}
                 >
                   {isCompleted ? (
@@ -54,18 +58,24 @@ export function Stepper({
                 {/* Step Label */}
                 <div className="hidden sm:block">
                   <p
-                    className={`text-xs font-semibold ${
+                    className={`text-xs ${
                       isCurrent
-                        ? 'font-bold text-teal dark:text-teal-soft'
+                        ? 'font-bold text-teal'
                         : isCompleted
-                          ? 'text-surface-text dark:text-sand'
-                          : 'text-surface-muted'
+                          ? isLight
+                            ? 'font-semibold text-ink'
+                            : 'text-surface-text dark:text-sand'
+                          : isLight
+                            ? 'font-medium text-[#4B5563]'
+                            : 'text-surface-muted'
                     }`}
                   >
                     {step.label}
                   </p>
                   {step.description && (
-                    <p className="text-[11px] text-surface-muted">{step.description}</p>
+                    <p className={`text-[11px] ${isLight ? 'text-[#6B7280]' : 'text-surface-muted'}`}>
+                      {step.description}
+                    </p>
                   )}
                 </div>
               </div>
@@ -74,7 +84,11 @@ export function Stepper({
               {idx < steps.length - 1 && (
                 <div
                   className={`mx-3 hidden h-0.5 flex-1 transition-colors duration-micro sm:block ${
-                    idx < currentStep ? 'bg-teal' : 'dark:bg-teal-soft/20 bg-surface-border'
+                    idx < currentStep
+                      ? 'bg-teal'
+                      : isLight
+                        ? 'bg-teal/15'
+                        : 'dark:bg-teal-soft/20 bg-surface-border'
                   }`}
                   aria-hidden="true"
                 />

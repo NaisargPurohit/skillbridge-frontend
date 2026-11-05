@@ -219,7 +219,7 @@ export function WorkPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-teal">
-              Student Work Workspace
+              Student Workspace
             </span>
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Work Workspace: {project.title}
@@ -250,6 +250,7 @@ export function WorkPage() {
             steps={WORKFLOW_STEPS}
             currentStep={currentStep}
             ariaLabel="Work delivery progress steps"
+            variant="light"
           />
         </div>
       </div>
@@ -307,7 +308,8 @@ export function WorkPage() {
               <ScopeCardPreview
                 task={normalizedScopeTask}
                 headingLevel="h3"
-                showStamp={true}
+                compact={true}
+                showStamp={false}
               />
             </div>
           </div>

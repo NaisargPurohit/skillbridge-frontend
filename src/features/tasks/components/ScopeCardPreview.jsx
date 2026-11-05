@@ -57,6 +57,7 @@ export function ScopeCardPreview({
   showStamp = true,
   className = '',
   headingLevel = 'h3',
+  compact = false,
 }) {
   const {
     title = DEFAULT_SCOPE_TASK.title,
@@ -73,11 +74,17 @@ export function ScopeCardPreview({
   return (
     <article
       data-testid="scope-card-preview"
-      className={`scope-card relative w-full rounded-card border border-ink/10 bg-white p-5 sm:p-7 md:p-8 shadow-card ${className}`}
+      className={`scope-card relative w-full rounded-card border border-ink/10 bg-white ${
+        compact ? 'p-4 sm:p-5' : 'p-5 sm:p-7 md:p-8'
+      } shadow-card ${className}`}
       style={reduced ? { opacity: 1, transform: 'none' } : undefined}
     >
       {/* Top Header: Chips Bar with reserved right space so stamp never overlaps text */}
-      <div className="scope-field-header mb-4 flex flex-wrap items-center justify-between gap-2.5 pr-28 sm:pr-36">
+      <div
+        className={`scope-field-header mb-4 flex flex-wrap items-center justify-between gap-2.5 ${
+          showStamp ? 'pr-28 sm:pr-36' : 'pr-0'
+        }`}
+      >
         <div className="flex flex-wrap items-center gap-2">
           {/* Green Task Leaf Badge */}
           <span
@@ -104,7 +111,7 @@ export function ScopeCardPreview({
       </div>
 
       {/* Task Title */}
-      <div className="scope-field-title mb-6">
+      <div className={`scope-field-title ${compact ? 'mb-4' : 'mb-6'}`}>
         {headingLevel === 'h1' ? (
           <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {title}
@@ -117,10 +124,14 @@ export function ScopeCardPreview({
       </div>
 
       {/* Semantic Description List for Label / Value pairs */}
-      <dl className="scope-details-list grid grid-cols-2 sm:grid-cols-4 gap-y-5 gap-x-4">
+      <dl
+        className={`scope-details-list grid gap-y-4 gap-x-4 ${
+          compact ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4 gap-y-5'
+        }`}
+      >
         {/* Field 1: Deliverable */}
         <div className="scope-field scope-field-deliverable col-span-2 sm:col-span-4">
-          <dt className="scope-label text-xs font-bold uppercase tracking-wider text-surface-muted">
+          <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Deliverable
           </dt>
           <dd className="scope-value scope-value-deliverable mt-1 text-sm sm:text-base font-medium text-ink leading-relaxed">
@@ -130,7 +141,7 @@ export function ScopeCardPreview({
 
         {/* Field 2: Acceptance Criteria with Checkboxes */}
         <div className="scope-field scope-field-criteria col-span-2 sm:col-span-4">
-          <dt className="scope-label text-xs font-bold uppercase tracking-wider text-surface-muted">
+          <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Acceptance Criteria
           </dt>
           <dd className="scope-value scope-value-criteria mt-2">
@@ -181,7 +192,7 @@ export function ScopeCardPreview({
 
         {/* Field 3: Skills with levels */}
         <div className="scope-field scope-field-skills col-span-2 sm:col-span-4">
-          <dt className="scope-label text-xs font-bold uppercase tracking-wider text-surface-muted">
+          <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Skills with Levels
           </dt>
           <dd className="scope-value scope-value-skills mt-2 flex flex-wrap gap-2">
@@ -200,46 +211,46 @@ export function ScopeCardPreview({
         </div>
 
         {/* Field 4: Effort */}
-        <div className="scope-field scope-meta-item col-span-1 border-t border-sand-dark/25 pt-4">
-          <dt className="scope-label text-xs font-bold uppercase tracking-wider text-surface-muted">
+        <div className="scope-field scope-meta-item col-span-1 border-t border-sand-dark/25 pt-3">
+          <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Effort
           </dt>
           <dd className="scope-value scope-value-effort mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink">
             <Clock className="h-4 w-4 text-teal shrink-0" aria-hidden="true" />
-            <span>{effort}</span>
+            <span className="truncate">{effort}</span>
           </dd>
         </div>
 
         {/* Field 5: Due Date */}
-        <div className="scope-field scope-meta-item col-span-1 border-t border-sand-dark/25 pt-4">
-          <dt className="scope-label text-xs font-bold uppercase tracking-wider text-surface-muted">
+        <div className="scope-field scope-meta-item col-span-1 border-t border-sand-dark/25 pt-3">
+          <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Due Date
           </dt>
           <dd className="scope-value scope-value-due mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink">
             <Calendar className="h-4 w-4 text-teal shrink-0" aria-hidden="true" />
-            <span>{dueDate}</span>
+            <span className="truncate">{dueDate}</span>
           </dd>
         </div>
 
         {/* Field 6: Compensation */}
-        <div className="scope-field scope-meta-item col-span-1 border-t border-sand-dark/25 pt-4">
-          <dt className="scope-label text-xs font-bold uppercase tracking-wider text-surface-muted">
+        <div className="scope-field scope-meta-item col-span-1 border-t border-sand-dark/25 pt-3">
+          <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Compensation
           </dt>
           <dd className="scope-value scope-value-compensation mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink">
             <HeartHandshake className="h-4 w-4 text-teal shrink-0" aria-hidden="true" />
-            <span>{compensation}</span>
+            <span className="truncate">{compensation}</span>
           </dd>
         </div>
 
         {/* Field 7: Revision Limit */}
-        <div className="scope-field scope-meta-item col-span-1 border-t border-sand-dark/25 pt-4">
-          <dt className="scope-label text-xs font-bold uppercase tracking-wider text-surface-muted">
+        <div className="scope-field scope-meta-item col-span-1 border-t border-sand-dark/25 pt-3">
+          <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Revision Limit
           </dt>
           <dd className="scope-value scope-value-revisions mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink">
             <RotateCcw className="h-4 w-4 text-teal shrink-0" aria-hidden="true" />
-            <span>{revisionLimit} revisions</span>
+            <span className="truncate">{revisionLimit} revisions</span>
           </dd>
         </div>
       </dl>

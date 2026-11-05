@@ -38,6 +38,7 @@ export function TimelineStepper({
         currentStep={currentStep}
         ariaLabel={ariaLabel}
         className="w-full"
+        variant="dark"
       />
     </div>
   );
