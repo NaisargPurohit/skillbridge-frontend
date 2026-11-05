@@ -41,14 +41,14 @@ describe('Sign-in against mocks and reach /dashboard', () => {
       await user.click(submitButton);
 
       // Verify user arrives on /dashboard by waiting for unique dashboard elements
-      const dashboardElement = await screen.findByText(
-        /featured micro-tasks/i,
-        {},
+      const dashboardElement = await screen.findByRole(
+        'heading',
+        { level: 1, name: /welcome back/i },
         { timeout: 8000 }
       );
       expect(dashboardElement).toBeInTheDocument();
 
-      expect(screen.getByText(/active streak/i)).toBeInTheDocument();
+      expect(screen.getByTestId('dashboard-streak-card')).toBeInTheDocument();
       expect(screen.getByRole('navigation', { name: /sidebar navigation/i })).toBeInTheDocument();
 
       // Verify accessibility on dashboard

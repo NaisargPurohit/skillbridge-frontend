@@ -335,6 +335,31 @@ describe('Tasks Discovery & Detail Flow (Prompt F18)', () => {
       });
     });
 
+    it('keeps focus while typing a full sentence of at least 40 characters into the Apply dialog note textarea', async () => {
+      const user = userEvent.setup();
+      renderWithProviders(<TaskDetailPage />, { initialEntries: ['/tasks/proj_01'] });
+
+      await waitFor(() => {
+        expect(screen.getByTestId('apply-task-button')).toBeInTheDocument();
+      });
+
+      const applyBtn = screen.getByTestId('apply-task-button');
+      await user.click(applyBtn);
+
+      await waitFor(() => {
+        expect(screen.getByRole('dialog')).toBeInTheDocument();
+      });
+
+      const noteInput = screen.getByLabelText(/application note/i);
+      const sentence = 'I have extensive experience analyzing campus food waste datasets.';
+      expect(sentence.length).toBeGreaterThanOrEqual(40);
+
+      await user.type(noteInput, sentence);
+
+      expect(noteInput).toHaveValue(sentence);
+      expect(document.activeElement).toBe(noteInput);
+    });
+
     it('shows 30-coin stake notice when applying for a Paid task', async () => {
       const user = userEvent.setup();
       renderWithProviders(<TaskDetailPage />, { initialEntries: ['/tasks/proj_03'] });

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useContext } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '../lib/api/client.js';
@@ -14,6 +14,7 @@ import {
 import { ProgressRing } from '../components/ui/ProgressRing.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
+import { AuthContext } from '../features/auth/AuthContext.jsx';
 import { getFlip, gsap } from '../lib/gsap/register.js';
 import {
   ArrowLeft,
@@ -25,6 +26,7 @@ import {
   Coins,
   ShieldCheck,
   Send,
+  Briefcase,
 } from 'lucide-react';
 
 /**
@@ -39,6 +41,8 @@ import {
  */
 export function TaskDetailPage() {
   const { id } = useParams();
+  const authContext = useContext(AuthContext);
+  const user = authContext?.user || null;
   const [isApplyDialogOpen, setIsApplyDialogOpen] = useState(false);
   const containerRef = useRef(null);
   const scopeCardRef = useRef(null);
@@ -131,6 +135,10 @@ export function TaskDetailPage() {
   };
 
   const isAssigned = task.status !== 'open';
+  const isAssignedToMe = Boolean(
+    task.isAssignedToMe ||
+    (isAssigned && Boolean(user?.id) && (task.assignedStudentId === user.id || task.assigneeId === user.id))
+  );
   const hasApplied = Boolean(task.applied);
   const isEarlyLocked = Boolean(task.earlyAccess && task.lockedForStudent);
   const matchPercentage = task.matchPercentage ?? task.matchScore ?? 85;
@@ -272,34 +280,50 @@ export function TaskDetailPage() {
               </div>
             )}
 
-            <Button
-              variant="primary"
-              size="lg"
-              className="w-full justify-center"
-              data-testid="apply-task-button"
-              disabled={isAssigned || hasApplied || isEarlyLocked}
-              onClick={() => setIsApplyDialogOpen(true)}
-              leftIcon={
-                hasApplied ? (
-                  <CheckCircle2 className="h-4 w-4 text-teal-soft" />
-                ) : isEarlyLocked ? (
-                  <Lock className="h-4 w-4" />
-                ) : (
-                  <Send className="h-4 w-4" />
-                )
-              }
-            >
-              {hasApplied
-                ? 'Applied'
-                : isAssigned
-                ? 'Task Assigned'
-                : isEarlyLocked
-                ? 'Early Access (Premium)'
-                : 'Apply for Task'}
-            </Button>
+            {isAssignedToMe ? (
+              <Link to={`/work/${task.id}`} className="block w-full">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  className="w-full justify-center"
+                  data-testid="open-workspace-btn"
+                  leftIcon={<Briefcase className="h-4 w-4" />}
+                >
+                  Open Work Workspace
+                </Button>
+              </Link>
+            ) : (
+              <Button
+                variant="primary"
+                size="lg"
+                className="w-full justify-center"
+                data-testid="apply-task-button"
+                disabled={isAssigned || hasApplied || isEarlyLocked}
+                onClick={() => setIsApplyDialogOpen(true)}
+                leftIcon={
+                  hasApplied ? (
+                    <CheckCircle2 className="h-4 w-4 text-teal-soft" />
+                  ) : isEarlyLocked ? (
+                    <Lock className="h-4 w-4" />
+                  ) : (
+                    <Send className="h-4 w-4" />
+                  )
+                }
+              >
+                {hasApplied
+                  ? 'Applied'
+                  : isAssigned
+                  ? 'Task Assigned'
+                  : isEarlyLocked
+                  ? 'Early Access (Premium)'
+                  : 'Apply for Task'}
+              </Button>
+            )}
 
             <p className="text-center text-[11px] text-[#4B5563] leading-tight">
-              {hasApplied
+              {isAssignedToMe
+                ? 'You are assigned to this task. Manage deliverables and submit work in your workspace.'
+                : hasApplied
                 ? 'Your application is under review by the organisation.'
                 : isAssigned
                 ? 'This task has already been assigned to another student.'

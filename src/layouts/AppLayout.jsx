@@ -4,12 +4,13 @@ import { SkipLink } from '../components/ui/SkipLink.jsx';
 import { PremiumBadge } from '../components/ui/PremiumBadge.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
 import { NavbarCoinChip } from '../features/wallet/index.js';
+import { NotificationBell } from '../features/notifications/index.js';
 import { useAuth } from '../features/auth/useAuth.js';
 import { useRole } from '../features/auth/useRole.js';
 import { canAccessAdmin } from '../features/auth/roles.js';
 import {
   Sparkles,
-  Bell,
+  Flame,
   LayoutDashboard,
   CheckSquare,
   Wallet,
@@ -95,6 +96,11 @@ export function AppLayout() {
     // Default to student
     return [
       ...commonItems,
+      {
+        label: 'Streak Calendar',
+        href: '/streak',
+        icon: Flame,
+      },
       {
         label: 'My Wallet',
         href: '/wallet',
@@ -233,17 +239,8 @@ export function AppLayout() {
             {/* Premium Indicator — students only */}
             {isPremium && !isRequester && !isAdmin && <PremiumBadge size="sm" />}
 
-            {/* Notification Bell Placeholder */}
-            <div className="relative">
-              <button
-                type="button"
-                aria-label="Notifications (1 unread)"
-                className="relative rounded-full p-2 text-surface-muted transition-colors hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-              >
-                <Bell className="h-5 w-5" aria-hidden="true" />
-                <span className="border-sand bg-leaf absolute right-1.5 top-1.5 h-2 w-2 rounded-full border-2" />
-              </button>
-            </div>
+            {/* Notification Bell */}
+            <NotificationBell />
 
             {/* User Dropdown Trigger */}
             <div className="relative">

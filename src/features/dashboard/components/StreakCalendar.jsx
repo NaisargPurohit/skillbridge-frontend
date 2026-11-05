@@ -28,17 +28,20 @@ export function StreakCalendar({
   streakLabel = 'Day 14',
   customDays,
   reduced = false,
+  variant = 'dark',
+  showWeekdays = false,
   className = '',
   ariaLabel = 'Activity streak calendar',
 }) {
   const generatedId = useId();
   const calendarId = `streak-cal-${generatedId.replace(/:/g, '')}`;
+  const isLight = variant === 'light';
 
   // In reduced-motion / static layout, default active count to all days (14)
   const defaultActive = reduced ? days : 14;
   const effectiveActiveCount = activeCount !== undefined ? activeCount : defaultActive;
 
-  // Build 14-day array
+  // Build day array
   const dayItems = customDays || Array.from({ length: days }, (_, i) => {
     const dayNumber = i + 1;
     const isActive = i < effectiveActiveCount;
@@ -50,6 +53,9 @@ export function StreakCalendar({
       active: isActive,
     };
   });
+
+  const totalActiveDays = dayItems.filter((d) => d.active).length;
+  const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   return (
     <div
@@ -71,46 +77,79 @@ export function StreakCalendar({
           <div className="flex items-baseline gap-1.5">
             <span
               data-testid="streak-count"
-              className="streak-count font-display text-xl font-bold tracking-tight text-amber"
+              className={`streak-count font-display text-xl font-bold tracking-tight ${
+                isLight ? 'text-[#B45309]' : 'text-amber'
+              }`}
             >
               {streakLabel}
             </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-sand/85">
+            <span
+              className={`text-xs font-semibold uppercase tracking-wider ${
+                isLight ? 'text-[#4B5563]' : 'text-sand/85'
+              }`}
+            >
               Active Streak
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-chip border border-teal-soft/30 bg-teal-soft/15 px-2.5 py-0.5 text-xs font-semibold text-teal-soft shadow-soft">
-          <Sparkles className="h-3 w-3 text-teal-soft" aria-hidden="true" />
+        <div
+          className={`flex items-center gap-1.5 rounded-chip border px-2.5 py-0.5 text-xs font-semibold shadow-soft ${
+            isLight
+              ? 'border-teal/20 bg-teal-soft/60 text-[#0B5C55]'
+              : 'border-teal-soft/30 bg-teal-soft/15 text-teal-soft'
+          }`}
+        >
+          <Sparkles className={`h-3 w-3 ${isLight ? 'text-teal' : 'text-teal-soft'}`} aria-hidden="true" />
           <span className="streak-summary-chip font-display tabular-nums">
-            14 Active Days
+            {totalActiveDays} Active Days
           </span>
         </div>
       </div>
 
-      {/* 14-Day Heatmap Grid: 7 columns x 2 rows */}
+      {/* Optional Weekday Headers for full month view */}
+      {showWeekdays && (
+        <div className="mb-2 grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-[#4B5563] sm:gap-2">
+          {weekdays.map((wd) => (
+            <span key={wd} className="uppercase tracking-wider">
+              {wd}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Heatmap Grid: 7 columns */}
       <div
-        aria-label="14-day activity heatmap"
+        aria-label="Activity heatmap grid"
         className="streak-grid grid grid-cols-7 gap-1.5 sm:gap-2"
       >
-        {dayItems.map((day) => {
+        {dayItems.map((day, idx) => {
           const isActive = Boolean(day.active);
+          const cellClasses = isLight
+            ? isActive
+              ? 'border-teal bg-teal-soft/60 text-ink shadow-sm'
+              : 'border-teal/15 bg-sand/60 text-[#4B5563]'
+            : isActive
+            ? 'border-teal bg-teal/20 text-sand shadow-[0_0_10px_rgba(15,118,110,0.3)]'
+            : 'border-white/15 bg-white/10 text-sand/80';
+
+          const textClasses = isLight
+            ? isActive
+              ? 'text-ink font-bold'
+              : 'text-[#4B5563]'
+            : 'text-sand/90';
+
           return (
             <div
-              key={day.id}
+              key={day.id || day.date || `${calendarId}-day-${idx}`}
               data-testid="streak-day-cell"
               data-day-index={day.dayIndex}
               data-active={isActive ? 'true' : 'false'}
               aria-label={`${day.label}: ${isActive ? 'Active (task completed)' : 'No activity recorded'}`}
-              className={`streak-day-cell relative flex flex-col items-center justify-center rounded-lg border p-1.5 transition-colors duration-micro ${
-                isActive
-                  ? 'border-teal bg-teal/20 text-sand shadow-[0_0_10px_rgba(15,118,110,0.3)]'
-                  : 'border-white/15 bg-white/10 text-sand/80'
-              }`}
+              className={`streak-day-cell relative flex flex-col items-center justify-center rounded-lg border p-1.5 transition-colors duration-micro min-h-[48px] sm:min-h-[52px] ${cellClasses}`}
             >
               {/* Day label / number */}
-              <span className="text-[10px] font-medium tabular-nums text-sand/90">
+              <span className={`text-[11px] font-medium tabular-nums ${textClasses}`}>
                 {day.dayNumber}
               </span>
 
@@ -118,19 +157,27 @@ export function StreakCalendar({
               <div
                 className={`streak-day-active mt-1 flex h-4 w-4 items-center justify-center rounded-full transition-all duration-micro ${
                   isActive
-                    ? 'scale-100 bg-teal text-sand opacity-100 shadow-sm'
+                    ? isLight
+                      ? 'scale-100 bg-teal text-white opacity-100 shadow-sm'
+                      : 'scale-100 bg-teal text-sand opacity-100 shadow-sm'
+                    : isLight
+                    ? 'scale-50 bg-teal/10 opacity-0'
                     : 'scale-50 bg-white/10 opacity-0'
                 }`}
               >
                 <Check
-                  className="streak-day-icon h-2.5 w-2.5 stroke-[3] text-sand"
+                  className={`streak-day-icon h-2.5 w-2.5 stroke-[3] ${
+                    isLight ? 'text-white' : 'text-sand'
+                  }`}
                   aria-hidden="true"
                 />
               </div>
 
               {/* Visual radial micro-pattern overlay when active */}
               <div
-                className={`streak-day-pattern pointer-events-none absolute inset-0 rounded-lg bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-teal/25 via-transparent to-transparent transition-opacity ${
+                className={`streak-day-pattern pointer-events-none absolute inset-0 rounded-lg bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] ${
+                  isLight ? 'from-teal/15' : 'from-teal/25'
+                } via-transparent to-transparent transition-opacity ${
                   isActive ? 'opacity-100' : 'opacity-0'
                 }`}
                 aria-hidden="true"
@@ -143,12 +190,12 @@ export function StreakCalendar({
       {/* Screen reader text alternative: hidden list of active dates */}
       <div className="sr-only">
         <p id={`${calendarId}-summary`}>
-          14 active days recorded in the 14-day window. Current streak count is {streakCount} days.
+          {totalActiveDays} active days recorded in the window. Current streak count is {streakCount} days.
         </p>
         <ul aria-labelledby={`${calendarId}-summary`} data-testid="streak-active-dates-list">
-          {dayItems.map((day) => (
-            <li key={day.id}>
-              {day.label}: Active (task completed, streak maintained)
+          {dayItems.map((day, idx) => (
+            <li key={day.id || day.date || `${calendarId}-sr-${idx}`}>
+              {day.label}: {day.active ? 'Active (task completed, streak maintained)' : 'No activity'}
             </li>
           ))}
         </ul>

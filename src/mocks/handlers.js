@@ -437,6 +437,56 @@ export const MOCK_PROJECTS = [
     createdAt: '2026-10-20T10:00:00Z',
   },
   {
+    id: 'proj_assigned_to_me',
+    title: 'Audit Campus Food Waste Data (Assigned)',
+    description:
+      'Compile daily cafeteria compost metrics from spreadsheet logs into a clean weekly summary sheet.',
+    deliverable:
+      'Cleaned spreadsheet (.csv or Google Sheet link) + brief 1-paragraph summary of discrepancies found.',
+    deliverables: [
+      'Cleaned spreadsheet (.csv or Google Sheet link)',
+      'Brief 1-paragraph summary of discrepancies found',
+    ],
+    criteria: [
+      { id: 'crit-1', text: 'Daily cafeteria logs compiled into weekly summary' },
+      { id: 'crit-2', text: 'Date formats standardized to ISO 8601' },
+      { id: 'crit-3', text: 'Summary notes discrepancies over 10%' },
+    ],
+    requirements: ['Basic familiarity with Google Sheets or Excel'],
+    skills: [
+      { name: 'Excel', level: 'Level 2' },
+      { name: 'Data Entry', level: 'Level 1' },
+    ],
+    rewardCoins: 20,
+    isGreenTask: true,
+    isGreen: true,
+    category: 'Data & Research',
+    estimatedHours: 3,
+    effort: '3 hours',
+    dueDate: '2026-11-20',
+    compensation: 'Volunteer',
+    status: 'assigned',
+    isAssignedToMe: true,
+    assignedStudentId: 'usr_stu_01',
+    requester: {
+      id: 'req_01',
+      name: 'Campus Sustainability Office',
+      organization: 'University Green Initiative',
+      isVerified: true,
+      avatarUrl: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=150',
+    },
+    sdg: {
+      number: 12,
+      name: 'Responsible Consumption',
+      label: 'SDG 12: Responsible Consumption',
+    },
+    tags: ['Excel', 'Sustainability', 'Data Entry'],
+    matchScore: 94,
+    matchPercentage: 94,
+    revisionLimit: 2,
+    createdAt: '2026-10-30T12:00:00Z',
+  },
+  {
     id: 'proj_early_locked',
     title: 'Exclusive Early Access Premium Task',
     description: 'This task is reserved for Premium students during the early access countdown period.',
@@ -514,17 +564,165 @@ export const MOCK_NOTIFICATIONS = [
     message: "Your submission for 'Audit Campus Food Waste Data' was approved! +20 SkillCoins.",
     type: 'reward',
     read: false,
-    createdAt: '2026-10-27T08:00:00Z',
+    createdAt: '2026-11-05T08:00:00Z',
+    link: '/wallet',
   },
   {
     id: 'notif_02',
     title: 'Streak Milestone!',
     message: 'You reached a 5-day streak! Keep up the momentum to earn bonus badges.',
+    type: 'streak',
+    read: false,
+    createdAt: '2026-11-04T19:00:00Z',
+    link: '/streak',
+  },
+  {
+    id: 'notif_03',
+    title: 'Feedback Required',
+    message: "The requester has reviewed your work for 'Campus Solar Energy Output Dashboard Visuals'. Share your review to reveal mutual feedback.",
+    type: 'task',
+    read: false,
+    createdAt: '2026-11-03T16:30:00Z',
+    link: '/work/proj_03',
+  },
+  {
+    id: 'notif_04',
+    title: 'Application Accepted',
+    message: "Your application for 'Audit Campus Food Waste Data' was accepted by University Green Initiative.",
+    type: 'task',
+    read: true,
+    createdAt: '2026-11-02T10:00:00Z',
+    link: '/work/proj_01',
+  },
+  {
+    id: 'notif_05',
+    title: 'Upcoming Deadline Reminder',
+    message: "Reminder: 'Audit Campus Food Waste Data' is due in 7 days.",
     type: 'info',
     read: true,
-    createdAt: '2026-10-26T19:00:00Z',
+    createdAt: '2026-11-01T09:00:00Z',
+    link: '/work/proj_01',
+  },
+  {
+    id: 'notif_06',
+    title: 'Welcome Bonus Credited',
+    message: 'Welcome to SkillBridge! 100 SkillCoins have been added to your campus wallet.',
+    type: 'reward',
+    read: true,
+    createdAt: '2026-10-26T12:00:00Z',
+    link: '/wallet',
   },
 ];
+
+export const MOCK_STUDENT_DASHBOARD = {
+  wallet: {
+    available: 120,
+    locked: 30,
+    lifetimeEarned: 240,
+  },
+  streak: {
+    currentStreak: 5,
+    longestStreak: 14,
+    lastActiveDate: '2026-11-05',
+    freezesRemaining: 1,
+    isFrozen: false,
+  },
+  activeTasks: [
+    {
+      id: 'proj_01',
+      title: 'Audit Campus Food Waste Data',
+      organization: 'University Green Initiative',
+      deliverable: 'Cleaned spreadsheet and summary report',
+      dueDate: '2026-11-12',
+      effortHours: 5,
+      status: 'assigned',
+      progressStep: 'Assigned',
+    },
+  ],
+  recentApplications: [
+    {
+      id: 'app_01',
+      taskId: 'proj_02',
+      taskTitle: 'Design Flyer for Mental Health Peer Support',
+      organization: 'Student Wellbeing Center',
+      appliedAt: '2026-11-04T10:00:00Z',
+      status: 'pending',
+    },
+    {
+      id: 'app_02',
+      taskId: 'proj_03',
+      taskTitle: 'Campus Solar Energy Output Dashboard Visuals',
+      organization: 'Sustainability Office',
+      appliedAt: '2026-11-02T14:30:00Z',
+      status: 'accepted',
+    },
+  ],
+  upcomingDeadlines: [
+    {
+      taskId: 'proj_01',
+      taskTitle: 'Audit Campus Food Waste Data',
+      deadline: '2026-11-12T23:59:59Z',
+      daysRemaining: 7,
+      priority: 'normal',
+    },
+  ],
+  feedbackToGive: [
+    {
+      taskId: 'proj_03',
+      taskTitle: 'Campus Solar Energy Output Dashboard Visuals',
+      organization: 'Sustainability Office',
+      acceptedAt: '2026-11-03T16:00:00Z',
+      link: '/work/proj_03',
+    },
+  ],
+  recentRevealedFeedback: [
+    {
+      id: 'rev_01',
+      taskId: 'proj_04',
+      taskTitle: 'Transcribe Biology Lab Oral History Interviews',
+      organization: 'Department of Biological Sciences',
+      rating: 5,
+      comment: 'Accurate transcription and prompt delivery ahead of the weekend.',
+      tags: ['Attention to Detail', 'Reliable', 'Communication'],
+      revealedAt: '2026-11-01T10:00:00Z',
+    },
+  ],
+};
+
+export function getMockStreakCalendar(monthStr = '2026-11') {
+  const parts = (monthStr || '2026-11').split('-');
+  const year = parseInt(parts[0], 10) || 2026;
+  const month = parseInt(parts[1], 10) || 11;
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+  const monthName = `${monthNames[month - 1]} ${year}`;
+  const daysInMonth = new Date(year, month, 0).getDate();
+
+  const days = [];
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayStr = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const isActive = month === 11 && year === 2026 && d <= 5;
+    days.push({
+      date: dayStr,
+      dayNumber: d,
+      active: isActive,
+      status: isActive ? 'completed' : 'none',
+    });
+  }
+
+  return {
+    year,
+    month,
+    monthName,
+    currentStreak: 5,
+    longestStreak: 14,
+    freezesRemaining: 1,
+    isFrozen: false,
+    days,
+  };
+}
 
 export const MOCK_STREAK = {
   currentStreak: 5,
@@ -561,10 +759,382 @@ export const MOCK_TRANSACTIONS = [
 
 let appliedTaskIds = new Set(['proj_already_applied']);
 
-export function resetMockProjects() {
-  appliedTaskIds = new Set(['proj_already_applied']);
+export const MOCK_WORK_DATA = {
+  proj_01: {
+    project: {
+      id: 'proj_01',
+      title: 'Audit Campus Food Waste Data',
+      organization: 'University Green Initiative',
+      deliverable: 'Cleaned spreadsheet (.csv or Google Sheet link) + brief 1-paragraph summary of discrepancies found.',
+      criteria: [
+        { id: 'crit-1', text: 'Daily cafeteria logs compiled into weekly summary' },
+        { id: 'crit-2', text: 'Date formats standardized to ISO 8601' },
+        { id: 'crit-3', text: 'Summary notes discrepancies over 10%' },
+      ],
+      skills: [
+        { name: 'Excel', level: 'Level 2' },
+        { name: 'Data Entry', level: 'Level 1' },
+      ],
+      sdg: 12,
+      effort: '3 hours',
+      dueDate: '2026-11-20',
+      compensation: 'Volunteer',
+      rewardCoins: 20,
+      status: 'assigned',
+      currentStep: 1,
+      revisionLimit: 2,
+      revisionsUsed: 0,
+    },
+    submissions: [],
+    feedback: {
+      status: 'not_started',
+      studentReview: null,
+      requesterReview: null,
+      isRevealed: false,
+    },
+    stake: null,
+  },
+  proj_revision: {
+    project: {
+      id: 'proj_revision',
+      title: 'Design Flyer for Mental Health Peer Support',
+      organization: 'Student Wellbeing Center',
+      deliverable: 'Print-ready A4 PDF and editable Figma link.',
+      criteria: [
+        { id: 'crit-1', text: 'Clear contact phone number & office hours' },
+        { id: 'crit-2', text: 'Complies with campus accessibility color contrast rules' },
+      ],
+      skills: [
+        { name: 'Graphic Design', level: 'Level 2' },
+        { name: 'Figma', level: 'Level 2' },
+      ],
+      sdg: 3,
+      effort: '4 hours',
+      dueDate: '2026-11-15',
+      compensation: 'Volunteer',
+      rewardCoins: 25,
+      status: 'revision_requested',
+      currentStep: 3,
+      revisionLimit: 2,
+      revisionsUsed: 1,
+    },
+    submissions: [
+      {
+        id: 'sub_r1',
+        submittedAt: '2026-11-04T12:00:00Z',
+        note: 'Initial flyer draft using the university color scheme.',
+        links: [
+          { label: 'Figma Canvas', url: 'https://figma.com/file/sample-flyer-v1' },
+        ],
+        status: 'revision_requested',
+        requesterComment: 'Colors look wonderful! Could you increase the hotline number font size at the bottom to at least 18pt for accessibility?',
+      },
+    ],
+    feedback: {
+      status: 'not_started',
+      studentReview: null,
+      requesterReview: null,
+      isRevealed: false,
+    },
+    stake: null,
+  },
+  proj_rev_limit: {
+    project: {
+      id: 'proj_rev_limit',
+      title: 'Student Center Accessibility Signage Review',
+      organization: 'Accessibility Services Office',
+      deliverable: 'Comprehensive audit spreadsheet with photo links.',
+      criteria: [
+        { id: 'crit-1', text: 'All third-floor entrance signs checked for braille height' },
+      ],
+      skills: [{ name: 'Research', level: 'Level 2' }],
+      sdg: 10,
+      effort: '5 hours',
+      dueDate: '2026-11-18',
+      compensation: 'Volunteer',
+      rewardCoins: 20,
+      status: 'revision_requested',
+      currentStep: 3,
+      revisionLimit: 2,
+      revisionsUsed: 2,
+    },
+    submissions: [
+      {
+        id: 'sub_l1',
+        submittedAt: '2026-11-02T10:00:00Z',
+        note: 'Initial pass of signs.',
+        links: [{ label: 'Audit Notes', url: 'https://docs.google.com/document/d/sample1' }],
+        status: 'revision_requested',
+        requesterComment: 'Please recheck braille measurements in wing B.',
+      },
+      {
+        id: 'sub_l2',
+        submittedAt: '2026-11-04T15:00:00Z',
+        note: 'Updated with second round measurements.',
+        links: [{ label: 'Updated Notes', url: 'https://docs.google.com/document/d/sample2' }],
+        status: 'revision_requested',
+        requesterComment: 'Measurements in wing B still missing sign IDs.',
+      },
+    ],
+    feedback: {
+      status: 'not_started',
+      studentReview: null,
+      requesterReview: null,
+      isRevealed: false,
+    },
+    stake: null,
+  },
+  proj_illegal: {
+    project: {
+      id: 'proj_illegal',
+      title: 'Archived Campus Tree Census',
+      organization: 'Arboretum Project',
+      deliverable: 'Tree coordinates list.',
+      criteria: [],
+      skills: [],
+      sdg: 15,
+      effort: '2 hours',
+      dueDate: '2026-10-01',
+      compensation: 'Volunteer',
+      rewardCoins: 15,
+      status: 'cancelled',
+      currentStep: 0,
+      revisionLimit: 2,
+      revisionsUsed: 0,
+    },
+    submissions: [],
+    feedback: { status: 'not_started' },
+    stake: null,
+  },
+  proj_accepted_unreviewed: {
+    project: {
+      id: 'proj_accepted_unreviewed',
+      title: 'Campus Solar Energy Output Dashboard Visuals',
+      organization: 'Sustainability Office',
+      deliverable: 'Vector SVG graphs for monthly kilowatt production.',
+      criteria: [
+        { id: 'crit-1', text: 'Graphs exported at 2x resolution' },
+      ],
+      skills: [{ name: 'Data Visualization', level: 'Level 3' }],
+      sdg: 7,
+      effort: '6 hours',
+      dueDate: '2026-11-08',
+      compensation: 'Paid',
+      rewardCoins: 30,
+      status: 'accepted',
+      currentStep: 4,
+      revisionLimit: 2,
+      revisionsUsed: 1,
+    },
+    submissions: [
+      {
+        id: 'sub_acc_1',
+        submittedAt: '2026-11-03T14:00:00Z',
+        note: 'Completed all high-resolution charts.',
+        links: [{ label: 'SVG Bundle', url: 'https://github.com/campus/solar-dash' }],
+        status: 'accepted',
+        requesterComment: 'Outstanding visual quality! Approved for university publication.',
+      },
+    ],
+    feedback: {
+      status: 'not_started',
+      studentReview: null,
+      requesterReview: null,
+      isRevealed: false,
+    },
+    stake: {
+      id: 'stk_01',
+      taskId: 'proj_accepted_unreviewed',
+      taskTitle: 'Campus Solar Energy Output Dashboard Visuals',
+      status: 'held',
+      amount: 30,
+      required: true,
+    },
+  },
+  proj_03: {
+    project: {
+      id: 'proj_03',
+      title: 'Campus Solar Energy Output Dashboard Visuals',
+      organization: 'Sustainability Office',
+      deliverable: 'Vector SVG graphs for monthly kilowatt production.',
+      criteria: [
+        { id: 'crit-1', text: 'Graphs exported at 2x resolution' },
+      ],
+      skills: [{ name: 'Data Visualization', level: 'Level 3' }],
+      sdg: 7,
+      effort: '6 hours',
+      dueDate: '2026-11-08',
+      compensation: 'Paid',
+      rewardCoins: 30,
+      status: 'accepted',
+      currentStep: 4,
+      revisionLimit: 2,
+      revisionsUsed: 1,
+    },
+    submissions: [
+      {
+        id: 'sub_03_1',
+        submittedAt: '2026-11-03T14:00:00Z',
+        note: 'Completed all high-resolution charts.',
+        links: [{ label: 'SVG Bundle', url: 'https://github.com/campus/solar-dash' }],
+        status: 'accepted',
+        requesterComment: 'Outstanding visual quality! Approved for university publication.',
+      },
+    ],
+    feedback: {
+      status: 'waiting_for_other',
+      studentReview: {
+        ratings: { clarity: 5, communication: 4, fairness: 5 },
+        tags: ['Clear Scope', 'Responsive', 'Helpful Guidance'],
+        comment: 'Great support from the sustainability team throughout the task.',
+        submittedAt: '2026-11-04T12:00:00Z',
+      },
+      requesterReview: null,
+      isRevealed: false,
+    },
+    stake: {
+      id: 'stk_01',
+      taskId: 'proj_03',
+      taskTitle: 'Campus Solar Energy Output Dashboard Visuals',
+      status: 'held',
+      amount: 30,
+      required: true,
+    },
+  },
+  proj_04: {
+    project: {
+      id: 'proj_04',
+      title: 'Transcribe Biology Lab Oral History Interviews',
+      organization: 'Department of Biological Sciences',
+      deliverable: 'Timecoded transcription doc (.docx or Google Doc).',
+      criteria: [
+        { id: 'crit-1', text: 'All speaker names tagged' },
+        { id: 'crit-2', text: 'Timestamps every 5 minutes' },
+      ],
+      skills: [{ name: 'Transcription', level: 'Level 2' }],
+      sdg: 4,
+      effort: '4 hours',
+      dueDate: '2026-11-01',
+      compensation: 'Paid',
+      rewardCoins: 25,
+      status: 'accepted',
+      currentStep: 4,
+      revisionLimit: 2,
+      revisionsUsed: 1,
+    },
+    submissions: [
+      {
+        id: 'sub_04_1',
+        submittedAt: '2026-10-31T18:00:00Z',
+        note: 'Finalized full 60-minute interview transcript.',
+        links: [{ label: 'Google Doc', url: 'https://docs.google.com/document/d/transcription-sample' }],
+        status: 'accepted',
+        requesterComment: 'Super accurate and delivered ahead of schedule!',
+      },
+    ],
+    feedback: {
+      status: 'revealed',
+      isRevealed: true,
+      studentReview: {
+        ratings: { clarity: 5, communication: 5, fairness: 5 },
+        tags: ['Clear Scope', 'Responsive', 'Fair Expectations'],
+        comment: 'Audio files were very clear and requirements were straightforward.',
+        submittedAt: '2026-11-01T09:00:00Z',
+      },
+      requesterReview: {
+        rating: 5,
+        ratings: { clarity: 5, quality: 5, reliability: 5 },
+        tags: ['Attention to Detail', 'Reliable', 'Communication'],
+        comment: 'Accurate transcription and prompt delivery ahead of the weekend.',
+        submittedAt: '2026-11-01T10:00:00Z',
+      },
+    },
+    stake: {
+      id: 'stk_02',
+      taskId: 'proj_04',
+      taskTitle: 'Transcribe Biology Lab Oral History Interviews',
+      status: 'released',
+      amount: 30,
+      required: true,
+    },
+  },
+  proj_late: {
+    project: {
+      id: 'proj_late',
+      title: 'Past Due Library Archive Tagging',
+      organization: 'University Archives',
+      deliverable: 'Metadata tags in catalog spreadsheet.',
+      criteria: [
+        { id: 'crit-1', text: '100 archival photo tags complete' },
+      ],
+      skills: [{ name: 'Data Entry', level: 'Level 1' }],
+      sdg: 11,
+      effort: '2 hours',
+      dueDate: '2026-10-15',
+      compensation: 'Volunteer',
+      rewardCoins: 20,
+      status: 'assigned',
+      currentStep: 1,
+      revisionLimit: 2,
+      revisionsUsed: 0,
+    },
+    submissions: [],
+    feedback: { status: 'not_started', studentReview: null, requesterReview: null, isRevealed: false },
+    stake: null,
+  },
+};
+
+function cloneWorkData() {
+  return JSON.parse(JSON.stringify(MOCK_WORK_DATA));
 }
 
+let mockWorkProjects = cloneWorkData();
+
+export function resetMockWork() {
+  mockWorkProjects = cloneWorkData();
+}
+
+export function resetMockProjects() {
+  appliedTaskIds = new Set(['proj_already_applied']);
+  resetMockWork();
+}
+
+// Current mock session state
+let currentMockUser = { ...MOCK_STUDENT };
+let mockWalletBalance = null;
+let mockNotifications = MOCK_NOTIFICATIONS.map((n) => ({ ...n }));
+let mockStreakFreezeActive = false;
+
+/**
+ * Helper to update current mock user in tests or dev tools
+ */
+export function setMockUser(user) {
+  currentMockUser = user ? { ...user } : null;
+}
+
+export function resetMockUser() {
+  currentMockUser = { ...MOCK_STUDENT };
+  mockWalletBalance = null;
+  mockNotifications = MOCK_NOTIFICATIONS.map((n) => ({ ...n }));
+  mockStreakFreezeActive = false;
+  resetMockProjects();
+  resetAdminMockData();
+}
+
+export function setMockWalletBalance(balance) {
+  mockWalletBalance = balance;
+}
+
+export function resetMockWallet() {
+  mockWalletBalance = null;
+}
+
+
+
+
+// ==========================================
+// ADMIN & MODERATION CONSOLE MOCK DATA (Prompt F23)
+// ==========================================
 export const INITIAL_ADMIN_ORGANISATIONS = [
   {
     id: 'org_pending_01',
@@ -953,32 +1523,6 @@ export function resetAdminMockData() {
     reporterUser: { ...r.reporterUser },
   }));
   adminAuditLogs = INITIAL_ADMIN_AUDIT_LOGS.map((a) => ({ ...a }));
-}
-
-// Current mock session state
-let currentMockUser = { ...MOCK_STUDENT };
-let mockWalletBalance = null;
-
-/**
- * Helper to update current mock user in tests or dev tools
- */
-export function setMockUser(user) {
-  currentMockUser = user ? { ...user } : null;
-}
-
-export function resetMockUser() {
-  currentMockUser = { ...MOCK_STUDENT };
-  mockWalletBalance = null;
-  resetMockProjects();
-  resetAdminMockData();
-}
-
-export function setMockWalletBalance(balance) {
-  mockWalletBalance = balance;
-}
-
-export function resetMockWallet() {
-  mockWalletBalance = null;
 }
 
 export const handlers = [
@@ -1554,15 +2098,75 @@ export const handlers = [
     });
   }),
 
-  // GET /api/notifications
-  http.get('*/api/notifications', () => {
-    const unread = MOCK_NOTIFICATIONS.filter((n) => !n.read).length;
+  // GET /api/dashboard/student
+  http.get('*/api/dashboard/student', () => {
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_STUDENT_DASHBOARD,
+    });
+  }),
+
+  // GET /api/notifications/unread-count
+  http.get('*/api/notifications/unread-count', () => {
+    const unreadCount = mockNotifications.filter((n) => !n.read).length;
+    return HttpResponse.json({
+      success: true,
+      data: { unreadCount },
+    });
+  }),
+
+  // GET /api/notifications (paginated list)
+  http.get('*/api/notifications', ({ request }) => {
+    const url = new URL(request.url);
+    const page = Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1);
+    const limit = Math.max(1, parseInt(url.searchParams.get('limit'), 10) || 5);
+    const totalCount = mockNotifications.length;
+    const totalPages = Math.ceil(totalCount / limit) || 1;
+    const startIndex = (page - 1) * limit;
+    const paginated = mockNotifications.slice(startIndex, startIndex + limit);
+    const unreadCount = mockNotifications.filter((n) => !n.read).length;
+
     return HttpResponse.json({
       success: true,
       data: {
-        notifications: MOCK_NOTIFICATIONS,
-        unreadCount: unread,
+        notifications: paginated,
+        unreadCount,
+        page,
+        limit,
+        totalPages,
+        totalCount,
       },
+    });
+  }),
+
+  // POST /api/notifications/:id/read
+  http.post('*/api/notifications/:id/read', ({ params }) => {
+    const notif = mockNotifications.find((n) => n.id === params.id);
+    if (notif) notif.read = true;
+    return HttpResponse.json({
+      success: true,
+      data: { id: params.id, read: true },
+    });
+  }),
+
+  // PATCH /api/notifications/:id/read
+  http.patch('*/api/notifications/:id/read', ({ params }) => {
+    const notif = mockNotifications.find((n) => n.id === params.id);
+    if (notif) notif.read = true;
+    return HttpResponse.json({
+      success: true,
+      data: { id: params.id, read: true },
+    });
+  }),
+
+  // POST /api/notifications/mark-all-read
+  http.post('*/api/notifications/mark-all-read', () => {
+    mockNotifications.forEach((n) => {
+      n.read = true;
+    });
+    return HttpResponse.json({
+      success: true,
+      data: { message: 'All notifications marked as read.' },
     });
   }),
 
@@ -1573,6 +2177,50 @@ export const handlers = [
       data: currentMockUser?.streak
         ? { ...MOCK_STREAK, currentStreak: currentMockUser.streak }
         : MOCK_STREAK,
+    });
+  }),
+
+  // GET /api/streak/calendar
+  http.get('*/api/streak/calendar', ({ request }) => {
+    const url = new URL(request.url);
+    const month = url.searchParams.get('month') || '2026-11';
+    const cal = getMockStreakCalendar(month);
+    if (mockStreakFreezeActive) {
+      cal.isFrozen = true;
+      cal.freezesRemaining = 0;
+    }
+    return HttpResponse.json({
+      success: true,
+      data: cal,
+    });
+  }),
+
+  // POST /api/streak/freeze
+  http.post('*/api/streak/freeze', () => {
+    if (!currentMockUser?.isPremium) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PREMIUM_REQUIRED',
+            message: 'Streak freeze is an exclusive Premium member feature.',
+            details: {
+              feature: 'streak_freeze',
+              pricing: '7 days for 60 SkillCoins or 30 days for 150 SkillCoins',
+            },
+          },
+        },
+        { status: 403 }
+      );
+    }
+    mockStreakFreezeActive = true;
+    return HttpResponse.json({
+      success: true,
+      data: {
+        frozen: true,
+        freezesRemaining: 0,
+        message: 'Streak freeze successfully applied for today.',
+      },
     });
   }),
 
@@ -1911,6 +2559,217 @@ export const handlers = [
       data: {
         cleared: true,
         sessionId,
+      },
+    });
+  }),
+
+  // GET /api/projects/:id/work (Prompt F21)
+  http.get('*/api/projects/:id/work', ({ params }) => {
+    const { id } = params;
+    const work = mockWorkProjects[id];
+    if (!work) {
+      const p = MOCK_PROJECTS.find((proj) => proj.id === id);
+      if (!p) {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'NOT_FOUND',
+              message: `Project #${id} was not found.`,
+            },
+          },
+          { status: 404 }
+        );
+      }
+      return HttpResponse.json({
+        success: true,
+        data: {
+          project: {
+            ...p,
+            currentStep: 1,
+            revisionLimit: 2,
+            revisionsUsed: 0,
+            status: 'assigned',
+          },
+          submissions: [],
+          feedback: { status: 'not_started', studentReview: null, requesterReview: null, isRevealed: false },
+          stake: p.compensation === 'Paid' ? { status: 'held', amount: 30, required: true } : null,
+        },
+      });
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: work,
+    });
+  }),
+
+  // POST /api/projects/:id/submit (Prompt F21)
+  http.post('*/api/projects/:id/submit', async ({ params, request }) => {
+    const { id } = params;
+    const work = mockWorkProjects[id];
+    if (!work) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: `Project #${id} was not found.`,
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    // Check revision limit
+    if (work.project.revisionsUsed >= work.project.revisionLimit) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'REVISION_LIMIT_REACHED',
+            message: `Maximum revision limit (${work.project.revisionLimit}) reached for this task. Further submissions are locked.`,
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    // Check illegal transition
+    if (work.project.status !== 'assigned' && work.project.status !== 'revision_requested') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'ILLEGAL_TRANSITION',
+            message: 'This task is not in an active submission state. Please refresh the page.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const newSub = {
+      id: `sub_${Date.now()}`,
+      submittedAt: new Date().toISOString(),
+      note: body.note || '',
+      links: body.links || [],
+      status: 'submitted',
+      requesterComment: null,
+    };
+
+    work.submissions.push(newSub);
+    work.project.revisionsUsed += 1;
+    work.project.status = 'submitted';
+    work.project.currentStep = 2;
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        id: newSub.id,
+        projectId: id,
+        status: 'submitted',
+        revisionsUsed: work.project.revisionsUsed,
+        message: 'Work successfully submitted for requester review.',
+      },
+    });
+  }),
+
+  // POST /api/projects/:id/feedback (Prompt F21)
+  http.post('*/api/projects/:id/feedback', async ({ params, request }) => {
+    const { id } = params;
+    const work = mockWorkProjects[id];
+    if (!work) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: `Project #${id} was not found.`,
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    if (work.project.status !== 'accepted') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'ILLEGAL_TRANSITION',
+            message: 'Feedback can only be submitted for accepted tasks.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    work.feedback = {
+      status: 'waiting_for_other',
+      isRevealed: false,
+      studentReview: {
+        ratings: body.ratings || { clarity: 5, communication: 5, fairness: 5 },
+        tags: body.tags || [],
+        comment: body.comment || '',
+        submittedAt: new Date().toISOString(),
+      },
+      requesterReview: work.feedback?.requesterReview || null,
+    };
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        status: 'waiting_for_other',
+        isRevealed: false,
+        message: 'Feedback submitted successfully. Reviews will be revealed once both parties have submitted.',
+      },
+    });
+  }),
+
+  // GET /api/stakes/me (Prompt F21)
+  http.get('*/api/stakes/me', () => {
+    const stakes = Object.values(mockWorkProjects)
+      .map((w) => w.stake)
+      .filter(Boolean);
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        stakes: stakes.length > 0 ? stakes : [
+          {
+            id: 'stk_01',
+            taskId: 'proj_03',
+            taskTitle: 'Campus Solar Energy Output Dashboard Visuals',
+            amount: 30,
+            status: 'held',
+            heldAt: '2026-11-02T14:30:00Z',
+            releasedAt: null,
+          },
+          {
+            id: 'stk_02',
+            taskId: 'proj_04',
+            taskTitle: 'Transcribe Biology Lab Oral History Interviews',
+            amount: 30,
+            status: 'released',
+            heldAt: '2026-10-20T12:30:00Z',
+            releasedAt: '2026-11-01T10:00:00Z',
+          },
+        ],
       },
     });
   }),

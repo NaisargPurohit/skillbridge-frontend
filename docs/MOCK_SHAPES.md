@@ -7,7 +7,6 @@ This document defines the mock API request and response data contracts implement
 All API endpoints strictly follow the envelope pattern specified in `docs/FRONTEND_CONTEXT.md`.
 
 ### Success Response
-
 ```json
 {
   "success": true,
@@ -16,7 +15,6 @@ All API endpoints strictly follow the envelope pattern specified in `docs/FRONTE
 ```
 
 ### Failure Response
-
 ```json
 {
   "success": false,
@@ -29,7 +27,6 @@ All API endpoints strictly follow the envelope pattern specified in `docs/FRONTE
 ```
 
 ### Standard Error Codes
-
 - `UNAUTHORIZED`: Session expired or not logged in.
 - `FORBIDDEN`: User lacks permissions for requested resource or role.
 - `VALIDATION_ERROR`: Field validation failed (details maps field to error strings).
@@ -47,18 +44,14 @@ All API endpoints strictly follow the envelope pattern specified in `docs/FRONTE
 Authentication is cookie-based via `credentials: 'include'`. The frontend never stores tokens in `localStorage`.
 
 ### `POST /api/auth/login`
-
 **Request Body**:
-
 ```json
 {
   "email": "student@skillbridge.edu",
   "password": "Password123!"
 }
 ```
-
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -77,9 +70,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 ```
 
 ### `POST /api/auth/register`
-
 **Request Body**:
-
 ```json
 {
   "name": "Maya Lin",
@@ -88,9 +79,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
   "role": "student"
 }
 ```
-
 **Response (201 Created)**:
-
 ```json
 {
   "success": true,
@@ -109,9 +98,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 ```
 
 ### `POST /api/auth/logout`
-
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -122,9 +109,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 ```
 
 ### `GET /api/me`
-
 **Response (200 OK - Authenticated)**:
-
 ```json
 {
   "success": true,
@@ -144,9 +129,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
   }
 }
 ```
-
 **Response (401 Unauthorized - Unauthenticated)**:
-
 ```json
 {
   "success": false,
@@ -162,9 +145,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 ## Projects / Tasks (`/api/projects` and `/api/projects/:id`)
 
 ### `GET /api/projects`
-
 **Query Parameters**:
-
 - `q` (optional text search over title, description, category, tags, deliverable)
 - `skill` (optional skill name filter)
 - `effortMin` (optional integer, minimum hours)
@@ -178,7 +159,6 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 - `limit` (optional integer, default 6)
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -237,11 +217,9 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 ```
 
 ### `GET /api/projects/matches`
-
 Returns top 3 match recommendations for the current student.
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -266,11 +244,9 @@ Returns top 3 match recommendations for the current student.
 ```
 
 ### `GET /api/projects/:id`
-
 Returns full task details including Scope Clarity Card specifications. Never returns applicant personal data on student views.
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -319,11 +295,9 @@ Returns full task details including Scope Clarity Card specifications. Never ret
 ```
 
 ### `POST /api/projects/:id/apply`
-
 Submit student application note (max 500 characters). For Paid tasks, requires a 30-coin stake deducted from user's balance.
 
 **Request Body**:
-
 ```json
 {
   "note": "I have experience with transcription and academic editing from my botany coursework."
@@ -331,7 +305,6 @@ Submit student application note (max 500 characters). For Paid tasks, requires a
 ```
 
 **Response (200 OK - Success)**:
-
 ```json
 {
   "success": true,
@@ -345,7 +318,6 @@ Submit student application note (max 500 characters). For Paid tasks, requires a
 ```
 
 **Response (400 Bad Request - ALREADY_APPLIED)**:
-
 ```json
 {
   "success": false,
@@ -357,7 +329,6 @@ Submit student application note (max 500 characters). For Paid tasks, requires a
 ```
 
 **Response (400 Bad Request - INSUFFICIENT_COINS)**:
-
 ```json
 {
   "success": false,
@@ -373,7 +344,6 @@ Submit student application note (max 500 characters). For Paid tasks, requires a
 ```
 
 **Response (403 Forbidden - NOT_YET_VISIBLE)**:
-
 ```json
 {
   "success": false,
@@ -385,7 +355,6 @@ Submit student application note (max 500 characters). For Paid tasks, requires a
 ```
 
 **Response (409 Conflict - TASK_ALREADY_ASSIGNED)**:
-
 ```json
 {
   "success": false,
@@ -403,9 +372,7 @@ Submit student application note (max 500 characters). For Paid tasks, requires a
 SkillCoins have no cash value.
 
 ### `GET /api/wallet`
-
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -443,12 +410,109 @@ SkillCoins have no cash value.
 
 ---
 
+## Student Dashboard (`/api/dashboard/student`)
+
+### `GET /api/dashboard/student`
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "wallet": {
+      "available": 120,
+      "locked": 30,
+      "lifetimeEarned": 240
+    },
+    "streak": {
+      "currentStreak": 5,
+      "longestStreak": 14,
+      "lastActiveDate": "2026-11-05",
+      "freezesRemaining": 1,
+      "isFrozen": false
+    },
+    "activeTasks": [
+      {
+        "id": "proj_01",
+        "title": "Audit Campus Food Waste Data",
+        "organization": "University Green Initiative",
+        "deliverable": "Cleaned spreadsheet and summary report",
+        "dueDate": "2026-11-12",
+        "effortHours": 5,
+        "status": "assigned",
+        "progressStep": "Assigned"
+      }
+    ],
+    "recentApplications": [
+      {
+        "id": "app_01",
+        "taskId": "proj_02",
+        "taskTitle": "Design Flyer for Mental Health Peer Support",
+        "organization": "Student Wellbeing Center",
+        "appliedAt": "2026-11-04T10:00:00Z",
+        "status": "pending"
+      },
+      {
+        "id": "app_02",
+        "taskId": "proj_03",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "organization": "Sustainability Office",
+        "appliedAt": "2026-11-02T14:30:00Z",
+        "status": "accepted"
+      }
+    ],
+    "upcomingDeadlines": [
+      {
+        "taskId": "proj_01",
+        "taskTitle": "Audit Campus Food Waste Data",
+        "deadline": "2026-11-12T23:59:59Z",
+        "daysRemaining": 7,
+        "priority": "normal"
+      }
+    ],
+    "feedbackToGive": [
+      {
+        "taskId": "proj_03",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "organization": "Sustainability Office",
+        "acceptedAt": "2026-11-03T16:00:00Z",
+        "link": "/work/proj_03"
+      }
+    ],
+    "recentRevealedFeedback": [
+      {
+        "id": "rev_01",
+        "taskId": "proj_04",
+        "taskTitle": "Transcribe Biology Lab Oral History Interviews",
+        "organization": "Department of Biological Sciences",
+        "rating": 5,
+        "comment": "Accurate transcription and prompt delivery ahead of the weekend.",
+        "tags": ["Attention to Detail", "Reliable", "Communication"],
+        "revealedAt": "2026-11-01T10:00:00Z"
+      }
+    ]
+  }
+}
+```
+
+---
+
 ## Notifications (`/api/notifications`)
 
-### `GET /api/notifications`
-
+### `GET /api/notifications/unread-count`
+Returns the current number of unread notifications for the student.
 **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "unreadCount": 3
+  }
+}
+```
 
+### `GET /api/notifications`
+Supports pagination parameters: `?page=1&limit=10`.
+**Response (200 OK)**:
 ```json
 {
   "success": true,
@@ -460,30 +524,127 @@ SkillCoins have no cash value.
         "message": "Your submission for 'Audit Campus Food Waste Data' was approved! +20 SkillCoins.",
         "type": "reward",
         "read": false,
-        "createdAt": "2026-10-27T08:00:00Z"
+        "createdAt": "2026-11-05T08:00:00Z",
+        "link": "/wallet"
       },
       {
         "id": "notif_02",
         "title": "Streak Milestone!",
         "message": "You reached a 5-day streak! Keep up the momentum to earn bonus badges.",
-        "type": "info",
-        "read": true,
-        "createdAt": "2026-10-26T19:00:00Z"
+        "type": "streak",
+        "read": false,
+        "createdAt": "2026-11-04T19:00:00Z",
+        "link": "/streak"
       }
     ],
-    "unreadCount": 1
+    "unreadCount": 2,
+    "page": 1,
+    "limit": 10,
+    "totalPages": 1,
+    "totalCount": 2
+  }
+}
+```
+
+### `POST /api/notifications/:id/read`
+Marks an individual notification as read.
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "notif_01",
+    "read": true
+  }
+}
+```
+
+### `POST /api/notifications/mark-all-read`
+Marks all notifications as read for the user.
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "message": "All notifications marked as read."
   }
 }
 ```
 
 ---
 
-## Streak (`/api/streak`)
+## Streak & Calendar (`/api/streak`)
 
 ### `GET /api/streak`
-
 **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "currentStreak": 5,
+    "longestStreak": 14,
+    "lastActiveDate": "2026-11-05",
+    "daysActive": 18,
+    "freezesRemaining": 1,
+    "isFrozen": false
+  }
+}
+```
 
+### `GET /api/streak/calendar`
+Returns the activity calendar for a given month (`?month=YYYY-MM`).
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "year": 2026,
+    "month": 11,
+    "monthName": "November 2026",
+    "currentStreak": 5,
+    "longestStreak": 14,
+    "freezesRemaining": 1,
+    "isFrozen": false,
+    "days": [
+      {
+        "date": "2026-11-01",
+        "dayNumber": 1,
+        "active": true,
+        "status": "completed"
+      }
+    ]
+  }
+}
+```
+
+### `POST /api/streak/freeze`
+Applies a streak freeze for today. Requires active Premium status.
+**Response for Free User (403 Forbidden)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "PREMIUM_REQUIRED",
+    "message": "Streak freeze is an exclusive Premium member feature.",
+    "details": {
+      "feature": "streak_freeze",
+      "pricing": "7 days for 60 SkillCoins or 30 days for 150 SkillCoins"
+    }
+  }
+}
+```
+
+**Response for Premium User (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "frozen": true,
+    "freezesRemaining": 0,
+    "message": "Streak freeze successfully applied for today."
+  }
+}
+```
 ```json
 {
   "success": true,
@@ -497,16 +658,15 @@ SkillCoins have no cash value.
 }
 ```
 
+
 ---
 
 ## Skills & Student Profile (`/api/skills` and `/api/students/*`)
 
 ### `GET /api/skills`
-
 Returns controlled vocabulary array of skills available for profile SkillPicker.
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -541,11 +701,9 @@ Returns controlled vocabulary array of skills available for profile SkillPicker.
 ```
 
 ### `GET /api/students/me`
-
 Returns full private profile data for the authenticated student (including `email` and privacy toggle states).
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -570,7 +728,10 @@ Returns full private profile data for the authenticated student (including `emai
     "interests": "Campus sustainability, climate metrics, open data, renewable energy",
     "sdgInterests": [12, 13, 7],
     "weeklyHours": 8,
-    "links": ["https://github.com/mayalin-env", "https://mayalin.portfolio.dev"],
+    "links": [
+      "https://github.com/mayalin-env",
+      "https://mayalin.portfolio.dev"
+    ],
     "hideFromSearch": false,
     "passportPublic": true
   }
@@ -578,16 +739,13 @@ Returns full private profile data for the authenticated student (including `emai
 ```
 
 ### `PUT /api/students/me`
-
 Updates student profile fields. Enforces validations:
-
 - `bio`: max 500 characters
 - `skills`: max 15 skills, controlled vocabulary only, proficiency levels 1-5, no duplicate skills
 - `links`: max 5 links, each validated to start with `http://` or `https://`
 - `hideFromSearch` / `passportPublic`: boolean privacy toggles
 
 **Request Body**:
-
 ```json
 {
   "bio": "Updated bio text...",
@@ -605,7 +763,6 @@ Updates student profile fields. Enforces validations:
 ```
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -614,7 +771,6 @@ Updates student profile fields. Enforces validations:
 ```
 
 **Failure Response (422 Unprocessable Entity)**:
-
 ```json
 {
   "success": false,
@@ -631,13 +787,11 @@ Updates student profile fields. Enforces validations:
 ```
 
 ### `GET /api/students/:id`
-
 Returns public profile view for campus requesters and students.
 **STRICT RULE: Email is NEVER included in public responses.**
 If `hideFromSearch` is true and the viewer is not the profile owner, returns 404 neutral message.
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -654,7 +808,10 @@ If `hideFromSearch` is true and the viewer is not the profile owner, returns 404
     "interests": "Campus sustainability, climate metrics, open data, renewable energy",
     "sdgInterests": [12, 13, 7],
     "weeklyHours": 8,
-    "links": ["https://github.com/mayalin-env", "https://mayalin.portfolio.dev"],
+    "links": [
+      "https://github.com/mayalin-env",
+      "https://mayalin.portfolio.dev"
+    ],
     "streak": 5,
     "completedTasksCount": 8,
     "university": "State University",
@@ -665,7 +822,6 @@ If `hideFromSearch` is true and the viewer is not the profile owner, returns 404
 ```
 
 **Response (404 Not Found)**:
-
 ```json
 {
   "success": false,
@@ -687,7 +843,6 @@ This document defines the mock API request and response data contracts implement
 All API endpoints strictly follow the envelope pattern specified in `docs/FRONTEND_CONTEXT.md`.
 
 ### Success Response
-
 ```json
 {
   "success": true,
@@ -696,7 +851,6 @@ All API endpoints strictly follow the envelope pattern specified in `docs/FRONTE
 ```
 
 ### Failure Response
-
 ```json
 {
   "success": false,
@@ -709,7 +863,6 @@ All API endpoints strictly follow the envelope pattern specified in `docs/FRONTE
 ```
 
 ### Standard Error Codes
-
 - `UNAUTHORIZED`: Session expired or not logged in.
 - `FORBIDDEN`: User lacks permissions for requested resource or role.
 - `VALIDATION_ERROR`: Field validation failed (details maps field to error strings).
@@ -727,18 +880,14 @@ All API endpoints strictly follow the envelope pattern specified in `docs/FRONTE
 Authentication is cookie-based via `credentials: 'include'`. The frontend never stores tokens in `localStorage`.
 
 ### `POST /api/auth/login`
-
 **Request Body**:
-
 ```json
 {
   "email": "student@skillbridge.edu",
   "password": "Password123!"
 }
 ```
-
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -757,9 +906,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 ```
 
 ### `POST /api/auth/register`
-
 **Request Body**:
-
 ```json
 {
   "name": "Maya Lin",
@@ -768,9 +915,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
   "role": "student"
 }
 ```
-
 **Response (201 Created)**:
-
 ```json
 {
   "success": true,
@@ -789,9 +934,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 ```
 
 ### `POST /api/auth/logout`
-
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -802,9 +945,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 ```
 
 ### `GET /api/me`
-
 **Response (200 OK - Authenticated)**:
-
 ```json
 {
   "success": true,
@@ -824,9 +965,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
   }
 }
 ```
-
 **Response (401 Unauthorized - Unauthenticated)**:
-
 ```json
 {
   "success": false,
@@ -842,15 +981,12 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 ## Projects / Tasks (`/api/projects` and `/api/projects/:id`)
 
 ### `GET /api/projects`
-
 **Query Parameters**:
-
 - `category` (optional)
 - `search` (optional)
 - `greenOnly` (optional boolean)
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -901,9 +1037,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 ```
 
 ### `GET /api/projects/:id`
-
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -944,9 +1078,7 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 SkillCoins have no cash value.
 
 ### `GET /api/wallet`
-
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -984,12 +1116,109 @@ SkillCoins have no cash value.
 
 ---
 
+## Student Dashboard (`/api/dashboard/student`)
+
+### `GET /api/dashboard/student`
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "wallet": {
+      "available": 120,
+      "locked": 30,
+      "lifetimeEarned": 240
+    },
+    "streak": {
+      "currentStreak": 5,
+      "longestStreak": 14,
+      "lastActiveDate": "2026-11-05",
+      "freezesRemaining": 1,
+      "isFrozen": false
+    },
+    "activeTasks": [
+      {
+        "id": "proj_01",
+        "title": "Audit Campus Food Waste Data",
+        "organization": "University Green Initiative",
+        "deliverable": "Cleaned spreadsheet and summary report",
+        "dueDate": "2026-11-12",
+        "effortHours": 5,
+        "status": "assigned",
+        "progressStep": "Assigned"
+      }
+    ],
+    "recentApplications": [
+      {
+        "id": "app_01",
+        "taskId": "proj_02",
+        "taskTitle": "Design Flyer for Mental Health Peer Support",
+        "organization": "Student Wellbeing Center",
+        "appliedAt": "2026-11-04T10:00:00Z",
+        "status": "pending"
+      },
+      {
+        "id": "app_02",
+        "taskId": "proj_03",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "organization": "Sustainability Office",
+        "appliedAt": "2026-11-02T14:30:00Z",
+        "status": "accepted"
+      }
+    ],
+    "upcomingDeadlines": [
+      {
+        "taskId": "proj_01",
+        "taskTitle": "Audit Campus Food Waste Data",
+        "deadline": "2026-11-12T23:59:59Z",
+        "daysRemaining": 7,
+        "priority": "normal"
+      }
+    ],
+    "feedbackToGive": [
+      {
+        "taskId": "proj_03",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "organization": "Sustainability Office",
+        "acceptedAt": "2026-11-03T16:00:00Z",
+        "link": "/work/proj_03"
+      }
+    ],
+    "recentRevealedFeedback": [
+      {
+        "id": "rev_01",
+        "taskId": "proj_04",
+        "taskTitle": "Transcribe Biology Lab Oral History Interviews",
+        "organization": "Department of Biological Sciences",
+        "rating": 5,
+        "comment": "Accurate transcription and prompt delivery ahead of the weekend.",
+        "tags": ["Attention to Detail", "Reliable", "Communication"],
+        "revealedAt": "2026-11-01T10:00:00Z"
+      }
+    ]
+  }
+}
+```
+
+---
+
 ## Notifications (`/api/notifications`)
 
-### `GET /api/notifications`
-
+### `GET /api/notifications/unread-count`
+Returns the current number of unread notifications for the student.
 **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "unreadCount": 3
+  }
+}
+```
 
+### `GET /api/notifications`
+Supports pagination parameters: `?page=1&limit=10`.
+**Response (200 OK)**:
 ```json
 {
   "success": true,
@@ -1001,30 +1230,127 @@ SkillCoins have no cash value.
         "message": "Your submission for 'Audit Campus Food Waste Data' was approved! +20 SkillCoins.",
         "type": "reward",
         "read": false,
-        "createdAt": "2026-10-27T08:00:00Z"
+        "createdAt": "2026-11-05T08:00:00Z",
+        "link": "/wallet"
       },
       {
         "id": "notif_02",
         "title": "Streak Milestone!",
         "message": "You reached a 5-day streak! Keep up the momentum to earn bonus badges.",
-        "type": "info",
-        "read": true,
-        "createdAt": "2026-10-26T19:00:00Z"
+        "type": "streak",
+        "read": false,
+        "createdAt": "2026-11-04T19:00:00Z",
+        "link": "/streak"
       }
     ],
-    "unreadCount": 1
+    "unreadCount": 2,
+    "page": 1,
+    "limit": 10,
+    "totalPages": 1,
+    "totalCount": 2
+  }
+}
+```
+
+### `POST /api/notifications/:id/read`
+Marks an individual notification as read.
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "notif_01",
+    "read": true
+  }
+}
+```
+
+### `POST /api/notifications/mark-all-read`
+Marks all notifications as read for the user.
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "message": "All notifications marked as read."
   }
 }
 ```
 
 ---
 
-## Streak (`/api/streak`)
+## Streak & Calendar (`/api/streak`)
 
 ### `GET /api/streak`
-
 **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "currentStreak": 5,
+    "longestStreak": 14,
+    "lastActiveDate": "2026-11-05",
+    "daysActive": 18,
+    "freezesRemaining": 1,
+    "isFrozen": false
+  }
+}
+```
 
+### `GET /api/streak/calendar`
+Returns the activity calendar for a given month (`?month=YYYY-MM`).
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "year": 2026,
+    "month": 11,
+    "monthName": "November 2026",
+    "currentStreak": 5,
+    "longestStreak": 14,
+    "freezesRemaining": 1,
+    "isFrozen": false,
+    "days": [
+      {
+        "date": "2026-11-01",
+        "dayNumber": 1,
+        "active": true,
+        "status": "completed"
+      }
+    ]
+  }
+}
+```
+
+### `POST /api/streak/freeze`
+Applies a streak freeze for today. Requires active Premium status.
+**Response for Free User (403 Forbidden)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "PREMIUM_REQUIRED",
+    "message": "Streak freeze is an exclusive Premium member feature.",
+    "details": {
+      "feature": "streak_freeze",
+      "pricing": "7 days for 60 SkillCoins or 30 days for 150 SkillCoins"
+    }
+  }
+}
+```
+
+**Response for Premium User (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "frozen": true,
+    "freezesRemaining": 0,
+    "message": "Streak freeze successfully applied for today."
+  }
+}
+```
 ```json
 {
   "success": true,
@@ -1038,16 +1364,15 @@ SkillCoins have no cash value.
 }
 ```
 
+
 ---
 
 ## Privacy (`/api/privacy/*`)
 
 ### `GET /api/privacy/retention`
-
 Retrieves data retention policies and durations for account data, passport records, applications, logs, and communication artifacts.
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -1066,11 +1391,9 @@ Retrieves data retention policies and durations for account data, passport recor
 ## AI Chat Assistant (`/api/ai/chat/*`)
 
 ### `POST /api/ai/chat`
-
 Sends a message to the AI assistant with an ephemeral session ID.
 
 **Request Body**:
-
 ```json
 {
   "message": "How do SkillCoins work?",
@@ -1079,7 +1402,6 @@ Sends a message to the AI assistant with an ephemeral session ID.
 ```
 
 **Response (200 OK - Standard Model Response)**:
-
 ```json
 {
   "success": true,
@@ -1092,7 +1414,6 @@ Sends a message to the AI assistant with an ephemeral session ID.
 ```
 
 **Response (200 OK - Sourced from FAQ)**:
-
 ```json
 {
   "success": true,
@@ -1105,9 +1426,7 @@ Sends a message to the AI assistant with an ephemeral session ID.
 ```
 
 **Error Responses**:
-
 - `503 Service Unavailable`:
-
 ```json
 {
   "success": false,
@@ -1117,9 +1436,7 @@ Sends a message to the AI assistant with an ephemeral session ID.
   }
 }
 ```
-
 - `429 Too Many Requests (Quota)`:
-
 ```json
 {
   "success": false,
@@ -1129,9 +1446,7 @@ Sends a message to the AI assistant with an ephemeral session ID.
   }
 }
 ```
-
 - `429 Too Many Requests (Rate Limited)`:
-
 ```json
 {
   "success": false,
@@ -1143,11 +1458,9 @@ Sends a message to the AI assistant with an ephemeral session ID.
 ```
 
 ### `DELETE /api/ai/chat/:sessionId`
-
 Clears chat history and conversational context for the given session ID.
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
@@ -1160,291 +1473,175 @@ Clears chat history and conversational context for the given session ID.
 
 ---
 
-## Admin & Moderation Console (`/api/admin/*`) (Prompt F23)
+## Student Work Flow & Feedback (`/api/projects/:id/*` and `/api/stakes/*`) - Prompt F21
 
-Moderator and administrator governance APIs. Restricted strictly to users with backend role `moderator` (mapped to admin console).
-
-### `GET /api/admin/organisations`
-
-Retrieves organisations list filtered by verification status (`pending`, `approved`, `rejected`, or `all`). Defaults to `pending`.
-
-**Query Parameters**:
-
-- `status`: `'pending'` (default), `'approved'`, `'rejected'`, or `'all'`
+### `GET /api/projects/:id/work`
+Retrieves the comprehensive workspace state for an assigned micro-task, including task metadata, active step, submission history with requester comments, revision counts, and feedback states.
 
 **Response (200 OK)**:
-
 ```json
 {
   "success": true,
   "data": {
-    "organisations": [
-      {
-        "id": "org_pending_01",
-        "name": "Robotics & AI Club",
-        "department": "School of Engineering",
-        "category": "Student Club",
-        "submittedBy": "Prof. Alan Turing (Advisor)",
-        "submittedByEmail": "alan.turing@skillbridge.edu",
-        "description": "Student organisation building autonomous ground vehicles, robotic arms, and competitive quadcopters.",
-        "website": "https://robotics.skillbridge.edu",
-        "submittedAt": "2026-11-03T10:15:00Z",
-        "status": "pending",
-        "rejectionReason": null
-      }
-    ],
-    "total": 1
-  }
-}
-```
-
-### `POST /api/admin/organisations/:id/approve`
-
-Approves an organisation verification request and logs the action in the administrative audit log.
-
-**Response (200 OK)**:
-
-```json
-{
-  "success": true,
-  "data": {
-    "organisation": {
-      "id": "org_pending_01",
-      "name": "Robotics & AI Club",
-      "status": "approved"
-    }
-  }
-}
-```
-
-### `POST /api/admin/organisations/:id/reject`
-
-Rejects an organisation verification request. Requires a non-empty `reason`.
-
-**Request Body**:
-
-```json
-{
-  "reason": "Missing required faculty advisor endorsement letter on departmental letterhead."
-}
-```
-
-**Success Response (200 OK)**:
-
-```json
-{
-  "success": true,
-  "data": {
-    "organisation": {
-      "id": "org_pending_01",
-      "name": "Robotics & AI Club",
-      "status": "rejected",
-      "rejectionReason": "Missing required faculty advisor endorsement letter on departmental letterhead."
-    }
-  }
-}
-```
-
-**Validation Error Response (400 Bad Request)**:
-
-```json
-{
-  "success": false,
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "Rejection reason is required.",
-    "details": {
-      "reason": "Please provide a valid reason for rejecting this organisation."
-    }
-  }
-}
-```
-
-### `GET /api/admin/reports`
-
-Retrieves moderation reports filed by campus users.
-
-**Query Parameters**:
-
-- `status`: `'all'` (default), `'pending'`, `'resolved'`, `'dismissed'`
-
-**Response (200 OK)**:
-
-```json
-{
-  "success": true,
-  "data": {
-    "reports": [
-      {
-        "id": "rep_01",
-        "targetType": "task",
-        "targetId": "proj_01",
-        "targetTitle": "Suspicious Commercial Homework Assignment",
-        "reportedUser": {
-          "id": "usr_req_99",
-          "name": "Derek Commercial",
-          "email": "derek.commercial@external.org"
-        },
-        "reporterUser": {
-          "id": "usr_std_01",
-          "name": "Maya Lin",
-          "email": "maya.lin@skillbridge.edu"
-        },
-        "reason": "Academic Dishonesty / Paid Homework Proxy",
-        "details": "This task is offering off-platform monetary compensation to write a mid-term essay for an outside business school course.",
-        "status": "pending",
-        "createdAt": "2026-11-04T11:30:00Z",
-        "actionTaken": null,
-        "resolutionNote": null
-      }
-    ],
-    "total": 1
-  }
-}
-```
-
-### `POST /api/admin/reports/:id/action`
-
-Executes a moderation decision on a report. Requires a non-empty `note`.
-
-**Request Body**:
-
-```json
-{
-  "action": "remove_content",
-  "note": "Content violates Section 3 of Academic Honor Code. Removed immediately."
-}
-```
-
-Supported `action` values: `'dismiss'`, `'warn'`, `'remove_content'`, `'suspend_user'`.
-
-**Success Response (200 OK)**:
-
-```json
-{
-  "success": true,
-  "data": {
-    "report": {
-      "id": "rep_01",
-      "status": "resolved",
-      "actionTaken": "remove_content",
-      "resolutionNote": "Content violates Section 3 of Academic Honor Code. Removed immediately."
-    }
-  }
-}
-```
-
-**Validation Error Response (400 Bad Request)**:
-
-```json
-{
-  "success": false,
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "An action note is required.",
-    "details": {
-      "note": "Please provide a note or rationale for this moderation action."
-    }
-  }
-}
-```
-
-### `GET /api/admin/audit-log`
-
-Returns paginated platform governance actions.
-
-**Query Parameters**:
-
-- `page`: default `1`
-- `limit`: default `10`
-
-**Response (200 OK)**:
-
-```json
-{
-  "success": true,
-  "data": {
-    "logs": [
-      {
-        "id": "aud_15",
-        "action": "APPROVED_ORGANIZATION",
-        "targetType": "organisation",
-        "targetId": "org_00",
-        "targetName": "University Green Initiative",
-        "actorName": "Admin Sarah",
-        "actorEmail": "admin@skillbridge.edu",
-        "details": "Verified departmental charter and faculty endorsement.",
-        "timestamp": "2026-11-05T12:00:00Z"
-      }
-    ],
-    "pagination": {
-      "page": 1,
-      "limit": 10,
-      "total": 15,
-      "totalPages": 2
-    }
-  }
-}
-```
-
-### `GET /api/admin/stats`
-
-Returns campus network overview metrics and tasks by status breakdown.
-
-**Response (200 OK)**:
-
-```json
-{
-  "success": true,
-  "data": {
-    "metrics": {
-      "totalStudents": 1420,
-      "totalOrganisations": 38,
-      "activeTasks": 92,
-      "circulatingCoins": 84500,
-      "pendingVerifications": 3,
-      "resolvedReports": 26
+    "project": {
+      "id": "proj_01",
+      "title": "Audit Campus Food Waste Data",
+      "organization": "University Green Initiative",
+      "deliverable": "Cleaned spreadsheet (.csv or Google Sheet link) + brief 1-paragraph summary of discrepancies found.",
+      "criteria": [
+        { "id": "crit-1", "text": "Daily cafeteria logs compiled into weekly summary" },
+        { "id": "crit-2", "text": "Date formats standardized to ISO 8601" }
+      ],
+      "skills": [
+        { "name": "Excel", "level": "Level 2" },
+        { "name": "Data Entry", "level": "Level 1" }
+      ],
+      "sdg": 12,
+      "effort": "3 hours",
+      "dueDate": "2026-11-20",
+      "compensation": "Volunteer",
+      "rewardCoins": 20,
+      "status": "assigned",
+      "currentStep": 1,
+      "revisionLimit": 2,
+      "revisionsUsed": 0
     },
-    "tasksByStatus": [
-      { "status": "Draft", "count": 14 },
-      { "status": "Open", "count": 46 },
-      { "status": "In Progress", "count": 28 },
-      { "status": "Under Review", "count": 18 },
-      { "status": "Completed", "count": 162 }
+    "submissions": [
+      {
+        "id": "sub_01",
+        "submittedAt": "2026-11-06T14:00:00Z",
+        "note": "Completed initial pass on cafeteria logs.",
+        "links": [
+          { "label": "Google Sheet", "url": "https://docs.google.com/spreadsheets/d/abc123xyz" }
+        ],
+        "status": "revision_requested",
+        "requesterComment": "Great start! Please standardize dates in column C to ISO 8601 (YYYY-MM-DD)."
+      }
+    ],
+    "feedback": {
+      "status": "not_started",
+      "studentReview": null,
+      "requesterReview": null,
+      "isRevealed": false
+    },
+    "stake": {
+      "status": "held",
+      "amount": 30,
+      "required": false
+    }
+  }
+}
+```
+
+### `POST /api/projects/:id/submit`
+Submits student work deliverables (1 to 5 links with labels, http/https only) and a descriptive note.
+
+**Request Body**:
+```json
+{
+  "links": [
+    { "label": "Final Deliverable", "url": "https://github.com/skillbridge/sample-work" }
+  ],
+  "note": "All deliverables compiled according to the Scope Clarity Card criteria."
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "sub_02",
+    "projectId": "proj_01",
+    "status": "submitted",
+    "revisionsUsed": 1,
+    "message": "Work successfully submitted for requester review."
+  }
+}
+```
+
+**Error Responses**:
+- `400 Bad Request (REVISION_LIMIT_REACHED)`:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "REVISION_LIMIT_REACHED",
+    "message": "Maximum revision limit (2) reached for this task. Further resubmissions are locked."
+  }
+}
+```
+- `400 Bad Request (ILLEGAL_TRANSITION)`:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "ILLEGAL_TRANSITION",
+    "message": "This task is not in an active submission state. Please refresh the page."
+  }
+}
+```
+
+### `POST /api/projects/:id/feedback`
+Submits double-blind mutual feedback from the student to the requester (ratings, tags, comment).
+
+**Request Body**:
+```json
+{
+  "ratings": {
+    "clarity": 5,
+    "communication": 5,
+    "fairness": 5
+  },
+  "tags": ["Clear Scope", "Responsive", "Helpful Guidance"],
+  "comment": "Clear instructions and quick answers to all questions throughout the task."
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "status": "waiting_for_other",
+    "isRevealed": false,
+    "message": "Feedback submitted successfully. Reviews will be revealed once both parties have submitted."
+  }
+}
+```
+
+### `GET /api/stakes/me`
+Retrieves commitment stakes associated with the authenticated student's paid tasks.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "stakes": [
+      {
+        "id": "stk_01",
+        "taskId": "proj_paid_01",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "amount": 30,
+        "status": "held",
+        "heldAt": "2026-11-02T14:30:00Z",
+        "releasedAt": null
+      },
+      {
+        "id": "stk_02",
+        "taskId": "proj_04",
+        "taskTitle": "Transcribe Biology Lab Oral History Interviews",
+        "amount": 30,
+        "status": "released",
+        "heldAt": "2026-10-20T12:30:00Z",
+        "releasedAt": "2026-11-01T10:00:00Z"
+      }
     ]
   }
 }
 ```
 
-### `GET /api/admin/llm-usage`
+---
 
-Returns operational metrics for Gemini and fallback heuristic routing.
 
-**Response (200 OK)**:
-
-```json
-{
-  "success": true,
-  "data": {
-    "summary": {
-      "callsPerDay": 342,
-      "estimatedCost": "$4.18",
-      "fallbackRate": "1.8%"
-    },
-    "history": [
-      { "date": "2026-10-30", "calls": 280, "cost": 3.42, "fallbackCount": 4 },
-      { "date": "2026-10-31", "calls": 310, "cost": 3.85, "fallbackCount": 6 },
-      { "date": "2026-11-01", "calls": 295, "cost": 3.6, "fallbackCount": 5 },
-      { "date": "2026-11-02", "calls": 330, "cost": 4.05, "fallbackCount": 7 },
-      { "date": "2026-11-03", "calls": 365, "cost": 4.45, "fallbackCount": 6 },
-      { "date": "2026-11-04", "calls": 340, "cost": 4.15, "fallbackCount": 5 },
-      { "date": "2026-11-05", "calls": 342, "cost": 4.18, "fallbackCount": 6 }
-    ],
-    "modelBreakdown": [
-      { "model": "gemini-1.5-flash", "calls": 2180, "percentage": "91.2%" },
-      { "model": "rule-based-fallback", "calls": 42, "percentage": "1.8%" },
-      { "model": "gemini-1.5-pro", "calls": 168, "percentage": "7.0%" }
-    ]
-  }
-}
-```

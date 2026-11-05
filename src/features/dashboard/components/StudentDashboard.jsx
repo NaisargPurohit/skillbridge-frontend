@@ -1,0 +1,538 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { apiClient } from '../../../lib/api/client.js';
+import { queryKeys } from '../../../lib/api/query.js';
+import { useAuth } from '../../auth/useAuth.js';
+import { CoinChip } from '../../../components/ui/CoinChip.jsx';
+import { Badge } from '../../../components/ui/Badge.jsx';
+import { Button } from '../../../components/ui/Button.jsx';
+import { Skeleton } from '../../../components/ui/Skeleton.jsx';
+import { EmptyState } from '../../../components/ui/EmptyState.jsx';
+import { StarRating } from '../../../components/ui/StarRating.jsx';
+import {
+  Flame,
+  Wallet,
+  Clock,
+  Briefcase,
+  ArrowRight,
+  AlertCircle,
+  RotateCcw,
+} from 'lucide-react';
+
+export function StudentDashboard() {
+  const { user } = useAuth();
+
+  const {
+    data: dashboardData,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
+    queryKey: queryKeys.dashboard.student,
+    queryFn: async () => {
+      const res = await apiClient.get('/api/dashboard/student');
+      return res?.data ?? res;
+    },
+    staleTime: 1000 * 60 * 2,
+  });
+
+  const wallet = dashboardData?.wallet || { available: 0, locked: 0, lifetimeEarned: 0 };
+  const streak = dashboardData?.streak || { currentStreak: 0, longestStreak: 0, freezesRemaining: 0 };
+  const activeTasks = dashboardData?.activeTasks || [];
+  const recentApplications = dashboardData?.recentApplications || [];
+  const upcomingDeadlines = dashboardData?.upcomingDeadlines || [];
+  const feedbackToGive = dashboardData?.feedbackToGive || [];
+  const recentRevealedFeedback = dashboardData?.recentRevealedFeedback || [];
+
+  return (
+    <div className="space-y-8" data-testid="student-dashboard">
+      {/* 1. Header & Welcome Banner with Single H1 */}
+      <div className="rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                Welcome back, {user?.name || 'Explorer'}!
+              </h1>
+              <Badge variant="teal" size="sm">
+                Student
+              </Badge>
+            </div>
+            <p className="mt-1.5 font-body text-sm text-[#4B5563]">
+              Track your active campus micro-tasks, streak milestones, and verified credentials.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <CoinChip amount={wallet.available} size="lg" animateBounce />
+            <Link
+              to="/streak"
+              className="flex items-center gap-1.5 rounded-chip border border-amber/30 bg-amber/15 px-3 py-1 text-sm font-bold text-[#B45309] hover:bg-amber/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+              aria-label={`View streak calendar: current streak is ${streak.currentStreak} days`}
+            >
+              <Flame className="h-4 w-4 text-amber" aria-hidden="true" />
+              <span>{streak.currentStreak} Day Streak</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Global Error Banner if initial fetch fails */}
+      {isError && (
+        <div
+          role="alert"
+          className="rounded-card border border-danger/30 bg-danger/10 p-4 text-sm text-danger flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-2">
+            <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>{error?.message || 'Failed to load your student dashboard. Please try again.'}</span>
+          </div>
+          <Button variant="outline" size="sm" onClick={() => refetch()} leftIcon={<RotateCcw className="h-3.5 w-3.5" />}>
+            Retry
+          </Button>
+        </div>
+      )}
+
+      {/* 2. Top Metric Summaries: Wallet Card + Streak Card */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        {/* Wallet Summary Block */}
+        <div
+          data-testid="dashboard-wallet-card"
+          className="flex flex-col justify-between rounded-card border border-teal/15 bg-white p-6 shadow-soft"
+        >
+          <div>
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563]">
+                Campus Wallet
+              </span>
+              <Wallet className="h-5 w-5 text-teal" aria-hidden="true" />
+            </div>
+
+            {isLoading ? (
+              <div className="mt-3 space-y-2">
+                <Skeleton className="h-8 w-32" />
+                <Skeleton className="h-4 w-48" />
+              </div>
+            ) : (
+              <>
+                <div className="mt-3 flex items-baseline gap-2">
+                  <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+                    {wallet.available}
+                  </span>
+                  <span className="text-sm font-medium text-[#4B5563]">SkillCoins available</span>
+                </div>
+
+                <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#4B5563]">
+                  <span>
+                    <strong className="text-ink font-semibold tabular-nums">{wallet.locked}</strong> locked in stakes
+                  </span>
+                  <span>&bull;</span>
+                  <span>
+                    <strong className="text-ink font-semibold tabular-nums">{wallet.lifetimeEarned}</strong> lifetime earned
+                  </span>
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="mt-5 border-t border-teal/10 pt-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[11px] text-[#4B5563] leading-tight">
+              SkillCoins are points with no cash value and cannot be bought or redeemed for cash.
+            </p>
+            <Link
+              to="/wallet"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+            >
+              <span>Wallet Details</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Streak Summary Block */}
+        <div
+          data-testid="dashboard-streak-card"
+          className="flex flex-col justify-between rounded-card border border-teal/15 bg-white p-6 shadow-soft"
+        >
+          <div>
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563]">
+                Daily Activity Streak
+              </span>
+              <Flame className="h-5 w-5 text-amber" aria-hidden="true" />
+            </div>
+
+            {isLoading ? (
+              <div className="mt-3 space-y-2">
+                <Skeleton className="h-8 w-28" />
+                <Skeleton className="h-4 w-40" />
+              </div>
+            ) : (
+              <>
+                <div className="mt-3 flex items-baseline gap-2">
+                  <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+                    {streak.currentStreak}
+                  </span>
+                  <span className="text-sm font-medium text-[#4B5563]">days consecutive</span>
+                </div>
+
+                <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#4B5563]">
+                  <span>
+                    Best: <strong className="text-ink font-semibold tabular-nums">{streak.longestStreak}</strong> days
+                  </span>
+                  <span>&bull;</span>
+                  <span className="text-[#0B5C55] font-semibold">
+                    {streak.freezesRemaining} streak freeze available
+                  </span>
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="mt-5 border-t border-teal/10 pt-3 flex items-center justify-between">
+            <span className="text-[11px] text-[#4B5563]">
+              Complete daily campus tasks to build your streak.
+            </span>
+            <Link
+              to="/streak"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+            >
+              <span>View Streak Calendar</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Active Tasks Section */}
+      <section aria-labelledby="active-tasks-heading" className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
+        <div className="mb-4 flex items-center justify-between">
+          <div>
+            <h2 id="active-tasks-heading" className="font-display text-xl font-bold text-ink">
+              Active Tasks
+            </h2>
+            <p className="mt-0.5 text-xs text-[#4B5563]">
+              Verified campus micro-tasks assigned to you currently in progress
+            </p>
+          </div>
+          <Link
+            to="/tasks"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+          >
+            <span>Explore More Tasks</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {isLoading ? (
+          <div className="space-y-3" data-testid="active-tasks-loading">
+            <Skeleton className="h-20 w-full rounded-card" />
+            <Skeleton className="h-20 w-full rounded-card" />
+          </div>
+        ) : activeTasks.length > 0 ? (
+          <div className="space-y-3" data-testid="active-tasks-list">
+            {activeTasks.map((task) => (
+              <div
+                key={task.id}
+                className="flex flex-col gap-3 rounded-card border border-teal/15 bg-sand/40 p-4 transition-all hover:border-teal/30 hover:bg-sand/70 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-display text-base font-bold text-ink">
+                      {task.title}
+                    </h3>
+                    <Badge variant="teal" size="sm">
+                      {task.progressStep || 'Assigned'}
+                    </Badge>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#4B5563]">
+                    <span className="flex items-center gap-1">
+                      <Briefcase className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                      <span>{task.organization}</span>
+                    </span>
+                    <span>&bull;</span>
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
+                      <span>Due: {task.dueDate}</span>
+                    </span>
+                    <span>&bull;</span>
+                    <span>{task.effortHours}h estimated effort</span>
+                  </div>
+                  <p className="text-xs text-[#4B5563] italic">
+                    Deliverable: {task.deliverable}
+                  </p>
+                </div>
+
+                <div className="shrink-0 pt-2 sm:pt-0">
+                  <Link to={`/work/${task.id}`}>
+                    <Button variant="primary" size="sm" className="w-full sm:w-auto">
+                      Open Workspace
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            title="No Active Tasks"
+            description="You do not have any assigned tasks in progress right now. Explore open listings to apply and start building your verified portfolio."
+            action={
+              <Link to="/tasks">
+                <Button variant="primary" size="sm">
+                  Browse Available Tasks
+                </Button>
+              </Link>
+            }
+          />
+        )}
+      </section>
+
+      {/* 4. Two-Column Row: Recent Applications & Upcoming Deadlines */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Recent Applications */}
+        <section
+          aria-labelledby="recent-apps-heading"
+          className="rounded-card border border-teal/15 bg-white p-6 shadow-soft flex flex-col justify-between"
+        >
+          <div>
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h2 id="recent-apps-heading" className="font-display text-lg font-bold text-ink">
+                  Recent Applications
+                </h2>
+                <p className="mt-0.5 text-xs text-[#4B5563]">
+                  Status of tasks you applied for
+                </p>
+              </div>
+            </div>
+
+            {isLoading ? (
+              <div className="space-y-3" data-testid="recent-apps-loading">
+                <Skeleton className="h-14 w-full rounded-md" />
+                <Skeleton className="h-14 w-full rounded-md" />
+              </div>
+            ) : recentApplications.length > 0 ? (
+              <div className="space-y-2.5" data-testid="recent-apps-list">
+                {recentApplications.map((app) => {
+                  const isPending = app.status === 'pending';
+                  const isAccepted = app.status === 'accepted';
+                  return (
+                    <div
+                      key={app.id}
+                      className="flex items-center justify-between gap-3 rounded-md border border-teal/10 bg-sand/30 p-3 text-xs"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <Link
+                          to={`/tasks/${app.taskId}`}
+                          className="font-semibold text-ink hover:text-teal hover:underline line-clamp-1"
+                        >
+                          {app.taskTitle}
+                        </Link>
+                        <p className="text-[#4B5563] truncate">{app.organization}</p>
+                      </div>
+
+                      <div className="shrink-0">
+                        {isPending && (
+                          <Badge variant="amber" size="sm">
+                            Under Review
+                          </Badge>
+                        )}
+                        {isAccepted && (
+                          <Badge variant="teal" size="sm">
+                            Accepted
+                          </Badge>
+                        )}
+                        {!isPending && !isAccepted && (
+                          <Badge variant="neutral" size="sm">
+                            Not Selected
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <EmptyState
+                title="No Applications"
+                description="You haven't applied for any tasks yet."
+              />
+            )}
+          </div>
+        </section>
+
+        {/* Upcoming Deadlines */}
+        <section
+          aria-labelledby="deadlines-heading"
+          className="rounded-card border border-teal/15 bg-white p-6 shadow-soft flex flex-col justify-between"
+        >
+          <div>
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h2 id="deadlines-heading" className="font-display text-lg font-bold text-ink">
+                  Upcoming Deadlines
+                </h2>
+                <p className="mt-0.5 text-xs text-[#4B5563]">
+                  Stay ahead on scheduled milestone deliveries
+                </p>
+              </div>
+            </div>
+
+            {isLoading ? (
+              <div className="space-y-3" data-testid="deadlines-loading">
+                <Skeleton className="h-14 w-full rounded-md" />
+                <Skeleton className="h-14 w-full rounded-md" />
+              </div>
+            ) : upcomingDeadlines.length > 0 ? (
+              <div className="space-y-2.5" data-testid="deadlines-list">
+                {upcomingDeadlines.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center justify-between gap-3 rounded-md border border-teal/10 bg-sand/30 p-3 text-xs"
+                  >
+                    <div className="min-w-0 space-y-0.5">
+                      <p className="font-semibold text-ink line-clamp-1">{item.taskTitle}</p>
+                      <p className="text-[#4B5563]">
+                        {new Date(item.deadline).toLocaleDateString(undefined, {
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </p>
+                    </div>
+
+                    <div className="shrink-0">
+                      <span className="rounded-chip border border-amber/30 bg-amber/15 px-2.5 py-1 text-[11px] font-bold text-[#B45309]">
+                        Due in {item.daysRemaining} days
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                title="No Upcoming Deadlines"
+                description="You're all caught up with no impending deadlines."
+              />
+            )}
+          </div>
+        </section>
+      </div>
+
+      {/* 5. Two-Column Row: Feedback to Give & Recent Revealed Feedback */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Feedback to Give */}
+        <section
+          aria-labelledby="feedback-give-heading"
+          className="rounded-card border border-teal/15 bg-white p-6 shadow-soft flex flex-col justify-between"
+        >
+          <div>
+            <div className="mb-4">
+              <h2 id="feedback-give-heading" className="font-display text-lg font-bold text-ink">
+                Feedback to Give
+              </h2>
+              <p className="mt-0.5 text-xs text-[#4B5563]">
+                Mutual reviews awaiting your submission to reveal mutual ratings
+              </p>
+            </div>
+
+            {isLoading ? (
+              <div className="space-y-3" data-testid="feedback-give-loading">
+                <Skeleton className="h-20 w-full rounded-md" />
+              </div>
+            ) : feedbackToGive.length > 0 ? (
+              <div className="space-y-3" data-testid="feedback-give-list">
+                {feedbackToGive.map((item) => (
+                  <div
+                    key={item.taskId}
+                    className="rounded-card border border-teal/20 bg-teal-soft/20 p-4 space-y-2 text-xs"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-ink">{item.taskTitle}</span>
+                      <span className="text-[11px] text-[#4B5563]">{item.organization}</span>
+                    </div>
+                    <p className="text-[#4B5563] leading-relaxed">
+                      Task accepted! Submit your review to unlock both sides under our double-blind review policy.
+                    </p>
+                    <div className="pt-1 flex justify-end">
+                      <Link to={item.link || `/work/${item.taskId}`}>
+                        <Button variant="secondary" size="sm">
+                          Give Feedback
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                title="No Pending Feedback"
+                description="You have no tasks awaiting review submission."
+              />
+            )}
+          </div>
+        </section>
+
+        {/* Recent Revealed Feedback */}
+        <section
+          aria-labelledby="feedback-revealed-heading"
+          className="rounded-card border border-teal/15 bg-white p-6 shadow-soft flex flex-col justify-between"
+        >
+          <div>
+            <div className="mb-4">
+              <h2 id="feedback-revealed-heading" className="font-display text-lg font-bold text-ink">
+                Recent Verified Feedback
+              </h2>
+              <p className="mt-0.5 text-xs text-[#4B5563]">
+                Double-blind feedback unlocked after both parties submitted
+              </p>
+            </div>
+
+            {isLoading ? (
+              <div className="space-y-3" data-testid="feedback-revealed-loading">
+                <Skeleton className="h-24 w-full rounded-md" />
+              </div>
+            ) : recentRevealedFeedback.length > 0 ? (
+              <div className="space-y-3" data-testid="feedback-revealed-list">
+                {recentRevealedFeedback.map((rev) => (
+                  <div
+                    key={rev.id}
+                    className="rounded-card border border-teal/15 bg-sand/40 p-4 space-y-2 text-xs"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-ink">{rev.taskTitle}</span>
+                      <StarRating value={rev.rating || 5} readonly size="sm" />
+                    </div>
+                    <p className="text-ink font-body italic">&ldquo;{rev.comment}&rdquo;</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-teal/10 text-[11px] text-[#4B5563]">
+                      <div className="flex flex-wrap gap-1">
+                        {rev.tags?.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-chip border border-teal/20 bg-white px-2 py-0.5 text-[10px] font-semibold text-teal"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <span>{rev.organization}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                title="No Revealed Feedback Yet"
+                description="Complete tasks and submit mutual reviews to build your verified feedback history."
+              />
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+export default StudentDashboard;

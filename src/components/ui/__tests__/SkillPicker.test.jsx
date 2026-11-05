@@ -48,10 +48,31 @@ describe('SkillPicker Accessibility & Keyboard Navigation', () => {
     const onChange = vi.fn();
     render(<SkillPickerWrapper onChange={onChange} />);
 
-    const slider = screen.getByRole('slider');
+    const slider = screen.getByRole('slider', { name: /proficiency level/i });
     expect(slider).toHaveAttribute('aria-valuenow', '3');
+    expect(slider).toHaveAttribute('aria-valuemin', '1');
+    expect(slider).toHaveAttribute('aria-valuemax', '5');
+    expect(slider).toHaveAttribute('aria-valuetext', 'Level 3: Intermediate (Independent work)');
+    expect(slider.style.background).toContain('linear-gradient');
 
-    fireEvent.change(slider, { target: { value: '5' } });
-    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ level: 5 }));
+    // ArrowRight increases from 3 to 4
+    fireEvent.keyDown(slider, { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ level: 4 }));
+
+    // ArrowLeft decreases from 4 back to 3
+    fireEvent.keyDown(slider, { key: 'ArrowLeft' });
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ level: 3 }));
+
+    // Home jumps to min (1)
+    fireEvent.keyDown(slider, { key: 'Home' });
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ level: 1 }));
+
+    // End jumps to max (5)
+    fireEvent.keyDown(slider, { key: 'End' });
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ level: 5 }));
+
+    // Change event
+    fireEvent.change(slider, { target: { value: '2' } });
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ level: 2 }));
   });
 });

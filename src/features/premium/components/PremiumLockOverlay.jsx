@@ -27,18 +27,24 @@ export function PremiumLockOverlay({
   title = 'Premium Feature',
   description = 'Earned with SkillCoins, never bought with money.',
   className = '',
+  variant = 'dark',
 }) {
+  const isLight = variant === 'light';
   const buttonText = `Unlock for ${cost} coins (${duration})`;
 
   return (
     <div
       data-testid="premium-lock-container"
-      className={`premium-lock-container relative overflow-hidden rounded-2xl border border-amber/30 bg-[#091D1B] shadow-2xl ${className}`.trim()}
+      className={`premium-lock-container relative overflow-hidden rounded-2xl min-h-[200px] flex flex-col justify-center border ${
+        isLight
+          ? 'border-amber/40 bg-sand/60 shadow-soft'
+          : 'border-amber/30 bg-[#091D1B] shadow-2xl'
+      } ${className}`.trim()}
     >
       {/* 1. Underlying Content Layer */}
       <div
         data-testid="premium-content-layer"
-        className={`premium-content-layer transition-all duration-300 ${
+        className={`premium-content-layer w-full transition-all duration-300 ${
           isLocked ? 'pointer-events-none select-none filter blur-[4px] opacity-40' : 'opacity-100 filter-none'
         }`}
         aria-hidden={isLocked}
@@ -50,20 +56,22 @@ export function PremiumLockOverlay({
       <div
         data-testid="premium-lock-overlay"
         aria-hidden={!isLocked}
-        className={`premium-lock-overlay absolute inset-0 z-20 flex flex-col items-center justify-center p-4 text-center transition-opacity duration-300 ${
+        className={`premium-lock-overlay absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300 ${
           isLocked
-            ? 'bg-ink/75 backdrop-blur-[2px] opacity-100 pointer-events-auto'
+            ? isLight
+              ? 'bg-white/85 backdrop-blur-[3px] opacity-100 pointer-events-auto'
+              : 'bg-ink/75 backdrop-blur-[2px] opacity-100 pointer-events-auto'
             : 'opacity-0 pointer-events-none'
         }`}
       >
         {/* Animated Padlock with Separated SVG Shackle */}
         <div
           data-testid="premium-lock-icon"
-          className="premium-lock-icon mb-2.5 flex h-12 w-12 items-center justify-center rounded-full border border-amber/40 bg-amber/20 shadow-soft"
+          className="premium-lock-icon mb-2 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-amber/40 bg-amber/20 shadow-soft shrink-0"
         >
           <svg
             data-testid="premium-lock-svg"
-            className="premium-lock-svg h-6 w-6 text-amber"
+            className="premium-lock-svg h-5 w-5 sm:h-6 sm:w-6 text-amber-700 dark:text-amber"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -97,10 +105,12 @@ export function PremiumLockOverlay({
 
         {/* Feature Title */}
         <div className="flex items-center gap-1.5 mb-1">
-          <Sparkles className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
+          <Sparkles className="h-3.5 w-3.5 text-amber-700 dark:text-amber" aria-hidden="true" />
           <h3
             data-testid="premium-lock-title"
-            className="font-display text-base font-bold tracking-tight text-sand"
+            className={`font-display text-base font-bold tracking-tight ${
+              isLight ? 'text-ink' : 'text-sand'
+            }`}
           >
             {title}
           </h3>
@@ -110,7 +120,9 @@ export function PremiumLockOverlay({
         {description && (
           <p
             data-testid="premium-lock-description"
-            className="font-body mb-3 max-w-xs text-xs text-sand/80"
+            className={`font-body mb-3 max-w-sm text-xs leading-relaxed ${
+              isLight ? 'text-[#4B5563]' : 'text-sand/80'
+            }`}
           >
             {description}
           </p>
@@ -124,7 +136,7 @@ export function PremiumLockOverlay({
           tabIndex={isLocked ? 0 : -1}
           disabled={!isLocked}
           onClick={onUnlock}
-          className="premium-unlock-btn inline-flex items-center gap-2 rounded-chip border border-amber/40 bg-amber px-4 py-2 text-xs font-bold text-ink shadow-soft hover:bg-amber/90 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+          className="premium-unlock-btn inline-flex items-center gap-2 rounded-chip border border-amber/40 bg-amber px-4 py-2 text-xs font-bold text-ink shadow-soft hover:bg-amber/90 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-white"
         >
           <Coins className="h-3.5 w-3.5 text-ink shrink-0" aria-hidden="true" />
           <span>{buttonText}</span>

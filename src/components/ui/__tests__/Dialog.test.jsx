@@ -111,4 +111,34 @@ describe('Dialog Accessibility & Keyboard Navigation', () => {
       expect(document.activeElement).toBe(openBtn);
     });
   });
+
+  it('keeps focus while typing into a controlled input inside Dialog without losing focus per keystroke', async () => {
+    function ControlledDialog() {
+      const [isOpen, setIsOpen] = useState(true);
+      const [text, setText] = useState('');
+      return (
+        <Dialog isOpen={isOpen} onClose={() => setIsOpen(false)} title="Typing Focus Test">
+          <label htmlFor="test-input">Test Field</label>
+          <input
+            id="test-input"
+            type="text"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+          />
+        </Dialog>
+      );
+    }
+
+    const user = userEvent.setup();
+    render(<ControlledDialog />);
+
+    const input = screen.getByLabelText('Test Field');
+    const sentence = 'This is a long sentence typed into a dialog to verify focus persistence.';
+    expect(sentence.length).toBeGreaterThanOrEqual(40);
+
+    await user.type(input, sentence);
+
+    expect(input).toHaveValue(sentence);
+    expect(document.activeElement).toBe(input);
+  });
 });
