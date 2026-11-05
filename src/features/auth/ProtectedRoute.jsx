@@ -5,6 +5,7 @@ import { queryClient, queryKeys } from '../../lib/api/query.js';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
+import { isRoleAuthorized } from './roles.js';
 
 /**
  * ProtectedRoute component for route authorization.
@@ -46,7 +47,7 @@ export function ProtectedRoute({ roles, children }) {
     return <Navigate to={`/login?returnTo=${encodeURIComponent(returnTo)}`} replace />;
   }
 
-  if (roles && roles.length > 0 && !roles.includes(effectiveRole)) {
+  if (roles && roles.length > 0 && !isRoleAuthorized(roles, effectiveRole)) {
     return (
       <div
         role="alert"
