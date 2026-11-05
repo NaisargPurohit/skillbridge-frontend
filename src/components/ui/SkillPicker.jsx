@@ -217,29 +217,112 @@ export function SkillPicker({
           </span>
         </div>
 
-        <input
-          id={`${id}-level-slider`}
-          type="range"
-          min="1"
-          max="5"
-          step="1"
-          value={level}
-          disabled={disabled}
-          onChange={(e) => handleLevelChange(e.target.value)}
-          aria-valuemin={1}
-          aria-valuemax={5}
-          aria-valuenow={level}
-          aria-valuetext={`Level ${level}: ${LEVEL_LABELS[level]}`}
-          className="h-2 w-full cursor-pointer appearance-none rounded-chip bg-teal/20 accent-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-        />
+        {(() => {
+          const minLevel = 1;
+          const maxLevel = 5;
+          const stepLevel = 1;
+          const levelPct = Math.max(0, Math.min(100, ((level - minLevel) / (maxLevel - minLevel)) * 100));
+          const filledColor = isLight ? '#0F766E' : '#14B8A6';
+          const unfilledColor = isLight ? '#6B7280' : '#4B5563';
+          const levelTrackBackground = `linear-gradient(to right, ${filledColor} 0%, ${filledColor} ${levelPct}%, ${unfilledColor} ${levelPct}%, ${unfilledColor} 100%)`;
 
-        <div className={`flex justify-between px-1 text-[11px] font-semibold tabular-nums ${isLight ? 'text-[#4B5563]' : 'text-sand/70'}`}>
-          <span>1 (Beginner)</span>
-          <span>2</span>
-          <span>3</span>
-          <span>4</span>
-          <span>5 (Expert)</span>
-        </div>
+          const handleSliderKeyDown = (e) => {
+            let nextLevel = level;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              nextLevel = Math.min(maxLevel, level + stepLevel);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+              e.preventDefault();
+              nextLevel = Math.max(minLevel, level - stepLevel);
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              nextLevel = minLevel;
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              nextLevel = maxLevel;
+            } else {
+              return;
+            }
+            handleLevelChange(nextLevel);
+          };
+
+          const levelTicks = [
+            { val: 1, label: '1 (Beginner)' },
+            { val: 2, label: '2' },
+            { val: 3, label: '3' },
+            { val: 4, label: '4' },
+            { val: 5, label: '5 (Expert)' },
+          ];
+
+          return (
+            <>
+              <input
+                id={`${id}-level-slider`}
+                type="range"
+                min={minLevel}
+                max={maxLevel}
+                step={stepLevel}
+                value={level}
+                disabled={disabled}
+                onChange={(e) => handleLevelChange(Number(e.target.value))}
+                onKeyDown={handleSliderKeyDown}
+                aria-label="Proficiency Level"
+                aria-valuemin={minLevel}
+                aria-valuemax={maxLevel}
+                aria-valuenow={level}
+                aria-valuetext={`Level ${level}: ${LEVEL_LABELS[level]}`}
+                style={{ background: levelTrackBackground }}
+                className="h-2.5 w-full cursor-pointer appearance-none rounded-full accent-teal border border-teal/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              />
+
+              <div className="relative mt-1 h-1.5" aria-hidden="true">
+                {levelTicks.map((t) => {
+                  const tPct = ((t.val - minLevel) / (maxLevel - minLevel)) * 100;
+                  return (
+                    <span
+                      key={t.val}
+                      style={{
+                        left: `${tPct}%`,
+                        transform: 'translateX(-50%)',
+                      }}
+                      className={`absolute top-0 h-1.5 w-0.5 rounded-full ${
+                        tPct <= levelPct ? (isLight ? 'bg-teal' : 'bg-teal-soft') : (isLight ? 'bg-gray-500' : 'bg-gray-400')
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+
+              <div
+                className={`relative mt-1 h-5 text-[11px] font-semibold tabular-nums ${
+                  isLight ? 'text-[#4B5563]' : 'text-sand/70'
+                }`}
+                aria-hidden="true"
+              >
+                {levelTicks.map((t) => {
+                  const tPct = ((t.val - minLevel) / (maxLevel - minLevel)) * 100;
+                  return (
+                    <span
+                      key={t.val}
+                      style={{
+                        left: `${tPct}%`,
+                        transform:
+                          tPct === 0
+                            ? 'translateX(0%)'
+                            : tPct === 100
+                            ? 'translateX(-100%)'
+                            : 'translateX(-50%)',
+                      }}
+                      className="absolute"
+                    >
+                      {t.label}
+                    </span>
+                  );
+                })}
+              </div>
+            </>
+          );
+        })()}
       </div>
 
       {error && (

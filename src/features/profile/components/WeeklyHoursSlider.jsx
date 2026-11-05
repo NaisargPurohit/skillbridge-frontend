@@ -11,15 +11,50 @@ import { Clock } from 'lucide-react';
  */
 export function WeeklyHoursSlider({ value = 8, onChange, error }) {
   const id = useId();
-  const numValue = Number(value) || 0;
+  const numValue = Number(value) || 1;
+  const min = 1;
+  const max = 40;
+  const step = 1;
+
+  const pct = Math.max(0, Math.min(100, ((numValue - min) / (max - min)) * 100));
 
   const getHoursDescription = (hrs) => {
-    if (hrs === 0) return 'Not currently available for new tasks';
     if (hrs <= 5) return 'Light micro-tasks (~1-2 tasks per week)';
     if (hrs <= 15) return 'Moderate contributor (~2-4 tasks per week)';
     if (hrs <= 25) return 'Active student worker (~4-6 tasks per week)';
     return 'High commitment availability';
   };
+
+  const handleKeyDown = (e) => {
+    let nextValue = numValue;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      nextValue = Math.min(max, numValue + step);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      nextValue = Math.max(min, numValue - step);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      nextValue = min;
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      nextValue = max;
+    } else {
+      return;
+    }
+    onChange?.(nextValue);
+  };
+
+  const ticks = [
+    { val: 1, label: '1 hr' },
+    { val: 10, label: '10 hrs' },
+    { val: 20, label: '20 hrs' },
+    { val: 30, label: '30 hrs' },
+    { val: 40, label: '40 hrs' },
+  ];
+
+  // 3:1 contrast track: #6B7280 (gray-500) has contrast 4.9:1 against #FAF7F2 sand and 4.6:1 against white
+  const trackBackground = `linear-gradient(to right, #0F766E 0%, #0F766E ${pct}%, #6B7280 ${pct}%, #6B7280 100%)`;
 
   return (
     <div className="space-y-3">
@@ -40,24 +75,63 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
         <input
           id={`${id}-slider`}
           type="range"
-          min="1"
-          max="40"
-          step="1"
-          value={numValue || 1}
+          min={min}
+          max={max}
+          step={step}
+          value={numValue}
           onChange={(e) => onChange?.(Number(e.target.value))}
-          aria-valuemin={1}
-          aria-valuemax={40}
+          onKeyDown={handleKeyDown}
+          aria-label="Weekly Availability"
+          aria-valuemin={min}
+          aria-valuemax={max}
           aria-valuenow={numValue}
           aria-valuetext={`${numValue} hours per week. ${getHoursDescription(numValue)}`}
-          className="h-2 w-full cursor-pointer appearance-none rounded-chip bg-teal/20 accent-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          style={{ background: trackBackground }}
+          className="h-2.5 w-full cursor-pointer appearance-none rounded-full accent-teal border border-teal/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
         />
 
-        <div className="mt-2 flex justify-between text-[11px] font-semibold tabular-nums text-[#4B5563]">
-          <span>1 hr</span>
-          <span>10 hrs</span>
-          <span>20 hrs</span>
-          <span>30 hrs</span>
-          <span>40 hrs</span>
+        <div className="relative mt-1 h-1.5" aria-hidden="true">
+          {ticks.map((t) => {
+            const tPct = ((t.val - min) / (max - min)) * 100;
+            return (
+              <span
+                key={t.val}
+                style={{
+                  left: `${tPct}%`,
+                  transform: 'translateX(-50%)',
+                }}
+                className={`absolute top-0 h-1.5 w-0.5 rounded-full ${
+                  tPct <= pct ? 'bg-teal' : 'bg-gray-500'
+                }`}
+              />
+            );
+          })}
+        </div>
+
+        <div
+          className="relative mt-1 h-5 text-[11px] font-semibold tabular-nums text-[#4B5563]"
+          aria-hidden="true"
+        >
+          {ticks.map((t) => {
+            const tPct = ((t.val - min) / (max - min)) * 100;
+            return (
+              <span
+                key={t.val}
+                style={{
+                  left: `${tPct}%`,
+                  transform:
+                    tPct === 0
+                      ? 'translateX(0%)'
+                      : tPct === 100
+                      ? 'translateX(-100%)'
+                      : 'translateX(-50%)',
+                }}
+                className="absolute"
+              >
+                {t.label}
+              </span>
+            );
+          })}
         </div>
 
         <p className="mt-2 text-xs text-[#4B5563]">
