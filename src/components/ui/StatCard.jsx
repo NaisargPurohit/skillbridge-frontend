@@ -43,7 +43,7 @@ export function StatCard({
       </div>
 
       <div className="mt-3 flex items-baseline gap-2">
-        <span className="font-display text-3xl font-bold tabular-nums tracking-tight text-surface-text dark:text-sand">
+        <span className="font-display text-3xl font-bold tabular-nums tracking-tight text-ink dark:text-sand">
           {value}
         </span>
       </div>

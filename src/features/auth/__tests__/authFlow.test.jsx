@@ -181,9 +181,9 @@ describe('Auth Flow: Register, Login, and Logout', () => {
         await user.click(submitButton);
 
         // Verify redirect to dashboard
-        const dashboardElement = await screen.findByText(
-          /featured micro-tasks/i,
-          {},
+        const dashboardElement = await screen.findByRole(
+          'heading',
+          { level: 1, name: /welcome back/i },
           { timeout: 8000 }
         );
         expect(dashboardElement).toBeInTheDocument();
@@ -256,7 +256,7 @@ describe('Auth Flow: Register, Login, and Logout', () => {
       render(<RouterProvider router={router} />);
 
       // Wait until dashboard loads
-      await screen.findByText(/featured micro-tasks/i, {}, { timeout: 8000 });
+      await screen.findByRole('heading', { level: 1, name: /welcome back/i }, { timeout: 8000 });
 
       // Put some dummy data in queryCache to verify it gets cleared
       queryClient.setQueryData(['test-key'], { dummy: 'data' });

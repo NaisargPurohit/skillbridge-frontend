@@ -104,5 +104,37 @@ describe('ProtectedRoute component', () => {
 
     expect(screen.getByText('Management Section')).toBeInTheDocument();
   });
+
+  it('maps backend moderator role to admin console permissions and grants access', () => {
+    renderWithAuth(
+      <ProtectedRoute roles={['admin']}>
+        <div>Moderator Console Access</div>
+      </ProtectedRoute>,
+      {
+        isAuthenticated: true,
+        isLoading: false,
+        role: 'moderator',
+      }
+    );
+
+    expect(screen.getByText('Moderator Console Access')).toBeInTheDocument();
+  });
+
+  it('blocks non-moderator students from admin console with 403 Forbidden screen', () => {
+    renderWithAuth(
+      <ProtectedRoute roles={['admin']}>
+        <div>Moderator Console Access</div>
+      </ProtectedRoute>,
+      {
+        isAuthenticated: true,
+        isLoading: false,
+        role: 'student',
+      }
+    );
+
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /access restricted/i })).toBeInTheDocument();
+    expect(screen.queryByText('Moderator Console Access')).not.toBeInTheDocument();
+  });
 });
 

@@ -79,4 +79,11 @@ export const queryKeys = {
   privacy: {
     retention: ['privacy', 'retention'],
   },
+  admin: {
+    organisations: (status) => ['admin', 'organisations', { status }],
+    reports: (status) => ['admin', 'reports', { status }],
+    auditLog: (page, limit) => ['admin', 'audit-log', { page, limit }],
+    stats: ['admin', 'stats'],
+    llmUsage: ['admin', 'llm-usage'],
+  },
 };

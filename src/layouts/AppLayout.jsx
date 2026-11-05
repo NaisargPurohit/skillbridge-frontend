@@ -7,6 +7,7 @@ import { NavbarCoinChip } from '../features/wallet/index.js';
 import { NotificationBell } from '../features/notifications/index.js';
 import { useAuth } from '../features/auth/useAuth.js';
 import { useRole } from '../features/auth/useRole.js';
+import { canAccessAdmin } from '../features/auth/roles.js';
 import {
   Sparkles,
   Flame,
@@ -60,7 +61,7 @@ export function AppLayout() {
       },
     ];
 
-    if (isAdmin) {
+    if (canAccessAdmin(role)) {
       return [
         {
           label: 'Admin Console',
