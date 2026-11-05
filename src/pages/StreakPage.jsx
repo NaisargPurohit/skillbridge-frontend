@@ -230,6 +230,7 @@ export function StreakPage() {
         {!isPremium ? (
           <div data-testid="freeze-lock-container">
             <PremiumLockOverlay
+              variant="light"
               isLocked={true}
               cost={60}
               duration="7 days"
@@ -246,9 +247,9 @@ export function StreakPage() {
                 );
               }}
             >
-              <div className="p-4 bg-sand/30 rounded-card flex items-center justify-between">
-                <div className="space-y-1">
-                  <p className="text-sm font-bold text-ink">Freeze Today&apos;s Streak</p>
+              <div className="p-6 bg-sand/40 rounded-card flex flex-col sm:flex-row items-center justify-between gap-4 min-h-[140px]">
+                <div className="space-y-1 text-center sm:text-left">
+                  <p className="text-base font-bold text-ink">Freeze Today&apos;s Streak</p>
                   <p className="text-xs text-[#4B5563]">Maintains streak counter through tomorrow</p>
                 </div>
                 <Button variant="primary" disabled>
