@@ -1,6 +1,7 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { axe } from 'jest-axe';
@@ -180,6 +181,26 @@ describe('Student Profile & Skills Flow (Prompt F19)', () => {
         'aria-checked',
         'true'
       );
+    });
+
+    it('keeps focus while typing a full sentence of at least 40 characters into the bio textarea', async () => {
+      const user = userEvent.setup();
+      renderWithProviders(<ProfilePage />);
+
+      await waitFor(() => {
+        expect(screen.getByRole('heading', { name: /student profile & skills/i })).toBeInTheDocument();
+      });
+
+      const bioTextarea = screen.getByLabelText(/bio/i);
+      await user.clear(bioTextarea);
+
+      const sentence = 'Passionate about campus environmental sustainability and renewable energy.';
+      expect(sentence.length).toBeGreaterThanOrEqual(40);
+
+      await user.type(bioTextarea, sentence);
+
+      expect(bioTextarea).toHaveValue(sentence);
+      expect(document.activeElement).toBe(bioTextarea);
     });
 
     it('enforces skill limits (max 15) and duplicate skill prevention', async () => {

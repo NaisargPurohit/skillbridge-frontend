@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../../../lib/api/client.js';
@@ -72,12 +72,12 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
     applyMutation.mutate();
   };
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     if (!applyMutation.isPending) {
       setApiError(null);
       onClose();
     }
-  };
+  }, [applyMutation.isPending, onClose]);
 
   if (!task) return null;
 

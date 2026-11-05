@@ -27,8 +27,13 @@ export function Dialog({
 }) {
   const dialogRef = useRef(null);
   const previouslyFocusedElement = useRef(null);
+  const onCloseRef = useRef(onClose);
   const titleId = useId();
   const descriptionId = useId();
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   const sizeClasses = {
     sm: 'max-w-md',
@@ -45,9 +50,10 @@ export function Dialog({
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
 
-      // Auto-focus first focusable element or dialog container
+      // Auto-focus first focusable element or dialog container if focus is not already inside
       const timer = setTimeout(() => {
         if (!dialogRef.current) return;
+        if (dialogRef.current.contains(document.activeElement)) return;
         const focusable = dialogRef.current.querySelectorAll(
           'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
         );
@@ -61,7 +67,7 @@ export function Dialog({
       const handleKeyDown = (e) => {
         if (e.key === 'Escape') {
           e.preventDefault();
-          onClose?.();
+          onCloseRef.current?.();
           return;
         }
 
@@ -106,7 +112,7 @@ export function Dialog({
         }
       };
     }
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
