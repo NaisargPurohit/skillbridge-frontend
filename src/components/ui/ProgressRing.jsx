@@ -9,7 +9,7 @@ import React from 'react';
  * @param {number} [props.strokeWidth=8] - Ring thickness in pixels.
  * @param {string} [props.colorClass='text-teal'] - Color class for the active stroke.
  * @param {boolean} [props.showLabel=true] - Display percentage text in center.
- * @param {string} [props.label] - Accessible label description.
+ * @param {string} [props.label='Progress'] - Accessible label description.
  * @param {string} [props.className=''] - Additional CSS classes.
  */
 export function ProgressRing({
@@ -33,19 +33,25 @@ export function ProgressRing({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={`${label}: ${clamped}%`}
-      className={`relative inline-flex items-center justify-center ${className}`.trim()}
+      className={`relative inline-flex items-center justify-center shrink-0 ${className}`.trim()}
       style={{ width: size, height: size }}
     >
-      <svg width={size} height={size} className="-rotate-90 transform" aria-hidden="true">
-        {/* Background Track */}
+      <svg
+        width={size}
+        height={size}
+        className="-rotate-90 transform"
+        aria-hidden="true"
+      >
+        {/* Background Track Circle */}
         <circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
           strokeWidth={strokeWidth}
-          className="stroke-surface-border/40 dark:stroke-teal-soft/10 fill-none"
+          stroke="currentColor"
+          className="stroke-teal/15 fill-none"
         />
-        {/* Animated Progress Arc */}
+        {/* Animated Progress Arc Circle */}
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -54,13 +60,14 @@ export function ProgressRing({
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
           strokeLinecap="round"
+          stroke="currentColor"
           className={`fill-none ${colorClass} transition-[stroke-dashoffset] duration-scene ease-power2-out motion-reduce:transition-none`}
         />
       </svg>
 
       {showLabel && (
         <span
-          className="absolute font-display text-sm font-bold tabular-nums text-surface-text dark:text-sand"
+          className="absolute font-display text-xs sm:text-sm font-bold tabular-nums text-ink select-none"
           aria-hidden="true"
         >
           {Math.round(clamped)}%

@@ -146,6 +146,644 @@ Authentication is cookie-based via `credentials: 'include'`. The frontend never 
 
 ### `GET /api/projects`
 **Query Parameters**:
+- `q` (optional text search over title, description, category, tags, deliverable)
+- `skill` (optional skill name filter)
+- `effortMin` (optional integer, minimum hours)
+- `effortMax` (optional integer, maximum hours)
+- `dueBefore` (optional ISO date string YYYY-MM-DD)
+- `comp` (optional: `paid` | `volunteer`)
+- `green` (optional boolean: `true` | `false`)
+- `sdg` (optional integer 1-17)
+- `sort` (optional: `recent` | `match` | `due` | `effort`)
+- `page` (optional integer, default 1)
+- `limit` (optional integer, default 6)
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "projects": [
+      {
+        "id": "proj_01",
+        "title": "Audit Campus Food Waste Data",
+        "description": "Compile daily cafeteria compost metrics from spreadsheet logs into a clean weekly summary sheet.",
+        "deliverable": "Cleaned spreadsheet (.csv or Google Sheet link) + brief 1-paragraph summary of discrepancies found.",
+        "deliverables": [
+          "Cleaned spreadsheet (.csv or Google Sheet link)",
+          "Brief 1-paragraph summary of discrepancies found"
+        ],
+        "criteria": [
+          { "id": "crit-1", "text": "Daily cafeteria logs compiled into weekly summary" },
+          { "id": "crit-2", "text": "Date formats standardized to ISO 8601" }
+        ],
+        "skills": [
+          { "name": "Excel", "level": "Level 2" },
+          { "name": "Data Entry", "level": "Level 1" }
+        ],
+        "rewardCoins": 20,
+        "isGreenTask": true,
+        "category": "Data & Research",
+        "estimatedHours": 3,
+        "effort": "3 hours",
+        "dueDate": "2026-11-20",
+        "compensation": "Volunteer",
+        "status": "open",
+        "applied": false,
+        "earlyAccess": false,
+        "matchScore": 94,
+        "matchPercentage": 94,
+        "matchReason": "Top match for your Data & Research skills and campus sustainability focus",
+        "requester": {
+          "id": "req_01",
+          "name": "Campus Sustainability Office",
+          "organization": "University Green Initiative",
+          "isVerified": true,
+          "avatarUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=150"
+        },
+        "sdg": {
+          "number": 12,
+          "name": "Responsible Consumption",
+          "label": "SDG 12: Responsible Consumption"
+        }
+      }
+    ],
+    "total": 6,
+    "page": 1,
+    "limit": 6,
+    "totalPages": 1
+  }
+}
+```
+
+### `GET /api/projects/matches`
+Returns top 3 match recommendations for the current student.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "matches": [
+      {
+        "id": "proj_01",
+        "title": "Audit Campus Food Waste Data",
+        "category": "Data & Research",
+        "organization": "University Green Initiative",
+        "matchPercentage": 94,
+        "matchReason": "Top match for your Data & Research skills and campus sustainability focus",
+        "isGreenTask": true,
+        "compensation": "Volunteer",
+        "estimatedHours": 3,
+        "dueDate": "2026-11-20",
+        "sdg": { "number": 12, "name": "Responsible Consumption" }
+      }
+    ]
+  }
+}
+```
+
+### `GET /api/projects/:id`
+Returns full task details including Scope Clarity Card specifications. Never returns applicant personal data on student views.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "proj_03",
+    "title": "Transcribe Biology Lab Oral History Interviews",
+    "description": "Review and clean automated transcripts of 3 short interviews with retiring botany professors.",
+    "deliverable": "Accurately timestamped Word or Markdown document with identified speakers.",
+    "criteria": [
+      { "id": "crit-1", "text": "Timestamps every 2 minutes or speaker change" },
+      { "id": "crit-2", "text": "Accurate spelling of scientific terminology" }
+    ],
+    "skills": [
+      { "name": "Transcription", "level": "Level 1" },
+      { "name": "Editing", "level": "Level 2" }
+    ],
+    "rewardCoins": 20,
+    "isGreenTask": false,
+    "category": "Writing & Translation",
+    "estimatedHours": 4,
+    "effort": "4 hours",
+    "dueDate": "2026-11-25",
+    "compensation": "Paid",
+    "paidAmount": "$60",
+    "status": "open",
+    "applied": false,
+    "earlyAccess": true,
+    "earlyAccessUntil": "2026-11-04T12:00:00Z",
+    "revisionLimit": 1,
+    "matchScore": 78,
+    "matchPercentage": 78,
+    "matchReason": "Great fit for your academic writing and attention to detail",
+    "requester": {
+      "id": "req_03",
+      "name": "Department of Biological Sciences",
+      "organization": "Faculty of Science",
+      "isVerified": true
+    },
+    "sdg": {
+      "number": 4,
+      "name": "Quality Education",
+      "label": "SDG 4: Quality Education"
+    }
+  }
+}
+```
+
+### `POST /api/projects/:id/apply`
+Submit student application note (max 500 characters). For Paid tasks, requires a 30-coin stake deducted from user's balance.
+
+**Request Body**:
+```json
+{
+  "note": "I have experience with transcription and academic editing from my botany coursework."
+}
+```
+
+**Response (200 OK - Success)**:
+```json
+{
+  "success": true,
+  "data": {
+    "applicationId": "app_1730000000000",
+    "taskId": "proj_03",
+    "status": "applied",
+    "message": "Your application has been submitted successfully."
+  }
+}
+```
+
+**Response (400 Bad Request - ALREADY_APPLIED)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "ALREADY_APPLIED",
+    "message": "You have already applied for this task."
+  }
+}
+```
+
+**Response (400 Bad Request - INSUFFICIENT_COINS)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "INSUFFICIENT_COINS",
+    "message": "Applying for paid tasks requires a 30-coin stake. You do not have enough SkillCoins.",
+    "details": {
+      "required": 30,
+      "available": 10
+    }
+  }
+}
+```
+
+**Response (403 Forbidden - NOT_YET_VISIBLE)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "NOT_YET_VISIBLE",
+    "message": "This task is in early access for Premium students. It will open to everyone shortly."
+  }
+}
+```
+
+**Response (409 Conflict - TASK_ALREADY_ASSIGNED)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "TASK_ALREADY_ASSIGNED",
+    "message": "This task has already been assigned to another student."
+  }
+}
+```
+
+---
+
+## Wallet (`/api/wallet`)
+
+SkillCoins have no cash value.
+
+### `GET /api/wallet`
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "balance": 120,
+    "pendingBalance": 20,
+    "lifetimeEarned": 240,
+    "transactions": [
+      {
+        "id": "tx_01",
+        "type": "earned",
+        "amount": 20,
+        "description": "Completed: Audit Campus Food Waste Data",
+        "date": "2026-10-22T16:00:00Z",
+        "relatedTaskId": "proj_01"
+      },
+      {
+        "id": "tx_02",
+        "type": "bonus",
+        "amount": 100,
+        "description": "Welcome bonus for completing student onboarding",
+        "date": "2026-10-15T09:00:00Z"
+      },
+      {
+        "id": "tx_03",
+        "type": "spent",
+        "amount": -30,
+        "description": "Paid-task stake: Transcribe Biology Lab Oral History Interviews",
+        "date": "2026-10-20T12:30:00Z"
+      }
+    ]
+  }
+}
+```
+
+---
+
+## Notifications (`/api/notifications`)
+
+### `GET /api/notifications`
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "notifications": [
+      {
+        "id": "notif_01",
+        "title": "Task Assigned",
+        "message": "Your submission for 'Audit Campus Food Waste Data' was approved! +20 SkillCoins.",
+        "type": "reward",
+        "read": false,
+        "createdAt": "2026-10-27T08:00:00Z"
+      },
+      {
+        "id": "notif_02",
+        "title": "Streak Milestone!",
+        "message": "You reached a 5-day streak! Keep up the momentum to earn bonus badges.",
+        "type": "info",
+        "read": true,
+        "createdAt": "2026-10-26T19:00:00Z"
+      }
+    ],
+    "unreadCount": 1
+  }
+}
+```
+
+---
+
+## Streak (`/api/streak`)
+
+### `GET /api/streak`
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "currentStreak": 5,
+    "longestStreak": 14,
+    "lastActiveDate": "2026-10-27",
+    "daysActive": 18,
+    "freezesRemaining": 1
+  }
+}
+```
+
+
+---
+
+## Skills & Student Profile (`/api/skills` and `/api/students/*`)
+
+### `GET /api/skills`
+Returns controlled vocabulary array of skills available for profile SkillPicker.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": [
+    "Excel",
+    "Figma",
+    "Graphic Design",
+    "Data Visualization",
+    "Data Entry",
+    "Writing",
+    "Editing",
+    "Transcription",
+    "Research",
+    "Python",
+    "Public Speaking",
+    "Social Media",
+    "Translation",
+    "Photography",
+    "Project Management",
+    "UX Design",
+    "Content Strategy",
+    "Illustration",
+    "JavaScript",
+    "Video Editing",
+    "Community Outreach",
+    "Event Planning",
+    "Copywriting",
+    "Market Research",
+    "Audio Production"
+  ]
+}
+```
+
+### `GET /api/students/me`
+Returns full private profile data for the authenticated student (including `email` and privacy toggle states).
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "usr_std_01",
+    "name": "Maya Lin",
+    "email": "student@skillbridge.edu",
+    "role": "student",
+    "isPremium": false,
+    "coins": 120,
+    "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+    "bio": "Third-year Environmental Science student interested in data visualisation and campus sustainability.",
+    "streak": 5,
+    "completedTasksCount": 8,
+    "university": "State University",
+    "passportId": "pass_maya_01",
+    "skills": [
+      { "skill": "Excel", "level": 3 },
+      { "skill": "Data Visualization", "level": 2 },
+      { "skill": "Research", "level": 3 }
+    ],
+    "interests": "Campus sustainability, climate metrics, open data, renewable energy",
+    "sdgInterests": [12, 13, 7],
+    "weeklyHours": 8,
+    "links": [
+      "https://github.com/mayalin-env",
+      "https://mayalin.portfolio.dev"
+    ],
+    "hideFromSearch": false,
+    "passportPublic": true
+  }
+}
+```
+
+### `PUT /api/students/me`
+Updates student profile fields. Enforces validations:
+- `bio`: max 500 characters
+- `skills`: max 15 skills, controlled vocabulary only, proficiency levels 1-5, no duplicate skills
+- `links`: max 5 links, each validated to start with `http://` or `https://`
+- `hideFromSearch` / `passportPublic`: boolean privacy toggles
+
+**Request Body**:
+```json
+{
+  "bio": "Updated bio text...",
+  "skills": [
+    { "skill": "Excel", "level": 4 },
+    { "skill": "Python", "level": 3 }
+  ],
+  "interests": "Renewable energy, data science",
+  "sdgInterests": [7, 13],
+  "weeklyHours": 10,
+  "links": ["https://github.com/mayalin-env"],
+  "hideFromSearch": false,
+  "passportPublic": true
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": { ...updatedStudent }
+}
+```
+
+**Failure Response (422 Unprocessable Entity)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Validation failed. Please correct the highlighted errors.",
+    "details": {
+      "bio": ["Bio cannot exceed 500 characters."],
+      "skills": ["You can add at most 15 skills."],
+      "links": ["All links must begin with http:// or https://"]
+    }
+  }
+}
+```
+
+### `GET /api/students/:id`
+Returns public profile view for campus requesters and students.
+**STRICT RULE: Email is NEVER included in public responses.**
+If `hideFromSearch` is true and the viewer is not the profile owner, returns 404 neutral message.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "usr_std_01",
+    "name": "Maya Lin",
+    "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+    "bio": "Third-year Environmental Science student interested in data visualisation and campus sustainability.",
+    "skills": [
+      { "skill": "Excel", "level": 3 },
+      { "skill": "Data Visualization", "level": 2 },
+      { "skill": "Research", "level": 3 }
+    ],
+    "interests": "Campus sustainability, climate metrics, open data, renewable energy",
+    "sdgInterests": [12, 13, 7],
+    "weeklyHours": 8,
+    "links": [
+      "https://github.com/mayalin-env",
+      "https://mayalin.portfolio.dev"
+    ],
+    "streak": 5,
+    "completedTasksCount": 8,
+    "university": "State University",
+    "passportId": "pass_maya_01",
+    "passportPublic": true
+  }
+}
+```
+
+**Response (404 Not Found)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "This profile is private or does not exist."
+  }
+}
+```
+
+---
+
+# SkillBridge Mock API Contract & Shapes
+
+This document defines the mock API request and response data contracts implemented in MSW (`src/mocks/handlers.js`) for Prompt F2. Backend engineers can reference these shapes to ensure alignment across frontend and backend services.
+
+## Common Envelope Convention
+
+All API endpoints strictly follow the envelope pattern specified in `docs/FRONTEND_CONTEXT.md`.
+
+### Success Response
+```json
+{
+  "success": true,
+  "data": { ... }
+}
+```
+
+### Failure Response
+```json
+{
+  "success": false,
+  "error": {
+    "code": "ERROR_CODE_STRING",
+    "message": "Human readable, plain-spoken error message.",
+    "details": { ... } // Optional context-specific payload
+  }
+}
+```
+
+### Standard Error Codes
+- `UNAUTHORIZED`: Session expired or not logged in.
+- `FORBIDDEN`: User lacks permissions for requested resource or role.
+- `VALIDATION_ERROR`: Field validation failed (details maps field to error strings).
+- `PREMIUM_REQUIRED`: Requires active Premium membership (details contains pricing/plan).
+- `INSUFFICIENT_COINS`: Not enough SkillCoins to perform transaction.
+- `RATE_LIMITED`: Too many requests.
+- `AI_UNAVAILABLE`: Fallback for matching or generative AI services.
+- `TASK_ALREADY_ASSIGNED`: Conflict when attempting to apply for or start a task.
+- `ILLEGAL_TRANSITION`: State transition not permitted in workflow.
+
+---
+
+## Authentication & User (`/api/auth/*` and `/api/me`)
+
+Authentication is cookie-based via `credentials: 'include'`. The frontend never stores tokens in `localStorage`.
+
+### `POST /api/auth/login`
+**Request Body**:
+```json
+{
+  "email": "student@skillbridge.edu",
+  "password": "Password123!"
+}
+```
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "user": {
+      "id": "usr_std_01",
+      "name": "Maya Lin",
+      "email": "maya.lin@skillbridge.edu",
+      "role": "student",
+      "isPremium": false,
+      "coins": 120,
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150"
+    }
+  }
+}
+```
+
+### `POST /api/auth/register`
+**Request Body**:
+```json
+{
+  "name": "Maya Lin",
+  "email": "maya.lin@skillbridge.edu",
+  "password": "Password123!",
+  "role": "student"
+}
+```
+**Response (201 Created)**:
+```json
+{
+  "success": true,
+  "data": {
+    "user": {
+      "id": "usr_std_01",
+      "name": "Maya Lin",
+      "email": "maya.lin@skillbridge.edu",
+      "role": "student",
+      "isPremium": false,
+      "coins": 100,
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150"
+    }
+  }
+}
+```
+
+### `POST /api/auth/logout`
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "message": "Logged out successfully"
+  }
+}
+```
+
+### `GET /api/me`
+**Response (200 OK - Authenticated)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "usr_std_01",
+    "name": "Maya Lin",
+    "email": "maya.lin@skillbridge.edu",
+    "role": "student",
+    "isPremium": false,
+    "coins": 120,
+    "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+    "bio": "Third-year Environmental Science student interested in data visualisation and campus sustainability.",
+    "streak": 5,
+    "completedTasksCount": 8,
+    "university": "State University",
+    "passportId": "pass_maya_01"
+  }
+}
+```
+**Response (401 Unauthorized - Unauthenticated)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Authentication required. Please sign in."
+  }
+}
+```
+
+---
+
+## Projects / Tasks (`/api/projects` and `/api/projects/:id`)
+
+### `GET /api/projects`
+**Query Parameters**:
 - `category` (optional)
 - `search` (optional)
 - `greenOnly` (optional boolean)

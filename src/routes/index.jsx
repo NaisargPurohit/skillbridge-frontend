@@ -19,6 +19,7 @@ const TasksPage = lazy(() => import('../pages/TasksPage.jsx'));
 const TaskDetailPage = lazy(() => import('../pages/TaskDetailPage.jsx'));
 const DashboardPage = lazy(() => import('../pages/DashboardPage.jsx'));
 const ProfilePage = lazy(() => import('../pages/ProfilePage.jsx'));
+const PublicProfilePage = lazy(() => import('../pages/PublicProfilePage.jsx'));
 const WalletPage = lazy(() => import('../pages/WalletPage.jsx'));
 const PassportPage = lazy(() => import('../pages/PassportPage.jsx'));
 const RequesterPage = lazy(() => import('../pages/RequesterPage.jsx'));
@@ -126,6 +127,10 @@ export const routes = [
           {
             path: '/passport/:id',
             element: withSuspense(PassportPage),
+          },
+          {
+            path: '/students/:id',
+            element: withSuspense(PublicProfilePage),
           },
         ],
       },

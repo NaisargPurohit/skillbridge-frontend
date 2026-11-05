@@ -1,171 +1,265 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '../lib/api/client.js';
 import { queryKeys } from '../lib/api/query.js';
-import { Button } from '../components/ui/Button.jsx';
+import {
+  SuggestedTasksRow,
+  TaskFilterBar,
+  TaskCard,
+} from '../features/tasks/index.js';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
-import { Leaf, Search, Clock, ArrowRight, Tag } from 'lucide-react';
+import { EmptyState } from '../components/ui/EmptyState.jsx';
+import { Button } from '../components/ui/Button.jsx';
+import { AlertCircle, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 
+/**
+ * TasksPage Discovery Screen (/tasks)
+ *
+ * Fully integrated micro-task exploration interface.
+ * Implements URL-synchronized filtering, debounced search, suggested matches row,
+ * paginated grid with skeleton and error states, and responsive layout for mobile (360-430px).
+ */
 export function TasksPage() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const { data, isLoading } = useQuery({
-    queryKey: queryKeys.projects.all,
-    queryFn: () => apiClient.get('/api/projects'),
+  // Extract all query params for TanStack query key and request
+  const q = searchParams.get('q') || '';
+  const skill = searchParams.get('skill') || '';
+  const effortMin = searchParams.get('effortMin') || '';
+  const effortMax = searchParams.get('effortMax') || '';
+  const dueBefore = searchParams.get('dueBefore') || '';
+  const comp = searchParams.get('comp') || '';
+  const green = searchParams.get('green') || '';
+  const sdg = searchParams.get('sdg') || '';
+  const sort = searchParams.get('sort') || 'recent';
+  const page = Math.max(1, parseInt(searchParams.get('page'), 10) || 1);
+  const limit = Math.max(1, parseInt(searchParams.get('limit'), 10) || 6);
+
+  // Build query string for API request
+  const apiParams = new URLSearchParams();
+  if (q) apiParams.set('q', q);
+  if (skill) apiParams.set('skill', skill);
+  if (effortMin) apiParams.set('effortMin', effortMin);
+  if (effortMax) apiParams.set('effortMax', effortMax);
+  if (dueBefore) apiParams.set('dueBefore', dueBefore);
+  if (comp) apiParams.set('comp', comp);
+  if (green) apiParams.set('green', green);
+  if (sdg) apiParams.set('sdg', sdg);
+  if (sort) apiParams.set('sort', sort);
+  apiParams.set('page', String(page));
+  apiParams.set('limit', String(limit));
+
+  const filterState = {
+    q,
+    skill,
+    effortMin,
+    effortMax,
+    dueBefore,
+    comp,
+    green,
+    sdg,
+    sort,
+    page,
+    limit,
+  };
+
+  const { data, isLoading, error, refetch } = useQuery({
+    queryKey: queryKeys.projects.list(filterState),
+    queryFn: () => apiClient.get(`/api/projects?${apiParams.toString()}`),
   });
 
   const projects = data?.projects || [];
+  const total = data?.total || 0;
+  const totalPages = data?.totalPages || Math.max(1, Math.ceil(total / limit));
 
-  const filteredProjects = projects.filter((project) => {
-    const matchesSearch =
-      project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.tags?.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()));
+  const handlePageChange = (newPage) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('page', String(newPage));
+    setSearchParams(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-    const matchesCategory =
-      selectedCategory === 'all' ||
-      project.category.toLowerCase() === selectedCategory.toLowerCase();
-
-    return matchesSearch && matchesCategory;
-  });
-
-  const categories = ['all', 'Data & Research', 'Design & Media', 'Writing & Translation'];
+  const handleClearFilters = () => {
+    const next = new URLSearchParams();
+    if (limit) next.set('limit', String(limit));
+    setSearchParams(next);
+  };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 sm:space-y-8 max-w-7xl mx-auto px-2 sm:px-4 py-2">
+      {/* Header */}
       <div>
         <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          Browse Micro-Tasks
+          Discover Micro-Tasks
         </h1>
-        <p className="mt-1 font-body text-sm text-surface-muted">
-          Verified, fixed-scope tasks for campus organisations. Apply and complete to earn SkillCoins.
+        <p className="mt-1 font-body text-xs sm:text-sm text-[#4B5563] max-w-2xl">
+          Verified, fixed-scope tasks for campus and community organisations. Complete tasks to earn
+          virtual SkillCoins (no cash value) and build your Impact Passport.
         </p>
       </div>
 
-      {/* Filter Bar */}
-      <div className="flex flex-col gap-3 rounded-card border border-teal/15 bg-white p-4 shadow-soft sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-surface-muted" />
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search tasks by skill or topic..."
-            className="w-full rounded-card border border-teal/20 bg-sand py-2 pl-9 pr-3 text-sm focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
-          />
+      {/* Suggested for you row (Top 3 matches) */}
+      <SuggestedTasksRow />
+
+      {/* Filter and Search Bar */}
+      <TaskFilterBar />
+
+      {/* Main Task List Section */}
+      <section aria-label="Available tasks" className="space-y-4">
+        {/* Results summary header */}
+        <div className="flex items-center justify-between text-xs text-[#4B5563]">
+          <span>
+            {isLoading ? (
+              'Searching available tasks...'
+            ) : (
+              <>
+                Showing <strong className="text-ink">{projects.length}</strong> of{' '}
+                <strong className="text-ink">{total}</strong> {total === 1 ? 'task' : 'tasks'}
+              </>
+            )}
+          </span>
+
+          {totalPages > 1 && !isLoading && (
+            <span>
+              Page <strong>{page}</strong> of <strong>{totalPages}</strong>
+            </span>
+          )}
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`rounded-chip px-3 py-1 text-xs font-semibold capitalize transition-all ${
-                selectedCategory === cat
-                  ? 'bg-teal text-sand shadow-soft'
-                  : 'bg-sand text-surface-muted hover:text-ink'
-              }`}
-            >
-              {cat === 'all' ? 'All Categories' : cat}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Tasks Grid */}
-      {isLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="rounded-card border border-teal/15 bg-white p-6 space-y-3">
-              <Skeleton className="h-6 w-24" />
-              <Skeleton className="h-5 w-full" />
-              <Skeleton className="h-12 w-full" />
-            </div>
-          ))}
-        </div>
-      ) : filteredProjects.length === 0 ? (
-        <div className="rounded-card border border-teal/15 bg-white p-12 text-center">
-          <p className="font-display text-lg font-semibold text-ink">No tasks match your filter</p>
-          <p className="mt-1 text-sm text-surface-muted">
-            Try adjusting your search query or reset category filter.
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-4"
-            onClick={() => {
-              setSearchTerm('');
-              setSelectedCategory('all');
-            }}
+        {/* Loading Skeleton State */}
+        {isLoading && (
+          <div
+            data-testid="tasks-loading-skeleton"
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
-            Reset Filters
-          </Button>
-        </div>
-      ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="flex flex-col justify-between rounded-card border border-teal/15 bg-white p-5 shadow-soft transition-all duration-micro hover:border-teal/40 hover:shadow-soft-lg"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-chip bg-teal-soft/80 px-2.5 py-0.5 text-xs font-semibold text-teal">
-                    {project.category}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    {project.isGreenTask && (
-                      <span
-                        title="Green Task"
-                        className="inline-flex items-center gap-1 rounded-chip bg-leaf/15 px-2 py-0.5 text-[11px] font-bold text-leaf"
-                      >
-                        <Leaf className="h-3 w-3" />
-                        <span>Green</span>
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-1 rounded-chip bg-sand px-2 py-0.5 text-xs font-semibold text-teal border border-teal/15">
-                      <Clock className="h-3 w-3" aria-hidden="true" />
-                      <span>{project.estimatedHours}h effort</span>
-                    </span>
-                  </div>
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <div
+                key={i}
+                className="rounded-card border border-teal/15 bg-white p-5 space-y-3"
+              >
+                <div className="flex gap-2">
+                  <Skeleton className="h-5 w-20 rounded-chip" />
+                  <Skeleton className="h-5 w-24 rounded-chip" />
                 </div>
-
-                <h2 className="mt-3 font-display text-lg font-bold text-ink">{project.title}</h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-surface-muted line-clamp-3">
-                  {project.description}
-                </p>
-
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {project.tags?.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center gap-1 rounded-chip bg-sand px-2 py-0.5 text-[10px] text-surface-muted border border-teal/10"
-                    >
-                      <Tag className="h-2.5 w-2.5" />
-                      {tag}
-                    </span>
-                  ))}
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-12 w-full" />
+                <div className="flex justify-between pt-2">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-4 w-24" />
                 </div>
               </div>
+            ))}
+          </div>
+        )}
 
-              <div className="mt-5 border-t border-teal/10 pt-3 flex items-center justify-between">
-                <span className="text-xs font-medium text-surface-muted">+20 coins on completion</span>
-                <Link to={`/tasks/${project.id}`}>
-                  <Button variant="primary" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
-                    View Scope
-                  </Button>
-                </Link>
-              </div>
+        {/* Error State */}
+        {error && !isLoading && (
+          <div
+            role="alert"
+            data-testid="tasks-error-state"
+            className="rounded-card border border-danger/25 bg-white p-8 text-center shadow-soft"
+          >
+            <AlertCircle className="mx-auto h-10 w-10 text-danger" aria-hidden="true" />
+            <h2 className="mt-3 font-display text-lg font-bold text-ink">Unable to Load Tasks</h2>
+            <p className="mt-1 font-body text-xs sm:text-sm text-[#4B5563] max-w-md mx-auto">
+              We encountered a problem loading available tasks. Please check your network connection
+              and try again.
+            </p>
+            <div className="mt-4">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => refetch()}
+                leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+              >
+                Retry
+              </Button>
             </div>
-          ))}
-        </div>
-      )}
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!isLoading && !error && projects.length === 0 && (
+          <div data-testid="tasks-empty-state">
+            <EmptyState
+              title="No tasks match your filters"
+              description="Try adjusting your search query, clearing filters, or checking back soon for new task postings."
+              action={
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleClearFilters}
+                  leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+                >
+                  Clear all filters
+                </Button>
+              }
+            />
+          </div>
+        )}
+
+        {/* Results Grid */}
+        {!isLoading && !error && projects.length > 0 && (
+          <div
+            data-testid="tasks-grid"
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {projects.map((task) => (
+              <TaskCard key={task.id} task={task} />
+            ))}
+          </div>
+        )}
+
+        {/* Pagination Controls */}
+        {!isLoading && !error && totalPages > 1 && (
+          <nav
+            aria-label="Tasks pagination"
+            className="flex flex-wrap items-center justify-center gap-2 pt-6 pb-2"
+          >
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => handlePageChange(page - 1)}
+              disabled={page <= 1}
+              aria-label="Go to previous page"
+              leftIcon={<ChevronLeft className="h-4 w-4" />}
+            >
+              Previous
+            </Button>
+
+            {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => handlePageChange(p)}
+                aria-current={p === page ? 'page' : undefined}
+                className={`flex h-9 w-9 items-center justify-center rounded-card text-xs font-semibold transition-colors ${
+                  p === page
+                    ? 'bg-teal text-white shadow-soft'
+                    : 'bg-white border border-teal/20 text-[#4B5563] hover:border-teal hover:text-ink'
+                }`}
+              >
+                {p}
+              </button>
+            ))}
+
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => handlePageChange(page + 1)}
+              disabled={page >= totalPages}
+              aria-label="Go to next page"
+              rightIcon={<ChevronRight className="h-4 w-4" />}
+            >
+              Next
+            </Button>
+          </nav>
+        )}
+      </section>
     </div>
   );
 }
 
 export default TasksPage;
-

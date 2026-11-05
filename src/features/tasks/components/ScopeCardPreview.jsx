@@ -56,6 +56,7 @@ export function ScopeCardPreview({
   reduced = false,
   showStamp = true,
   className = '',
+  headingLevel = 'h3',
 }) {
   const {
     title = DEFAULT_SCOPE_TASK.title,
@@ -104,9 +105,15 @@ export function ScopeCardPreview({
 
       {/* Task Title */}
       <div className="scope-field-title mb-6">
-        <h3 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          {title}
-        </h3>
+        {headingLevel === 'h1' ? (
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            {title}
+          </h1>
+        ) : (
+          <h3 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            {title}
+          </h3>
+        )}
       </div>
 
       {/* Semantic Description List for Label / Value pairs */}
