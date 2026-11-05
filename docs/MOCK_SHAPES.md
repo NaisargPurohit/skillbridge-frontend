@@ -1470,3 +1470,174 @@ Clears chat history and conversational context for the given session ID.
   }
 }
 ```
+
+---
+
+## Student Work Flow & Feedback (`/api/projects/:id/*` and `/api/stakes/*`) - Prompt F21
+
+### `GET /api/projects/:id/work`
+Retrieves the comprehensive workspace state for an assigned micro-task, including task metadata, active step, submission history with requester comments, revision counts, and feedback states.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "project": {
+      "id": "proj_01",
+      "title": "Audit Campus Food Waste Data",
+      "organization": "University Green Initiative",
+      "deliverable": "Cleaned spreadsheet (.csv or Google Sheet link) + brief 1-paragraph summary of discrepancies found.",
+      "criteria": [
+        { "id": "crit-1", "text": "Daily cafeteria logs compiled into weekly summary" },
+        { "id": "crit-2", "text": "Date formats standardized to ISO 8601" }
+      ],
+      "skills": [
+        { "name": "Excel", "level": "Level 2" },
+        { "name": "Data Entry", "level": "Level 1" }
+      ],
+      "sdg": 12,
+      "effort": "3 hours",
+      "dueDate": "2026-11-20",
+      "compensation": "Volunteer",
+      "rewardCoins": 20,
+      "status": "assigned",
+      "currentStep": 1,
+      "revisionLimit": 2,
+      "revisionsUsed": 0
+    },
+    "submissions": [
+      {
+        "id": "sub_01",
+        "submittedAt": "2026-11-06T14:00:00Z",
+        "note": "Completed initial pass on cafeteria logs.",
+        "links": [
+          { "label": "Google Sheet", "url": "https://docs.google.com/spreadsheets/d/abc123xyz" }
+        ],
+        "status": "revision_requested",
+        "requesterComment": "Great start! Please standardize dates in column C to ISO 8601 (YYYY-MM-DD)."
+      }
+    ],
+    "feedback": {
+      "status": "not_started",
+      "studentReview": null,
+      "requesterReview": null,
+      "isRevealed": false
+    },
+    "stake": {
+      "status": "held",
+      "amount": 30,
+      "required": false
+    }
+  }
+}
+```
+
+### `POST /api/projects/:id/submit`
+Submits student work deliverables (1 to 5 links with labels, http/https only) and a descriptive note.
+
+**Request Body**:
+```json
+{
+  "links": [
+    { "label": "Final Deliverable", "url": "https://github.com/skillbridge/sample-work" }
+  ],
+  "note": "All deliverables compiled according to the Scope Clarity Card criteria."
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "sub_02",
+    "projectId": "proj_01",
+    "status": "submitted",
+    "revisionsUsed": 1,
+    "message": "Work successfully submitted for requester review."
+  }
+}
+```
+
+**Error Responses**:
+- `400 Bad Request (REVISION_LIMIT_REACHED)`:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "REVISION_LIMIT_REACHED",
+    "message": "Maximum revision limit (2) reached for this task. Further resubmissions are locked."
+  }
+}
+```
+- `400 Bad Request (ILLEGAL_TRANSITION)`:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "ILLEGAL_TRANSITION",
+    "message": "This task is not in an active submission state. Please refresh the page."
+  }
+}
+```
+
+### `POST /api/projects/:id/feedback`
+Submits double-blind mutual feedback from the student to the requester (ratings, tags, comment).
+
+**Request Body**:
+```json
+{
+  "ratings": {
+    "clarity": 5,
+    "communication": 5,
+    "fairness": 5
+  },
+  "tags": ["Clear Scope", "Responsive", "Helpful Guidance"],
+  "comment": "Clear instructions and quick answers to all questions throughout the task."
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "status": "waiting_for_other",
+    "isRevealed": false,
+    "message": "Feedback submitted successfully. Reviews will be revealed once both parties have submitted."
+  }
+}
+```
+
+### `GET /api/stakes/me`
+Retrieves commitment stakes associated with the authenticated student's paid tasks.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "stakes": [
+      {
+        "id": "stk_01",
+        "taskId": "proj_paid_01",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "amount": 30,
+        "status": "held",
+        "heldAt": "2026-11-02T14:30:00Z",
+        "releasedAt": null
+      },
+      {
+        "id": "stk_02",
+        "taskId": "proj_04",
+        "taskTitle": "Transcribe Biology Lab Oral History Interviews",
+        "amount": 30,
+        "status": "released",
+        "heldAt": "2026-10-20T12:30:00Z",
+        "releasedAt": "2026-11-01T10:00:00Z"
+      }
+    ]
+  }
+}
+```

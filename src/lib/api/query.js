@@ -70,6 +70,12 @@ export const queryKeys = {
     me: ['students', 'me'],
     detail: (id) => ['students', 'detail', id],
   },
+  work: {
+    project: (id) => ['work', 'project', id],
+  },
+  stakes: {
+    me: ['stakes', 'me'],
+  },
   privacy: {
     retention: ['privacy', 'retention'],
   },
