@@ -1390,5 +1390,137 @@ export const handlers = [
       data: publicProfile,
     });
   }),
-];
 
+  // GET /api/privacy/retention (Prompt F27)
+  http.get('*/api/privacy/retention', () => {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        activeAccounts: 'Retained while account is active plus 365 days after last login',
+        passportRecords: '5 years after graduation or last activity for verification',
+        taskApplications: 'Deleted 30 days after task assignment concludes',
+        auditLogs: '90 days for security review and anomaly detection',
+        messages: '180 days after project signoff',
+      },
+    });
+  }),
+  // POST /api/ai/chat (Prompt F26)
+  http.post('*/api/ai/chat', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      // empty
+    }
+
+    const { message = '', sessionId = 'sess_default' } = body;
+    const lower = message.toLowerCase();
+
+    // Simulated error triggers
+    if (lower.includes('[trigger:ai_unavailable]') || lower.includes('sim_unavailable')) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'AI_UNAVAILABLE',
+            message: 'AI assistant is temporarily unavailable. Please refer to our /faq or contact support.',
+          },
+        },
+        { status: 503 }
+      );
+    }
+
+    if (lower.includes('[trigger:ai_quota]') || lower.includes('sim_quota')) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'AI_QUOTA',
+            message: 'AI generation quota exceeded. Please check our /faq for assistance.',
+          },
+        },
+        { status: 429 }
+      );
+    }
+
+    if (lower.includes('[trigger:rate_limited]') || lower.includes('sim_rate_limited')) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'RATE_LIMITED',
+            message: 'You are sending messages too quickly. Please wait a moment.',
+          },
+        },
+        { status: 429 }
+      );
+    }
+
+    // FAQ source responses
+    if (lower.includes('coin') || lower.includes('skillcoin')) {
+      return HttpResponse.json({
+        success: true,
+        data: {
+          reply: 'SkillCoins have no cash value and cannot be bought. You receive 100 coins on signup, +20 on an accepted task, and +5 for ratings of 4 or more. Visit /faq or /about for details.',
+          source: 'faq',
+          sessionId,
+        },
+      });
+    }
+
+    if (lower.includes('upload') || lower.includes('file')) {
+      return HttpResponse.json({
+        success: true,
+        data: {
+          reply: 'SkillBridge does not support direct file uploads. All deliverables must be submitted via external links such as Google Drive, GitHub, or Figma. See /about for our platform policies.',
+          source: 'faq',
+          sessionId,
+        },
+      });
+    }
+
+    if (lower.includes('review') || lower.includes('blind')) {
+      return HttpResponse.json({
+        success: true,
+        data: {
+          reply: 'Reviews on SkillBridge are two-way and blind. Feedback remains hidden until both parties submit or until 7 days pass, preventing retaliation. Check /terms for details.',
+          source: 'faq',
+          sessionId,
+        },
+      });
+    }
+
+    if (lower.includes('premium')) {
+      return HttpResponse.json({
+        success: true,
+        data: {
+          reply: 'Premium membership costs 60 coins for 7 days or 150 coins for 30 days. It is earned strictly through campus contributions, never bought with real money. Check /about for pricing.',
+          source: 'faq',
+          sessionId,
+        },
+      });
+    }
+
+    // Default assistant response
+    return HttpResponse.json({
+      success: true,
+      data: {
+        reply: `Here to help with SkillBridge campus micro-work! You asked: "${message}". Check our /faq or explore tasks on /tasks anytime.`,
+        source: 'model',
+        sessionId,
+      },
+    });
+  }),
+
+  // DELETE /api/ai/chat/:sessionId (Prompt F26)
+  http.delete('*/api/ai/chat/:sessionId', ({ params }) => {
+    const { sessionId } = params;
+    return HttpResponse.json({
+      success: true,
+      data: {
+        cleared: true,
+        sessionId,
+      },
+    });
+  }),
+];

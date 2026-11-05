@@ -22,6 +22,16 @@ export function GlobalApiToast() {
       // Do not duplicate toasts for unauthorized redirects
       if (err.code === 'UNAUTHORIZED') return;
 
+      // Do not show global error toasts when requests fail in DEV because mocks are not running
+      if (
+        err.code === 'NETWORK_ERROR' &&
+        import.meta.env?.DEV &&
+        typeof window !== 'undefined' &&
+        window.__MSW_ACTIVE__ !== true
+      ) {
+        return;
+      }
+
       let title = 'Notice';
       let message = err.message || 'An unexpected error occurred.';
 
@@ -52,8 +62,7 @@ export function GlobalApiToast() {
           break;
         case 'ILLEGAL_TRANSITION':
           title = 'Invalid Action';
-          message =
-            err.message || 'This task cannot transition into the requested state.';
+          message = err.message || 'This task cannot transition into the requested state.';
           break;
         case 'VALIDATION_ERROR':
           title = 'Validation Notice';
@@ -65,8 +74,7 @@ export function GlobalApiToast() {
           break;
         case 'NETWORK_ERROR':
           title = 'Connection Lost';
-          message =
-            err.message || 'Unable to connect to the server. Please check your network connection.';
+          message = 'Unable to connect to the server. Please check your network connection.';
           break;
         default:
           title = 'Action Failed';
@@ -103,7 +111,7 @@ export function GlobalApiToast() {
         size="md"
       >
         <div className="space-y-4">
-          <div className="rounded-card border border-amber/30 bg-amber/10 p-4">
+          <div className="border-amber/30 bg-amber/10 rounded-card border p-4">
             <div className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-amber" />
               <h3 className="font-display font-semibold text-ink">Premium Membership</h3>
@@ -118,33 +126,33 @@ export function GlobalApiToast() {
           </div>
 
           <ul className="space-y-2 text-sm text-surface-text">
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-leaf" />
-              <span>Priority application reviews from campus organisations</span>
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+              <span>Priority matching on high-impact campus micro-tasks</span>
             </li>
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-leaf" />
-              <span>Detailed skill match breakdown on every task card</span>
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+              <span>Verifiable gold badge on your public Impact Passport</span>
             </li>
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-leaf" />
-              <span>Shareable verified Impact Passport with custom URL</span>
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+              <span>Extended analytics on profile views and skill endorsements</span>
             </li>
           </ul>
 
-          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
+          <div className="flex justify-end gap-3 pt-2">
             <Button variant="ghost" onClick={() => setPremiumModalOpen(false)}>
               Maybe Later
             </Button>
             <Button
-              variant="primary"
+              variant="amber"
               onClick={() => {
-                toast.info('Premium upgrade simulation initiated.', 'Membership');
                 setPremiumModalOpen(false);
+                toast.success('You are now a SkillBridge Premium member!', 'Membership Activated');
               }}
-              rightIcon={<ArrowRight className="h-4 w-4" />}
             >
-              Get Premium
+              <span>Upgrade Now</span>
+              <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
         </div>
@@ -154,4 +162,3 @@ export function GlobalApiToast() {
 }
 
 export default GlobalApiToast;
-

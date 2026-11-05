@@ -1,22 +1,13 @@
-/**
- * TanStack Query Configuration & Query Key Convention
- */
-
 import { QueryClient } from '@tanstack/react-query';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60 * 2, // 2 minutes
-      gcTime: 1000 * 60 * 10, // 10 minutes (garbage collection time)
+      gcTime: 1000 * 60 * 10, // 10 minutes
       retry: (failureCount, error) => {
-        // Do not retry client auth/forbidden errors
-        if (
-          error?.status === 401 ||
-          error?.status === 403 ||
-          error?.code === 'UNAUTHORIZED' ||
-          error?.code === 'FORBIDDEN'
-        ) {
+        // Do not retry 4xx errors
+        if (error?.status >= 400 && error?.status < 500) {
           return false;
         }
         return failureCount < 2;
@@ -29,23 +20,33 @@ export const queryClient = new QueryClient({
   },
 });
 
-/**
- * Standard query key factory following TanStack conventions.
- */
 export const queryKeys = {
   auth: {
-    all: ['auth'],
     me: ['auth', 'me'],
+    csrf: ['auth', 'csrf'],
   },
   projects: {
     all: ['projects'],
-    list: (filters = {}) => ['projects', 'list', filters],
+    list: (filters) => ['projects', 'list', filters],
     detail: (id) => ['projects', 'detail', id],
     matches: ['projects', 'matches'],
+  },
+  proposals: {
+    all: ['proposals'],
+    list: (filters) => ['proposals', 'list', filters],
+    detail: (id) => ['proposals', 'detail', id],
+  },
+  reviews: {
+    detail: (id) => ['reviews', 'detail', id],
   },
   wallet: {
     root: ['wallet'],
     history: ['wallet', 'history'],
+    pricing: ['wallet', 'pricing'],
+  },
+  disputes: {
+    all: ['disputes'],
+    detail: (id) => ['disputes', 'detail', id],
   },
   notifications: {
     all: ['notifications'],
@@ -63,5 +64,7 @@ export const queryKeys = {
     me: ['students', 'me'],
     detail: (id) => ['students', 'detail', id],
   },
+  privacy: {
+    retention: ['privacy', 'retention'],
+  },
 };
-
