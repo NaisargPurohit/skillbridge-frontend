@@ -69,7 +69,7 @@ export function Tabs({
       <div
         role="tablist"
         aria-label={ariaLabel}
-        className="dark:border-teal-soft/20 flex border-b border-surface-border"
+        className="dark:border-teal-soft/20 flex overflow-x-auto min-w-0 max-w-full border-b border-surface-border"
       >
         {tabs.map((tab, idx) => {
           const isSelected = tab.id === activeTab;
@@ -88,7 +88,7 @@ export function Tabs({
               tabIndex={isSelected ? 0 : -1}
               onClick={() => handleSelect(tab.id)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
-              className={`relative inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:cursor-not-allowed disabled:opacity-40 ${
+              className={`relative inline-flex items-center gap-2 whitespace-nowrap shrink-0 px-4 py-2.5 text-sm font-medium transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:cursor-not-allowed disabled:opacity-40 ${
                 isSelected
                   ? 'font-semibold text-teal dark:text-teal-soft'
                   : 'dark:text-sand/70 text-surface-muted hover:text-surface-text dark:hover:text-sand'

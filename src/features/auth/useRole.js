@@ -1,4 +1,5 @@
 import { useAuth } from './AuthContext.jsx';
+import { canAccessAdmin } from './roles.js';
 
 /**
  * useRole hook provides verified role statuses read directly from /api/me.
@@ -12,7 +13,7 @@ export function useRole() {
     user,
     isStudent: role === 'student',
     isRequester: role === 'requester',
-    isAdmin: role === 'admin',
+    isAdmin: canAccessAdmin(role),
     isPremium,
     isAuthenticated,
     isLoading,

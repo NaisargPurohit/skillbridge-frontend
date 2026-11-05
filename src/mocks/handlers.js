@@ -105,7 +105,7 @@ export const MOCK_ADMIN = {
   id: 'usr_adm_01',
   name: 'Admin Sarah',
   email: 'admin@skillbridge.edu',
-  role: 'admin',
+  role: 'moderator',
   avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
 };
 
@@ -565,6 +565,396 @@ export function resetMockProjects() {
   appliedTaskIds = new Set(['proj_already_applied']);
 }
 
+export const INITIAL_ADMIN_ORGANISATIONS = [
+  {
+    id: 'org_pending_01',
+    name: 'Robotics & AI Club',
+    department: 'School of Engineering',
+    category: 'Student Club',
+    submittedBy: 'Prof. Alan Turing (Advisor)',
+    submittedByEmail: 'alan.turing@skillbridge.edu',
+    description:
+      'Student organisation building autonomous ground vehicles, robotic arms, and competitive quadcopters. Seeking to post hardware documentation and computer vision tasks.',
+    website: 'https://robotics.skillbridge.edu',
+    submittedAt: '2026-11-03T10:15:00Z',
+    status: 'pending',
+    rejectionReason: null,
+  },
+  {
+    id: 'org_pending_02',
+    name: 'University Library Special Collections',
+    department: 'Campus Library Services',
+    category: 'Campus Department',
+    submittedBy: 'Dr. Evelyn Reed (Head Archivist)',
+    submittedByEmail: 'evelyn.reed@skillbridge.edu',
+    description:
+      'Archival digitization department processing 19th-century campus historical manuscripts, pamphlets, and oral histories. Tasks involve OCR proofreading and metadata tagging.',
+    website: 'https://library.skillbridge.edu/archives',
+    submittedAt: '2026-11-04T14:40:00Z',
+    status: 'pending',
+    rejectionReason: null,
+  },
+  {
+    id: 'org_pending_03',
+    name: 'Campus Solar Mobility Initiative',
+    department: 'Office of Campus Sustainability',
+    category: 'Research Group',
+    submittedBy: 'Marcus Vance (Project Lead)',
+    submittedByEmail: 'marcus.vance@skillbridge.edu',
+    description:
+      'Interdisciplinary research project prototyping solar-assisted campus commuter shuttles. Tasks involve telemetry data cleaning and route efficiency analysis.',
+    website: 'https://sustainability.skillbridge.edu/solar',
+    submittedAt: '2026-11-05T08:20:00Z',
+    status: 'pending',
+    rejectionReason: null,
+  },
+];
+
+export const INITIAL_ADMIN_REPORTS = [
+  {
+    id: 'rep_01',
+    targetType: 'task',
+    targetId: 'proj_01',
+    targetTitle: 'Suspicious Commercial Homework Assignment',
+    reportedUser: {
+      id: 'usr_req_99',
+      name: 'Derek Commercial',
+      email: 'derek.commercial@external.org',
+    },
+    reporterUser: {
+      id: 'usr_std_01',
+      name: 'Maya Lin',
+      email: 'maya.lin@skillbridge.edu',
+    },
+    reason: 'Academic Dishonesty / Paid Homework Proxy',
+    details:
+      'This task is offering off-platform monetary compensation to write a mid-term essay for an outside business school course, violating academic honor code policies.',
+    status: 'pending',
+    createdAt: '2026-11-04T11:30:00Z',
+    actionTaken: null,
+    resolutionNote: null,
+  },
+  {
+    id: 'rep_02',
+    targetType: 'user',
+    targetId: 'usr_std_88',
+    targetTitle: 'User Profile Impersonation',
+    reportedUser: {
+      id: 'usr_std_88',
+      name: 'Fake Faculty Coordinator',
+      email: 'coordinator@unofficial-bridge.org',
+    },
+    reporterUser: {
+      id: 'usr_req_01',
+      name: 'Elena Rostova',
+      email: 'elena.rostova@skillbridge.edu',
+    },
+    reason: 'Impersonation of University Faculty',
+    details:
+      'User is posing as an official department chair in chat messages to bypass verification protocols and solicit external work.',
+    status: 'pending',
+    createdAt: '2026-11-04T16:15:00Z',
+    actionTaken: null,
+    resolutionNote: null,
+  },
+  {
+    id: 'rep_03',
+    targetType: 'review',
+    targetId: 'rev_77',
+    targetTitle: 'Offensive Language in Task Feedback',
+    reportedUser: {
+      id: 'usr_std_77',
+      name: 'Alex Thorne',
+      email: 'alex.thorne@skillbridge.edu',
+    },
+    reporterUser: {
+      id: 'usr_std_02',
+      name: 'Kiran Patel',
+      email: 'kiran.patel@skillbridge.edu',
+    },
+    reason: 'Code of Conduct Violation / Harassment',
+    details:
+      'Task review contains derogatory comments directed at the student instead of constructive feedback on the deliverable.',
+    status: 'pending',
+    createdAt: '2026-11-05T09:00:00Z',
+    actionTaken: null,
+    resolutionNote: null,
+  },
+  {
+    id: 'rep_04',
+    targetType: 'task',
+    targetId: 'proj_88',
+    targetTitle: 'Unauthorized Brand Logo Scraping',
+    reportedUser: {
+      id: 'usr_req_55',
+      name: 'Graphic Club Outpost',
+      email: 'graphics@outpost.org',
+    },
+    reporterUser: {
+      id: 'usr_std_03',
+      name: 'Jordan Smith',
+      email: 'jordan.smith@skillbridge.edu',
+    },
+    reason: 'Copyright Infringement',
+    details:
+      'Task deliverable asked for proprietary vector assets belonging to an external corporate sponsor.',
+    status: 'resolved',
+    createdAt: '2026-11-02T13:20:00Z',
+    actionTaken: 'remove_content',
+    resolutionNote:
+      'Task listing was removed. Requester notified of trademark and copyright restrictions.',
+  },
+  {
+    id: 'rep_05',
+    targetType: 'user',
+    targetId: 'usr_std_44',
+    targetTitle: 'Multiple Account Creation Dispute',
+    reportedUser: {
+      id: 'usr_std_44',
+      name: 'Sam Wilson',
+      email: 'sam.wilson@skillbridge.edu',
+    },
+    reporterUser: {
+      id: 'usr_std_01',
+      name: 'Maya Lin',
+      email: 'maya.lin@skillbridge.edu',
+    },
+    reason: 'Duplicate Account Suspicion',
+    details: 'User has duplicate student ID registration.',
+    status: 'dismissed',
+    createdAt: '2026-11-01T10:00:00Z',
+    actionTaken: 'dismiss',
+    resolutionNote:
+      'Investigated registrar records; accounts belong to different students with matching names.',
+  },
+];
+
+export const INITIAL_ADMIN_AUDIT_LOGS = [
+  {
+    id: 'aud_15',
+    action: 'APPROVED_ORGANIZATION',
+    targetType: 'organisation',
+    targetId: 'org_00',
+    targetName: 'University Green Initiative',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Verified departmental charter and faculty endorsement.',
+    timestamp: '2026-11-05T12:00:00Z',
+  },
+  {
+    id: 'aud_14',
+    action: 'WARN',
+    targetType: 'user',
+    targetId: 'usr_std_92',
+    targetName: 'Taylor Swift',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Issued warning for excessive cancellation rate on accepted tasks.',
+    timestamp: '2026-11-05T10:30:00Z',
+  },
+  {
+    id: 'aud_13',
+    action: 'REMOVE_CONTENT',
+    targetType: 'task',
+    targetId: 'proj_88',
+    targetName: 'Unauthorized Brand Logo Scraping',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Removed task violating platform intellectual property guidelines.',
+    timestamp: '2026-11-04T18:20:00Z',
+  },
+  {
+    id: 'aud_12',
+    action: 'DISMISS',
+    targetType: 'user',
+    targetId: 'usr_std_44',
+    targetName: 'Multiple Account Creation Dispute',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Confirmed legitimate separate student enrollment.',
+    timestamp: '2026-11-04T15:00:00Z',
+  },
+  {
+    id: 'aud_11',
+    action: 'SUSPEND_USER',
+    targetType: 'user',
+    targetId: 'usr_req_12',
+    targetName: 'Commercial Homework Syndicate',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Suspended account for attempting off-platform cash transactions.',
+    timestamp: '2026-11-04T09:15:00Z',
+  },
+  {
+    id: 'aud_10',
+    action: 'APPROVED_ORGANIZATION',
+    targetType: 'organisation',
+    targetId: 'org_prev_01',
+    targetName: 'Campus Debating Union',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Approved club charter and verified student union affiliation.',
+    timestamp: '2026-11-03T16:45:00Z',
+  },
+  {
+    id: 'aud_09',
+    action: 'REJECTED_ORGANIZATION',
+    targetType: 'organisation',
+    targetId: 'org_prev_02',
+    targetName: 'Unregistered Commercial Tutoring Service',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Rejected: Non-campus commercial business without academic affiliation.',
+    timestamp: '2026-11-03T11:20:00Z',
+  },
+  {
+    id: 'aud_08',
+    action: 'WARN',
+    targetType: 'user',
+    targetId: 'usr_std_33',
+    targetName: 'Casey Miller',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Warned regarding incomplete deliverable submission placeholder links.',
+    timestamp: '2026-11-02T14:10:00Z',
+  },
+  {
+    id: 'aud_07',
+    action: 'REMOVE_CONTENT',
+    targetType: 'review',
+    targetId: 'rev_12',
+    targetName: 'Harassing Peer Feedback',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Removed feedback containing non-constructive personal attacks.',
+    timestamp: '2026-11-02T08:50:00Z',
+  },
+  {
+    id: 'aud_06',
+    action: 'APPROVED_ORGANIZATION',
+    targetType: 'organisation',
+    targetId: 'org_prev_03',
+    targetName: 'Campus Wildlife Conservation Society',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Approved environmental society for Green Task postings.',
+    timestamp: '2026-11-01T17:30:00Z',
+  },
+  {
+    id: 'aud_05',
+    action: 'DISMISS',
+    targetType: 'task',
+    targetId: 'proj_30',
+    targetName: 'Math Tutoring Poster Review',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Report dismissed; task scope verified as volunteer peer tutoring.',
+    timestamp: '2026-11-01T13:00:00Z',
+  },
+  {
+    id: 'aud_04',
+    action: 'SUSPEND_USER',
+    targetType: 'user',
+    targetId: 'usr_std_09',
+    targetName: 'Spam Bot Account',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Suspended automated account generating invalid task applications.',
+    timestamp: '2026-10-31T19:00:00Z',
+  },
+  {
+    id: 'aud_03',
+    action: 'APPROVED_ORGANIZATION',
+    targetType: 'organisation',
+    targetId: 'org_prev_04',
+    targetName: 'Community Garden Collective',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Approved community partner for urban agriculture tasks.',
+    timestamp: '2026-10-30T10:40:00Z',
+  },
+  {
+    id: 'aud_02',
+    action: 'REJECTED_ORGANIZATION',
+    targetType: 'organisation',
+    targetId: 'org_prev_05',
+    targetName: 'Crypto Investment Club',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Rejected: Violates policy on speculative financial promotion.',
+    timestamp: '2026-10-29T14:15:00Z',
+  },
+  {
+    id: 'aud_01',
+    action: 'APPROVED_ORGANIZATION',
+    targetType: 'organisation',
+    targetId: 'org_prev_06',
+    targetName: 'Design System Guild',
+    actorName: 'Admin Sarah',
+    actorEmail: 'admin@skillbridge.edu',
+    details: 'Initial verification of university UI design research lab.',
+    timestamp: '2026-10-28T09:00:00Z',
+  },
+];
+
+export const MOCK_ADMIN_STATS = {
+  metrics: {
+    totalStudents: 1420,
+    totalOrganisations: 38,
+    activeTasks: 92,
+    circulatingCoins: 84500,
+    pendingVerifications: 3,
+    resolvedReports: 26,
+  },
+  tasksByStatus: [
+    { status: 'Draft', count: 14 },
+    { status: 'Open', count: 46 },
+    { status: 'In Progress', count: 28 },
+    { status: 'Under Review', count: 18 },
+    { status: 'Completed', count: 162 },
+  ],
+};
+
+export const MOCK_ADMIN_LLM_USAGE = {
+  summary: {
+    callsPerDay: 342,
+    estimatedCost: '$4.18',
+    fallbackRate: '1.8%',
+  },
+  history: [
+    { date: '2026-10-30', calls: 280, cost: 3.42, fallbackCount: 4 },
+    { date: '2026-10-31', calls: 310, cost: 3.85, fallbackCount: 6 },
+    { date: '2026-11-01', calls: 295, cost: 3.6, fallbackCount: 5 },
+    { date: '2026-11-02', calls: 330, cost: 4.05, fallbackCount: 7 },
+    { date: '2026-11-03', calls: 365, cost: 4.45, fallbackCount: 6 },
+    { date: '2026-11-04', calls: 340, cost: 4.15, fallbackCount: 5 },
+    { date: '2026-11-05', calls: 342, cost: 4.18, fallbackCount: 6 },
+  ],
+  modelBreakdown: [
+    { model: 'gemini-1.5-flash', calls: 2180, percentage: '91.2%' },
+    { model: 'rule-based-fallback', calls: 42, percentage: '1.8%' },
+    { model: 'gemini-1.5-pro', calls: 168, percentage: '7.0%' },
+  ],
+};
+
+let adminOrganisations = INITIAL_ADMIN_ORGANISATIONS.map((o) => ({ ...o }));
+let adminReports = INITIAL_ADMIN_REPORTS.map((r) => ({
+  ...r,
+  reportedUser: { ...r.reportedUser },
+  reporterUser: { ...r.reporterUser },
+}));
+let adminAuditLogs = INITIAL_ADMIN_AUDIT_LOGS.map((a) => ({ ...a }));
+
+export function resetAdminMockData() {
+  adminOrganisations = INITIAL_ADMIN_ORGANISATIONS.map((o) => ({ ...o }));
+  adminReports = INITIAL_ADMIN_REPORTS.map((r) => ({
+    ...r,
+    reportedUser: { ...r.reportedUser },
+    reporterUser: { ...r.reporterUser },
+  }));
+  adminAuditLogs = INITIAL_ADMIN_AUDIT_LOGS.map((a) => ({ ...a }));
+}
+
 // Current mock session state
 let currentMockUser = { ...MOCK_STUDENT };
 let mockWalletBalance = null;
@@ -580,6 +970,7 @@ export function resetMockUser() {
   currentMockUser = { ...MOCK_STUDENT };
   mockWalletBalance = null;
   resetMockProjects();
+  resetAdminMockData();
 }
 
 export function setMockWalletBalance(balance) {
@@ -1521,6 +1912,273 @@ export const handlers = [
         cleared: true,
         sessionId,
       },
+    });
+  }),
+
+  // ==========================================
+  // ADMIN & MODERATION CONSOLE (Prompt F23)
+  // ==========================================
+
+  // GET /api/admin/organisations?status=pending
+  http.get('*/api/admin/organisations', ({ request }) => {
+    const url = new URL(request.url);
+    const status = url.searchParams.get('status') || 'pending';
+
+    let filtered = adminOrganisations;
+    if (status && status !== 'all') {
+      filtered = adminOrganisations.filter((o) => o.status === status);
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        organisations: filtered,
+        total: filtered.length,
+      },
+    });
+  }),
+
+  // POST /api/admin/organisations/:id/approve
+  http.post('*/api/admin/organisations/:id/approve', ({ params }) => {
+    const { id } = params;
+    const org = adminOrganisations.find((o) => o.id === id);
+
+    if (!org) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'Organisation verification request not found.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    org.status = 'approved';
+
+    adminAuditLogs.unshift({
+      id: `aud_${Date.now()}`,
+      action: 'APPROVED_ORGANIZATION',
+      targetType: 'organisation',
+      targetId: org.id,
+      targetName: org.name,
+      actorName: currentMockUser?.name || 'Admin Sarah',
+      actorEmail: currentMockUser?.email || 'admin@skillbridge.edu',
+      details: `Approved verification request for ${org.name}.`,
+      timestamp: new Date().toISOString(),
+    });
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        organisation: org,
+      },
+    });
+  }),
+
+  // POST /api/admin/organisations/:id/reject
+  http.post('*/api/admin/organisations/:id/reject', async ({ params, request }) => {
+    const { id } = params;
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const reason = (body.reason || '').trim();
+
+    if (!reason) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Rejection reason is required.',
+            details: {
+              reason: 'Please provide a valid reason for rejecting this organisation.',
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const org = adminOrganisations.find((o) => o.id === id);
+    if (!org) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'Organisation verification request not found.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    org.status = 'rejected';
+    org.rejectionReason = reason;
+
+    adminAuditLogs.unshift({
+      id: `aud_${Date.now()}`,
+      action: 'REJECTED_ORGANIZATION',
+      targetType: 'organisation',
+      targetId: org.id,
+      targetName: org.name,
+      actorName: currentMockUser?.name || 'Admin Sarah',
+      actorEmail: currentMockUser?.email || 'admin@skillbridge.edu',
+      details: `Rejected organisation: ${reason}`,
+      timestamp: new Date().toISOString(),
+    });
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        organisation: org,
+      },
+    });
+  }),
+
+  // GET /api/admin/reports?status=...
+  http.get('*/api/admin/reports', ({ request }) => {
+    const url = new URL(request.url);
+    const status = url.searchParams.get('status') || 'all';
+
+    let filtered = adminReports;
+    if (status && status !== 'all') {
+      filtered = adminReports.filter((r) => r.status === status);
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        reports: filtered,
+        total: filtered.length,
+      },
+    });
+  }),
+
+  // POST /api/admin/reports/:id/action
+  http.post('*/api/admin/reports/:id/action', async ({ params, request }) => {
+    const { id } = params;
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const action = body.action || '';
+    const note = (body.note || '').trim();
+
+    if (!note) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'An action note is required.',
+            details: {
+              note: 'Please provide a note or rationale for this moderation action.',
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const report = adminReports.find((r) => r.id === id);
+    if (!report) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'Report not found.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    report.status = action === 'dismiss' ? 'dismissed' : 'resolved';
+    report.actionTaken = action;
+    report.resolutionNote = note;
+
+    const actionNameMap = {
+      dismiss: 'DISMISS',
+      warn: 'WARN',
+      remove_content: 'REMOVE_CONTENT',
+      suspend_user: 'SUSPEND_USER',
+    };
+
+    adminAuditLogs.unshift({
+      id: `aud_${Date.now()}`,
+      action: actionNameMap[action] || action.toUpperCase(),
+      targetType: report.targetType,
+      targetId: report.targetId,
+      targetName: report.targetTitle,
+      actorName: currentMockUser?.name || 'Admin Sarah',
+      actorEmail: currentMockUser?.email || 'admin@skillbridge.edu',
+      details: `Moderation action (${action}): ${note}`,
+      timestamp: new Date().toISOString(),
+    });
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        report,
+      },
+    });
+  }),
+
+  // GET /api/admin/audit-log?page=1&limit=10
+  http.get('*/api/admin/audit-log', ({ request }) => {
+    const url = new URL(request.url);
+    const page = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10));
+    const limit = Math.max(1, parseInt(url.searchParams.get('limit') || '10', 10));
+
+    const startIndex = (page - 1) * limit;
+    const pagedLogs = adminAuditLogs.slice(startIndex, startIndex + limit);
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        logs: pagedLogs,
+        pagination: {
+          page,
+          limit,
+          total: adminAuditLogs.length,
+          totalPages: Math.ceil(adminAuditLogs.length / limit) || 1,
+        },
+      },
+    });
+  }),
+
+  // GET /api/admin/stats
+  http.get('*/api/admin/stats', () => {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        metrics: {
+          ...MOCK_ADMIN_STATS.metrics,
+          pendingVerifications: adminOrganisations.filter((o) => o.status === 'pending').length,
+          resolvedReports: adminReports.filter((r) => r.status === 'resolved').length,
+        },
+        tasksByStatus: MOCK_ADMIN_STATS.tasksByStatus,
+      },
+    });
+  }),
+
+  // GET /api/admin/llm-usage
+  http.get('*/api/admin/llm-usage', () => {
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_ADMIN_LLM_USAGE,
     });
   }),
 ];
