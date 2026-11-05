@@ -9,7 +9,7 @@ import { Sparkles, ShieldCheck } from 'lucide-react';
  * - Brand logo and theme-appropriate small bridge motif.
  * - Short mission line connecting academic learning to verified campus execution.
  * - Institutional note: 'SkillBridge is a student project at BMS College of Engineering'.
- * - Navigation links to About, FAQ, Terms, Privacy, and Accessibility (no dead '#' links).
+ * - Navigation links to About, FAQ, Terms, Privacy, Accessibility, and Contact (no dead '#' links).
  * - Clear disclaimer that SkillCoins have no cash value.
  * - Mobile safe padding (pr-14) preventing overlap with the fixed 44px right progress rail.
  */
@@ -97,6 +97,9 @@ export function StoryFooter({ className = '' }) {
               </Link>
               <Link to="/accessibility" className="transition-colors hover:text-teal focus-visible:outline-none focus-visible:underline">
                 Accessibility
+              </Link>
+              <Link to="/contact" className="transition-colors hover:text-teal focus-visible:outline-none focus-visible:underline">
+                Contact
               </Link>
             </nav>
 

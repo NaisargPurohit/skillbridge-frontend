@@ -55,5 +55,7 @@ export const queryKeys = {
   passport: {
     detail: (id) => ['passport', id],
   },
+  privacy: {
+    retention: ['privacy', 'retention'],
+  },
 };
-

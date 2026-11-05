@@ -43,6 +43,12 @@ Environment variables:
 npm install
 ```
 
+> **Note on Mock Service Worker (MSW)**: `public/mockServiceWorker.js` is tracked in git. If the service worker file is ever missing or needs to be re-initialized in a fresh workspace, run:
+>
+> ```bash
+> npx msw init public/ --save
+> ```
+
 ### 4. Run Development Server
 
 ```bash

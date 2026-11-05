@@ -22,6 +22,7 @@ export function PublicLayout() {
     { label: 'Explore Tasks', href: '/tasks' },
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   const footerLinks = [
@@ -30,6 +31,7 @@ export function PublicLayout() {
     { label: 'Terms of Service', href: '/terms' },
     { label: 'Privacy Policy', href: '/privacy' },
     { label: 'Accessibility', href: '/accessibility' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   return (
@@ -112,7 +114,7 @@ export function PublicLayout() {
               <span className="font-display text-lg font-bold text-ink">SkillBridge</span>
               <p className="font-body max-w-md text-xs leading-relaxed text-surface-muted">
                 A verified campus micro-work bridge connecting student potential with real-world
-                campus impact. Earn SkillCoins and build an verifiable Impact Passport.
+                campus impact. Earn SkillCoins and build a verifiable Impact Passport.
               </p>
             </div>
 
@@ -121,7 +123,7 @@ export function PublicLayout() {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className="transition-colors hover:text-teal hover:underline"
+                  className="transition-colors hover:text-teal hover:underline focus-visible:outline-none focus-visible:underline"
                 >
                   {link.label}
                 </Link>
@@ -139,4 +141,3 @@ export function PublicLayout() {
 }
 
 export default PublicLayout;
-

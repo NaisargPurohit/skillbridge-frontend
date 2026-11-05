@@ -3,6 +3,7 @@ import { createBrowserRouter, Outlet } from 'react-router-dom';
 import { AppProviders } from '../app/AppProviders.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute.jsx';
+import { ChatWidget } from '../features/chat/index.js';
 
 // Lazy-loaded Layouts
 const PublicLayout = lazy(() => import('../layouts/PublicLayout.jsx'));
@@ -27,6 +28,7 @@ const FaqPage = lazy(() => import('../pages/FaqPage.jsx'));
 const TermsPage = lazy(() => import('../pages/TermsPage.jsx'));
 const PrivacyPage = lazy(() => import('../pages/PrivacyPage.jsx'));
 const AccessibilityPage = lazy(() => import('../pages/AccessibilityPage.jsx'));
+const ContactPage = lazy(() => import('../pages/ContactPage.jsx'));
 const NotFound = lazy(() => import('../pages/NotFound.jsx'));
 const UiDevShowcase = lazy(() => import('../pages/UiDevShowcase.jsx'));
 const ScrollDevPage = lazy(() => import('../pages/ScrollDevPage.jsx'));
@@ -58,11 +60,13 @@ function withSuspense(Component) {
 
 /**
  * Root app wrapper ensuring AppProviders wrap the entire application tree.
+ * Renders the global ChatWidget across all pages (except landing hero).
  */
 function Root() {
   return (
     <AppProviders>
       <Outlet />
+      <ChatWidget />
     </AppProviders>
   );
 }
@@ -114,6 +118,10 @@ export const routes = [
           {
             path: '/accessibility',
             element: withSuspense(AccessibilityPage),
+          },
+          {
+            path: '/contact',
+            element: withSuspense(ContactPage),
           },
           {
             path: '/passport/:id',
