@@ -514,17 +514,165 @@ export const MOCK_NOTIFICATIONS = [
     message: "Your submission for 'Audit Campus Food Waste Data' was approved! +20 SkillCoins.",
     type: 'reward',
     read: false,
-    createdAt: '2026-10-27T08:00:00Z',
+    createdAt: '2026-11-05T08:00:00Z',
+    link: '/wallet',
   },
   {
     id: 'notif_02',
     title: 'Streak Milestone!',
     message: 'You reached a 5-day streak! Keep up the momentum to earn bonus badges.',
+    type: 'streak',
+    read: false,
+    createdAt: '2026-11-04T19:00:00Z',
+    link: '/streak',
+  },
+  {
+    id: 'notif_03',
+    title: 'Feedback Required',
+    message: "The requester has reviewed your work for 'Campus Solar Energy Output Dashboard Visuals'. Share your review to reveal mutual feedback.",
+    type: 'task',
+    read: false,
+    createdAt: '2026-11-03T16:30:00Z',
+    link: '/work/proj_03',
+  },
+  {
+    id: 'notif_04',
+    title: 'Application Accepted',
+    message: "Your application for 'Audit Campus Food Waste Data' was accepted by University Green Initiative.",
+    type: 'task',
+    read: true,
+    createdAt: '2026-11-02T10:00:00Z',
+    link: '/work/proj_01',
+  },
+  {
+    id: 'notif_05',
+    title: 'Upcoming Deadline Reminder',
+    message: "Reminder: 'Audit Campus Food Waste Data' is due in 7 days.",
     type: 'info',
     read: true,
-    createdAt: '2026-10-26T19:00:00Z',
+    createdAt: '2026-11-01T09:00:00Z',
+    link: '/work/proj_01',
+  },
+  {
+    id: 'notif_06',
+    title: 'Welcome Bonus Credited',
+    message: 'Welcome to SkillBridge! 100 SkillCoins have been added to your campus wallet.',
+    type: 'reward',
+    read: true,
+    createdAt: '2026-10-26T12:00:00Z',
+    link: '/wallet',
   },
 ];
+
+export const MOCK_STUDENT_DASHBOARD = {
+  wallet: {
+    available: 120,
+    locked: 30,
+    lifetimeEarned: 240,
+  },
+  streak: {
+    currentStreak: 5,
+    longestStreak: 14,
+    lastActiveDate: '2026-11-05',
+    freezesRemaining: 1,
+    isFrozen: false,
+  },
+  activeTasks: [
+    {
+      id: 'proj_01',
+      title: 'Audit Campus Food Waste Data',
+      organization: 'University Green Initiative',
+      deliverable: 'Cleaned spreadsheet and summary report',
+      dueDate: '2026-11-12',
+      effortHours: 5,
+      status: 'assigned',
+      progressStep: 'Assigned',
+    },
+  ],
+  recentApplications: [
+    {
+      id: 'app_01',
+      taskId: 'proj_02',
+      taskTitle: 'Design Flyer for Mental Health Peer Support',
+      organization: 'Student Wellbeing Center',
+      appliedAt: '2026-11-04T10:00:00Z',
+      status: 'pending',
+    },
+    {
+      id: 'app_02',
+      taskId: 'proj_03',
+      taskTitle: 'Campus Solar Energy Output Dashboard Visuals',
+      organization: 'Sustainability Office',
+      appliedAt: '2026-11-02T14:30:00Z',
+      status: 'accepted',
+    },
+  ],
+  upcomingDeadlines: [
+    {
+      taskId: 'proj_01',
+      taskTitle: 'Audit Campus Food Waste Data',
+      deadline: '2026-11-12T23:59:59Z',
+      daysRemaining: 7,
+      priority: 'normal',
+    },
+  ],
+  feedbackToGive: [
+    {
+      taskId: 'proj_03',
+      taskTitle: 'Campus Solar Energy Output Dashboard Visuals',
+      organization: 'Sustainability Office',
+      acceptedAt: '2026-11-03T16:00:00Z',
+      link: '/work/proj_03',
+    },
+  ],
+  recentRevealedFeedback: [
+    {
+      id: 'rev_01',
+      taskId: 'proj_04',
+      taskTitle: 'Transcribe Biology Lab Oral History Interviews',
+      organization: 'Department of Biological Sciences',
+      rating: 5,
+      comment: 'Accurate transcription and prompt delivery ahead of the weekend.',
+      tags: ['Attention to Detail', 'Reliable', 'Communication'],
+      revealedAt: '2026-11-01T10:00:00Z',
+    },
+  ],
+};
+
+export function getMockStreakCalendar(monthStr = '2026-11') {
+  const parts = (monthStr || '2026-11').split('-');
+  const year = parseInt(parts[0], 10) || 2026;
+  const month = parseInt(parts[1], 10) || 11;
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+  const monthName = `${monthNames[month - 1]} ${year}`;
+  const daysInMonth = new Date(year, month, 0).getDate();
+
+  const days = [];
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayStr = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const isActive = month === 11 && year === 2026 && d <= 5;
+    days.push({
+      date: dayStr,
+      dayNumber: d,
+      active: isActive,
+      status: isActive ? 'completed' : 'none',
+    });
+  }
+
+  return {
+    year,
+    month,
+    monthName,
+    currentStreak: 5,
+    longestStreak: 14,
+    freezesRemaining: 1,
+    isFrozen: false,
+    days,
+  };
+}
 
 export const MOCK_STREAK = {
   currentStreak: 5,
@@ -568,6 +716,8 @@ export function resetMockProjects() {
 // Current mock session state
 let currentMockUser = { ...MOCK_STUDENT };
 let mockWalletBalance = null;
+let mockNotifications = MOCK_NOTIFICATIONS.map((n) => ({ ...n }));
+let mockStreakFreezeActive = false;
 
 /**
  * Helper to update current mock user in tests or dev tools
@@ -579,6 +729,8 @@ export function setMockUser(user) {
 export function resetMockUser() {
   currentMockUser = { ...MOCK_STUDENT };
   mockWalletBalance = null;
+  mockNotifications = MOCK_NOTIFICATIONS.map((n) => ({ ...n }));
+  mockStreakFreezeActive = false;
   resetMockProjects();
 }
 
@@ -1163,15 +1315,75 @@ export const handlers = [
     });
   }),
 
-  // GET /api/notifications
-  http.get('*/api/notifications', () => {
-    const unread = MOCK_NOTIFICATIONS.filter((n) => !n.read).length;
+  // GET /api/dashboard/student
+  http.get('*/api/dashboard/student', () => {
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_STUDENT_DASHBOARD,
+    });
+  }),
+
+  // GET /api/notifications/unread-count
+  http.get('*/api/notifications/unread-count', () => {
+    const unreadCount = mockNotifications.filter((n) => !n.read).length;
+    return HttpResponse.json({
+      success: true,
+      data: { unreadCount },
+    });
+  }),
+
+  // GET /api/notifications (paginated list)
+  http.get('*/api/notifications', ({ request }) => {
+    const url = new URL(request.url);
+    const page = Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1);
+    const limit = Math.max(1, parseInt(url.searchParams.get('limit'), 10) || 5);
+    const totalCount = mockNotifications.length;
+    const totalPages = Math.ceil(totalCount / limit) || 1;
+    const startIndex = (page - 1) * limit;
+    const paginated = mockNotifications.slice(startIndex, startIndex + limit);
+    const unreadCount = mockNotifications.filter((n) => !n.read).length;
+
     return HttpResponse.json({
       success: true,
       data: {
-        notifications: MOCK_NOTIFICATIONS,
-        unreadCount: unread,
+        notifications: paginated,
+        unreadCount,
+        page,
+        limit,
+        totalPages,
+        totalCount,
       },
+    });
+  }),
+
+  // POST /api/notifications/:id/read
+  http.post('*/api/notifications/:id/read', ({ params }) => {
+    const notif = mockNotifications.find((n) => n.id === params.id);
+    if (notif) notif.read = true;
+    return HttpResponse.json({
+      success: true,
+      data: { id: params.id, read: true },
+    });
+  }),
+
+  // PATCH /api/notifications/:id/read
+  http.patch('*/api/notifications/:id/read', ({ params }) => {
+    const notif = mockNotifications.find((n) => n.id === params.id);
+    if (notif) notif.read = true;
+    return HttpResponse.json({
+      success: true,
+      data: { id: params.id, read: true },
+    });
+  }),
+
+  // POST /api/notifications/mark-all-read
+  http.post('*/api/notifications/mark-all-read', () => {
+    mockNotifications.forEach((n) => {
+      n.read = true;
+    });
+    return HttpResponse.json({
+      success: true,
+      data: { message: 'All notifications marked as read.' },
     });
   }),
 
@@ -1182,6 +1394,50 @@ export const handlers = [
       data: currentMockUser?.streak
         ? { ...MOCK_STREAK, currentStreak: currentMockUser.streak }
         : MOCK_STREAK,
+    });
+  }),
+
+  // GET /api/streak/calendar
+  http.get('*/api/streak/calendar', ({ request }) => {
+    const url = new URL(request.url);
+    const month = url.searchParams.get('month') || '2026-11';
+    const cal = getMockStreakCalendar(month);
+    if (mockStreakFreezeActive) {
+      cal.isFrozen = true;
+      cal.freezesRemaining = 0;
+    }
+    return HttpResponse.json({
+      success: true,
+      data: cal,
+    });
+  }),
+
+  // POST /api/streak/freeze
+  http.post('*/api/streak/freeze', () => {
+    if (!currentMockUser?.isPremium) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PREMIUM_REQUIRED',
+            message: 'Streak freeze is an exclusive Premium member feature.',
+            details: {
+              feature: 'streak_freeze',
+              pricing: '7 days for 60 SkillCoins or 30 days for 150 SkillCoins',
+            },
+          },
+        },
+        { status: 403 }
+      );
+    }
+    mockStreakFreezeActive = true;
+    return HttpResponse.json({
+      success: true,
+      data: {
+        frozen: true,
+        freezesRemaining: 0,
+        message: 'Streak freeze successfully applied for today.',
+      },
     });
   }),
 

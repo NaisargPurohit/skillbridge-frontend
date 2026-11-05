@@ -410,9 +410,108 @@ SkillCoins have no cash value.
 
 ---
 
+## Student Dashboard (`/api/dashboard/student`)
+
+### `GET /api/dashboard/student`
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "wallet": {
+      "available": 120,
+      "locked": 30,
+      "lifetimeEarned": 240
+    },
+    "streak": {
+      "currentStreak": 5,
+      "longestStreak": 14,
+      "lastActiveDate": "2026-11-05",
+      "freezesRemaining": 1,
+      "isFrozen": false
+    },
+    "activeTasks": [
+      {
+        "id": "proj_01",
+        "title": "Audit Campus Food Waste Data",
+        "organization": "University Green Initiative",
+        "deliverable": "Cleaned spreadsheet and summary report",
+        "dueDate": "2026-11-12",
+        "effortHours": 5,
+        "status": "assigned",
+        "progressStep": "Assigned"
+      }
+    ],
+    "recentApplications": [
+      {
+        "id": "app_01",
+        "taskId": "proj_02",
+        "taskTitle": "Design Flyer for Mental Health Peer Support",
+        "organization": "Student Wellbeing Center",
+        "appliedAt": "2026-11-04T10:00:00Z",
+        "status": "pending"
+      },
+      {
+        "id": "app_02",
+        "taskId": "proj_03",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "organization": "Sustainability Office",
+        "appliedAt": "2026-11-02T14:30:00Z",
+        "status": "accepted"
+      }
+    ],
+    "upcomingDeadlines": [
+      {
+        "taskId": "proj_01",
+        "taskTitle": "Audit Campus Food Waste Data",
+        "deadline": "2026-11-12T23:59:59Z",
+        "daysRemaining": 7,
+        "priority": "normal"
+      }
+    ],
+    "feedbackToGive": [
+      {
+        "taskId": "proj_03",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "organization": "Sustainability Office",
+        "acceptedAt": "2026-11-03T16:00:00Z",
+        "link": "/work/proj_03"
+      }
+    ],
+    "recentRevealedFeedback": [
+      {
+        "id": "rev_01",
+        "taskId": "proj_04",
+        "taskTitle": "Transcribe Biology Lab Oral History Interviews",
+        "organization": "Department of Biological Sciences",
+        "rating": 5,
+        "comment": "Accurate transcription and prompt delivery ahead of the weekend.",
+        "tags": ["Attention to Detail", "Reliable", "Communication"],
+        "revealedAt": "2026-11-01T10:00:00Z"
+      }
+    ]
+  }
+}
+```
+
+---
+
 ## Notifications (`/api/notifications`)
 
+### `GET /api/notifications/unread-count`
+Returns the current number of unread notifications for the student.
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "unreadCount": 3
+  }
+}
+```
+
 ### `GET /api/notifications`
+Supports pagination parameters: `?page=1&limit=10`.
 **Response (200 OK)**:
 ```json
 {
@@ -425,28 +524,127 @@ SkillCoins have no cash value.
         "message": "Your submission for 'Audit Campus Food Waste Data' was approved! +20 SkillCoins.",
         "type": "reward",
         "read": false,
-        "createdAt": "2026-10-27T08:00:00Z"
+        "createdAt": "2026-11-05T08:00:00Z",
+        "link": "/wallet"
       },
       {
         "id": "notif_02",
         "title": "Streak Milestone!",
         "message": "You reached a 5-day streak! Keep up the momentum to earn bonus badges.",
-        "type": "info",
-        "read": true,
-        "createdAt": "2026-10-26T19:00:00Z"
+        "type": "streak",
+        "read": false,
+        "createdAt": "2026-11-04T19:00:00Z",
+        "link": "/streak"
       }
     ],
-    "unreadCount": 1
+    "unreadCount": 2,
+    "page": 1,
+    "limit": 10,
+    "totalPages": 1,
+    "totalCount": 2
+  }
+}
+```
+
+### `POST /api/notifications/:id/read`
+Marks an individual notification as read.
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "notif_01",
+    "read": true
+  }
+}
+```
+
+### `POST /api/notifications/mark-all-read`
+Marks all notifications as read for the user.
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "message": "All notifications marked as read."
   }
 }
 ```
 
 ---
 
-## Streak (`/api/streak`)
+## Streak & Calendar (`/api/streak`)
 
 ### `GET /api/streak`
 **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "currentStreak": 5,
+    "longestStreak": 14,
+    "lastActiveDate": "2026-11-05",
+    "daysActive": 18,
+    "freezesRemaining": 1,
+    "isFrozen": false
+  }
+}
+```
+
+### `GET /api/streak/calendar`
+Returns the activity calendar for a given month (`?month=YYYY-MM`).
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "year": 2026,
+    "month": 11,
+    "monthName": "November 2026",
+    "currentStreak": 5,
+    "longestStreak": 14,
+    "freezesRemaining": 1,
+    "isFrozen": false,
+    "days": [
+      {
+        "date": "2026-11-01",
+        "dayNumber": 1,
+        "active": true,
+        "status": "completed"
+      }
+    ]
+  }
+}
+```
+
+### `POST /api/streak/freeze`
+Applies a streak freeze for today. Requires active Premium status.
+**Response for Free User (403 Forbidden)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "PREMIUM_REQUIRED",
+    "message": "Streak freeze is an exclusive Premium member feature.",
+    "details": {
+      "feature": "streak_freeze",
+      "pricing": "7 days for 60 SkillCoins or 30 days for 150 SkillCoins"
+    }
+  }
+}
+```
+
+**Response for Premium User (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "frozen": true,
+    "freezesRemaining": 0,
+    "message": "Streak freeze successfully applied for today."
+  }
+}
+```
 ```json
 {
   "success": true,
@@ -918,9 +1116,108 @@ SkillCoins have no cash value.
 
 ---
 
+## Student Dashboard (`/api/dashboard/student`)
+
+### `GET /api/dashboard/student`
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "wallet": {
+      "available": 120,
+      "locked": 30,
+      "lifetimeEarned": 240
+    },
+    "streak": {
+      "currentStreak": 5,
+      "longestStreak": 14,
+      "lastActiveDate": "2026-11-05",
+      "freezesRemaining": 1,
+      "isFrozen": false
+    },
+    "activeTasks": [
+      {
+        "id": "proj_01",
+        "title": "Audit Campus Food Waste Data",
+        "organization": "University Green Initiative",
+        "deliverable": "Cleaned spreadsheet and summary report",
+        "dueDate": "2026-11-12",
+        "effortHours": 5,
+        "status": "assigned",
+        "progressStep": "Assigned"
+      }
+    ],
+    "recentApplications": [
+      {
+        "id": "app_01",
+        "taskId": "proj_02",
+        "taskTitle": "Design Flyer for Mental Health Peer Support",
+        "organization": "Student Wellbeing Center",
+        "appliedAt": "2026-11-04T10:00:00Z",
+        "status": "pending"
+      },
+      {
+        "id": "app_02",
+        "taskId": "proj_03",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "organization": "Sustainability Office",
+        "appliedAt": "2026-11-02T14:30:00Z",
+        "status": "accepted"
+      }
+    ],
+    "upcomingDeadlines": [
+      {
+        "taskId": "proj_01",
+        "taskTitle": "Audit Campus Food Waste Data",
+        "deadline": "2026-11-12T23:59:59Z",
+        "daysRemaining": 7,
+        "priority": "normal"
+      }
+    ],
+    "feedbackToGive": [
+      {
+        "taskId": "proj_03",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "organization": "Sustainability Office",
+        "acceptedAt": "2026-11-03T16:00:00Z",
+        "link": "/work/proj_03"
+      }
+    ],
+    "recentRevealedFeedback": [
+      {
+        "id": "rev_01",
+        "taskId": "proj_04",
+        "taskTitle": "Transcribe Biology Lab Oral History Interviews",
+        "organization": "Department of Biological Sciences",
+        "rating": 5,
+        "comment": "Accurate transcription and prompt delivery ahead of the weekend.",
+        "tags": ["Attention to Detail", "Reliable", "Communication"],
+        "revealedAt": "2026-11-01T10:00:00Z"
+      }
+    ]
+  }
+}
+```
+
+---
+
 ## Notifications (`/api/notifications`)
 
+### `GET /api/notifications/unread-count`
+Returns the current number of unread notifications for the student.
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "unreadCount": 3
+  }
+}
+```
+
 ### `GET /api/notifications`
+Supports pagination parameters: `?page=1&limit=10`.
 **Response (200 OK)**:
 ```json
 {
@@ -933,28 +1230,127 @@ SkillCoins have no cash value.
         "message": "Your submission for 'Audit Campus Food Waste Data' was approved! +20 SkillCoins.",
         "type": "reward",
         "read": false,
-        "createdAt": "2026-10-27T08:00:00Z"
+        "createdAt": "2026-11-05T08:00:00Z",
+        "link": "/wallet"
       },
       {
         "id": "notif_02",
         "title": "Streak Milestone!",
         "message": "You reached a 5-day streak! Keep up the momentum to earn bonus badges.",
-        "type": "info",
-        "read": true,
-        "createdAt": "2026-10-26T19:00:00Z"
+        "type": "streak",
+        "read": false,
+        "createdAt": "2026-11-04T19:00:00Z",
+        "link": "/streak"
       }
     ],
-    "unreadCount": 1
+    "unreadCount": 2,
+    "page": 1,
+    "limit": 10,
+    "totalPages": 1,
+    "totalCount": 2
+  }
+}
+```
+
+### `POST /api/notifications/:id/read`
+Marks an individual notification as read.
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "notif_01",
+    "read": true
+  }
+}
+```
+
+### `POST /api/notifications/mark-all-read`
+Marks all notifications as read for the user.
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "message": "All notifications marked as read."
   }
 }
 ```
 
 ---
 
-## Streak (`/api/streak`)
+## Streak & Calendar (`/api/streak`)
 
 ### `GET /api/streak`
 **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "currentStreak": 5,
+    "longestStreak": 14,
+    "lastActiveDate": "2026-11-05",
+    "daysActive": 18,
+    "freezesRemaining": 1,
+    "isFrozen": false
+  }
+}
+```
+
+### `GET /api/streak/calendar`
+Returns the activity calendar for a given month (`?month=YYYY-MM`).
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "year": 2026,
+    "month": 11,
+    "monthName": "November 2026",
+    "currentStreak": 5,
+    "longestStreak": 14,
+    "freezesRemaining": 1,
+    "isFrozen": false,
+    "days": [
+      {
+        "date": "2026-11-01",
+        "dayNumber": 1,
+        "active": true,
+        "status": "completed"
+      }
+    ]
+  }
+}
+```
+
+### `POST /api/streak/freeze`
+Applies a streak freeze for today. Requires active Premium status.
+**Response for Free User (403 Forbidden)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "PREMIUM_REQUIRED",
+    "message": "Streak freeze is an exclusive Premium member feature.",
+    "details": {
+      "feature": "streak_freeze",
+      "pricing": "7 days for 60 SkillCoins or 30 days for 150 SkillCoins"
+    }
+  }
+}
+```
+
+**Response for Premium User (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "frozen": true,
+    "freezesRemaining": 0,
+    "message": "Streak freeze successfully applied for today."
+  }
+}
+```
 ```json
 {
   "success": true,

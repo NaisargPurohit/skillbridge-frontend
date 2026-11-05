@@ -44,15 +44,21 @@ export const queryKeys = {
     history: ['wallet', 'history'],
     pricing: ['wallet', 'pricing'],
   },
+  dashboard: {
+    student: ['dashboard', 'student'],
+  },
   disputes: {
     all: ['disputes'],
     detail: (id) => ['disputes', 'detail', id],
   },
   notifications: {
     all: ['notifications'],
+    list: (params) => ['notifications', 'list', params],
+    unreadCount: ['notifications', 'unread-count'],
   },
   streak: {
     root: ['streak'],
+    calendar: (month) => ['streak', 'calendar', month],
   },
   passport: {
     detail: (id) => ['passport', id],

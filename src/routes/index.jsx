@@ -18,6 +18,8 @@ const ResetPasswordPage = lazy(() => import('../pages/ResetPasswordPage.jsx'));
 const TasksPage = lazy(() => import('../pages/TasksPage.jsx'));
 const TaskDetailPage = lazy(() => import('../pages/TaskDetailPage.jsx'));
 const DashboardPage = lazy(() => import('../pages/DashboardPage.jsx'));
+const StreakPage = lazy(() => import('../pages/StreakPage.jsx'));
+const NotificationsPage = lazy(() => import('../pages/NotificationsPage.jsx'));
 const ProfilePage = lazy(() => import('../pages/ProfilePage.jsx'));
 const PublicProfilePage = lazy(() => import('../pages/PublicProfilePage.jsx'));
 const WalletPage = lazy(() => import('../pages/WalletPage.jsx'));
@@ -145,6 +147,14 @@ export const routes = [
           {
             path: '/dashboard',
             element: withSuspense(DashboardPage),
+          },
+          {
+            path: '/streak',
+            element: withSuspense(StreakPage),
+          },
+          {
+            path: '/notifications',
+            element: withSuspense(NotificationsPage),
           },
           {
             path: '/tasks',
