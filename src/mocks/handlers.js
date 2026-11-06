@@ -11,6 +11,7 @@
  */
 
 import { http, HttpResponse } from 'msw';
+import { ECONOMY, PRICING_COPY } from '../config/economy.js';
 
 export const CONTROLLED_SKILLS = [
   'Excel',
@@ -1112,6 +1113,145 @@ export function setMockUser(user) {
   currentMockUser = user ? { ...user } : null;
 }
 
+export const MOCK_PROFILE_VIEWS = {
+  sevenDayCount: 14,
+  thirtyDayCount: 52,
+  totalCount: 89,
+  views: [
+    {
+      id: 'pv-01',
+      organization: 'BMS Sustainability Council',
+      viewerRole: 'Faculty Coordinator',
+      source: 'Task Application',
+      viewedAt: '2026-11-05T14:32:00Z',
+    },
+    {
+      id: 'pv-02',
+      organization: 'University Robotics Club',
+      viewerRole: 'Project Lead',
+      source: 'Skill Search',
+      viewedAt: '2026-11-04T10:15:00Z',
+    },
+    {
+      id: 'pv-03',
+      organization: 'Campus Library Special Collections',
+      viewerRole: 'Archive Director',
+      source: 'Impact Passport',
+      viewedAt: '2026-11-02T16:45:00Z',
+    },
+    {
+      id: 'pv-04',
+      organization: 'Eco-Living Campus Initiative',
+      viewerRole: 'Student Lead',
+      source: 'Task Application',
+      viewedAt: '2026-10-30T11:20:00Z',
+    },
+    {
+      id: 'pv-05',
+      organization: 'Campus Outreach Network',
+      viewerRole: 'Coordinator',
+      source: 'Direct Link',
+      viewedAt: '2026-10-28T09:00:00Z',
+    },
+  ],
+};
+
+export const MOCK_ANALYTICS = {
+  kpis: {
+    totalViews: 142,
+    conversionRate: 75,
+    searchAppearances: 38,
+    averageRating: 4.9,
+  },
+  viewsTimeline: [
+    { date: 'Week 1', views: 18, searches: 8 },
+    { date: 'Week 2', views: 27, searches: 12 },
+    { date: 'Week 3', views: 42, searches: 19 },
+    { date: 'Week 4', views: 55, searches: 24 },
+  ],
+  categoryBreakdown: [
+    { category: 'SDG 12 (Consumption)', applied: 4, accepted: 3 },
+    { category: 'SDG 13 (Climate)', applied: 3, accepted: 3 },
+    { category: 'SDG 3 (Health)', applied: 2, accepted: 1 },
+    { category: 'Campus Tech', applied: 3, accepted: 2 },
+  ],
+};
+
+export const MOCK_ROADMAP = {
+  roleTitle: 'Campus Web & Frontend Contributor',
+  readinessScore: 68,
+  acquiredSkills: [
+    { name: 'React', currentLevel: 3, targetLevel: 3 },
+    { name: 'JavaScript', currentLevel: 3, targetLevel: 3 },
+    { name: 'Git & GitHub', currentLevel: 2, targetLevel: 2 },
+  ],
+  gapSkills: [
+    { name: 'Tailwind CSS', currentLevel: 0, targetLevel: 2, priority: 'High' },
+    { name: 'Accessibility (WCAG)', currentLevel: 1, targetLevel: 2, priority: 'Medium' },
+  ],
+  milestones: [
+    {
+      step: 1,
+      title: 'Level Up UI Styling Fundamentals',
+      description: 'Learn modern CSS utility patterns by completing 1 campus styling micro-task.',
+      completed: false,
+    },
+    {
+      step: 2,
+      title: 'Deliver an Accessible Campus Dashboard',
+      description: 'Collaborate with a student club on an accessible interactive tool.',
+      completed: false,
+    },
+    {
+      step: 3,
+      title: 'Earn Verified Impact Passport Credential',
+      description: 'Receive 5-star feedback to unlock senior campus contributor badge.',
+      completed: false,
+    },
+  ],
+  recommendedTasks: [
+    {
+      id: 'rec-1',
+      title: 'Implement accessible filter bar for Library Archive',
+      organization: 'University Library',
+      reward: 20,
+      missingSkillTargeted: 'Accessibility (WCAG)',
+    },
+    {
+      id: 'rec-2',
+      title: 'Refactor Solar Initiative dashboard to Tailwind CSS',
+      organization: 'Campus Solar Team',
+      reward: 20,
+      missingSkillTargeted: 'Tailwind CSS',
+    },
+  ],
+};
+
+export let mockSavedSearches = [
+  {
+    id: 'search_01',
+    name: 'React & Sustainability',
+    query: 'react sustainability',
+    alerts: true,
+    createdAt: '2026-11-01T10:00:00Z',
+  },
+];
+
+export const mockPurchasesByIdempotencyKey = new Map();
+
+export function resetPremiumMockData() {
+  mockPurchasesByIdempotencyKey.clear();
+  mockSavedSearches = [
+    {
+      id: 'search_01',
+      name: 'React & Sustainability',
+      query: 'react sustainability',
+      alerts: true,
+      createdAt: '2026-11-01T10:00:00Z',
+    },
+  ];
+}
+
 export function resetMockUser() {
   currentMockUser = { ...MOCK_STUDENT };
   mockWalletBalance = null;
@@ -1119,6 +1259,7 @@ export function resetMockUser() {
   mockStreakFreezeActive = false;
   resetMockProjects();
   resetAdminMockData();
+  resetPremiumMockData();
 }
 
 export function setMockWalletBalance(balance) {
@@ -3038,6 +3179,264 @@ export const handlers = [
     return HttpResponse.json({
       success: true,
       data: MOCK_ADMIN_LLM_USAGE,
+    });
+  }),
+
+  // =========================================================================
+  // PROMPT F25: Premium Screens & Panels Endpoints
+  // =========================================================================
+
+  // GET /api/premium/pricing
+  http.get('*/api/premium/pricing', () => {
+    const coins = mockWalletBalance !== null ? mockWalletBalance : currentMockUser?.coins ?? 120;
+    return HttpResponse.json({
+      success: true,
+      data: {
+        plans: [
+          {
+            id: '7_days',
+            name: '7-Day Sprint Pass',
+            duration: '7 days',
+            days: 7,
+            cost: ECONOMY.PREMIUM_7_DAYS_COST,
+            badge: 'Popular',
+            description: 'Unlock all premium features, roadmaps, and analytics for 1 week.',
+          },
+          {
+            id: '30_days',
+            name: '30-Day Semester Pass',
+            duration: '30 days',
+            days: 30,
+            cost: ECONOMY.PREMIUM_30_DAYS_COST,
+            badge: 'Best Value',
+            description:
+              'Extended pass for active contributors. Save coins while building your verified Impact Passport.',
+          },
+        ],
+        balance: coins,
+        disclaimer: PRICING_COPY.NO_CASH_VALUE,
+      },
+    });
+  }),
+
+  // POST /api/premium/purchase
+  http.post('*/api/premium/purchase', async ({ request }) => {
+    const idempotencyKey =
+      request.headers.get('Idempotency-Key') || request.headers.get('idempotency-key');
+
+    // Idempotency: return existing result if key was previously executed
+    if (idempotencyKey && mockPurchasesByIdempotencyKey.has(idempotencyKey)) {
+      return HttpResponse.json({
+        success: true,
+        data: mockPurchasesByIdempotencyKey.get(idempotencyKey),
+      });
+    }
+
+    const body = await request.json().catch(() => ({}));
+    const planId = body?.planId || '7_days';
+    const cost =
+      planId === '30_days' ? ECONOMY.PREMIUM_30_DAYS_COST : ECONOMY.PREMIUM_7_DAYS_COST;
+    const days = planId === '30_days' ? 30 : 7;
+
+    const currentCoins =
+      mockWalletBalance !== null ? mockWalletBalance : currentMockUser?.coins ?? 120;
+
+    // Check coin balance sufficiency
+    if (currentCoins < cost) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'INSUFFICIENT_COINS',
+            message: `You need ${cost} SkillCoins for this pass, but you currently have ${currentCoins} coins. Complete micro-tasks to earn more!`,
+            details: {
+              required: cost,
+              available: currentCoins,
+              planId,
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    // Deduct coins & activate premium
+    const remaining = currentCoins - cost;
+    mockWalletBalance = remaining;
+    if (currentMockUser) {
+      currentMockUser.coins = remaining;
+      currentMockUser.isPremium = true;
+      currentMockUser.premiumExpiresAt = new Date(Date.now() + days * 86400000).toISOString();
+    }
+
+    const responseData = {
+      success: true,
+      isPremium: true,
+      premiumExpiresAt: currentMockUser?.premiumExpiresAt,
+      coinsDeducted: cost,
+      remainingBalance: remaining,
+      message: 'SkillBridge Premium pass activated successfully! All premium features are unlocked.',
+    };
+
+    if (idempotencyKey) {
+      mockPurchasesByIdempotencyKey.set(idempotencyKey, responseData);
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: responseData,
+    });
+  }),
+
+  // POST /api/premium/mock-toggle
+  http.post('*/api/premium/mock-toggle', () => {
+    if (currentMockUser) {
+      currentMockUser.isPremium = !currentMockUser.isPremium;
+    }
+    return HttpResponse.json({
+      success: true,
+      data: {
+        isPremium: Boolean(currentMockUser?.isPremium),
+      },
+    });
+  }),
+
+  // GET /api/profile/views
+  http.get('*/api/profile/views', () => {
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_PROFILE_VIEWS,
+    });
+  }),
+
+  // GET /api/analytics
+  http.get('*/api/analytics', () => {
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_ANALYTICS,
+    });
+  }),
+
+  // GET /api/skills/roadmap
+  http.get('*/api/skills/roadmap', () => {
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_ROADMAP,
+    });
+  }),
+
+  // POST /api/ai/proposal-helper
+  http.post('*/api/ai/proposal-helper', async () => {
+    if (!currentMockUser?.isPremium) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PREMIUM_REQUIRED',
+            message: 'AI proposal assistant requires an active SkillBridge Premium pass.',
+            details: {
+              feature: 'AI Proposal Writing Assistant',
+              price: ECONOMY.PREMIUM_7_DAYS_COST,
+            },
+          },
+        },
+        { status: 403 }
+      );
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        draft:
+          "Hi! I am eager to contribute to this micro-task. Having completed related coursework in data management and verified tasks on my Impact Passport, I am confident in delivering clean, accessible work well before the deadline. Looking forward to collaborating!",
+      },
+    });
+  }),
+
+  // POST /api/ai/resume-generator
+  http.post('*/api/ai/resume-generator', async () => {
+    if (!currentMockUser?.isPremium) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PREMIUM_REQUIRED',
+            message:
+              'Resume & LinkedIn bullet generator requires an active SkillBridge Premium pass.',
+            details: {
+              feature: 'Resume & LinkedIn Generator',
+            },
+          },
+        },
+        { status: 403 }
+      );
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        resumeBullets:
+          "• Engineered accessible campus audit visualization for BMS Sustainability Council using React and Tailwind CSS, reducing reporting turnaround by 40% (SDG 12).\n• Collaborated with campus faculty lead to deliver fixed-scope micro-deliverable within 6 estimated hours, earning verified 5-star rating on Impact Passport.\n• Implemented responsive UI components adhering strictly to WCAG 2.2 AA accessibility standards across 10+ campus testing devices.",
+        linkedinSummary:
+          "Active student contributor on SkillBridge building verified campus software and sustainability tools. Experienced in React, accessible frontend architecture, and UN SDG community alignment. Impact Passport verified across multiple campus organisations.",
+      },
+    });
+  }),
+
+  // GET /api/tasks/saved-searches
+  http.get('*/api/tasks/saved-searches', () => {
+    return HttpResponse.json({
+      success: true,
+      data: mockSavedSearches,
+    });
+  }),
+
+  // POST /api/tasks/saved-searches
+  http.post('*/api/tasks/saved-searches', async ({ request }) => {
+    if (!currentMockUser?.isPremium && mockSavedSearches.length >= 1) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PREMIUM_REQUIRED',
+            message:
+              'Free students can save 1 search. Upgrade to Premium for unlimited saved searches and instant notifications.',
+            details: {
+              feature: 'Unlimited Saved Searches & Alerts',
+            },
+          },
+        },
+        { status: 403 }
+      );
+    }
+
+    const body = await request.json().catch(() => ({}));
+    const newSearch = {
+      id: `search_${Date.now()}`,
+      name: body.name || 'Custom Search',
+      query: body.query || '',
+      alerts: Boolean(body.alerts),
+      createdAt: new Date().toISOString(),
+    };
+
+    mockSavedSearches.push(newSearch);
+
+    return HttpResponse.json(
+      {
+        success: true,
+        data: newSearch,
+      },
+      { status: 201 }
+    );
+  }),
+
+  // DELETE /api/tasks/saved-searches/:id
+  http.delete('*/api/tasks/saved-searches/:id', ({ params }) => {
+    const { id } = params;
+    mockSavedSearches = mockSavedSearches.filter((s) => s.id !== id);
+    return HttpResponse.json({
+      success: true,
+      data: { id },
     });
   }),
 ];

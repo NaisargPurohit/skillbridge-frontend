@@ -15,6 +15,7 @@ import { ProgressRing } from '../components/ui/ProgressRing.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { AuthContext } from '../features/auth/AuthContext.jsx';
+import { MatchBreakdownPanel } from '../features/premium/index.js';
 import { getFlip, gsap } from '../lib/gsap/register.js';
 import {
   ArrowLeft,
@@ -226,6 +227,12 @@ export function TaskDetailPage() {
             <div className="pt-2 text-xs text-[#4B5563] leading-relaxed">
               Based on your skills profile, relevant coursework, and SDG interests.
             </div>
+
+            {/* Premium Full Match Breakdown */}
+            <MatchBreakdownPanel
+              task={task}
+              isPremium={Boolean(user?.isPremium)}
+            />
           </div>
 
           {/* Requester & Organisation Card (NEVER shows applicant data) */}

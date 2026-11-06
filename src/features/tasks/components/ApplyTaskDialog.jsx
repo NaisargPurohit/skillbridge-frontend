@@ -1,13 +1,16 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiClient } from '../../../lib/api/client.js';
+import { apiClient, API_EVENTS } from '../../../lib/api/client.js';
 import { queryKeys } from '../../../lib/api/query.js';
 import { Dialog } from '../../../components/ui/Dialog.jsx';
 import { Button } from '../../../components/ui/Button.jsx';
+import { Badge } from '../../../components/ui/Badge.jsx';
 import { Textarea } from '../../../components/ui/Textarea.jsx';
 import { useToast } from '../../../components/ui/Toast.jsx';
-import { AlertCircle, Coins, ArrowRight } from 'lucide-react';
+import { AuthContext } from '../../auth/AuthContext.jsx';
+import { premiumApi } from '../../premium/api/premiumApi.js';
+import { AlertCircle, Coins, ArrowRight, Sparkles, Copy, Check } from 'lucide-react';
 
 /**
  * ApplyTaskDialog Component
@@ -25,12 +28,56 @@ import { AlertCircle, Coins, ArrowRight } from 'lucide-react';
  * @param {Object} props.task - Target task
  */
 export function ApplyTaskDialog({ isOpen, onClose, task }) {
+  const auth = useContext(AuthContext);
+  const user = auth?.user ?? null;
   const [note, setNote] = useState('');
   const [apiError, setApiError] = useState(null);
+  const [isDrafting, setIsDrafting] = useState(false);
+  const [isAiDrafted, setIsAiDrafted] = useState(false);
+  const [copied, setCopied] = useState(false);
   const queryClient = useQueryClient();
   const toast = useToast();
 
   const isPaid = task?.compensation === 'Paid';
+
+  const handleAiDraft = async () => {
+    if (!user?.isPremium) {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(
+          new CustomEvent(API_EVENTS.PREMIUM_REQUIRED, {
+            detail: { feature: 'AI Proposal Writing Assistant' },
+          })
+        );
+      }
+      return;
+    }
+
+    try {
+      setIsDrafting(true);
+      const res = await premiumApi.generateProposal({ taskId: task.id, existingNote: note });
+      if (res?.draft) {
+        setNote(res.draft);
+        setIsAiDrafted(true);
+      }
+    } catch (err) {
+      if (err?.code !== 'PREMIUM_REQUIRED') {
+        toast.error('Failed to generate draft proposal. Please try again.');
+      }
+    } finally {
+      setIsDrafting(false);
+    }
+  };
+
+  const handleCopyDraft = async () => {
+    if (!note) return;
+    try {
+      await navigator.clipboard.writeText(note);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error('Could not copy draft to clipboard.');
+    }
+  };
 
   const applyMutation = useMutation({
     mutationFn: async () => {
@@ -50,6 +97,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
       queryClient.invalidateQueries(queryKeys.wallet.root);
 
       setNote('');
+      setIsAiDrafted(false);
       setApiError(null);
       onClose();
     },
@@ -75,6 +123,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
   const handleClose = useCallback(() => {
     if (!applyMutation.isPending) {
       setApiError(null);
+      setIsAiDrafted(false);
       onClose();
     }
   }, [applyMutation.isPending, onClose]);
@@ -106,12 +155,63 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
           </div>
         )}
 
-        {/* Note input with max 500 character counter */}
-        <div className="space-y-1">
+        {/* Note input with max 500 character counter and AI Proposal Helper */}
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <label htmlFor="apply-note-input" className="text-xs font-semibold text-ink">
+                Application note
+              </label>
+              {isAiDrafted && (
+                <Badge variant="warning" size="sm">
+                  AI-drafted
+                </Badge>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              {isAiDrafted && (
+                <button
+                  type="button"
+                  onClick={handleCopyDraft}
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-teal hover:underline focus-visible:outline-none"
+                  aria-label="Copy draft to clipboard"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3 w-3 text-leaf" aria-hidden="true" />
+                      <span className="text-leaf">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" aria-hidden="true" />
+                      <span>Copy draft</span>
+                    </>
+                  )}
+                  <span className="sr-only" aria-live="polite">
+                    {copied ? 'Draft copied to clipboard' : ''}
+                  </span>
+                </button>
+              )}
+
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleAiDraft}
+                isLoading={isDrafting}
+                data-testid="ai-proposal-helper-btn"
+                leftIcon={<Sparkles className="h-3.5 w-3.5 text-amber-600" />}
+                className="text-xs py-1 h-7 border-amber/40 bg-amber/5 hover:bg-amber/10 text-amber-950"
+              >
+                AI Proposal Helper
+              </Button>
+            </div>
+          </div>
+
           <Textarea
             variant="light"
             id="apply-note-input"
-            label="Application note"
             rows={4}
             maxLength={500}
             value={note}
@@ -119,7 +219,10 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
             placeholder="Briefly describe your relevant coursework, tools you use, and when you can complete this task..."
             hint="Explain your background and why you are interested (max 500 characters)."
           />
-          <div className="flex justify-end text-xs text-[#4B5563] pr-1">
+          <div className="flex justify-between items-center text-xs text-[#4B5563] pr-1">
+            <span className="text-[11px] text-surface-muted">
+              {isAiDrafted ? 'You can freely edit this AI-generated draft before submitting.' : ''}
+            </span>
             <span
               data-testid="note-char-counter"
               className={note.length >= 480 ? 'font-bold text-amber-700' : ''}
