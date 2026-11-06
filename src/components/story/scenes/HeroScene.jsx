@@ -34,9 +34,9 @@ export function HeroNavbar({ className = '' }) {
       <div className="flex items-center gap-3">
         <Link to="/login">
           <Button
-            variant="ghost"
+            variant="ghost-light"
             size="sm"
-            className="text-sand/80 hover:bg-white/10 hover:text-sand"
+            className="text-sand font-medium hover:text-white hover:bg-white/10 hover:border-sand/50"
           >
             Login
           </Button>

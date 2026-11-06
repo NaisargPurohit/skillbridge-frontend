@@ -8,6 +8,8 @@ const VARIANTS = {
     'bg-teal-soft text-teal hover:bg-teal-soft/80 active:bg-teal-soft/90 focus-visible:ring-teal border border-teal/20',
   ghost:
     'bg-transparent text-surface-text hover:bg-black/5 active:bg-black/10 focus-visible:ring-teal dark:text-sand dark:hover:bg-white/10',
+  'ghost-light':
+    'bg-transparent text-sand hover:bg-white/10 hover:text-white focus-visible:ring-sand border border-sand/30',
   danger:
     'bg-danger text-sand hover:bg-danger/90 active:bg-danger/95 shadow-soft focus-visible:ring-danger',
 };
@@ -22,7 +24,7 @@ const SIZES = {
  * Button component supporting multiple variants, sizes, and accessible loading states.
  *
  * @param {Object} props
- * @param {'primary' | 'secondary' | 'ghost' | 'danger'} [props.variant='primary'] - Visual style variant.
+ * @param {'primary' | 'secondary' | 'ghost' | 'ghost-light' | 'danger'} [props.variant='primary'] - Visual style variant.
  * @param {'sm' | 'md' | 'lg'} [props.size='md'] - Button size.
  * @param {boolean} [props.isLoading=false] - When true, shows an accessible spinner and disables the button.
  * @param {React.ReactNode} [props.leftIcon] - Icon to display before children.
