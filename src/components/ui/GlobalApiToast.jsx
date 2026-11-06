@@ -1,18 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useToast } from './Toast.jsx';
-import { Dialog } from './Dialog.jsx';
-import { Button } from './Button.jsx';
 import { API_EVENTS } from '../../lib/api/client.js';
-import { Sparkles, Check, ArrowRight } from 'lucide-react';
+import { UpgradeDialog } from '../../features/premium/components/UpgradeDialog.jsx';
 
 /**
- * GlobalApiToast listens to global API error and premium events emitted
- * by the apiClient, rendering toasts and the upgrade dialog.
+ * GlobalApiToast listens to global API error events emitted
+ * by the apiClient, rendering toasts and hosting the global UpgradeDialog.
  */
 export function GlobalApiToast() {
   const toast = useToast();
-  const [premiumModalOpen, setPremiumModalOpen] = useState(false);
-  const [premiumDetails, setPremiumDetails] = useState(null);
 
   useEffect(() => {
     function handleApiError(event) {
@@ -84,81 +80,14 @@ export function GlobalApiToast() {
       toast.error(message, title);
     }
 
-    function handlePremiumRequired(event) {
-      setPremiumDetails(event.detail || null);
-      setPremiumModalOpen(true);
-    }
-
     window.addEventListener(API_EVENTS.API_ERROR, handleApiError);
-    window.addEventListener(API_EVENTS.PREMIUM_REQUIRED, handlePremiumRequired);
 
     return () => {
       window.removeEventListener(API_EVENTS.API_ERROR, handleApiError);
-      window.removeEventListener(API_EVENTS.PREMIUM_REQUIRED, handlePremiumRequired);
     };
   }, [toast]);
 
-  const price = premiumDetails?.price || '9.99';
-  const period = premiumDetails?.period || 'month';
-
-  return (
-    <>
-      <Dialog
-        isOpen={premiumModalOpen}
-        onClose={() => setPremiumModalOpen(false)}
-        title="Upgrade to SkillBridge Premium"
-        description="Unlock priority task matching, advanced analytics, and enhanced Impact Passport credentials."
-        size="md"
-      >
-        <div className="space-y-4">
-          <div className="border-amber/30 bg-amber/10 rounded-card border p-4">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-amber" />
-              <h3 className="font-display font-semibold text-ink">Premium Membership</h3>
-            </div>
-            <p className="mt-1 text-sm text-surface-muted">
-              Stand out with verifiable badges and 2x SkillCoin streak multipliers.
-            </p>
-            <div className="mt-3 flex items-baseline gap-1">
-              <span className="font-display text-3xl font-extrabold text-ink">${price}</span>
-              <span className="text-sm font-medium text-surface-muted">/{period}</span>
-            </div>
-          </div>
-
-          <ul className="space-y-2 text-sm text-surface-text">
-            <li className="flex items-start gap-2">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
-              <span>Priority matching on high-impact campus micro-tasks</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
-              <span>Verifiable gold badge on your public Impact Passport</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
-              <span>Extended analytics on profile views and skill endorsements</span>
-            </li>
-          </ul>
-
-          <div className="flex justify-end gap-3 pt-2">
-            <Button variant="ghost" onClick={() => setPremiumModalOpen(false)}>
-              Maybe Later
-            </Button>
-            <Button
-              variant="amber"
-              onClick={() => {
-                setPremiumModalOpen(false);
-                toast.success('You are now a SkillBridge Premium member!', 'Membership Activated');
-              }}
-            >
-              <span>Upgrade Now</span>
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      </Dialog>
-    </>
-  );
+  return <UpgradeDialog />;
 }
 
 export default GlobalApiToast;

@@ -23,6 +23,12 @@ const NotificationsPage = lazy(() => import('../pages/NotificationsPage.jsx'));
 const WorkPage = lazy(() => import('../pages/WorkPage.jsx'));
 const ProfilePage = lazy(() => import('../pages/ProfilePage.jsx'));
 const PublicProfilePage = lazy(() => import('../pages/PublicProfilePage.jsx'));
+const ProfileViewsPage = lazy(() => import('../pages/ProfileViewsPage.jsx'));
+const AnalyticsPage = lazy(() => import('../pages/AnalyticsPage.jsx'));
+const RoadmapPage = lazy(() => import('../pages/RoadmapPage.jsx'));
+const ResumeGeneratorPage = lazy(() => import('../pages/ResumeGeneratorPage.jsx'));
+const SavedSearchesPage = lazy(() => import('../pages/SavedSearchesPage.jsx'));
+const PremiumPage = lazy(() => import('../pages/PremiumPage.jsx'));
 const WalletPage = lazy(() => import('../pages/WalletPage.jsx'));
 const PassportPage = lazy(() => import('../pages/PassportPage.jsx'));
 const RequesterPage = lazy(() => import('../pages/RequesterPage.jsx'));
@@ -180,6 +186,30 @@ export const routes = [
           {
             path: '/profile',
             element: withSuspense(ProfilePage),
+          },
+          {
+            path: '/profile/views',
+            element: withSuspense(ProfileViewsPage),
+          },
+          {
+            path: '/analytics',
+            element: withSuspense(AnalyticsPage),
+          },
+          {
+            path: '/roadmap',
+            element: withSuspense(RoadmapPage),
+          },
+          {
+            path: '/tools/resume',
+            element: withSuspense(ResumeGeneratorPage),
+          },
+          {
+            path: '/tasks/saved-searches',
+            element: withSuspense(SavedSearchesPage),
+          },
+          {
+            path: '/premium',
+            element: withSuspense(PremiumPage),
           },
           {
             path: '/wallet',
