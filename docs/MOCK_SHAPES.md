@@ -1645,3 +1645,527 @@ Retrieves commitment stakes associated with the authenticated student's paid tas
 ---
 
 
+
+---
+
+## Requester Hub & Work Management (`/api/dashboard/requester`, `/api/organisations/*`, `/api/projects/*`, `/api/ai/scope-card`) - Prompt F22
+
+APIs for campus organisation representatives and task creators. Restricted strictly to users with role `requester` (or `admin`).
+
+### `GET /api/dashboard/requester`
+
+Returns overall requester hub status, tasks grouped by lifecycle stage, review queue, feedback queue, and organisation verification details.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "organisation": {
+      "id": "org_req_01",
+      "name": "University Green Initiative",
+      "department": "Sustainability Office",
+      "category": "Campus Department",
+      "website": "https://sustainability.skillbridge.edu",
+      "description": "Student-led campus sustainability committee overseeing food waste audits, solar mobility, and eco-audits.",
+      "advisorName": "Dr. Marcus Green",
+      "advisorEmail": "marcus.green@skillbridge.edu",
+      "status": "verified",
+      "rejectionReason": null
+    },
+    "metrics": {
+      "activeTasks": 3,
+      "totalApplicants": 4,
+      "pendingReviews": 2,
+      "completedTasks": 5
+    },
+    "tasksByStatus": [
+      { "status": "draft", "label": "Drafts", "count": 1 },
+      { "status": "open", "label": "Open (Accepting)", "count": 2 },
+      { "status": "in_progress", "label": "In Progress", "count": 1 },
+      { "status": "under_review", "label": "Under Review", "count": 1 },
+      { "status": "completed", "label": "Completed", "count": 5 }
+    ],
+    "activeTasks": [
+      {
+        "id": "proj_02",
+        "title": "Design Flyer for Mental Health Peer Support",
+        "status": "open",
+        "assignedStudent": null,
+        "applicantsCount": 3,
+        "revisionsUsed": 0,
+        "revisionLimit": 2,
+        "dueDate": "2026-11-15",
+        "compensation": "Volunteer",
+        "rewardCoins": 25,
+        "effort": "4 hours"
+      },
+      {
+        "id": "proj_01",
+        "title": "Audit Campus Food Waste Data",
+        "status": "in_progress",
+        "assignedStudent": {
+          "id": "usr_std_01",
+          "name": "Maya Lin",
+          "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150"
+        },
+        "applicantsCount": 0,
+        "revisionsUsed": 0,
+        "revisionLimit": 2,
+        "dueDate": "2026-11-20",
+        "compensation": "Volunteer",
+        "rewardCoins": 20,
+        "effort": "3 hours"
+      },
+      {
+        "id": "proj_03",
+        "title": "Campus Solar Energy Output Dashboard Visuals",
+        "status": "under_review",
+        "assignedStudent": {
+          "id": "usr_std_02",
+          "name": "Elena Rostova",
+          "avatarUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150"
+        },
+        "applicantsCount": 0,
+        "revisionsUsed": 1,
+        "revisionLimit": 2,
+        "dueDate": "2026-11-12",
+        "compensation": "Paid",
+        "paidAmount": 60,
+        "rewardCoins": 40,
+        "effort": "5 hours"
+      },
+      {
+        "id": "proj_draft_01",
+        "title": "Campus Bicycle Rack Utilization Survey",
+        "status": "draft",
+        "assignedStudent": null,
+        "applicantsCount": 0,
+        "revisionsUsed": 0,
+        "revisionLimit": 2,
+        "dueDate": "2026-11-30",
+        "compensation": "Volunteer",
+        "rewardCoins": 15,
+        "effort": "2 hours"
+      }
+    ],
+    "reviewQueue": [
+      {
+        "id": "sub_review_01",
+        "taskId": "proj_03",
+        "taskTitle": "Campus Solar Energy Output Dashboard Visuals",
+        "student": {
+          "id": "usr_std_02",
+          "name": "Elena Rostova",
+          "avatarUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150"
+        },
+        "submittedAt": "2026-11-05T14:30:00Z",
+        "revisionsUsed": 1,
+        "revisionLimit": 2,
+        "links": [
+          { "label": "Interactive Dashboard Preview", "url": "https://dataviz.campus.edu/solar-v2" },
+          { "label": "Cleaned Dataset CSV", "url": "https://drive.google.com/file/d/solar-data" }
+        ],
+        "note": "Updated graph axes with kWh labels and adjusted color contrast according to feedback."
+      }
+    ],
+    "feedbackToGive": [
+      {
+        "taskId": "proj_04",
+        "taskTitle": "Transcribe Biology Lab Oral History Interviews",
+        "student": {
+          "id": "usr_std_03",
+          "name": "Devon Parker",
+          "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150"
+        },
+        "acceptedAt": "2026-11-04T16:00:00Z"
+      }
+    ]
+  }
+}
+```
+
+### `GET /api/organisations/me`
+
+Retrieves the requester's organisation profile and current verification status (`verified`, `pending`, `rejected`).
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "organisation": {
+      "id": "org_req_01",
+      "name": "University Green Initiative",
+      "department": "Sustainability Office",
+      "category": "Campus Department",
+      "website": "https://sustainability.skillbridge.edu",
+      "description": "Student-led campus sustainability committee overseeing food waste audits, solar mobility, and eco-audits.",
+      "advisorName": "Dr. Marcus Green",
+      "advisorEmail": "marcus.green@skillbridge.edu",
+      "status": "verified",
+      "rejectionReason": null
+    }
+  }
+}
+```
+
+### `PUT /api/organisations/me`
+
+Updates the requester's organisation details and resubmits for verification.
+
+**Request Body**:
+```json
+{
+  "name": "University Green Initiative",
+  "department": "Sustainability Office",
+  "category": "Campus Department",
+  "website": "https://sustainability.skillbridge.edu",
+  "description": "Student-led campus sustainability committee overseeing food waste audits, solar mobility, and eco-audits.",
+  "advisorName": "Dr. Marcus Green",
+  "advisorEmail": "marcus.green@skillbridge.edu"
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "organisation": {
+      "id": "org_req_01",
+      "name": "University Green Initiative",
+      "department": "Sustainability Office",
+      "category": "Campus Department",
+      "website": "https://sustainability.skillbridge.edu",
+      "description": "Student-led campus sustainability committee overseeing food waste audits, solar mobility, and eco-audits.",
+      "advisorName": "Dr. Marcus Green",
+      "advisorEmail": "marcus.green@skillbridge.edu",
+      "status": "pending",
+      "rejectionReason": null
+    }
+  }
+}
+```
+
+### `POST /api/projects/draft`
+
+Saves an in-progress Scope Clarity Card as a draft without blocking on completeness.
+
+**Request Body**:
+```json
+{
+  "title": "Campus Bicycle Rack Utilization Survey",
+  "category": "Campus Initiative",
+  "deliverable": "Summary spreadsheet of rack counts",
+  "criteria": [{ "id": "crit-1", "text": "Survey north quad racks" }],
+  "skills": [{ "name": "Data Entry", "level": "Level 1", "weight": "primary" }],
+  "effort": "2 hours",
+  "dueDate": "2026-11-30",
+  "compensation": "Volunteer",
+  "rewardCoins": 15,
+  "revisionLimit": 2,
+  "isGreen": true,
+  "sdg": { "number": 11, "name": "Sustainable Cities", "label": "SDG 11: Sustainable Cities" }
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "task": {
+      "id": "proj_draft_01",
+      "status": "draft",
+      "updatedAt": "2026-11-06T08:00:00Z"
+    }
+  }
+}
+```
+
+### `POST /api/projects/publish`
+
+Publishes a verified task to the campus discovery board. Rejects if required Scope Clarity Card criteria are unsatisfied.
+
+**Request Body**:
+Same format as draft.
+
+**Response (201 Created)**:
+```json
+{
+  "success": true,
+  "data": {
+    "task": {
+      "id": "proj_published_01",
+      "title": "Campus Bicycle Rack Utilization Survey",
+      "status": "open",
+      "publishedAt": "2026-11-06T08:00:00Z"
+    }
+  }
+}
+```
+
+**Validation Error Response (400 Bad Request)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Scope Clarity Card validation failed.",
+    "details": {
+      "title": "Title is required and must be at least 5 characters.",
+      "deliverable": "Deliverable description is required.",
+      "criteria": "At least one verifiable acceptance criterion is required.",
+      "skills": "At least one skill must be assigned."
+    }
+  }
+}
+```
+
+### `POST /api/ai/scope-card`
+
+Generates a structured Scope Clarity Card from an unstructured paragraph, highlighting any fields requiring human confirmation.
+
+**Request Body**:
+```json
+{
+  "prompt": "We need a student to digitize botanical specimens from the herbarium, scan them at 600 DPI, and enter the Latin names into a spreadsheet. Around 5 hours."
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "title": "Digitize Campus Herbarium Botanical Specimens",
+    "category": "Research Initiative",
+    "deliverable": "High-resolution 600 DPI scans and accompanying standardized metadata CSV spreadsheet.",
+    "criteria": [
+      { "id": "crit-ai-1", "text": "Specimen barcode visible in lower-right margin of scan" },
+      { "id": "crit-ai-2", "text": "Species Latin binomial and collection date accurately entered in CSV" }
+    ],
+    "skills": [
+      { "name": "Research", "level": "Level 2", "weight": "primary" },
+      { "name": "Data Entry", "level": "Level 1", "weight": "secondary" }
+    ],
+    "effort": "5 hours",
+    "dueDate": "2026-11-28",
+    "compensation": "Volunteer",
+    "rewardCoins": 25,
+    "revisionLimit": 2,
+    "isGreen": true,
+    "sdg": {
+      "number": 15,
+      "name": "Life on Land",
+      "label": "SDG 15: Life on Land"
+    },
+    "needsInput": ["criteria", "effort"],
+    "aiRationale": "Extracted key botanical requirements from your paragraph. Please confirm the acceptance criteria and estimated student effort."
+  }
+}
+```
+
+### `GET /api/projects/:id/applicants`
+
+Retrieves all student applications for a task, with boosted applicants prioritized at the top.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "taskId": "proj_02",
+    "taskTitle": "Design Flyer for Mental Health Peer Support",
+    "status": "open",
+    "applicants": [
+      {
+        "id": "app_01",
+        "studentId": "usr_std_boosted",
+        "name": "Jordan Rivera",
+        "email": "jordan.rivera@skillbridge.edu",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+        "appliedAt": "2026-11-04T12:00:00Z",
+        "isBoosted": true,
+        "match": {
+          "percentage": 94,
+          "reasons": ["Figma Level 2 match", "Graphic Design Level 3", "Previous Peer Support flyer design"]
+        },
+        "note": "I designed the mental health club orientation guide last semester and would love to build this flyer with accessible contrast!"
+      },
+      {
+        "id": "app_02",
+        "studentId": "usr_std_01",
+        "name": "Maya Lin",
+        "email": "student@skillbridge.edu",
+        "avatarUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+        "appliedAt": "2026-11-04T10:00:00Z",
+        "isBoosted": false,
+        "match": {
+          "percentage": 82,
+          "reasons": ["Figma Level 1 match", "High reliability score"]
+        },
+        "note": "Experienced with graphic layout in Figma and accessible typography formatting."
+      }
+    ]
+  }
+}
+```
+
+### `POST /api/projects/:id/assign`
+
+Assigns an open task to a selected student applicant.
+
+**Request Body**:
+```json
+{
+  "studentId": "usr_std_boosted"
+}
+```
+
+**Success Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "taskId": "proj_02",
+    "assignedStudentId": "usr_std_boosted",
+    "status": "assigned",
+    "message": "Task successfully assigned to Jordan Rivera."
+  }
+}
+```
+
+**Conflict Response (409 Conflict - TASK_ALREADY_ASSIGNED)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "TASK_ALREADY_ASSIGNED",
+    "message": "This task has already been assigned to another student."
+  }
+}
+```
+
+### `POST /api/projects/:id/applicants/:studentId/reject`
+
+Rejects an applicant for the specified task.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "studentId": "usr_std_01",
+    "status": "rejected",
+    "message": "Application rejected."
+  }
+}
+```
+
+### `GET /api/projects/:id/review`
+
+Retrieves task deliverables and submission review details for requester inspection.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "task": {
+      "id": "proj_03",
+      "title": "Campus Solar Energy Output Dashboard Visuals",
+      "status": "under_review",
+      "revisionLimit": 2,
+      "revisionsUsed": 1,
+      "deliverable": "Interactive dashboard component showing daily kWh output.",
+      "compensation": "Paid",
+      "paidAmount": 60,
+      "rewardCoins": 40
+    },
+    "student": {
+      "id": "usr_std_02",
+      "name": "Elena Rostova",
+      "email": "elena.rostova@skillbridge.edu",
+      "avatarUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150"
+    },
+    "latestSubmission": {
+      "id": "sub_review_01",
+      "submittedAt": "2026-11-05T14:30:00Z",
+      "note": "Updated graph axes with kWh labels and adjusted color contrast according to feedback.",
+      "links": [
+        { "label": "Interactive Dashboard Preview", "url": "https://dataviz.campus.edu/solar-v2" },
+        { "label": "Cleaned Dataset CSV", "url": "https://drive.google.com/file/d/solar-data" }
+      ]
+    },
+    "feedback": {
+      "status": "not_started",
+      "isRevealed": false
+    }
+  }
+}
+```
+
+### `POST /api/projects/:id/accept`
+
+Accepts student work deliverables and marks task as Accepted.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "taskId": "proj_03",
+    "status": "accepted",
+    "message": "Deliverable accepted. Please leave two-way feedback."
+  }
+}
+```
+
+### `POST /api/projects/:id/request-revision`
+
+Requests adjustments from student with a required feedback comment.
+
+**Request Body**:
+```json
+{
+  "comment": "Please format dates in the CSV file using ISO 8601 (YYYY-MM-DD)."
+}
+```
+
+**Success Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "taskId": "proj_03",
+    "status": "revision_requested",
+    "revisionsUsed": 2,
+    "revisionsLeft": 0,
+    "message": "Revision requested from student."
+  }
+}
+```
+
+**Error Responses**:
+- `400 Bad Request (VALIDATION_ERROR)`:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "A feedback comment is required when requesting a revision."
+  }
+}
+```
+- `400 Bad Request (REVISION_LIMIT_REACHED)`:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "REVISION_LIMIT_REACHED",
+    "message": "Maximum revision limit reached for this task."
+  }
+}
+```

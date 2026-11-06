@@ -17,6 +17,7 @@ import {
   User,
   Award,
   Briefcase,
+  Building2,
   Shield,
   LogOut,
   Menu,
@@ -83,6 +84,16 @@ export function AppLayout() {
           label: 'Requester Hub',
           href: '/requester',
           icon: Briefcase,
+        },
+        {
+          label: 'Post New Task',
+          href: '/requester/tasks/new',
+          icon: Sparkles,
+        },
+        {
+          label: 'Organisation',
+          href: '/requester/organisation',
+          icon: Building2,
         },
         ...commonItems,
         {
