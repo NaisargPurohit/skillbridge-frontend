@@ -1,0 +1,69 @@
+/**
+ * Print Stylesheet for SkillBridge Verified Impact Passport
+ * Formats the passport card cleanly for A4 printing and hides web navigation elements.
+ */
+
+@media print {
+  /* Hide application navigation, sidebars, header/footers, actions, and floating widgets */
+  header,
+  nav,
+  aside,
+  footer,
+  .no-print,
+  .passport-actions-bar,
+  .passport-private-alert,
+  [data-testid="skip-link"],
+  [data-testid="chat-widget"],
+  [aria-live="polite"] {
+    display: none;
+  }
+
+  /* Reset layout margins for standard A4 portrait */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    color: #111827;
+    font-size: 12pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Ensure passport container breaks cleanly without shadow artifacts */
+  .passport-print-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .passport-card {
+    box-shadow: none;
+    border: 1px solid #d1d5db;
+    background: #0f172a;
+    color: #f8fafc;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Print-only verification footer */
+  .passport-print-footer {
+    display: block;
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed #9ca3af;
+    font-size: 9pt;
+    color: #4b5563;
+    text-align: center;
+  }
+}
+
+@media screen {
+  .passport-print-footer {
+    display: none;
+  }
+}
+

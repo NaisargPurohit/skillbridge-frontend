@@ -32,6 +32,10 @@ const PremiumPage = lazy(() => import('../pages/PremiumPage.jsx'));
 const WalletPage = lazy(() => import('../pages/WalletPage.jsx'));
 const PassportPage = lazy(() => import('../pages/PassportPage.jsx'));
 const RequesterPage = lazy(() => import('../pages/RequesterPage.jsx'));
+const RequesterOrganisationPage = lazy(() => import('../pages/RequesterOrganisationPage.jsx'));
+const RequesterTaskWizardPage = lazy(() => import('../pages/RequesterTaskWizardPage.jsx'));
+const RequesterApplicantsPage = lazy(() => import('../pages/RequesterApplicantsPage.jsx'));
+const RequesterReviewPage = lazy(() => import('../pages/RequesterReviewPage.jsx'));
 const AdminPage = lazy(() => import('../pages/AdminPage.jsx'));
 const AboutPage = lazy(() => import('../pages/AboutPage.jsx'));
 const FaqPage = lazy(() => import('../pages/FaqPage.jsx'));
@@ -134,6 +138,10 @@ export const routes = [
             element: withSuspense(ContactPage),
           },
           {
+            path: '/passport/me',
+            element: withSuspense(PassportPage),
+          },
+          {
             path: '/passport/:id',
             element: withSuspense(PassportPage),
           },
@@ -212,6 +220,38 @@ export const routes = [
             element: (
               <ProtectedRoute roles={['requester', 'admin']}>
                 {withSuspense(RequesterPage)}
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: '/requester/organisation',
+            element: (
+              <ProtectedRoute roles={['requester', 'admin']}>
+                {withSuspense(RequesterOrganisationPage)}
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: '/requester/tasks/new',
+            element: (
+              <ProtectedRoute roles={['requester', 'admin']}>
+                {withSuspense(RequesterTaskWizardPage)}
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: '/requester/tasks/:id/applicants',
+            element: (
+              <ProtectedRoute roles={['requester', 'admin']}>
+                {withSuspense(RequesterApplicantsPage)}
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: '/requester/tasks/:id/review',
+            element: (
+              <ProtectedRoute roles={['requester', 'admin']}>
+                {withSuspense(RequesterReviewPage)}
               </ProtectedRoute>
             ),
           },

@@ -1252,6 +1252,7 @@ export function resetPremiumMockData() {
   ];
 }
 
+
 export function resetMockUser() {
   currentMockUser = { ...MOCK_STUDENT };
   mockWalletBalance = null;
@@ -1259,7 +1260,6 @@ export function resetMockUser() {
   mockStreakFreezeActive = false;
   resetMockProjects();
   resetAdminMockData();
-  resetPremiumMockData();
 }
 
 export function setMockWalletBalance(balance) {
@@ -1664,6 +1664,407 @@ export function resetAdminMockData() {
     reporterUser: { ...r.reporterUser },
   }));
   adminAuditLogs = INITIAL_ADMIN_AUDIT_LOGS.map((a) => ({ ...a }));
+}
+
+
+// ==========================================
+// REQUESTER HUB & WORK MANAGEMENT MOCK DATA (Prompt F22)
+// ==========================================
+export const MOCK_REQUESTER_ORGANISATION = {
+  id: 'org_req_01',
+  name: 'University Green Initiative',
+  department: 'Sustainability Office',
+  category: 'Campus Department',
+  website: 'https://sustainability.skillbridge.edu',
+  description:
+    'Student-led campus sustainability committee overseeing food waste audits, solar mobility, and eco-audits across all university facilities.',
+  advisorName: 'Dr. Marcus Green',
+  advisorEmail: 'marcus.green@skillbridge.edu',
+  status: 'verified', // 'verified' | 'pending' | 'rejected'
+  rejectionReason: null,
+};
+
+export const MOCK_REQUESTER_DASHBOARD = {
+  organisation: { ...MOCK_REQUESTER_ORGANISATION },
+  metrics: {
+    activeTasks: 3,
+    totalApplicants: 4,
+    pendingReviews: 2,
+    completedTasks: 5,
+  },
+  tasksByStatus: [
+    { status: 'draft', label: 'Drafts', count: 1 },
+    { status: 'open', label: 'Open', count: 2 },
+    { status: 'in_progress', label: 'In Progress', count: 1 },
+    { status: 'under_review', label: 'Under Review', count: 1 },
+    { status: 'completed', label: 'Completed', count: 5 },
+  ],
+  activeTasks: [
+    {
+      id: 'proj_02',
+      title: 'Design Flyer for Mental Health Peer Support',
+      status: 'open',
+      assignedStudent: null,
+      applicantsCount: 3,
+      revisionsUsed: 0,
+      revisionLimit: 2,
+      dueDate: '2026-11-15',
+      compensation: 'Volunteer',
+      rewardCoins: 25,
+      effort: '4 hours',
+    },
+    {
+      id: 'proj_01',
+      title: 'Audit Campus Food Waste Data',
+      status: 'in_progress',
+      assignedStudent: {
+        id: 'usr_std_01',
+        name: 'Maya Lin',
+        avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+      },
+      applicantsCount: 0,
+      revisionsUsed: 0,
+      revisionLimit: 2,
+      dueDate: '2026-11-20',
+      compensation: 'Volunteer',
+      rewardCoins: 20,
+      effort: '3 hours',
+    },
+    {
+      id: 'proj_03',
+      title: 'Campus Solar Energy Output Dashboard Visuals',
+      status: 'under_review',
+      assignedStudent: {
+        id: 'usr_std_02',
+        name: 'Elena Rostova',
+        avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
+      },
+      applicantsCount: 0,
+      revisionsUsed: 1,
+      revisionLimit: 2,
+      dueDate: '2026-11-12',
+      compensation: 'Paid',
+      paidAmount: 60,
+      rewardCoins: 40,
+      effort: '5 hours',
+    },
+    {
+      id: 'proj_draft_01',
+      title: 'Campus Bicycle Rack Utilization Survey',
+      status: 'draft',
+      assignedStudent: null,
+      applicantsCount: 0,
+      revisionsUsed: 0,
+      revisionLimit: 2,
+      dueDate: '2026-11-30',
+      compensation: 'Volunteer',
+      rewardCoins: 15,
+      effort: '2 hours',
+    },
+  ],
+  reviewQueue: [
+    {
+      id: 'sub_review_01',
+      taskId: 'proj_03',
+      taskTitle: 'Campus Solar Energy Output Dashboard Visuals',
+      student: {
+        id: 'usr_std_02',
+        name: 'Elena Rostova',
+        avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
+      },
+      submittedAt: '2026-11-05T14:30:00Z',
+      revisionsUsed: 1,
+      revisionLimit: 2,
+      links: [
+        { label: 'Interactive Dashboard Preview', url: 'https://dataviz.campus.edu/solar-v2' },
+        { label: 'Cleaned Dataset CSV', url: 'https://drive.google.com/file/d/solar-data' },
+      ],
+      note: 'Updated graph axes with kWh labels and adjusted color contrast according to feedback.',
+    },
+  ],
+  feedbackToGive: [
+    {
+      taskId: 'proj_04',
+      taskTitle: 'Transcribe Biology Lab Oral History Interviews',
+      student: {
+        id: 'usr_std_03',
+        name: 'Devon Parker',
+        avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
+      },
+      acceptedAt: '2026-11-04T16:00:00Z',
+    },
+  ],
+};
+
+export const MOCK_APPLICANTS = {
+  proj_02: [
+    {
+      id: 'app_01',
+      studentId: 'usr_std_boosted',
+      name: 'Jordan Rivera',
+      email: 'jordan.rivera@skillbridge.edu',
+      avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+      appliedAt: '2026-11-04T12:00:00Z',
+      isBoosted: true,
+      match: {
+        percentage: 94,
+        reasons: ['Figma Level 2 match', 'Graphic Design Level 3', 'Previous Peer Support flyer design'],
+      },
+      note: 'I designed the mental health club orientation guide last semester and would love to build this flyer with accessible contrast!',
+    },
+    {
+      id: 'app_02',
+      studentId: 'usr_std_01',
+      name: 'Maya Lin',
+      email: 'student@skillbridge.edu',
+      avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
+      appliedAt: '2026-11-04T10:00:00Z',
+      isBoosted: false,
+      match: {
+        percentage: 82,
+        reasons: ['Figma Level 1 match', 'High reliability score'],
+      },
+      note: 'Experienced with graphic layout in Figma and accessible typography formatting.',
+    },
+    {
+      id: 'app_03',
+      studentId: 'usr_std_04',
+      name: 'Samir Patel',
+      email: 'samir.patel@skillbridge.edu',
+      avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150',
+      appliedAt: '2026-11-04T15:30:00Z',
+      isBoosted: false,
+      match: {
+        percentage: 75,
+        reasons: ['Graphic Design Level 2'],
+      },
+      note: 'Passionate about student mental wellbeing and skilled in creating clean, eye-catching flyers.',
+    },
+  ],
+  proj_assigned: [],
+};
+
+let mockRequesterOrganisation = { ...MOCK_REQUESTER_ORGANISATION };
+let mockRequesterDashboard = JSON.parse(JSON.stringify(MOCK_REQUESTER_DASHBOARD));
+let mockApplicantsMap = JSON.parse(JSON.stringify(MOCK_APPLICANTS));
+let mockPublishedTasks = [];
+
+const INITIAL_REQUESTER_TASK_REVIEWS = {
+  proj_03: {
+    status: 'under_review',
+    revisionsUsed: 1,
+    revisionLimit: 2,
+    feedback: {
+      status: 'not_started',
+      isRevealed: false,
+    },
+  },
+};
+let mockRequesterTaskReviews = JSON.parse(JSON.stringify(INITIAL_REQUESTER_TASK_REVIEWS));
+
+export function resetRequesterMockData() {
+  mockRequesterOrganisation = { ...MOCK_REQUESTER_ORGANISATION };
+  mockRequesterDashboard = JSON.parse(JSON.stringify(MOCK_REQUESTER_DASHBOARD));
+  mockApplicantsMap = JSON.parse(JSON.stringify(MOCK_APPLICANTS));
+  mockPublishedTasks = [];
+  mockRequesterTaskReviews = JSON.parse(JSON.stringify(INITIAL_REQUESTER_TASK_REVIEWS));
+}
+
+
+// ==========================================
+// STUDENT IMPACT PASSPORT MOCK DATA (Prompt F24)
+// ==========================================
+export const MOCK_PASSPORTS = {
+  usr_std_01: {
+    id: 'pass_maya_01',
+    userId: 'usr_std_01',
+    isPublic: true,
+    student: {
+      id: 'usr_std_01',
+      name: 'Maya Lin',
+      avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+      college: 'State University',
+      joinedDate: '2026-09-01T00:00:00Z',
+    },
+    totals: {
+      tasks: 4,
+      hours: 16,
+      greenTasks: 3,
+    },
+    tasks: [
+      {
+        id: 'task_pass_01',
+        title: 'Audit Campus Food Waste Data',
+        organisation: 'University Green Initiative',
+        sdg: 'SDG 12',
+        sdgName: 'Responsible Consumption',
+        estimatedHours: 5,
+        isGreen: true,
+        completedDate: '2026-11-04T12:00:00Z',
+      },
+      {
+        id: 'task_pass_02',
+        title: 'Campus Solar Energy Output Dashboard Visuals',
+        organisation: 'Sustainability Office',
+        sdg: 'SDG 7',
+        sdgName: 'Affordable & Clean Energy',
+        estimatedHours: 5,
+        isGreen: true,
+        completedDate: '2026-10-28T16:00:00Z',
+      },
+      {
+        id: 'task_pass_03',
+        title: 'Design Flyer for Mental Health Peer Support',
+        organisation: 'Student Wellbeing Center',
+        sdg: 'SDG 3',
+        sdgName: 'Good Health & Well-being',
+        estimatedHours: 3,
+        isGreen: false,
+        completedDate: '2026-10-15T10:00:00Z',
+      },
+      {
+        id: 'task_pass_04',
+        title: 'Bicycle Rack Density Survey',
+        organisation: 'Campus Mobility Taskforce',
+        sdg: 'SDG 11',
+        sdgName: 'Sustainable Cities & Communities',
+        estimatedHours: 3,
+        isGreen: true,
+        completedDate: '2026-10-02T14:30:00Z',
+      },
+    ],
+    topSkills: [
+      { name: 'Excel', level: 'Level 3', endorsements: 4 },
+      { name: 'Data Visualization', level: 'Level 2', endorsements: 3 },
+      { name: 'Research', level: 'Level 2', endorsements: 2 },
+    ],
+    sdgBadges: [
+      { sdg: 12, label: 'SDG 12: Responsible Consumption', count: 2 },
+      { sdg: 7, label: 'SDG 7: Clean Energy', count: 1 },
+      { sdg: 3, label: 'SDG 3: Good Health & Well-being', count: 1 },
+    ],
+    organisationStamps: [
+      { id: 'org_req_01', name: 'University Green Initiative', verifiedAt: '2026-11-04' },
+      { id: 'org_req_02', name: 'Campus Sustainability Office', verifiedAt: '2026-10-28' },
+      { id: 'org_req_03', name: 'Student Wellbeing Center', verifiedAt: '2026-10-15' },
+    ],
+    badges: [
+      { id: 'first-task', label: 'First Task', description: 'Completed first verified micro-work', variant: 'amber' },
+      { id: 'five-star', label: 'Five-Star Work', description: 'Received 5.0 top rating', variant: 'amber' },
+      { id: 'green-task', label: 'Green Champion', description: 'Verified environmental action', variant: 'leaf' },
+      { id: 'streak', label: '7-Day Streak', description: 'Active 7 consecutive days', variant: 'flame' },
+    ],
+    disclaimer: 'Hours are estimates from task cards.',
+  },
+  usr_std_02: {
+    id: 'pass_elena_02',
+    userId: 'usr_std_02',
+    isPublic: true,
+    student: {
+      id: 'usr_std_02',
+      name: 'Elena Rostova',
+      avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
+      college: 'Institute of Environmental Sciences',
+      joinedDate: '2026-08-15T00:00:00Z',
+    },
+    totals: {
+      tasks: 3,
+      hours: 12,
+      greenTasks: 2,
+    },
+    tasks: [
+      {
+        id: 'task_elena_01',
+        title: 'Solar Grid Battery Monitoring Script',
+        organisation: 'Sustainability Office',
+        sdg: 'SDG 7',
+        sdgName: 'Clean Energy',
+        estimatedHours: 5,
+        isGreen: true,
+        completedDate: '2026-10-25T14:00:00Z',
+      },
+      {
+        id: 'task_elena_02',
+        title: 'Wildlife Camera Trap Photo Sorting',
+        organisation: 'Department of Ecology',
+        sdg: 'SDG 15',
+        sdgName: 'Life on Land',
+        estimatedHours: 4,
+        isGreen: true,
+        completedDate: '2026-10-10T12:00:00Z',
+      },
+    ],
+    topSkills: [
+      { name: 'Python', level: 'Level 3', endorsements: 5 },
+      { name: 'Data Entry', level: 'Level 2', endorsements: 3 },
+    ],
+    sdgBadges: [
+      { sdg: 7, label: 'SDG 7: Clean Energy', count: 1 },
+      { sdg: 15, label: 'SDG 15: Life on Land', count: 1 },
+    ],
+    organisationStamps: [
+      { id: 'org_req_02', name: 'Campus Sustainability Office', verifiedAt: '2026-10-25' },
+    ],
+    badges: [
+      { id: 'first-task', label: 'First Task', description: 'Completed first verified task', variant: 'amber' },
+      { id: 'five-star', label: 'Five-Star Work', description: 'Received 5.0 top rating', variant: 'amber' },
+    ],
+    disclaimer: 'Hours are estimates from task cards.',
+  },
+  usr_std_private: {
+    id: 'pass_lucas_03',
+    userId: 'usr_std_private',
+    isPublic: false,
+    student: {
+      id: 'usr_std_private',
+      name: 'Lucas Vance',
+      avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
+      college: 'State University',
+      joinedDate: '2026-10-01T00:00:00Z',
+    },
+    totals: {
+      tasks: 2,
+      hours: 7,
+      greenTasks: 1,
+    },
+    tasks: [
+      {
+        id: 'task_lucas_01',
+        title: 'Campus Compost Signage Design',
+        organisation: 'University Green Initiative',
+        sdg: 'SDG 12',
+        sdgName: 'Responsible Consumption',
+        estimatedHours: 4,
+        isGreen: true,
+        completedDate: '2026-10-20T10:00:00Z',
+      },
+    ],
+    topSkills: [
+      { name: 'Graphic Design', level: 'Level 2', endorsements: 2 },
+    ],
+    sdgBadges: [
+      { sdg: 12, label: 'SDG 12: Responsible Consumption', count: 1 },
+    ],
+    organisationStamps: [
+      { id: 'org_req_01', name: 'University Green Initiative', verifiedAt: '2026-10-20' },
+    ],
+    badges: [
+      { id: 'first-task', label: 'First Task', description: 'Completed first task', variant: 'amber' },
+    ],
+    disclaimer: 'Hours are estimates from task cards.',
+  },
+};
+
+let mockPassports = JSON.parse(JSON.stringify(MOCK_PASSPORTS));
+
+export function resetPassportMockData() {
+  mockPassports = JSON.parse(JSON.stringify(MOCK_PASSPORTS));
+}
+
+export function setPassportPrivacy(userId, isPublic) {
+  if (mockPassports[userId]) {
+    mockPassports[userId].isPublic = isPublic;
+  }
 }
 
 export const handlers = [
@@ -2860,6 +3261,41 @@ export const handlers = [
       body = {};
     }
 
+    const isRequesterReview =
+      body.ratings?.quality !== undefined || body.ratings?.timeliness !== undefined;
+
+    if (isRequesterReview) {
+      const studentReview = work.feedback?.studentReview || {
+        ratings: { clarity: 5, communication: 5, fairness: 5 },
+        tags: ['Clear Scope'],
+        comment: 'Great project experience.',
+        submittedAt: '2026-11-04T12:00:00Z',
+      };
+      const requesterReview = {
+        ratings: body.ratings || { quality: 5, communication: 5, timeliness: 5 },
+        tags: body.tags || [],
+        comment: body.comment || '',
+        submittedAt: new Date().toISOString(),
+      };
+      work.feedback = {
+        status: 'revealed',
+        isRevealed: true,
+        studentReview,
+        requesterReview,
+      };
+      if (mockRequesterTaskReviews[id]) {
+        mockRequesterTaskReviews[id].feedback = work.feedback;
+      }
+      return HttpResponse.json({
+        success: true,
+        data: {
+          status: 'revealed',
+          isRevealed: true,
+          message: 'Requester review submitted. Both reviews are now revealed.',
+        },
+      });
+    }
+
     work.feedback = {
       status: 'waiting_for_other',
       isRevealed: false,
@@ -3182,7 +3618,619 @@ export const handlers = [
     });
   }),
 
-  // =========================================================================
+  // ==========================================
+  // REQUESTER SCREENS & TASK WIZARD (Prompt F22)
+  // ==========================================
+
+  // GET /api/dashboard/requester
+  http.get('*/api/dashboard/requester', () => {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        ...mockRequesterDashboard,
+        organisation: mockRequesterOrganisation,
+      },
+    });
+  }),
+
+  // GET /api/organisations/me
+  http.get('*/api/organisations/me', () => {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        organisation: mockRequesterOrganisation,
+      },
+    });
+  }),
+
+  // POST /api/organisations
+  http.post('*/api/organisations', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    if (!body.name || !body.department) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Organisation name and department are required.',
+            details: {
+              name: !body.name ? 'Organisation name is required.' : null,
+              department: !body.department ? 'Department is required.' : null,
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    mockRequesterOrganisation = {
+      ...mockRequesterOrganisation,
+      ...body,
+      status: 'pending',
+      rejectionReason: null,
+    };
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        organisation: mockRequesterOrganisation,
+      },
+    });
+  }),
+
+  // PUT /api/organisations/me
+  http.put('*/api/organisations/me', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    if (!body.name || !body.department) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Organisation name and department are required.',
+            details: {
+              name: !body.name ? 'Organisation name is required.' : null,
+              department: !body.department ? 'Department is required.' : null,
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    mockRequesterOrganisation = {
+      ...mockRequesterOrganisation,
+      ...body,
+      status: 'pending',
+      rejectionReason: null,
+    };
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        organisation: mockRequesterOrganisation,
+      },
+    });
+  }),
+
+  // POST /api/organisations/status-toggle (DEV helper for verifying Pending, Verified, Rejected)
+  http.post('*/api/organisations/status-toggle', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const nextStatus = body.status || 'verified';
+    mockRequesterOrganisation.status = nextStatus;
+    if (nextStatus === 'rejected') {
+      mockRequesterOrganisation.rejectionReason =
+        body.reason || 'Missing required departmental faculty endorsement letter.';
+    } else {
+      mockRequesterOrganisation.rejectionReason = null;
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        organisation: mockRequesterOrganisation,
+      },
+    });
+  }),
+
+  // POST /api/projects/draft
+  http.post('*/api/projects/draft', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const draftTask = {
+      id: body.id || `proj_draft_${Date.now()}`,
+      ...body,
+      status: 'draft',
+      updatedAt: new Date().toISOString(),
+    };
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        task: draftTask,
+      },
+    });
+  }),
+
+  // POST /api/projects/publish
+  http.post('*/api/projects/publish', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const errors = {};
+    if (!body.title || body.title.trim().length < 5) {
+      errors.title = 'Title is required and must be at least 5 characters.';
+    }
+    if (!body.deliverable || body.deliverable.trim().length < 10) {
+      errors.deliverable = 'Deliverable description is required (at least 10 characters).';
+    }
+    if (!body.criteria || !Array.isArray(body.criteria) || body.criteria.filter((c) => c && c.text && c.text.trim()).length === 0) {
+      errors.criteria = 'At least one verifiable acceptance criterion is required.';
+    }
+    if (!body.skills || !Array.isArray(body.skills) || body.skills.length === 0) {
+      errors.skills = 'At least one skill must be assigned to this task.';
+    }
+    if (!body.effort) {
+      errors.effort = 'Estimated effort in hours is required.';
+    }
+    if (!body.dueDate) {
+      errors.dueDate = 'Due date is required.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Scope Clarity Card validation failed.',
+            details: errors,
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const publishedTask = {
+      id: body.id || `proj_${Date.now()}`,
+      ...body,
+      status: 'open',
+      publishedAt: new Date().toISOString(),
+    };
+
+    mockPublishedTasks.push(publishedTask);
+    mockRequesterDashboard.activeTasks.unshift({
+      id: publishedTask.id,
+      title: publishedTask.title,
+      status: 'open',
+      assignedStudent: null,
+      applicantsCount: 0,
+      revisionsUsed: 0,
+      revisionLimit: Number(publishedTask.revisionLimit) || 2,
+      dueDate: publishedTask.dueDate,
+      compensation: publishedTask.compensation || 'Volunteer',
+      rewardCoins: publishedTask.rewardCoins || 20,
+      effort: publishedTask.effort,
+    });
+
+    return HttpResponse.json(
+      {
+        success: true,
+        data: {
+          task: publishedTask,
+          message: 'Task published successfully to campus discovery board.',
+        },
+      },
+      { status: 201 }
+    );
+  }),
+
+  // POST /api/ai/scope-card
+  http.post('*/api/ai/scope-card', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const _promptText = (body.prompt || '').toLowerCase();
+    
+    // Provide intelligent contextual Scope Card based on prompt
+    const generated = {
+      title: body.prompt && body.prompt.length > 10
+        ? body.prompt.slice(0, 45).replace(/^[a-z]/, (c) => c.toUpperCase()).trim()
+        : 'Digitize Campus Herbarium Botanical Specimens',
+      category: 'Research Initiative',
+      deliverable: 'High-resolution 600 DPI scans and accompanying standardized metadata CSV spreadsheet.',
+      criteria: [
+        { id: 'crit-ai-1', text: 'Specimen barcode visible in lower-right margin of scan' },
+        { id: 'crit-ai-2', text: 'Species Latin binomial and collection date accurately entered in CSV' },
+      ],
+      skills: [
+        { name: 'Research', level: 'Level 2', weight: 'primary' },
+        { name: 'Data Entry', level: 'Level 1', weight: 'secondary' },
+      ],
+      effort: '5 hours',
+      dueDate: '2026-11-28',
+      compensation: 'Volunteer',
+      rewardCoins: 25,
+      revisionLimit: 2,
+      isGreen: true,
+      sdg: {
+        number: 15,
+        name: 'Life on Land',
+        label: 'SDG 15: Life on Land',
+      },
+      needsInput: ['criteria', 'effort'],
+      aiRationale:
+        'Extracted key requirements from your paragraph. Please confirm the acceptance criteria and estimated student effort.',
+    };
+
+    return HttpResponse.json({
+      success: true,
+      data: generated,
+    });
+  }),
+
+  // GET /api/projects/:id/applicants
+  http.get('*/api/projects/:id/applicants', ({ params }) => {
+    const { id } = params;
+    const applicants = mockApplicantsMap[id] || [
+      {
+        id: 'app_default_01',
+        studentId: 'usr_std_boosted',
+        name: 'Jordan Rivera',
+        email: 'jordan.rivera@skillbridge.edu',
+        avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+        appliedAt: '2026-11-04T12:00:00Z',
+        isBoosted: true,
+        match: {
+          percentage: 94,
+          reasons: ['Figma Level 2 match', 'Graphic Design Level 3', 'Previous Peer Support flyer design'],
+        },
+        note: 'I designed the mental health club orientation guide last semester and would love to build this flyer with accessible contrast!',
+      },
+      {
+        id: 'app_default_02',
+        studentId: 'usr_std_01',
+        name: 'Maya Lin',
+        email: 'student@skillbridge.edu',
+        avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
+        appliedAt: '2026-11-04T10:00:00Z',
+        isBoosted: false,
+        match: {
+          percentage: 82,
+          reasons: ['Figma Level 1 match', 'High reliability score'],
+        },
+        note: 'Experienced with graphic layout in Figma and accessible typography formatting.',
+      },
+    ];
+
+    // Ensure boosted applicants appear first
+    const sorted = [...applicants].sort((a, b) => (b.isBoosted ? 1 : 0) - (a.isBoosted ? 1 : 0));
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        taskId: id,
+        taskTitle: 'Design Flyer for Mental Health Peer Support',
+        status: 'open',
+        applicants: sorted,
+      },
+    });
+  }),
+
+  // POST /api/projects/:id/assign
+  http.post('*/api/projects/:id/assign', async ({ params, request }) => {
+    const { id } = params;
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    if (id === 'proj_already_assigned') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'TASK_ALREADY_ASSIGNED',
+            message: 'This task has already been assigned to another student.',
+          },
+        },
+        { status: 409 }
+      );
+    }
+
+    // Assign student
+    const studentId = body.studentId;
+    return HttpResponse.json({
+      success: true,
+      data: {
+        taskId: id,
+        assignedStudentId: studentId,
+        status: 'assigned',
+        message: 'Task successfully assigned to student.',
+      },
+    });
+  }),
+
+  // POST /api/projects/:id/applicants/:studentId/reject
+  http.post('*/api/projects/:id/applicants/:studentId/reject', ({ params }) => {
+    const { id, studentId } = params;
+    if (mockApplicantsMap[id]) {
+      mockApplicantsMap[id] = mockApplicantsMap[id].filter((a) => a.studentId !== studentId);
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        studentId,
+        status: 'rejected',
+        message: 'Applicant declined.',
+      },
+    });
+  }),
+
+  // GET /api/projects/:id/review
+  http.get('*/api/projects/:id/review', ({ params }) => {
+    const { id } = params;
+    const work = mockWorkProjects[id];
+    const reviewState = mockRequesterTaskReviews[id];
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        task: {
+          id,
+          title: work?.project?.title || 'Campus Solar Energy Output Dashboard Visuals',
+          status: reviewState?.status || (work?.project?.status === 'accepted' ? 'under_review' : work?.project?.status) || 'under_review',
+          revisionLimit: reviewState?.revisionLimit ?? work?.project?.revisionLimit ?? 2,
+          revisionsUsed: reviewState?.revisionsUsed ?? work?.project?.revisionsUsed ?? 1,
+          deliverable:
+            work?.project?.deliverable ||
+            'Interactive dashboard component showing daily kWh output and discrepancy summaries.',
+          compensation: work?.project?.compensation || 'Paid',
+          paidAmount: 60,
+          rewardCoins: 40,
+        },
+        student: {
+          id: 'usr_std_02',
+          name: 'Elena Rostova',
+          email: 'elena.rostova@skillbridge.edu',
+          avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
+        },
+        latestSubmission: {
+          id: 'sub_review_01',
+          submittedAt: '2026-11-05T14:30:00Z',
+          note: 'Updated graph axes with kWh labels and adjusted color contrast according to feedback.',
+          links: [
+            { label: 'Interactive Dashboard Preview', url: 'https://dataviz.campus.edu/solar-v2' },
+            { label: 'Cleaned Dataset CSV', url: 'https://drive.google.com/file/d/solar-data' },
+          ],
+        },
+        feedback: reviewState?.feedback || work?.feedback || {
+          status: 'not_started',
+          isRevealed: false,
+        },
+      },
+    });
+  }),
+
+  // POST /api/projects/:id/accept
+  http.post('*/api/projects/:id/accept', ({ params }) => {
+    const { id } = params;
+    if (mockRequesterTaskReviews[id]) {
+      mockRequesterTaskReviews[id].status = 'accepted';
+    }
+    if (mockWorkProjects[id]) {
+      mockWorkProjects[id].project.status = 'accepted';
+      mockWorkProjects[id].project.currentStep = 4;
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        taskId: id,
+        status: 'accepted',
+        message: 'Deliverable accepted. Please leave two-way feedback.',
+      },
+    });
+  }),
+
+  // POST /api/projects/:id/request-revision
+  http.post('*/api/projects/:id/request-revision', async ({ params, request }) => {
+    const { id } = params;
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const comment = (body.comment || '').trim();
+    if (!comment) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'A feedback comment is required when requesting a revision.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const work = mockWorkProjects[id] || { project: { revisionLimit: 2, revisionsUsed: 1 } };
+    if (work.project.revisionsUsed >= work.project.revisionLimit) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'REVISION_LIMIT_REACHED',
+            message: 'Maximum revision limit reached for this task.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    work.project.revisionsUsed += 1;
+    work.project.status = 'revision_requested';
+    if (mockRequesterTaskReviews[id]) {
+      mockRequesterTaskReviews[id].revisionsUsed += 1;
+      mockRequesterTaskReviews[id].status = 'revision_requested';
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        taskId: id,
+        status: 'revision_requested',
+        revisionsUsed: work.project.revisionsUsed,
+        revisionsLeft: work.project.revisionLimit - work.project.revisionsUsed,
+        message: 'Revision requested from student.',
+      },
+    });
+  }),
+
+
+  // GET /api/passport/:userId/pdf (Prompt F24)
+  http.get('*/api/passport/:userId/pdf', ({ params }) => {
+    const { userId } = params;
+    const targetId = userId === 'me' ? currentMockUser?.id || 'usr_std_01' : userId;
+    const passport =
+      mockPassports[targetId] ||
+      Object.values(mockPassports).find(
+        (p) => p.id === targetId || p.userId === targetId || p.student?.id === targetId
+      );
+
+    if (!passport) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'Impact passport record was not found.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    const isOwner =
+      currentMockUser?.id === passport.userId ||
+      currentMockUser?.passportId === passport.id ||
+      userId === 'me';
+
+    if (!passport.isPublic && !isOwner) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PASSPORT_PRIVATE',
+            message: 'This passport is private.',
+          },
+        },
+        { status: 403 }
+      );
+    }
+
+    const pdfData = new TextEncoder().encode(
+      `%PDF-1.4\n%SkillBridge Verified Impact Passport: ${passport.student.name}\n%%EOF`
+    );
+
+    return new HttpResponse(pdfData, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': `attachment; filename="skillbridge-passport-${passport.userId}.pdf"`,
+      },
+    });
+  }),
+
+  // GET /api/passport/:userId (Prompt F24)
+  http.get('*/api/passport/:userId', ({ params }) => {
+    const { userId } = params;
+    const targetId = userId === 'me' ? currentMockUser?.id || 'usr_std_01' : userId;
+    const passport =
+      mockPassports[targetId] ||
+      Object.values(mockPassports).find(
+        (p) => p.id === targetId || p.userId === targetId || p.student?.id === targetId
+      );
+
+    if (!passport) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'Impact passport record was not found.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    const isOwner =
+      currentMockUser?.id === passport.userId ||
+      currentMockUser?.passportId === passport.id ||
+      userId === 'me';
+
+    if (!passport.isPublic && !isOwner) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PASSPORT_PRIVATE',
+            message: 'This passport is private.',
+          },
+        },
+        { status: 403 }
+      );
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        ...passport,
+        isOwner,
+      },
+    });
+  }),
+
+
+
   // PROMPT F25: Premium Screens & Panels Endpoints
   // =========================================================================
 
@@ -3440,3 +4488,4 @@ export const handlers = [
     });
   }),
 ];
+

@@ -1,5 +1,18 @@
 import React from 'react';
-import { Award, ShieldCheck, Leaf, Star, Flame, CheckCircle2, Download, Info, Clock, Check } from 'lucide-react';
+import {
+  Award,
+  ShieldCheck,
+  Leaf,
+  Star,
+  Flame,
+  CheckCircle2,
+  Download,
+  Info,
+  Clock,
+  Check,
+  Building2,
+  Sparkles,
+} from 'lucide-react';
 
 /**
  * Default verified tasks featured on Asha's Impact Passport.
@@ -78,11 +91,17 @@ export const DEFAULT_PASSPORT_BADGES = [
  * @param {string} [props.name='Asha Patel'] - Student holder name.
  * @param {string} [props.passportId='pass_asha_01'] - Passport unique reference ID.
  * @param {string} [props.university='State University'] - Institution name.
- * @param {Array} [props.tasks=DEFAULT_PASSPORT_TASKS] - List of 3 completed verified tasks.
+ * @param {string} [props.avatarUrl] - Optional avatar photo URL.
+ * @param {string} [props.joinedDate] - Human-formatted membership date (e.g. 'Sep 2026').
+ * @param {Array} [props.tasks=DEFAULT_PASSPORT_TASKS] - List of completed verified tasks.
  * @param {Object} [props.totals={ tasks: 3, hours: 14, greenTasks: 2 }] - Summary statistics.
  * @param {Array} [props.badges=DEFAULT_PASSPORT_BADGES] - Earned skill and milestone badges.
+ * @param {Array} [props.topSkills] - Optional array of top verified skills with endorsements.
+ * @param {Array} [props.sdgBadges] - Optional array of UN SDG contributions with counts.
+ * @param {Array} [props.organisationStamps] - Optional verified organisation stamps.
  * @param {string} [props.disclaimer='Hours are estimates from task cards.'] - Non-measured disclaimer.
  * @param {boolean} [props.showDownload=true] - Render visual 'Download PDF' action button.
+ * @param {Function} [props.onDownload] - Handler for PDF download action.
  * @param {boolean} [props.compact=false] - Tightened layout for landing scene viewport constraints.
  * @param {string} [props.className=''] - Additional CSS classes.
  */
@@ -90,14 +109,24 @@ export function PassportCard({
   name = 'Asha Patel',
   passportId = 'pass_asha_01',
   university = 'State University',
+  avatarUrl,
+  joinedDate,
   tasks = DEFAULT_PASSPORT_TASKS,
   totals = { tasks: 3, hours: 14, greenTasks: 2 },
   badges = DEFAULT_PASSPORT_BADGES,
+  topSkills = [],
+  sdgBadges = [],
+  organisationStamps = [],
   disclaimer = 'Hours are estimates from task cards.',
   showDownload = true,
+  onDownload,
   compact = false,
   className = '',
+  holderHeadingLevel,
+  sectionHeadingLevel,
 }) {
+  const HolderHeading = holderHeadingLevel || (compact ? 'h3' : 'h2');
+  const SectionHeading = sectionHeadingLevel || (compact ? 'h4' : 'h3');
   return (
     <div
       data-testid="passport-card"
@@ -118,11 +147,19 @@ export function PassportCard({
       >
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div
-            className={`flex shrink-0 items-center justify-center rounded-chip bg-teal text-sand shadow-soft ${
+            className={`flex shrink-0 items-center justify-center overflow-hidden rounded-chip bg-teal text-sand shadow-soft ${
               compact ? 'h-9 w-9 sm:h-10 sm:w-10' : 'h-11 w-11 sm:h-12 sm:w-12'
             }`}
           >
-            <Award className={compact ? 'h-5 w-5 text-sand' : 'h-6 w-6 text-sand'} aria-hidden="true" />
+            {avatarUrl ? (
+              <img
+                src={avatarUrl}
+                alt={name}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <Award className={compact ? 'h-5 w-5 text-sand' : 'h-6 w-6 text-sand'} aria-hidden="true" />
+            )}
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
@@ -133,16 +170,17 @@ export function PassportCard({
                 Official
               </span>
             </div>
-            <h3
+            <HolderHeading
               data-testid="passport-holder-name"
               className={`font-display font-bold text-sand truncate ${
                 compact ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'
               }`}
             >
               {name}
-            </h3>
+            </HolderHeading>
             <p className="text-[10px] sm:text-xs text-sand/70 truncate">
               {university} · <span className="font-mono text-teal-soft/90">{passportId}</span>
+              {joinedDate && <span className="text-sand/50"> · Member since {joinedDate}</span>}
             </p>
           </div>
         </div>
@@ -216,12 +254,12 @@ export function PassportCard({
         </div>
       </div>
 
-      {/* 3. Three Completed Tasks List: One-line compact rows */}
+      {/* 3. Completed Tasks List */}
       <div className={compact ? 'mt-2.5' : 'mt-5'}>
         <div className="flex items-center justify-between mb-1.5">
-          <h4 className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sand/70">
+          <SectionHeading className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sand/70">
             Completed Tasks ({tasks.length})
-          </h4>
+          </SectionHeading>
           <span className="text-[10px] text-teal-soft/80 hidden sm:inline">Verified by Campus Orgs</span>
         </div>
 
@@ -268,11 +306,118 @@ export function PassportCard({
         </div>
       </div>
 
-      {/* 4. Badges Rack (First task, Five-star, Green task, 7-day streak) with shine sweep */}
+      {/* 4. Top Skills with Endorsement Counts (Prompt F24) */}
+      {topSkills.length > 0 && (
+        <div className={`border-t border-sand/15 ${compact ? 'mt-2.5 pt-2' : 'mt-5 pt-4'}`}>
+          <div className="flex items-center justify-between mb-2">
+            <SectionHeading className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sand/70">
+              Verified Skills &amp; Endorsements
+            </SectionHeading>
+            <span className="text-[10px] text-teal-soft/80 flex items-center gap-1">
+              <Sparkles className="h-2.5 w-2.5 text-teal-soft" aria-hidden="true" />
+              Peer &amp; Coordinator Endorsed
+            </span>
+          </div>
+
+          <div
+            data-testid="passport-skills-rack"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {topSkills.map((skill) => (
+              <div
+                key={skill.name}
+                data-testid={`passport-skill-${skill.name.toLowerCase().replace(/\s+/g, '-')}`}
+                className="inline-flex items-center gap-2 rounded-chip border border-sand/20 bg-sand/10 px-3 py-1 text-xs text-sand"
+              >
+                <span className="font-semibold">{skill.name}</span>
+                {skill.level && (
+                  <span className="rounded bg-teal/40 px-1.5 py-0.25 text-[10px] font-mono text-teal-soft">
+                    {skill.level}
+                  </span>
+                )}
+                {skill.endorsements !== undefined && (
+                  <span
+                    className="inline-flex items-center gap-0.5 rounded-full bg-amber/20 px-1.5 py-0.25 text-[10px] font-bold text-amber"
+                    title={`${skill.endorsements} verified endorsements`}
+                  >
+                    <Star className="h-2.5 w-2.5 fill-amber text-amber" aria-hidden="true" />
+                    <span>{skill.endorsements}</span>
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 5. UN SDG Badges with Counts (Prompt F24) */}
+      {sdgBadges.length > 0 && (
+        <div className={`border-t border-sand/15 ${compact ? 'mt-2.5 pt-2' : 'mt-5 pt-4'}`}>
+          <SectionHeading className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sand/70 mb-2">
+            UN SDG Impact Contributions
+          </SectionHeading>
+
+          <div
+            data-testid="passport-sdg-rack"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {sdgBadges.map((badge) => (
+              <div
+                key={badge.sdg}
+                data-testid={`passport-sdg-${badge.sdg}`}
+                className="inline-flex items-center gap-1.5 rounded-chip border border-amber/30 bg-amber/10 px-2.5 py-1 text-xs text-amber"
+              >
+                <span className="font-bold">SDG {badge.sdg}</span>
+                <span className="text-[10px] text-sand/70 hidden sm:inline">
+                  {badge.label.replace(/^SDG\s*\d+:\s*/i, '')}
+                </span>
+                <span className="rounded-full bg-amber/25 px-1.5 py-0.25 text-[10px] font-extrabold text-amber">
+                  ×{badge.count}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 6. Verified Organisation Stamps (Prompt F24) */}
+      {organisationStamps.length > 0 && (
+        <div className={`border-t border-sand/15 ${compact ? 'mt-2.5 pt-2' : 'mt-5 pt-4'}`}>
+          <SectionHeading className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sand/70 mb-2">
+            Endorsing Campus Organisations ({organisationStamps.length})
+          </SectionHeading>
+
+          <div
+            data-testid="passport-stamps-rack"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"
+          >
+            {organisationStamps.map((stamp) => (
+              <div
+                key={stamp.id || stamp.name}
+                data-testid={`passport-stamp-${stamp.id || stamp.name.toLowerCase().replace(/\s+/g, '-')}`}
+                className="flex items-center gap-2 rounded-md border border-sand/15 bg-sand/[0.04] p-2 text-xs text-sand"
+              >
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-teal/20 text-teal-soft">
+                  <Building2 className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-semibold truncate">{stamp.name}</p>
+                  <p className="text-[10px] text-emerald-400 flex items-center gap-0.5">
+                    <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                    <span>Verified Partner</span>
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 7. Badges Rack (First task, Five-star, Green task, 7-day streak) with shine sweep */}
       <div className={`border-t border-sand/15 ${compact ? 'mt-2.5 pt-2' : 'mt-5 pt-4'}`}>
-        <h4 className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sand/70 mb-1.5">
+        <SectionHeading className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sand/70 mb-1.5">
           Earned Badges ({badges.length})
-        </h4>
+        </SectionHeading>
 
         <div
           data-testid="passport-badges-rack"
@@ -288,7 +433,7 @@ export function PassportCard({
 
           <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
             {badges.map((badge) => {
-              const IconComp = badge.icon;
+              const IconComp = typeof badge.icon === 'function' ? badge.icon : CheckCircle2;
               return (
                 <div
                   key={badge.id}
@@ -310,7 +455,7 @@ export function PassportCard({
                   <span className="text-[9px] sm:text-xs font-bold text-sand text-center leading-tight break-words w-full">
                     {badge.label}
                   </span>
-                  {!compact && (
+                  {!compact && badge.description && (
                     <span className="text-[9px] text-sand/65 line-clamp-1">{badge.description}</span>
                   )}
                 </div>
@@ -320,7 +465,7 @@ export function PassportCard({
         </div>
       </div>
 
-      {/* 5. Footer: Disclaimer and Visual 'Download PDF' Action Button */}
+      {/* 8. Footer: Disclaimer and Visual 'Download PDF' Action Button */}
       <div
         className={`border-t border-sand/15 flex items-center justify-between gap-2 flex-wrap ${
           compact ? 'mt-2.5 pt-2' : 'mt-4 pt-3'
@@ -335,16 +480,20 @@ export function PassportCard({
           <span>{disclaimer}</span>
         </div>
 
-        {/* Download PDF button (visual button only for landing demo) */}
+        {/* Download PDF button (calls onDownload if provided) */}
         {showDownload && (
-          <div className="shrink-0">
+          <div className="shrink-0 no-print">
             <button
               type="button"
               data-testid="passport-download-btn"
-              aria-label="Download verified Impact Passport PDF (Demo)"
-              className="passport-download-btn inline-flex items-center gap-1.5 rounded-chip border border-teal-soft/40 bg-teal px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-bold text-sand shadow-soft hover:bg-teal/90 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-soft"
+              aria-label="Download verified Impact Passport PDF"
+              className="passport-download-btn inline-flex items-center gap-1.5 rounded-chip border border-teal-soft/40 bg-teal px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-bold text-sand shadow-soft hover:bg-teal/90 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-soft cursor-pointer"
               onClick={(e) => {
-                e.preventDefault();
+                if (onDownload) {
+                  onDownload(e);
+                } else {
+                  e.preventDefault();
+                }
               }}
             >
               <Download className="h-3 w-3 text-sand" aria-hidden="true" />
