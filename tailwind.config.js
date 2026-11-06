@@ -1,25 +1,34 @@
 /** @type {import('tailwindcss').Config} */
+const withOpacity = (variableName, rgbFallback, hexFallback) => {
+  return ({ opacityValue }) => {
+    if (opacityValue !== undefined) {
+      return `rgba(${rgbFallback}, ${opacityValue})`;
+    }
+    return `var(${variableName}, ${hexFallback})`;
+  };
+};
+
 export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        ink: 'var(--color-ink)',
+        ink: withOpacity('--color-ink', '11, 31, 29', '#0b1f1d'),
         teal: {
-          DEFAULT: 'var(--color-teal)',
-          soft: 'var(--color-teal-soft)',
+          DEFAULT: withOpacity('--color-teal', '15, 118, 110', '#0f766e'),
+          soft: withOpacity('--color-teal-soft', '204, 251, 241', '#ccfbf1'),
         },
-        sand: 'var(--color-sand)',
-        amber: 'var(--color-amber)',
-        leaf: 'var(--color-leaf)',
-        danger: 'var(--color-danger)',
+        sand: withOpacity('--color-sand', '250, 247, 242', '#faf7f2'),
+        amber: withOpacity('--color-amber', '245, 158, 11', '#f59e0b'),
+        leaf: withOpacity('--color-leaf', '22, 163, 74', '#16a34a'),
+        danger: withOpacity('--color-danger', '220, 38, 38', '#dc2626'),
         surface: {
-          bg: 'var(--surface-bg)',
-          card: 'var(--surface-card)',
-          border: 'var(--surface-border)',
-          text: 'var(--surface-text)',
-          muted: 'var(--surface-muted)',
+          bg: 'var(--surface-bg, #ffffff)',
+          card: 'var(--surface-card, #ffffff)',
+          border: withOpacity('--surface-border', '229, 231, 235', '#e5e7eb'),
+          text: withOpacity('--surface-text', '31, 41, 55', '#1f2937'),
+          muted: withOpacity('--surface-muted', '107, 114, 128', '#6b7280'),
         },
       },
       fontFamily: {

@@ -130,9 +130,10 @@ export function PassportCard({
   return (
     <div
       data-testid="passport-card"
-      className={`passport-card relative w-full overflow-hidden rounded-card border border-sand/20 bg-ink/90 text-sand shadow-2xl backdrop-blur-md ${
+      className={`passport-card relative w-full overflow-hidden rounded-card border border-sand/20 bg-[#0B1F1D] text-sand shadow-2xl backdrop-blur-md ${
         compact ? 'p-3.5 sm:p-5' : 'p-5 sm:p-7'
       } ${className}`.trim()}
+      style={{ backgroundColor: '#0B1F1D' }}
     >
       {/* Subtle decorative background watermark */}
       <div className="absolute -right-8 -bottom-8 pointer-events-none opacity-5" aria-hidden="true">
