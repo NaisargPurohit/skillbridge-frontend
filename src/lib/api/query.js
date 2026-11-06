@@ -86,4 +86,11 @@ export const queryKeys = {
     stats: ['admin', 'stats'],
     llmUsage: ['admin', 'llm-usage'],
   },
+  premium: {
+    pricing: ['premium', 'pricing'],
+    profileViews: ['premium', 'profile-views'],
+    analytics: ['premium', 'analytics'],
+    roadmap: (roleId) => ['premium', 'roadmap', roleId || 'default'],
+    savedSearches: ['premium', 'saved-searches'],
+  },
 };

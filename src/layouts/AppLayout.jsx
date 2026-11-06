@@ -22,6 +22,11 @@ import {
   Menu,
   X,
   ChevronDown,
+  TrendingUp,
+  Compass,
+  Eye,
+  Bookmark,
+  FileText,
 } from 'lucide-react';
 
 /**
@@ -100,6 +105,21 @@ export function AppLayout() {
         label: 'Streak Calendar',
         href: '/streak',
         icon: Flame,
+      },
+      {
+        label: 'Analytics',
+        href: '/analytics',
+        icon: TrendingUp,
+      },
+      {
+        label: 'Skill Roadmap',
+        href: '/roadmap',
+        icon: Compass,
+      },
+      {
+        label: 'Premium Hub',
+        href: '/premium',
+        icon: Sparkles,
       },
       {
         label: 'My Wallet',
@@ -295,15 +315,57 @@ export function AppLayout() {
                   </Link>
 
                   {!isRequester && !isAdmin && (
-                    <Link
-                      to="/wallet"
-                      role="menuitem"
-                      onClick={() => setUserMenuOpen(false)}
-                      className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
-                    >
-                      <Wallet className="h-4 w-4 text-surface-muted" />
-                      <span>SkillCoin Wallet</span>
-                    </Link>
+                    <>
+                      <Link
+                        to="/premium"
+                        role="menuitem"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                      >
+                        <Sparkles className="h-4 w-4 text-amber-600" />
+                        <span>SkillBridge Premium</span>
+                      </Link>
+
+                      <Link
+                        to="/profile/views"
+                        role="menuitem"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                      >
+                        <Eye className="h-4 w-4 text-surface-muted" />
+                        <span>Profile Views</span>
+                      </Link>
+
+                      <Link
+                        to="/tasks/saved-searches"
+                        role="menuitem"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                      >
+                        <Bookmark className="h-4 w-4 text-surface-muted" />
+                        <span>Saved Searches</span>
+                      </Link>
+
+                      <Link
+                        to="/tools/resume"
+                        role="menuitem"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                      >
+                        <FileText className="h-4 w-4 text-surface-muted" />
+                        <span>Resume Generator</span>
+                      </Link>
+
+                      <Link
+                        to="/wallet"
+                        role="menuitem"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                      >
+                        <Wallet className="h-4 w-4 text-surface-muted" />
+                        <span>SkillCoin Wallet</span>
+                      </Link>
+                    </>
                   )}
 
                   <button

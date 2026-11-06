@@ -1645,3 +1645,287 @@ Retrieves commitment stakes associated with the authenticated student's paid tas
 ---
 
 
+
+---
+
+## Premium Screens & Panels (Prompt F25)
+
+### `GET /api/premium/pricing`
+Returns available SkillBridge Premium pass durations, coin pricing, and current student balance.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "plans": [
+      {
+        "id": "7_days",
+        "name": "7-Day Sprint Pass",
+        "duration": "7 days",
+        "days": 7,
+        "cost": 60,
+        "badge": "Popular",
+        "description": "Unlock all premium features, roadmaps, and analytics for 1 week."
+      },
+      {
+        "id": "30_days",
+        "name": "30-Day Semester Pass",
+        "duration": "30 days",
+        "days": 30,
+        "cost": 150,
+        "badge": "Best Value",
+        "description": "Extended pass for active contributors. Save coins while building your verified Impact Passport."
+      }
+    ],
+    "balance": 120,
+    "disclaimer": "SkillCoins are points with no cash value and cannot be bought."
+  }
+}
+```
+
+### `POST /api/premium/purchase`
+Purchases a premium pass with virtual SkillCoins. Enforces an `Idempotency-Key` header to prevent double deductions on retry.
+
+**Headers**:
+- `Idempotency-Key: <UUID>` (required, reused on attempt retry)
+
+**Request Body**:
+```json
+{
+  "planId": "7_days"
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "success": true,
+    "isPremium": true,
+    "premiumExpiresAt": "2026-11-13T10:00:00.000Z",
+    "coinsDeducted": 60,
+    "remainingBalance": 60,
+    "message": "SkillBridge Premium pass activated successfully! All premium features are unlocked."
+  }
+}
+```
+
+**Error (400 Bad Request - INSUFFICIENT_COINS)**:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "INSUFFICIENT_COINS",
+    "message": "You need 60 SkillCoins for this pass, but you currently have 40 coins. Complete micro-tasks to earn more!",
+    "details": {
+      "required": 60,
+      "available": 40,
+      "planId": "7_days"
+    }
+  }
+}
+```
+
+### `POST /api/premium/mock-toggle`
+Development-only mock endpoint to switch the current student's `isPremium` status.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "isPremium": true
+  }
+}
+```
+
+### `GET /api/profile/views`
+Retrieves 7-day and 30-day viewer totals and granular organisation viewer history.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "sevenDayCount": 14,
+    "thirtyDayCount": 52,
+    "totalCount": 89,
+    "views": [
+      {
+        "id": "pv-01",
+        "organization": "BMS Sustainability Council",
+        "viewerRole": "Faculty Coordinator",
+        "source": "Task Application",
+        "viewedAt": "2026-11-05T14:32:00Z"
+      }
+    ]
+  }
+}
+```
+
+### `GET /api/analytics`
+Retrieves student performance metrics, weekly profile impressions timeline, and category application win rates.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "kpis": {
+      "totalViews": 142,
+      "conversionRate": 75,
+      "searchAppearances": 38,
+      "averageRating": 4.9
+    },
+    "viewsTimeline": [
+      { "date": "Week 1", "views": 18, "searches": 8 },
+      { "date": "Week 2", "views": 27, "searches": 12 },
+      { "date": "Week 3", "views": 42, "searches": 19 },
+      { "date": "Week 4", "views": 55, "searches": 24 }
+    ],
+    "categoryBreakdown": [
+      { "category": "SDG 12 (Consumption)", "applied": 4, "accepted": 3 },
+      { "category": "SDG 13 (Climate)", "applied": 3, "accepted": 3 }
+    ]
+  }
+}
+```
+
+### `GET /api/skills/roadmap`
+Generates skill-gap analysis, acquired vs. missing skills, and recommended tasks for a target campus career role.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "roleTitle": "Campus Web & Frontend Contributor",
+    "readinessScore": 68,
+    "acquiredSkills": [
+      { "name": "React", "currentLevel": 3, "targetLevel": 3 }
+    ],
+    "gapSkills": [
+      { "name": "Tailwind CSS", "currentLevel": 0, "targetLevel": 2, "priority": "High" }
+    ],
+    "milestones": [
+      {
+        "step": 1,
+        "title": "Level Up UI Styling Fundamentals",
+        "description": "Learn modern CSS utility patterns by completing 1 campus styling micro-task.",
+        "completed": false
+      }
+    ],
+    "recommendedTasks": [
+      {
+        "id": "rec-1",
+        "title": "Implement accessible filter bar for Library Archive",
+        "organization": "University Library",
+        "reward": 20,
+        "missingSkillTargeted": "Accessibility (WCAG)"
+      }
+    ]
+  }
+}
+```
+
+### `POST /api/ai/proposal-helper`
+Generates a structured, tailored application note draft for a specific micro-task. Protected by Premium.
+
+**Request Body**:
+```json
+{
+  "taskId": "proj_01",
+  "existingNote": ""
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "draft": "Hi! I am eager to contribute to this micro-task. Having completed related coursework in data management and verified tasks on my Impact Passport, I am confident in delivering clean, accessible work well before the deadline. Looking forward to collaborating!"
+  }
+}
+```
+
+### `POST /api/ai/resume-generator`
+Generates STAR-format resume bullet points and LinkedIn summaries based on verified completed micro-tasks. Protected by Premium.
+
+**Request Body**:
+```json
+{
+  "style": "action_impact"
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "resumeBullets": "• Engineered accessible campus audit visualization for BMS Sustainability Council using React and Tailwind CSS, reducing reporting turnaround by 40% (SDG 12).\n• Collaborated with campus faculty lead to deliver fixed-scope micro-deliverable within 6 estimated hours, earning verified 5-star rating on Impact Passport.\n• Implemented responsive UI components adhering strictly to WCAG 2.2 AA accessibility standards across 10+ campus testing devices.",
+    "linkedinSummary": "Active student contributor on SkillBridge building verified campus software and sustainability tools. Experienced in React, accessible frontend architecture, and UN SDG community alignment. Impact Passport verified across multiple campus organisations."
+  }
+}
+```
+
+### `GET /api/tasks/saved-searches`
+Retrieves saved task search queries.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "search_01",
+      "name": "React & Sustainability",
+      "query": "react sustainability",
+      "alerts": true,
+      "createdAt": "2026-11-01T10:00:00Z"
+    }
+  ]
+}
+```
+
+### `POST /api/tasks/saved-searches`
+Saves a new search query. Free tier permits 1 saved search; additional saved searches require Premium.
+
+**Request Body**:
+```json
+{
+  "name": "Frontend & Design",
+  "query": "frontend design",
+  "alerts": false
+}
+```
+
+**Response (201 Created)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "search_1730874000000",
+    "name": "Frontend & Design",
+    "query": "frontend design",
+    "alerts": false,
+    "createdAt": "2026-11-06T10:00:00.000Z"
+  }
+}
+```
+
+### `DELETE /api/tasks/saved-searches/:id`
+Deletes a saved search.
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "search_01"
+  }
+}
+```
