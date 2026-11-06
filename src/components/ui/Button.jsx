@@ -1,11 +1,14 @@
 import React from 'react';
 import { Loader2 } from 'lucide-react';
+import { twMerge } from 'tailwind-merge';
 
 const VARIANTS = {
   primary:
     'bg-teal text-sand hover:bg-teal/90 active:bg-teal/95 shadow-soft focus-visible:ring-teal',
   secondary:
     'bg-teal-soft text-teal hover:bg-teal-soft/80 active:bg-teal-soft/90 focus-visible:ring-teal border border-teal/20',
+  outline:
+    'bg-transparent text-teal border border-teal/30 hover:bg-teal-soft/50 hover:border-teal active:bg-teal-soft/80 focus-visible:ring-teal',
   ghost:
     'bg-transparent text-surface-text hover:bg-black/5 active:bg-black/10 focus-visible:ring-teal dark:text-sand dark:hover:bg-white/10',
   'ghost-light':
@@ -24,7 +27,7 @@ const SIZES = {
  * Button component supporting multiple variants, sizes, and accessible loading states.
  *
  * @param {Object} props
- * @param {'primary' | 'secondary' | 'ghost' | 'ghost-light' | 'danger'} [props.variant='primary'] - Visual style variant.
+ * @param {'primary' | 'secondary' | 'outline' | 'ghost' | 'ghost-light' | 'danger'} [props.variant='primary'] - Visual style variant.
  * @param {'sm' | 'md' | 'lg'} [props.size='md'] - Button size.
  * @param {boolean} [props.isLoading=false] - When true, shows an accessible spinner and disables the button.
  * @param {React.ReactNode} [props.leftIcon] - Icon to display before children.
@@ -59,7 +62,12 @@ export const Button = React.forwardRef(function Button(
       type={type}
       disabled={isDisabled}
       aria-busy={isLoading ? 'true' : undefined}
-      className={`inline-flex items-center justify-center font-medium transition-all duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${variantClass} ${sizeClass} ${className}`.trim()}
+      className={twMerge(
+        'inline-flex items-center justify-center font-medium transition-all duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+        variantClass,
+        sizeClass,
+        className
+      )}
       {...props}
     >
       {isLoading ? (
