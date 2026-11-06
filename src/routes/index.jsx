@@ -132,6 +132,10 @@ export const routes = [
             element: withSuspense(ContactPage),
           },
           {
+            path: '/passport/me',
+            element: withSuspense(PassportPage),
+          },
+          {
             path: '/passport/:id',
             element: withSuspense(PassportPage),
           },

@@ -2169,3 +2169,132 @@ Requests adjustments from student with a required feedback comment.
   }
 }
 ```
+
+
+---
+
+## 15. Student Impact Passport Endpoints (Prompt F24)
+
+### `GET /api/passport/:userId`
+Fetches a verified student Impact Passport record by student ID, passport reference ID, or `'me'`.
+
+#### Parameters:
+- `userId` (path): Student identifier (`'usr_std_01'`), passport reference code (`'pass_maya_01'`), or `'me'` for authenticated session owner.
+
+#### Responses:
+- `200 OK (Public or Owner Access)`:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "pass_maya_01",
+    "userId": "usr_std_01",
+    "isPublic": true,
+    "student": {
+      "id": "usr_std_01",
+      "name": "Maya Lin",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+      "college": "State University",
+      "joinedDate": "2026-09-01T00:00:00Z"
+    },
+    "totals": {
+      "tasks": 4,
+      "hours": 16,
+      "greenTasks": 3
+    },
+    "tasks": [
+      {
+        "id": "task_pass_01",
+        "title": "Audit Campus Food Waste Data",
+        "organisation": "University Green Initiative",
+        "sdg": "SDG 12",
+        "sdgName": "Responsible Consumption",
+        "estimatedHours": 5,
+        "isGreen": true,
+        "completedDate": "2026-11-04T12:00:00Z"
+      },
+      {
+        "id": "task_pass_02",
+        "title": "Campus Solar Energy Output Dashboard Visuals",
+        "organisation": "Sustainability Office",
+        "sdg": "SDG 7",
+        "sdgName": "Affordable & Clean Energy",
+        "estimatedHours": 5,
+        "isGreen": true,
+        "completedDate": "2026-10-28T16:00:00Z"
+      },
+      {
+        "id": "task_pass_03",
+        "title": "Design Flyer for Mental Health Peer Support",
+        "organisation": "Student Wellbeing Center",
+        "sdg": "SDG 3",
+        "sdgName": "Good Health & Well-being",
+        "estimatedHours": 3,
+        "isGreen": false,
+        "completedDate": "2026-10-15T10:00:00Z"
+      },
+      {
+        "id": "task_pass_04",
+        "title": "Bicycle Rack Density Survey",
+        "organisation": "Campus Mobility Taskforce",
+        "sdg": "SDG 11",
+        "sdgName": "Sustainable Cities & Communities",
+        "estimatedHours": 3,
+        "isGreen": true,
+        "completedDate": "2026-10-02T14:30:00Z"
+      }
+    ],
+    "topSkills": [
+      { "name": "Excel", "level": "Level 3", "endorsements": 4 },
+      { "name": "Data Visualization", "level": "Level 2", "endorsements": 3 },
+      { "name": "Research", "level": "Level 2", "endorsements": 2 }
+    ],
+    "sdgBadges": [
+      { "sdg": 12, "label": "SDG 12: Responsible Consumption", "count": 2 },
+      { "sdg": 7, "label": "SDG 7: Clean Energy", "count": 1 },
+      { "sdg": 3, "label": "SDG 3: Good Health & Well-being", "count": 1 }
+    ],
+    "organisationStamps": [
+      { "id": "org_req_01", "name": "University Green Initiative", "verifiedAt": "2026-11-04" },
+      { "id": "org_req_02", "name": "Campus Sustainability Office", "verifiedAt": "2026-10-28" },
+      { "id": "org_req_03", "name": "Student Wellbeing Center", "verifiedAt": "2026-10-15" }
+    ],
+    "badges": [
+      { "id": "first-task", "label": "First Task", "description": "Completed first verified micro-work", "variant": "amber" },
+      { "id": "five-star", "label": "Five-Star Work", "description": "Received 5.0 top rating", "variant": "amber" },
+      { "id": "green-task", "label": "Green Champion", "description": "Verified environmental action", "variant": "leaf" },
+      { "id": "streak", "label": "7-Day Streak", "description": "Active 7 consecutive days", "variant": "flame" }
+    ],
+    "disclaimer": "Hours are estimates from task cards."
+  }
+}
+```
+- `403 Forbidden (PASSPORT_PRIVATE)`:
+Returned when a non-owner attempts to view a student's private passport.
+```json
+{
+  "success": false,
+  "error": {
+    "code": "PASSPORT_PRIVATE",
+    "message": "This passport is private."
+  }
+}
+```
+- `404 Not Found (PASSPORT_NOT_FOUND)`:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Impact passport record was not found."
+  }
+}
+```
+
+### `GET /api/passport/:userId/pdf`
+Streams or downloads a high-fidelity PDF certificate for the verified student Impact Passport.
+
+#### Responses:
+- `200 OK`: Binary `application/pdf` with `Content-Disposition: attachment; filename="skillbridge-passport-<userId>.pdf"`.
+- `403 Forbidden`: If passport is private and requested by a visitor.
+- `404 Not Found`: If passport record does not exist.

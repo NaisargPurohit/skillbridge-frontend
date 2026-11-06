@@ -1729,6 +1729,203 @@ export function resetRequesterMockData() {
   mockRequesterTaskReviews = JSON.parse(JSON.stringify(INITIAL_REQUESTER_TASK_REVIEWS));
 }
 
+
+// ==========================================
+// STUDENT IMPACT PASSPORT MOCK DATA (Prompt F24)
+// ==========================================
+export const MOCK_PASSPORTS = {
+  usr_std_01: {
+    id: 'pass_maya_01',
+    userId: 'usr_std_01',
+    isPublic: true,
+    student: {
+      id: 'usr_std_01',
+      name: 'Maya Lin',
+      avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+      college: 'State University',
+      joinedDate: '2026-09-01T00:00:00Z',
+    },
+    totals: {
+      tasks: 4,
+      hours: 16,
+      greenTasks: 3,
+    },
+    tasks: [
+      {
+        id: 'task_pass_01',
+        title: 'Audit Campus Food Waste Data',
+        organisation: 'University Green Initiative',
+        sdg: 'SDG 12',
+        sdgName: 'Responsible Consumption',
+        estimatedHours: 5,
+        isGreen: true,
+        completedDate: '2026-11-04T12:00:00Z',
+      },
+      {
+        id: 'task_pass_02',
+        title: 'Campus Solar Energy Output Dashboard Visuals',
+        organisation: 'Sustainability Office',
+        sdg: 'SDG 7',
+        sdgName: 'Affordable & Clean Energy',
+        estimatedHours: 5,
+        isGreen: true,
+        completedDate: '2026-10-28T16:00:00Z',
+      },
+      {
+        id: 'task_pass_03',
+        title: 'Design Flyer for Mental Health Peer Support',
+        organisation: 'Student Wellbeing Center',
+        sdg: 'SDG 3',
+        sdgName: 'Good Health & Well-being',
+        estimatedHours: 3,
+        isGreen: false,
+        completedDate: '2026-10-15T10:00:00Z',
+      },
+      {
+        id: 'task_pass_04',
+        title: 'Bicycle Rack Density Survey',
+        organisation: 'Campus Mobility Taskforce',
+        sdg: 'SDG 11',
+        sdgName: 'Sustainable Cities & Communities',
+        estimatedHours: 3,
+        isGreen: true,
+        completedDate: '2026-10-02T14:30:00Z',
+      },
+    ],
+    topSkills: [
+      { name: 'Excel', level: 'Level 3', endorsements: 4 },
+      { name: 'Data Visualization', level: 'Level 2', endorsements: 3 },
+      { name: 'Research', level: 'Level 2', endorsements: 2 },
+    ],
+    sdgBadges: [
+      { sdg: 12, label: 'SDG 12: Responsible Consumption', count: 2 },
+      { sdg: 7, label: 'SDG 7: Clean Energy', count: 1 },
+      { sdg: 3, label: 'SDG 3: Good Health & Well-being', count: 1 },
+    ],
+    organisationStamps: [
+      { id: 'org_req_01', name: 'University Green Initiative', verifiedAt: '2026-11-04' },
+      { id: 'org_req_02', name: 'Campus Sustainability Office', verifiedAt: '2026-10-28' },
+      { id: 'org_req_03', name: 'Student Wellbeing Center', verifiedAt: '2026-10-15' },
+    ],
+    badges: [
+      { id: 'first-task', label: 'First Task', description: 'Completed first verified micro-work', variant: 'amber' },
+      { id: 'five-star', label: 'Five-Star Work', description: 'Received 5.0 top rating', variant: 'amber' },
+      { id: 'green-task', label: 'Green Champion', description: 'Verified environmental action', variant: 'leaf' },
+      { id: 'streak', label: '7-Day Streak', description: 'Active 7 consecutive days', variant: 'flame' },
+    ],
+    disclaimer: 'Hours are estimates from task cards.',
+  },
+  usr_std_02: {
+    id: 'pass_elena_02',
+    userId: 'usr_std_02',
+    isPublic: true,
+    student: {
+      id: 'usr_std_02',
+      name: 'Elena Rostova',
+      avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
+      college: 'Institute of Environmental Sciences',
+      joinedDate: '2026-08-15T00:00:00Z',
+    },
+    totals: {
+      tasks: 3,
+      hours: 12,
+      greenTasks: 2,
+    },
+    tasks: [
+      {
+        id: 'task_elena_01',
+        title: 'Solar Grid Battery Monitoring Script',
+        organisation: 'Sustainability Office',
+        sdg: 'SDG 7',
+        sdgName: 'Clean Energy',
+        estimatedHours: 5,
+        isGreen: true,
+        completedDate: '2026-10-25T14:00:00Z',
+      },
+      {
+        id: 'task_elena_02',
+        title: 'Wildlife Camera Trap Photo Sorting',
+        organisation: 'Department of Ecology',
+        sdg: 'SDG 15',
+        sdgName: 'Life on Land',
+        estimatedHours: 4,
+        isGreen: true,
+        completedDate: '2026-10-10T12:00:00Z',
+      },
+    ],
+    topSkills: [
+      { name: 'Python', level: 'Level 3', endorsements: 5 },
+      { name: 'Data Entry', level: 'Level 2', endorsements: 3 },
+    ],
+    sdgBadges: [
+      { sdg: 7, label: 'SDG 7: Clean Energy', count: 1 },
+      { sdg: 15, label: 'SDG 15: Life on Land', count: 1 },
+    ],
+    organisationStamps: [
+      { id: 'org_req_02', name: 'Campus Sustainability Office', verifiedAt: '2026-10-25' },
+    ],
+    badges: [
+      { id: 'first-task', label: 'First Task', description: 'Completed first verified task', variant: 'amber' },
+      { id: 'five-star', label: 'Five-Star Work', description: 'Received 5.0 top rating', variant: 'amber' },
+    ],
+    disclaimer: 'Hours are estimates from task cards.',
+  },
+  usr_std_private: {
+    id: 'pass_lucas_03',
+    userId: 'usr_std_private',
+    isPublic: false,
+    student: {
+      id: 'usr_std_private',
+      name: 'Lucas Vance',
+      avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
+      college: 'State University',
+      joinedDate: '2026-10-01T00:00:00Z',
+    },
+    totals: {
+      tasks: 2,
+      hours: 7,
+      greenTasks: 1,
+    },
+    tasks: [
+      {
+        id: 'task_lucas_01',
+        title: 'Campus Compost Signage Design',
+        organisation: 'University Green Initiative',
+        sdg: 'SDG 12',
+        sdgName: 'Responsible Consumption',
+        estimatedHours: 4,
+        isGreen: true,
+        completedDate: '2026-10-20T10:00:00Z',
+      },
+    ],
+    topSkills: [
+      { name: 'Graphic Design', level: 'Level 2', endorsements: 2 },
+    ],
+    sdgBadges: [
+      { sdg: 12, label: 'SDG 12: Responsible Consumption', count: 1 },
+    ],
+    organisationStamps: [
+      { id: 'org_req_01', name: 'University Green Initiative', verifiedAt: '2026-10-20' },
+    ],
+    badges: [
+      { id: 'first-task', label: 'First Task', description: 'Completed first task', variant: 'amber' },
+    ],
+    disclaimer: 'Hours are estimates from task cards.',
+  },
+};
+
+let mockPassports = JSON.parse(JSON.stringify(MOCK_PASSPORTS));
+
+export function resetPassportMockData() {
+  mockPassports = JSON.parse(JSON.stringify(MOCK_PASSPORTS));
+}
+
+export function setPassportPrivacy(userId, isPublic) {
+  if (mockPassports[userId]) {
+    mockPassports[userId].isPublic = isPublic;
+  }
+}
+
 export const handlers = [
   // POST /api/auth/login
   http.post('*/api/auth/login', async ({ request }) => {
@@ -3782,6 +3979,111 @@ export const handlers = [
         revisionsUsed: work.project.revisionsUsed,
         revisionsLeft: work.project.revisionLimit - work.project.revisionsUsed,
         message: 'Revision requested from student.',
+      },
+    });
+  }),
+
+
+  // GET /api/passport/:userId/pdf (Prompt F24)
+  http.get('*/api/passport/:userId/pdf', ({ params }) => {
+    const { userId } = params;
+    const targetId = userId === 'me' ? currentMockUser?.id || 'usr_std_01' : userId;
+    const passport =
+      mockPassports[targetId] ||
+      Object.values(mockPassports).find(
+        (p) => p.id === targetId || p.userId === targetId || p.student?.id === targetId
+      );
+
+    if (!passport) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'Impact passport record was not found.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    const isOwner =
+      currentMockUser?.id === passport.userId ||
+      currentMockUser?.passportId === passport.id ||
+      userId === 'me';
+
+    if (!passport.isPublic && !isOwner) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PASSPORT_PRIVATE',
+            message: 'This passport is private.',
+          },
+        },
+        { status: 403 }
+      );
+    }
+
+    const pdfData = new TextEncoder().encode(
+      `%PDF-1.4\n%SkillBridge Verified Impact Passport: ${passport.student.name}\n%%EOF`
+    );
+
+    return new HttpResponse(pdfData, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': `attachment; filename="skillbridge-passport-${passport.userId}.pdf"`,
+      },
+    });
+  }),
+
+  // GET /api/passport/:userId (Prompt F24)
+  http.get('*/api/passport/:userId', ({ params }) => {
+    const { userId } = params;
+    const targetId = userId === 'me' ? currentMockUser?.id || 'usr_std_01' : userId;
+    const passport =
+      mockPassports[targetId] ||
+      Object.values(mockPassports).find(
+        (p) => p.id === targetId || p.userId === targetId || p.student?.id === targetId
+      );
+
+    if (!passport) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'Impact passport record was not found.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    const isOwner =
+      currentMockUser?.id === passport.userId ||
+      currentMockUser?.passportId === passport.id ||
+      userId === 'me';
+
+    if (!passport.isPublic && !isOwner) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PASSPORT_PRIVATE',
+            message: 'This passport is private.',
+          },
+        },
+        { status: 403 }
+      );
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        ...passport,
+        isOwner,
       },
     });
   }),
