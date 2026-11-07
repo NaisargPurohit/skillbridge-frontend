@@ -305,7 +305,7 @@ export function SubmissionReviewManager() {
 
           {/* Requester Feedback Section (revealed when accepted) */}
           {isAccepted && (
-            <Card className="border border-teal/20 bg-white p-6 shadow-soft sm:p-7 space-y-6">
+            <Card data-testid="requester-feedback-form" className="border border-teal/20 bg-white p-6 shadow-soft sm:p-7 space-y-6">
               <div className="border-b border-teal/10 pb-4">
                 <div className="flex items-center gap-2">
                   <FileCheck className="h-5 w-5 text-teal" />
