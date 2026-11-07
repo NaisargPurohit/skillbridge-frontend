@@ -498,6 +498,29 @@
     - **Dedicated A4 Print Stylesheet (`src/styles/print.css`)**: Isolated print stylesheet formatted for standard A4 pages (`@page { size: A4 portrait; margin: 12mm 15mm; }`). Strips unnecessary app headers, navigation bars, interactive buttons, and toast containers (`no-print`), enforces high-contrast ink printing, preserves badge borders and backgrounds (`-webkit-print-color-adjust: exact`), and renders an official verification footer (`.passport-print-footer`) containing the canonical verification URL and the mandatory task-card estimation disclaimer.
     - **Strict Privacy Handling**: Respects student privacy setting (`isPublic`). If private, authenticated owners see the full card with a high-contrast reminder banner and direct deep-link shortcut to `/profile#privacy`. Unauthenticated or external visitors see a polite, neutral "This passport is private" screen with a call-to-action to explore available tasks (`/tasks`), completely concealing holder name, task titles, and skills.
 
+34. **Vercel Deployment Architecture & Standalone Faculty Demo Flag (`VITE_DEMO_MODE`)**:
+    - Configured `vercel.json` with single-page-app rewrite to `/index.html` preserving static assets and `/story` assets, with immutable long-cache headers (`Cache-Control: public, max-age=31536000, immutable`) for hashed bundles under `/assets/`.
+    - Implemented build flag `VITE_DEMO_MODE` (default `false`). When `true`, production builds initialize the Mock Service Worker in the browser and surface quick sign-in demo accounts on `/login`, allowing standalone evaluation without a running Express/Node backend. When `false`, production builds execute zero mock code paths, and tree-shake MSW and mock toggles.
+    - Documented deployment requirements in `docs/DEPLOY.md` detailing both real backend and faculty demo configurations, environment variables, development ports (5001 backend, 5173 frontend), CORS origin matching (`CLIENT_ORIGIN`), and HTTPS `httpOnly` cookie requirements (`token` cookie with `SameSite=None; Secure`).
+
+35. **Centralized Site Configuration & Content Hardening**:
+    - Centralized site identity and contact channels in `src/config/site.js` driven by environment variables (`VITE_CONTACT_EMAIL`, `VITE_ACCESSIBILITY_EMAIL`, `VITE_PRIVACY_EMAIL`, `VITE_CAMPUS_ADDRESS_*`) with sensible campus fallbacks.
+    - Guarded dev/test room notes so that visible TODO placeholder text never appears in production builds.
+    - Unified Terms of Service and Privacy Policy effective dates into one shared constant `EFFECTIVE_DATE` (`October 2026`).
+    - Softened color contrast claims on `/accessibility` to an objective target and audit statement ("We aim for text contrast of at least 4.5:1 against all backgrounds and test every release with automated audits").
+    - Confirmed strict economy alignment across `src/config/economy.js`, `src/content/faq.json`, `AboutPage.jsx`, `TermsPage.jsx`, and all 10 landing scenes (100 coins signup, +20 accepted task, +5 bonus for 4+ rating, 30-coin stake returned if not selected, premium 60 coins for 7 days / 150 coins for 30 days) with no cash value.
+    - Established `src/content/faq.json` as the single source of truth for FAQ text, with a mandate to compare against the backend knowledge base upon live API integration.
+
+## Before Submission
+
+List of remaining placeholders and pre-launch checkpoints:
+
+1. **Campus Office Room Assignment**: Replace placeholder desk address in `src/config/site.js` (or via `VITE_CAMPUS_ROOM_NOTE`) with the officially allocated room number on the BMSCE campus once confirmed by administration.
+2. **Institutional Inboxes Handover**: Route contact emails (`VITE_CONTACT_EMAIL`, `VITE_ACCESSIBILITY_EMAIL`, `VITE_PRIVACY_EMAIL`) to active institutional email addresses (e.g. `@bmsce.ac.in`) upon campus IT handover.
+3. **FAQ & Backend Knowledge Base Synchronization**: `src/content/faq.json` is the single frontend source of FAQ text; it must be compared and synchronized with the backend AI knowledge base (`/api/ai/chat`) when connected to the live API server.
+4. **Production CAPTCHA Credentials**: Set `VITE_CAPTCHA_PROVIDER` to `turnstile`, `hcaptcha`, or `recaptcha` with active site keys in production environments to replace the disabled/mock verification.
+5. **Procedural Story Media Assets**: Process final rendered 3D frames or videos via `npm run assets:process` if campus production video assets replace the procedural canvas fallback system.
+
 ## Known Gaps
 
 1. **Playwright Browser Binaries**:
