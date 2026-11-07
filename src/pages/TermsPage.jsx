@@ -1,5 +1,6 @@
 import React from 'react';
 import { ECONOMY } from '../config/economy.js';
+import { EFFECTIVE_DATE } from '../config/site.js';
 import { Badge } from '../components/ui/Badge.jsx';
 import { Card } from '../components/ui/Card.jsx';
 import { ShieldCheck } from 'lucide-react';
@@ -16,7 +17,7 @@ export function TermsPage() {
           Platform Terms &amp; Student Honor Code
         </h1>
         <p className="text-xs text-surface-muted">
-          Effective date: October 2026 &bull; Governed by campus academic honor policies
+          Effective date: {EFFECTIVE_DATE} &bull; Governed by campus academic honor policies
         </p>
       </section>
 

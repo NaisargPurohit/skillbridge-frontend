@@ -32,7 +32,7 @@
 | **F25** | Premium screens                                           | **Done** | 2026-11-06 | Premium upgrade flow & panels: UpgradeDialog opened by PREMIUM_REQUIRED with Idempotency-Key header (fresh UUID per attempt, reused on retry), coin balance, INSUFFICIENT_COINS handling with links to /tasks and /wallet; PremiumLockOverlay on match breakdown (/tasks/:id), profile views (/profile/views), Recharts analytics (/analytics), AI proposal helper (ApplyTaskDialog), skill-gap roadmap (/roadmap), resume & LinkedIn generator (/tools/resume), and saved searches (/tasks/saved-searches); /premium explainer page; zero-cash-value compliance; jest-axe accessible. |
 | **F26** | Chatbot widget                                            | **Done** | 2026-11-03 | Accessible floating help chat widget mounted across all routes except landing hero, with WAI-ARIA region/log, 500-char message limit, suggested questions, typing indicator, 'From our FAQ' attribution, graceful AI_UNAVAILABLE / AI_QUOTA / RATE_LIMITED error handling, DELETE /api/ai/chat/:sessionId clear action, and safe plain-text rendering with URL detection.                                                                                                                                                                                                                                                                                                                                                                                          |
 | **F27** | Static, legal and trust pages                             | **Done** | 2026-11-03 | Built /about (5-step workflow, no-cash-value & fairness, no payments/uploads), /faq (accessible WAI-ARIA accordion from src/content/faq.json), /terms (honor code, AI verification, moderation), /privacy (retention schedule from GET /api/privacy/retention), /accessibility (WCAG 2.2 AA target), /contact with marked TODO address, and polished 404. All footer links verified.                                                                                                                                                                                                                                                                                                                                                                               |
-| **F28** | Final QA and deployment                                   | Pending  |            |                                                                                      |
+| **F28** | Final QA and deployment                                   | **Done** (Part C) | 2026-11-07 | Part C completed: Vercel deployment configuration, DEMO_MODE build flag, DEPLOY.md guide, DEMO_SCRIPT.md walkthrough, REVIEW_CHECKLIST.md, content hardening (removed TODOs, softened contrast claims, unified effective date), npm audit summary, assets check, and README.md. Part A (E2E/a11y/perf fixes) handled concurrently on another branch. |
 
 ---
 
@@ -498,7 +498,53 @@
     - **Dedicated A4 Print Stylesheet (`src/styles/print.css`)**: Isolated print stylesheet formatted for standard A4 pages (`@page { size: A4 portrait; margin: 12mm 15mm; }`). Strips unnecessary app headers, navigation bars, interactive buttons, and toast containers (`no-print`), enforces high-contrast ink printing, preserves badge borders and backgrounds (`-webkit-print-color-adjust: exact`), and renders an official verification footer (`.passport-print-footer`) containing the canonical verification URL and the mandatory task-card estimation disclaimer.
     - **Strict Privacy Handling**: Respects student privacy setting (`isPublic`). If private, authenticated owners see the full card with a high-contrast reminder banner and direct deep-link shortcut to `/profile#privacy`. Unauthenticated or external visitors see a polite, neutral "This passport is private" screen with a call-to-action to explore available tasks (`/tasks`), completely concealing holder name, task titles, and skills.
 
+34. **Vercel Deployment Architecture & Standalone Faculty Demo Flag (`VITE_DEMO_MODE`)**:
+    - Configured `vercel.json` with single-page-app rewrite to `/index.html` preserving static assets and `/story` assets, with immutable long-cache headers (`Cache-Control: public, max-age=31536000, immutable`) for hashed bundles under `/assets/`.
+    - Implemented build flag `VITE_DEMO_MODE` (default `false`). When `true`, production builds initialize the Mock Service Worker in the browser and surface quick sign-in demo accounts on `/login`, allowing standalone evaluation without a running Express/Node backend. When `false`, production builds execute zero mock code paths, and tree-shake MSW and mock toggles.
+    - Documented deployment requirements in `docs/DEPLOY.md` detailing both real backend and faculty demo configurations, environment variables, development ports (5001 backend, 5173 frontend), CORS origin matching (`CLIENT_ORIGIN`), and HTTPS `httpOnly` cookie requirements (`token` cookie with `SameSite=None; Secure`).
+
+35. **Centralized Site Configuration & Content Hardening**:
+    - Centralized site identity and contact channels in `src/config/site.js` driven by environment variables (`VITE_CONTACT_EMAIL`, `VITE_ACCESSIBILITY_EMAIL`, `VITE_PRIVACY_EMAIL`, `VITE_CAMPUS_ADDRESS_*`) with sensible campus fallbacks.
+    - Guarded dev/test room notes so that visible TODO placeholder text never appears in production builds.
+    - Unified Terms of Service and Privacy Policy effective dates into one shared constant `EFFECTIVE_DATE` (`October 2026`).
+    - Softened color contrast claims on `/accessibility` to an objective target and audit statement ("We aim for text contrast of at least 4.5:1 against all backgrounds and test every release with automated audits").
+    - Confirmed strict economy alignment across `src/config/economy.js`, `src/content/faq.json`, `AboutPage.jsx`, `TermsPage.jsx`, and all 10 landing scenes (100 coins signup, +20 accepted task, +5 bonus for 4+ rating, 30-coin stake returned if not selected, premium 60 coins for 7 days / 150 coins for 30 days) with no cash value.
+    - Established `src/content/faq.json` as the single source of truth for FAQ text, with a mandate to compare against the backend knowledge base upon live API integration.
+
+36. **Asset Continuity Verification & Dependency Security Audit (F28-C)**:
+    - Executed story asset continuity and budget checker (`npm run assets:check` via `scripts/checkAssets.mjs`):
+      - Evaluated all 10 story scenes (S0 to S9).
+      - Output: 10 scenes, 0 failed, 10 placeholders using procedural canvas fallbacks, exit code 0 (`✅ Asset verification PASSED`).
+    - Executed dependency security audit (`npm audit` without `--force`):
+      - Identified 9 advisory notices (5 moderate, 2 high, 2 critical).
+      - **Development-Only Dependencies**:
+        - `vitest`, `@vitest/mocker`, `tinypool`, `vite-node`: used exclusively for local unit test execution in `devDependencies`.
+        - `esbuild`, `vite`: used for local development and build tooling in `devDependencies`.
+      - **Production Runtime Dependencies**:
+        - `react-router` / `react-router-dom`: advisories concern SSR hydration (not applicable to client-side SPA) and potential open redirects via unvalidated backslashes (all links in SkillBridge use strictly validated routes).
+        - `zod`: advisory on unbounded collection parsing (all SkillBridge form and entity schemas define explicit string and array bounds).
+      - Per project specifications, breaking major version upgrades were not applied at this stage.
+
+## Before Submission
+
+List of remaining placeholders and pre-launch checkpoints:
+
+1. **Campus Office Room Assignment**: Replace placeholder desk address in `src/config/site.js` (or via `VITE_CAMPUS_ROOM_NOTE`) with the officially allocated room number on the BMSCE campus once confirmed by administration.
+2. **Institutional Inboxes Handover**: Route contact emails (`VITE_CONTACT_EMAIL`, `VITE_ACCESSIBILITY_EMAIL`, `VITE_PRIVACY_EMAIL`) to active institutional email addresses (e.g. `@bmsce.ac.in`) upon campus IT handover.
+3. **FAQ & Backend Knowledge Base Synchronization**: `src/content/faq.json` is the single frontend source of FAQ text; it must be compared and synchronized with the backend AI knowledge base (`/api/ai/chat`) when connected to the live API server.
+4. **Production CAPTCHA Credentials**: Set `VITE_CAPTCHA_PROVIDER` to `turnstile`, `hcaptcha`, or `recaptcha` with active site keys in production environments to replace the disabled/mock verification.
+5. **Procedural Story Media Assets**: Process final rendered 3D frames or videos via `npm run assets:process` if campus production video assets replace the procedural canvas fallback system.
+
 ## Known Gaps
 
-1. **Playwright Browser Binaries**:
-   - Playwright test runner configured; browser installation (`npx playwright install`) can be executed as needed before E2E runs.
+1. **Live Backend Integration Testing**:
+   - The frontend application has been extensively verified against the complete Mock Service Worker (MSW 2.x) suite. Verification against the live Node/Express server requires an active server instance with exact `CLIENT_ORIGIN` matching and `SameSite=None; Secure` HTTP-only session cookies.
+2. **Optional Bespoke Story Media Generation**:
+   - High-fidelity procedural canvas animations with brand design tokens are implemented and active for all 10 story scenes. Generation of final studio-rendered 3D video frames (e.g. Google Flow sequences) remains optional and can be transcoded via `npm run assets:process` when creative files are supplied.
+3. **Playwright Browser Binaries**:
+   - Playwright test runner and test suites are configured; headless browser installation (`npx playwright install`) can be executed on testing/CI nodes before full browser automation runs.
+4. **Production CAPTCHA Site Keys**:
+   - Registration currently defaults to `VITE_CAPTCHA_PROVIDER=off` for streamlined local development and evaluation; production activation requires valid Cloudflare Turnstile or Google reCAPTCHA keys.
+5. **Campus Desk Office Number**:
+   - The `/contact` campus address displays BMS College of Engineering campus coordinates; specific room number assignment is awaiting student affairs administrative allocation.
+

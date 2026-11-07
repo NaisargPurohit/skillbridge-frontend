@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { siteConfig } from '../config/site.js';
 import { Badge } from '../components/ui/Badge.jsx';
 import { Card } from '../components/ui/Card.jsx';
 import { Input } from '../components/ui/Input.jsx';
@@ -72,17 +73,19 @@ export function ContactPage() {
               Campus Office
             </h2>
 
-            {/* Address with marked placeholder */}
+            {/* Address with configured details */}
             <div className="flex items-start gap-3">
               <MapPin className="h-5 w-5 text-teal shrink-0 mt-0.5" aria-hidden="true" />
               <div className="text-xs leading-relaxed text-surface-muted space-y-1">
-                <p className="font-semibold text-ink">SkillBridge Campus Desk</p>
-                <p>BMS College of Engineering</p>
-                <p>Bull Temple Road, Basavanagudi</p>
-                <p>Bengaluru, Karnataka 560019</p>
-                <p className="mt-1 text-[11px] font-semibold text-amber-700 bg-amber-50 p-1.5 rounded-sm border border-amber-200">
-                  TODO: Replace with official campus office room address
-                </p>
+                <p className="font-semibold text-ink">{siteConfig.contact.address.desk}</p>
+                <p>{siteConfig.contact.address.institution}</p>
+                <p>{siteConfig.contact.address.street}</p>
+                <p>{siteConfig.contact.address.city}</p>
+                {siteConfig.contact.address.roomNote ? (
+                  <p className="mt-1 text-[11px] font-semibold text-amber-700 bg-amber-50 p-1.5 rounded-sm border border-amber-200">
+                    {siteConfig.contact.address.roomNote}
+                  </p>
+                ) : null}
               </div>
             </div>
 
@@ -95,10 +98,10 @@ export function ContactPage() {
                 <div className="text-xs leading-relaxed text-surface-muted">
                   <p className="font-semibold text-ink">General Support</p>
                   <a
-                    href="mailto:contact@skillbridge.edu"
+                    href={`mailto:${siteConfig.contact.generalEmail}`}
                     className="text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
                   >
-                    contact@skillbridge.edu
+                    {siteConfig.contact.generalEmail}
                   </a>
                 </div>
               </div>
@@ -108,10 +111,10 @@ export function ContactPage() {
                 <div className="text-xs leading-relaxed text-surface-muted">
                   <p className="font-semibold text-ink">Accessibility Desk</p>
                   <a
-                    href="mailto:accessibility@skillbridge.edu"
+                    href={`mailto:${siteConfig.contact.accessibilityEmail}`}
                     className="text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
                   >
-                    accessibility@skillbridge.edu
+                    {siteConfig.contact.accessibilityEmail}
                   </a>
                 </div>
               </div>
@@ -121,10 +124,10 @@ export function ContactPage() {
                 <div className="text-xs leading-relaxed text-surface-muted">
                   <p className="font-semibold text-ink">Privacy &amp; Data Rights</p>
                   <a
-                    href="mailto:privacy@skillbridge.edu"
+                    href={`mailto:${siteConfig.contact.privacyEmail}`}
                     className="text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
                   >
-                    privacy@skillbridge.edu
+                    {siteConfig.contact.privacyEmail}
                   </a>
                 </div>
               </div>
