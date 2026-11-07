@@ -11,7 +11,8 @@ import { Inbox } from 'lucide-react';
  * @param {React.ReactNode} [props.action] - Primary action button or CTA.
  * @param {string} [props.className=''] - Additional CSS classes.
  */
-export function EmptyState({ icon, title, description, action, className = '' }) {
+export function EmptyState({ icon, title, description, action, className = '', titleLevel = 'h3' }) {
+  const TitleTag = titleLevel;
   return (
     <div
       className={`dark:border-teal-soft/20 flex flex-col items-center justify-center rounded-card border border-dashed border-surface-border p-8 text-center ${className}`.trim()}
@@ -23,7 +24,7 @@ export function EmptyState({ icon, title, description, action, className = '' })
         {icon || <Inbox className="h-7 w-7" />}
       </div>
 
-      <h3 className="font-display text-lg font-bold text-surface-text dark:text-sand">{title}</h3>
+      <TitleTag className="font-display text-lg font-bold text-surface-text dark:text-sand">{title}</TitleTag>
 
       {description && (
         <p className="dark:text-sand/70 mt-1.5 max-w-sm text-sm text-surface-muted">

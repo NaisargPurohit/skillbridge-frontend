@@ -69,6 +69,7 @@ export function PublicProfilePage() {
     return (
       <main className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
         <EmptyState
+          titleLevel="h1"
           title={isNotFound ? 'Profile Not Available' : 'Unable to Load Profile'}
           description={
             isNotFound
