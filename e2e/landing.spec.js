@@ -13,7 +13,7 @@ const SCENE_IDS = [
   'finish',
 ];
 
-test.describe('Landing Page End-to-End Smoke Tests', () => {
+test.describe('Landing Page End-to-End Smoke Tests @key-flow', () => {
   test('scrolls to the bottom, verifies all 10 scenes exist, and rail reaches finish scene', async ({
     page,
   }) => {

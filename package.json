@@ -8,6 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "lint": "eslint src/ --max-warnings 0",
     "format": "prettier --write \"src/**/*.{js,jsx,css,json}\" \"*.{js,json,md}\" \"docs/**/*.md\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,css,json}\" \"*.{js,json,md}\" \"docs/**/*.md\"",

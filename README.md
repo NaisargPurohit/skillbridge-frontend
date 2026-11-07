@@ -67,6 +67,8 @@ The application will start on `http://localhost:3000`.
 | `npm run build`        | `vite build`                   | Compiles production assets into `dist/`.           |
 | `npm run preview`      | `vite preview`                 | Serves the production build locally.               |
 | `npm test`             | `vitest run`                   | Runs unit and accessibility tests with Vitest.     |
+| `npm run test:e2e`     | `playwright test`              | Runs Playwright end-to-end tests against mocks.    |
+| `npm run test:e2e:ui`  | `playwright test --ui`         | Runs Playwright interactive UI test runner.        |
 | `npm run lint`         | `eslint src/ --max-warnings 0` | Lints JavaScript and JSX with jsx-a11y validation. |
 | `npm run format`       | `prettier --write ...`         | Formats source files with Prettier.                |
 | `npm run assets:check` | `node scripts/assets-check.js` | Placeholder asset verification script.             |
