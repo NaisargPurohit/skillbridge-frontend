@@ -102,7 +102,7 @@ export function RegisterPage() {
         </div>
 
         {/* 100 SkillCoins & No Cash Value Callout */}
-        <div className="mb-6 flex items-start gap-3 rounded-card border border-amber/30 bg-amber/10 p-3.5 text-xs text-[#B45309]">
+        <div className="mb-6 flex items-start gap-3 rounded-card border border-amber/30 bg-amber/10 p-3.5 text-xs text-[#92400E] dark:text-amber">
           <div className="shrink-0 pt-0.5">
             <Coin size={24} ariaHidden />
           </div>

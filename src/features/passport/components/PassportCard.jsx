@@ -372,7 +372,7 @@ export function PassportCard({
                 <span className="text-[10px] text-sand/70 hidden sm:inline">
                   {badge.label.replace(/^SDG\s*\d+:\s*/i, '')}
                 </span>
-                <span className="rounded-full bg-amber/25 px-1.5 py-0.25 text-[10px] font-extrabold text-amber">
+                <span className="rounded-full bg-amber/25 px-1.5 py-0.25 text-[10px] font-extrabold text-[#FDE68A]">
                   ×{badge.count}
                 </span>
               </div>
@@ -487,7 +487,7 @@ export function PassportCard({
             <button
               type="button"
               data-testid="passport-download-btn"
-              aria-label="Download verified Impact Passport PDF"
+              aria-label="Download PDF - verified Impact Passport"
               className="passport-download-btn inline-flex items-center gap-1.5 rounded-chip border border-teal-soft/40 bg-teal px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-bold text-sand shadow-soft hover:bg-teal/90 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-soft cursor-pointer"
               onClick={(e) => {
                 if (onDownload) {

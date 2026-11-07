@@ -95,7 +95,7 @@ export function StreakPage() {
           <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             Streak Calendar
           </h1>
-          <span className="rounded-chip border border-amber/30 bg-amber/15 px-2.5 py-0.5 text-xs font-bold text-[#B45309]">
+          <span className="rounded-chip border border-amber/30 bg-amber/15 px-2.5 py-0.5 text-xs font-bold text-[#92400E] dark:text-amber">
             Daily Momentum
           </span>
         </div>

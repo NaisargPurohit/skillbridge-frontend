@@ -92,7 +92,7 @@ export function AboutPage() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-2xl font-black text-teal/40">
+                    <span className="font-display text-2xl font-black text-teal">
                       {item.step}
                     </span>
                     <Badge variant="neutral" size="sm">
@@ -222,7 +222,7 @@ export function AboutPage() {
           <h2 className="font-display text-xl font-bold text-ink">
             Ready to explore verified campus tasks?
           </h2>
-          <p className="text-sm text-surface-muted">
+          <p className="text-sm text-ink/80">
             Find micro-work that matches your course skills today.
           </p>
         </div>

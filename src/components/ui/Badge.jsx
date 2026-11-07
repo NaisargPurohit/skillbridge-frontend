@@ -18,7 +18,12 @@ const VARIANTS = {
     prefix: 'Success: ',
   },
   warning: {
-    classes: 'bg-amber/15 text-[#B45309] border-amber/30 dark:text-amber',
+    classes: 'bg-amber/15 text-[#92400E] border-amber/30 dark:text-amber',
+    icon: AlertTriangle,
+    prefix: 'Warning: ',
+  },
+  amber: {
+    classes: 'bg-amber/15 text-[#92400E] border-amber/30 dark:text-amber',
     icon: AlertTriangle,
     prefix: 'Warning: ',
   },

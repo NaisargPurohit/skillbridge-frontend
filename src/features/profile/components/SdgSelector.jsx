@@ -79,7 +79,7 @@ export function SdgSelector({ value = [], onChange, error }) {
               <span
                 className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
                   isSelected
-                    ? 'bg-white/20 text-white'
+                    ? 'bg-white text-[#0B5C55]'
                     : 'bg-sand text-[#0B5C55]'
                 }`}
               >

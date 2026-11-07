@@ -24,7 +24,12 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
+            if (
+              id.includes('react') ||
+              id.includes('react-dom') ||
+              id.includes('react-router-dom') ||
+              id.includes('scheduler')
+            ) {
               return 'vendor-react';
             }
             if (id.includes('recharts')) {
@@ -43,6 +48,9 @@ export default defineConfig({
               return 'vendor-utils';
             }
             return 'vendor-common';
+          }
+          if (id.includes('src/features/chat')) {
+            return 'feature-chat';
           }
           if (id.includes('src/components/story/scenes/')) {
             const match = id.match(/src\/components\/story\/scenes\/(\w+)\.jsx/);

@@ -49,7 +49,7 @@ describe('Help Chatbot Widget (Prompt F26)', () => {
     expect(
       screen.getByText(/AI can make mistakes\. Check important details in the/i)
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /FAQ/i })).toBeInTheDocument();
+    expect(within(panel).getByRole('link', { name: /FAQ/i })).toBeInTheDocument();
 
     // jest-axe check on open widget
     const results = await axe(container);

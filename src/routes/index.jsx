@@ -3,11 +3,15 @@ import { createBrowserRouter, Outlet } from 'react-router-dom';
 import { AppProviders } from '../app/AppProviders.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute.jsx';
-import { ChatWidget } from '../features/chat/index.js';
 
 // Lazy-loaded Layouts
 const PublicLayout = lazy(() => import('../layouts/PublicLayout.jsx'));
 const AppLayout = lazy(() => import('../layouts/AppLayout.jsx'));
+
+// Lazy-loaded global ChatWidget (separate chunk, out of initial landing bundle)
+const ChatWidget = lazy(() =>
+  import('../features/chat/index.js').then((module) => ({ default: module.ChatWidget }))
+);
 
 // Lazy-loaded Pages
 const LandingPage = lazy(() => import('../pages/LandingPage.jsx'));
@@ -80,7 +84,9 @@ function Root() {
   return (
     <AppProviders>
       <Outlet />
-      <ChatWidget />
+      <Suspense fallback={null}>
+        <ChatWidget />
+      </Suspense>
     </AppProviders>
   );
 }

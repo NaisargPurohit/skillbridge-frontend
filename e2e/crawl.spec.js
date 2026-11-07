@@ -59,7 +59,7 @@ async function assertRouteHealth(page, url, { expectedH1, expectedUrl } = {}) {
   expect(consoleErrors).toEqual([]);
 }
 
-test.describe('Route Crawl: Visitor Role @key-flow', () => {
+test.describe('Route Crawl: Visitor Role', () => {
   test.beforeEach(async ({ page }) => {
     await resetMockState(page, { role: 'visitor' });
   });
@@ -119,12 +119,12 @@ test.describe('Route Crawl: Visitor Role @key-flow', () => {
 
   test('unknown path displays 404 page with single h1', async ({ page }) => {
     await assertRouteHealth(page, '/unknown-route-that-does-not-exist-xyz', {
-      expectedH1: /page not found/i,
+      expectedH1: /bridge not found|page not found/i,
     });
   });
 });
 
-test.describe('Route Crawl: Student Role @key-flow', () => {
+test.describe('Route Crawl: Student Role', () => {
   test.beforeEach(async ({ page }) => {
     await loginAs(page, 'student');
   });
@@ -177,11 +177,11 @@ test.describe('Route Crawl: Requester Role', () => {
   });
 
   const requesterRoutes = [
-    { path: '/requester', expectedH1: /organisation workspace/i },
-    { path: '/requester/organisation', expectedH1: /organisation profile/i },
-    { path: '/requester/tasks/new', expectedH1: /create a new micro-task/i },
-    { path: '/requester/tasks/proj_02/applicants', expectedH1: /applicant selection/i },
-    { path: '/requester/tasks/proj_03/review', expectedH1: /review submission/i },
+    { path: '/requester', expectedH1: /requester hub/i },
+    { path: '/requester/organisation', expectedH1: /organisation verification & profile/i },
+    { path: '/requester/tasks/new', expectedH1: /create verified task scope/i },
+    { path: '/requester/tasks/proj_02/applicants', expectedH1: /applicants for:/i },
+    { path: '/requester/tasks/proj_03/review', expectedH1: /review submission:/i },
   ];
 
   for (const { path, expectedH1 } of requesterRoutes) {

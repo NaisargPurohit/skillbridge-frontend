@@ -184,15 +184,17 @@ export function NotificationBell() {
         className="relative rounded-full p-2 text-[#4B5563] transition-colors hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
       >
         <Bell className="h-5 w-5" aria-hidden="true" />
-        {unreadCount > 0 && (
-          <span
-            data-testid="notification-unread-badge"
-            className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white shadow-xs"
-          >
-            {unreadCount > 9 ? '9+' : unreadCount}
-          </span>
-        )}
       </button>
+
+      {unreadCount > 0 && (
+        <span
+          aria-hidden="true"
+          data-testid="notification-unread-badge"
+          className="pointer-events-none absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white shadow-xs"
+        >
+          {unreadCount > 9 ? '9+' : unreadCount}
+        </span>
+      )}
 
       {/* Dropdown Panel */}
       {isOpen && (

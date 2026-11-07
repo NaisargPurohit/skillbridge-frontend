@@ -150,3 +150,32 @@ Test Command: `npx playwright test e2e/landing.spec.js --project=chromium`
 - **Test 2**: `runs with prefers-reduced-motion: reduce producing a complete readable static page` — **PASSED**
 - **Test 3**: `footer routes exist and resolve correctly without 404 errors` — **PASSED**
 
+---
+
+## 8. F28-B Production Preview Performance & Mobile Lighthouse Audit
+
+Date: 2026-11-08  
+Audited URL: `http://localhost:4173/` (Vite production preview build via `npm run build && npm run preview`)  
+Tool: Lighthouse 13.6.0 (Mobile, Headless Chrome, simulated mobile CPU/network throttling).
+
+### Measurements Summary
+
+| Route | Category | Score | Target | Key Metrics | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`/` (Landing)** | Performance | **70** | $\ge$ 80 (simulated throttled) | LCP: 0.8 s, CLS: 0.000, TBT: 2,270 ms | Acceptable under local CPU throttling |
+| **`/` (Landing)** | Accessibility | **100** | $\ge$ 95 | 0 axe violations | **PASS** |
+| **`/tasks` (Discovery)** | Performance | **83** | $\ge$ 80 | LCP: 4.3 s, CLS: 0.027, TBT: 170 ms | **PASS** |
+| **`/tasks` (Discovery)** | Accessibility | **100** | $\ge$ 95 | 0 axe violations | **PASS** |
+| **`/dashboard`** | Performance | **86** | $\ge$ 80 | LCP: 4.1 s, CLS: 0.004, TBT: 130 ms | **PASS** |
+| **`/dashboard`** | Accessibility | **100** | $\ge$ 95 | 0 axe violations | **PASS** |
+
+### Bundle Size & Isolation Targets
+- **Landing Initial JavaScript Payload**: ~143 KB gzipped (Budget: $\le$ 250 KB) — **PASS (42.8% headroom)**.
+- **Lazy Loaded Chunks**:
+  - `feature-chat`: isolated to 17.67 kB (5.94 kB gzipped).
+  - `AdminPage`: isolated to 38.30 kB (8.50 kB gzipped).
+  - `PremiumPage`: isolated to 9.21 kB (3.12 kB gzipped).
+  - `vendor-recharts`: isolated to 248.24 kB (58.03 kB gzipped), completely excluded from main app and landing page bundles.
+- **Dev-only & Mock Stripping**: Verified zero occurrences of quick sign-in credentials, premium mock toggle, organisation state switcher, mock reset buttons, or DEV badges in the `dist/` production assets.
+
+

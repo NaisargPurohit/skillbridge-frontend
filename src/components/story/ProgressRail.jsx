@@ -81,17 +81,23 @@ export function ProgressRail({ scenes = defaultRegistry, activeSceneId, classNam
     <>
       {/* Thin overall progress bar along top */}
       <div
-        role="progressbar"
-        aria-valuenow={Math.round(progress * 100)}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label="Story progress"
-        className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-teal/20 pointer-events-none"
+        role="region"
+        aria-label="Reading progress"
+        className="fixed top-0 left-0 right-0 z-50 pointer-events-none"
       >
         <div
-          className="h-full bg-teal transition-all duration-75 ease-out"
-          style={{ width: `${Math.round(progress * 100)}%` }}
-        />
+          role="progressbar"
+          aria-valuenow={Math.round(progress * 100)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Story progress"
+          className="h-[3px] bg-teal/20"
+        >
+          <div
+            className="h-full bg-teal transition-all duration-75 ease-out"
+            style={{ width: `${Math.round(progress * 100)}%` }}
+          />
+        </div>
       </div>
 
       {/* Fixed vertical story progress rail */}

@@ -111,7 +111,7 @@ export function StoryFooter({ className = '' }) {
         </div>
 
         {/* 3. Bottom Legal & Cash Value Disclaimer */}
-        <div className="mt-8 border-t border-ink/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-[11px] text-ink/60">
+        <div className="mt-8 border-t border-ink/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-[11px] text-ink/80 font-medium">
           <div>
             &copy; {currentYear} SkillBridge. All rights reserved.
           </div>
