@@ -32,7 +32,7 @@
 | **F25** | Premium screens                                           | **Done** | 2026-11-06 | Premium upgrade flow & panels: UpgradeDialog opened by PREMIUM_REQUIRED with Idempotency-Key header (fresh UUID per attempt, reused on retry), coin balance, INSUFFICIENT_COINS handling with links to /tasks and /wallet; PremiumLockOverlay on match breakdown (/tasks/:id), profile views (/profile/views), Recharts analytics (/analytics), AI proposal helper (ApplyTaskDialog), skill-gap roadmap (/roadmap), resume & LinkedIn generator (/tools/resume), and saved searches (/tasks/saved-searches); /premium explainer page; zero-cash-value compliance; jest-axe accessible. |
 | **F26** | Chatbot widget                                            | **Done** | 2026-11-03 | Accessible floating help chat widget mounted across all routes except landing hero, with WAI-ARIA region/log, 500-char message limit, suggested questions, typing indicator, 'From our FAQ' attribution, graceful AI_UNAVAILABLE / AI_QUOTA / RATE_LIMITED error handling, DELETE /api/ai/chat/:sessionId clear action, and safe plain-text rendering with URL detection.                                                                                                                                                                                                                                                                                                                                                                                          |
 | **F27** | Static, legal and trust pages                             | **Done** | 2026-11-03 | Built /about (5-step workflow, no-cash-value & fairness, no payments/uploads), /faq (accessible WAI-ARIA accordion from src/content/faq.json), /terms (honor code, AI verification, moderation), /privacy (retention schedule from GET /api/privacy/retention), /accessibility (WCAG 2.2 AA target), /contact with marked TODO address, and polished 404. All footer links verified.                                                                                                                                                                                                                                                                                                                                                                               |
-| **F28** | Final QA and deployment                                   | Pending  |            |                                                                                      |
+| **F28** | Final QA and deployment                                   | **Done** (Part C) | 2026-11-07 | Part C completed: Vercel deployment configuration, DEMO_MODE build flag, DEPLOY.md guide, DEMO_SCRIPT.md walkthrough, REVIEW_CHECKLIST.md, content hardening (removed TODOs, softened contrast claims, unified effective date), npm audit summary, assets check, and README.md. Part A (E2E/a11y/perf fixes) handled concurrently on another branch. |
 
 ---
 
@@ -511,6 +511,20 @@
     - Confirmed strict economy alignment across `src/config/economy.js`, `src/content/faq.json`, `AboutPage.jsx`, `TermsPage.jsx`, and all 10 landing scenes (100 coins signup, +20 accepted task, +5 bonus for 4+ rating, 30-coin stake returned if not selected, premium 60 coins for 7 days / 150 coins for 30 days) with no cash value.
     - Established `src/content/faq.json` as the single source of truth for FAQ text, with a mandate to compare against the backend knowledge base upon live API integration.
 
+36. **Asset Continuity Verification & Dependency Security Audit (F28-C)**:
+    - Executed story asset continuity and budget checker (`npm run assets:check` via `scripts/checkAssets.mjs`):
+      - Evaluated all 10 story scenes (S0 to S9).
+      - Output: 10 scenes, 0 failed, 10 placeholders using procedural canvas fallbacks, exit code 0 (`✅ Asset verification PASSED`).
+    - Executed dependency security audit (`npm audit` without `--force`):
+      - Identified 9 advisory notices (5 moderate, 2 high, 2 critical).
+      - **Development-Only Dependencies**:
+        - `vitest`, `@vitest/mocker`, `tinypool`, `vite-node`: used exclusively for local unit test execution in `devDependencies`.
+        - `esbuild`, `vite`: used for local development and build tooling in `devDependencies`.
+      - **Production Runtime Dependencies**:
+        - `react-router` / `react-router-dom`: advisories concern SSR hydration (not applicable to client-side SPA) and potential open redirects via unvalidated backslashes (all links in SkillBridge use strictly validated routes).
+        - `zod`: advisory on unbounded collection parsing (all SkillBridge form and entity schemas define explicit string and array bounds).
+      - Per project specifications, breaking major version upgrades were not applied at this stage.
+
 ## Before Submission
 
 List of remaining placeholders and pre-launch checkpoints:
@@ -523,5 +537,14 @@ List of remaining placeholders and pre-launch checkpoints:
 
 ## Known Gaps
 
-1. **Playwright Browser Binaries**:
-   - Playwright test runner configured; browser installation (`npx playwright install`) can be executed as needed before E2E runs.
+1. **Live Backend Integration Testing**:
+   - The frontend application has been extensively verified against the complete Mock Service Worker (MSW 2.x) suite. Verification against the live Node/Express server requires an active server instance with exact `CLIENT_ORIGIN` matching and `SameSite=None; Secure` HTTP-only session cookies.
+2. **Optional Bespoke Story Media Generation**:
+   - High-fidelity procedural canvas animations with brand design tokens are implemented and active for all 10 story scenes. Generation of final studio-rendered 3D video frames (e.g. Google Flow sequences) remains optional and can be transcoded via `npm run assets:process` when creative files are supplied.
+3. **Playwright Browser Binaries**:
+   - Playwright test runner and test suites are configured; headless browser installation (`npx playwright install`) can be executed on testing/CI nodes before full browser automation runs.
+4. **Production CAPTCHA Site Keys**:
+   - Registration currently defaults to `VITE_CAPTCHA_PROVIDER=off` for streamlined local development and evaluation; production activation requires valid Cloudflare Turnstile or Google reCAPTCHA keys.
+5. **Campus Desk Office Number**:
+   - The `/contact` campus address displays BMS College of Engineering campus coordinates; specific room number assignment is awaiting student affairs administrative allocation.
+

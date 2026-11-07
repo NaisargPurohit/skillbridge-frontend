@@ -111,3 +111,4 @@ Ensure the application is running in **Mock Mode** (`npm run dev` with `VITE_USE
 | **"Insufficient Coins" error during demo** | Balance was spent on stakes or premium during earlier steps. | Re-login with the **Student** quick-sign-in button on `/login` to reset Asha's active wallet balance. |
 | **Pages NOT to hard-refresh in Mock Mode** | In mock mode, state updates (such as newly submitted applications or drafted tasks) live in browser memory. | **Avoid hard refreshing mid-wizard** at `/requester/tasks/new` before clicking Save Draft or Publish. In mock mode, refreshing reloads the baseline mock state. |
 | **Scroll is too fast / jerky on projector** | High-refresh-rate external display or touchpad calibration. | Use keyboard arrow keys or click the dots on the **Progress Rail** at the right edge of the screen to jump directly to any scene. |
+

@@ -90,3 +90,4 @@ Open DevTools Device Emulation (`Ctrl + Shift + M` / `Cmd + Option + M`):
   - Paid-task commitment stake: **30 coins** (returned in full if not selected)
   - Premium membership: **60 coins** (7 days) / **150 coins** (30 days)
 - [ ] **Estimated Hours**: Confirm task hours are explicitly labeled as estimates from task cards.
+
