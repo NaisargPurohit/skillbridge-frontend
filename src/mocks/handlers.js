@@ -1100,8 +1100,29 @@ export function resetMockProjects() {
   resetMockWork();
 }
 
+function getInitialMockUser() {
+  if (typeof window === 'undefined') return { ...MOCK_STUDENT };
+  const storedRole = window.sessionStorage.getItem('sb_mock_role');
+  if (storedRole === 'visitor' || storedRole === 'guest') return null;
+
+  const storedUser = window.sessionStorage.getItem('sb_mock_user');
+  if (storedUser) {
+    try {
+      const parsed = JSON.parse(storedUser);
+      if (parsed) return parsed;
+    } catch {
+      // ignore
+    }
+  }
+
+  if (storedRole === 'requester') return { ...MOCK_REQUESTER };
+  if (storedRole === 'admin') return { ...MOCK_ADMIN };
+  if (storedRole === 'student') return { ...MOCK_STUDENT };
+  return { ...MOCK_STUDENT };
+}
+
 // Current mock session state
-let currentMockUser = { ...MOCK_STUDENT };
+let currentMockUser = getInitialMockUser();
 let mockWalletBalance = null;
 let mockNotifications = MOCK_NOTIFICATIONS.map((n) => ({ ...n }));
 let mockStreakFreezeActive = false;
@@ -1111,6 +1132,15 @@ let mockStreakFreezeActive = false;
  */
 export function setMockUser(user) {
   currentMockUser = user ? { ...user } : null;
+  if (typeof window !== 'undefined') {
+    if (!currentMockUser) {
+      window.sessionStorage.setItem('sb_mock_role', 'visitor');
+      window.sessionStorage.removeItem('sb_mock_user');
+    } else {
+      window.sessionStorage.setItem('sb_mock_role', currentMockUser.role || 'student');
+      window.sessionStorage.setItem('sb_mock_user', JSON.stringify(currentMockUser));
+    }
+  }
 }
 
 export const MOCK_PROFILE_VIEWS = {
@@ -1254,7 +1284,7 @@ export function resetPremiumMockData() {
 
 
 export function resetMockUser() {
-  currentMockUser = { ...MOCK_STUDENT };
+  setMockUser({ ...MOCK_STUDENT });
   mockWalletBalance = null;
   mockNotifications = MOCK_NOTIFICATIONS.map((n) => ({ ...n }));
   mockStreakFreezeActive = false;
@@ -2065,9 +2095,54 @@ export function setPassportPrivacy(userId, isPublic) {
   if (mockPassports[userId]) {
     mockPassports[userId].isPublic = isPublic;
   }
+  if (currentMockUser && (currentMockUser.id === userId || currentMockUser.passportId === userId)) {
+    currentMockUser.passportPublic = isPublic;
+  }
+}
+
+/**
+ * Resets all mock data and optionally resets currentMockUser according to role or user
+ */
+export function resetAllMocks(options = {}) {
+  const { role, user } = options;
+  resetMockUser();
+  resetMockProjects();
+  resetMockWork();
+  resetPremiumMockData();
+  resetMockWallet();
+  resetAdminMockData();
+  resetRequesterMockData();
+  resetPassportMockData();
+
+  if (role === 'visitor' || role === 'guest' || user === null) {
+    setMockUser(null);
+  } else if (role === 'requester') {
+    setMockUser({ ...MOCK_REQUESTER });
+  } else if (role === 'admin' || role === 'moderator') {
+    setMockUser({ ...MOCK_ADMIN });
+  } else if (role === 'student') {
+    setMockUser({ ...MOCK_STUDENT });
+  } else if (user) {
+    setMockUser({ ...user });
+  }
 }
 
 export const handlers = [
+  // POST /api/mock/reset
+  http.post('*/api/mock/reset', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+    resetAllMocks(body);
+    return HttpResponse.json({
+      success: true,
+      data: { user: currentMockUser },
+    });
+  }),
+
   // POST /api/auth/login
   http.post('*/api/auth/login', async ({ request }) => {
     let body = {};
@@ -2116,14 +2191,16 @@ export const handlers = [
     } else if (email.includes('admin')) {
       user = { ...MOCK_ADMIN, email };
     } else {
+      const nameParts = email.split('@')[0] ? email.split('@')[0].split('.') : ['Student'];
+      const formattedName = nameParts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
       user = {
         ...MOCK_STUDENT,
         email,
-        name: body.name || (email.split('@')[0] ? email.split('@')[0].replace('.', ' ') : 'Student'),
+        name: body.name || formattedName,
       };
     }
 
-    currentMockUser = user;
+    setMockUser(user);
 
     return HttpResponse.json({
       success: true,
@@ -2206,7 +2283,7 @@ export const handlers = [
       coins: 100, // 100 welcome coins as per Scene S2
     };
 
-    currentMockUser = user;
+    setMockUser(user);
 
     return HttpResponse.json(
       {
@@ -2298,7 +2375,7 @@ export const handlers = [
 
   // POST /api/auth/logout
   http.post('*/api/auth/logout', () => {
-    currentMockUser = null;
+    setMockUser(null);
     return HttpResponse.json({
       success: true,
       data: { message: 'Logged out successfully' },
@@ -2901,6 +2978,34 @@ export const handlers = [
       ...body,
     };
 
+    if (body.passportPublic !== undefined && currentMockUser.id && mockPassports[currentMockUser.id]) {
+      mockPassports[currentMockUser.id].isPublic = body.passportPublic;
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: currentMockUser,
+    });
+  }),
+
+  // PATCH /api/profile/privacy (Mock shortcut for privacy settings)
+  http.patch('*/api/profile/privacy', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+    if (currentMockUser) {
+      currentMockUser = { ...currentMockUser, ...body };
+      if (body.passportPublic !== undefined && currentMockUser.id && mockPassports[currentMockUser.id]) {
+        mockPassports[currentMockUser.id].isPublic = body.passportPublic;
+      }
+    }
+    if (body.passportPublic !== undefined && typeof window !== 'undefined' && window.sessionStorage) {
+      window.sessionStorage.setItem('sb_passport_privacy_usr_std_01', String(body.passportPublic));
+      window.sessionStorage.setItem('sb_passport_privacy_pass_maya_01', String(body.passportPublic));
+    }
     return HttpResponse.json({
       success: true,
       data: currentMockUser,
@@ -4205,9 +4310,21 @@ export const handlers = [
     const isOwner =
       currentMockUser?.id === passport.userId ||
       currentMockUser?.passportId === passport.id ||
-      userId === 'me';
+      targetId === 'me' ||
+      params.userId === 'me';
 
-    if (!passport.isPublic && !isOwner) {
+    let isPassportPublic = passport.isPublic;
+
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      const persisted =
+        window.sessionStorage.getItem(`sb_passport_privacy_${passport.userId}`) ||
+        window.sessionStorage.getItem(`sb_passport_privacy_${passport.id}`);
+      if (persisted !== null) {
+        isPassportPublic = persisted === 'true';
+      }
+    }
+
+    if (!isPassportPublic && !isOwner) {
       return HttpResponse.json(
         {
           success: false,
@@ -4224,6 +4341,7 @@ export const handlers = [
       success: true,
       data: {
         ...passport,
+        isPublic: isPassportPublic,
         isOwner,
       },
     });
@@ -4315,6 +4433,9 @@ export const handlers = [
       currentMockUser.coins = remaining;
       currentMockUser.isPremium = true;
       currentMockUser.premiumExpiresAt = new Date(Date.now() + days * 86400000).toISOString();
+      if (typeof window !== 'undefined' && window.sessionStorage) {
+        window.sessionStorage.setItem('sb_mock_user', JSON.stringify(currentMockUser));
+      }
     }
 
     const responseData = {
