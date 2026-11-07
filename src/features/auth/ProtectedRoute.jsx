@@ -1,7 +1,6 @@
 import React from 'react';
 import { Navigate, useLocation, Outlet, Link } from 'react-router-dom';
 import { useAuth } from './AuthContext.jsx';
-import { queryClient, queryKeys } from '../../lib/api/query.js';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
@@ -21,11 +20,7 @@ export function ProtectedRoute({ roles, children }) {
   const { isAuthenticated, role, isLoading } = useAuth();
   const location = useLocation();
 
-  const cachedUser = queryClient.getQueryData(queryKeys.auth.me);
-  const isAuthed = isAuthenticated || Boolean(cachedUser);
-  const effectiveRole = role || cachedUser?.role || null;
-
-  if (isLoading && !isAuthed) {
+  if (isLoading && !isAuthenticated) {
     return (
       <div
         role="status"
@@ -42,12 +37,12 @@ export function ProtectedRoute({ roles, children }) {
     );
   }
 
-  if (!isAuthed) {
+  if (!isAuthenticated) {
     const returnTo = `${location.pathname}${location.search}`;
     return <Navigate to={`/login?returnTo=${encodeURIComponent(returnTo)}`} replace />;
   }
 
-  if (roles && roles.length > 0 && !isRoleAuthorized(roles, effectiveRole)) {
+  if (roles && roles.length > 0 && !isRoleAuthorized(roles, role)) {
     return (
       <div
         role="alert"
@@ -57,7 +52,7 @@ export function ProtectedRoute({ roles, children }) {
           <div className="bg-danger/10 mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-danger">
             <ShieldAlert className="h-8 w-8" aria-hidden="true" />
           </div>
-          <h2 className="mb-2 font-display text-2xl font-bold text-ink">Access Restricted</h2>
+          <h1 className="mb-2 font-display text-2xl font-bold text-ink">Access Restricted</h1>
           <p className="font-body text-sm text-surface-muted">
             This section is reserved for {roles.join(' or ')} accounts. Your account has the role{' '}
             <strong className="text-ink">{effectiveRole || 'guest'}</strong>.
