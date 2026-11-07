@@ -61,7 +61,7 @@ export function PremiumLockOverlay({
             ? isLight
               ? 'bg-white/85 backdrop-blur-[3px] opacity-100 pointer-events-auto'
               : 'bg-ink/75 backdrop-blur-[2px] opacity-100 pointer-events-auto'
-            : 'opacity-0 pointer-events-none'
+            : 'opacity-0 pointer-events-none invisible hidden'
         }`}
       >
         {/* Animated Padlock with Separated SVG Shackle */}
