@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useCallback } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../../lib/api/client.js';
-import { queryClient, queryKeys } from '../../lib/api/query.js';
+import { queryKeys } from '../../lib/api/query.js';
 
 export const AuthContext = createContext(null);
 
@@ -15,6 +15,8 @@ export const AuthContext = createContext(null);
  * - Never trust client for role or premium: always read from /api/me.
  */
 export function AuthProvider({ children }) {
+  const queryClient = useQueryClient();
+
   const {
     data: user = null,
     isLoading,
@@ -47,12 +49,13 @@ export function AuthProvider({ children }) {
       { email, password },
       { skipErrorToast: true }
     );
-    if (res?.user) {
-      queryClient.setQueryData(queryKeys.auth.me, res.user);
+    const loggedInUser = res?.user || res?.data?.user;
+    if (loggedInUser) {
+      queryClient.setQueryData(queryKeys.auth.me, loggedInUser);
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
     return res;
-  }, []);
+  }, [queryClient]);
 
   const register = useCallback(async ({ name, email, password, college, role, captchaToken }) => {
     const res = await apiClient.post(
@@ -67,12 +70,13 @@ export function AuthProvider({ children }) {
       },
       { skipErrorToast: true }
     );
-    if (res?.user) {
-      queryClient.setQueryData(queryKeys.auth.me, res.user);
+    const registeredUser = res?.user || res?.data?.user;
+    if (registeredUser) {
+      queryClient.setQueryData(queryKeys.auth.me, registeredUser);
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
     return res;
-  }, []);
+  }, [queryClient]);
 
   const forgotPassword = useCallback(async ({ email }) => {
     return await apiClient.post(
@@ -94,9 +98,10 @@ export function AuthProvider({ children }) {
     try {
       await apiClient.post('/api/auth/logout', {});
     } finally {
+      queryClient.setQueryData(queryKeys.auth.me, null);
       queryClient.clear();
     }
-  }, []);
+  }, [queryClient]);
 
   const value = {
     user,
