@@ -140,11 +140,12 @@ export function LoginPage() {
           </Button>
         </form>
 
-        {/* Quick Test Demo Role Buttons - dev only & mock mode only */}
-        {import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true' ? (
+        {/* Quick Test Demo Role Buttons - dev or demo mode */}
+        {(import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true') ||
+        import.meta.env.VITE_DEMO_MODE === 'true' ? (
           <div className="mt-6 border-t border-teal/10 pt-4" data-testid="quick-sign-in-section">
             <p className="mb-2.5 text-center text-xs font-semibold uppercase tracking-wider text-surface-muted">
-              Quick Sign In (Mock Mode)
+              Quick Sign In ({import.meta.env.VITE_DEMO_MODE === 'true' ? 'Demo Mode' : 'Mock Mode'})
             </p>
             <div className="grid grid-cols-3 gap-2">
               <button
