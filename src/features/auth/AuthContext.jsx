@@ -43,6 +43,9 @@ export function AuthProvider({ children }) {
     retry: false,
   });
 
+  const cachedUser = queryClient.getQueryData(queryKeys.auth.me);
+  const activeUser = user || cachedUser || null;
+
   const login = useCallback(async ({ email, password }) => {
     const res = await apiClient.post(
       '/api/auth/login',
@@ -53,7 +56,6 @@ export function AuthProvider({ children }) {
     if (loggedInUser) {
       queryClient.setQueryData(queryKeys.auth.me, loggedInUser);
     }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
     return res;
   }, [queryClient]);
 
@@ -74,7 +76,6 @@ export function AuthProvider({ children }) {
     if (registeredUser) {
       queryClient.setQueryData(queryKeys.auth.me, registeredUser);
     }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
     return res;
   }, [queryClient]);
 
@@ -104,12 +105,12 @@ export function AuthProvider({ children }) {
   }, [queryClient]);
 
   const value = {
-    user,
-    isAuthenticated: Boolean(user),
-    role: user?.role || null,
-    isPremium: Boolean(user?.isPremium),
-    coins: user?.coins ?? 0,
-    isLoading: isLoading || (isFetching && !user),
+    user: activeUser,
+    isAuthenticated: Boolean(activeUser),
+    role: activeUser?.role || null,
+    isPremium: Boolean(activeUser?.isPremium),
+    coins: activeUser?.coins ?? 0,
+    isLoading: (isLoading || (isFetching && !activeUser)) && !activeUser,
     error,
     login,
     register,

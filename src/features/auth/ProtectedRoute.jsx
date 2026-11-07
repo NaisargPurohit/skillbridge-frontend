@@ -1,6 +1,8 @@
 import React from 'react';
 import { Navigate, useLocation, Outlet, Link } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from './AuthContext.jsx';
+import { queryKeys } from '../../lib/api/query.js';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
@@ -17,7 +19,11 @@ import { isRoleAuthorized } from './roles.js';
  * @param {React.ReactNode} [props.children] - Child elements or Outlet fallback
  */
 export function ProtectedRoute({ roles, children }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { isAuthenticated: contextAuth, role: contextRole, isLoading } = useAuth();
+  const queryClient = useQueryClient();
+  const cachedUser = queryClient.getQueryData(queryKeys.auth.me);
+  const isAuthenticated = contextAuth || Boolean(cachedUser);
+  const role = contextRole || cachedUser?.role;
   const location = useLocation();
 
   if (isLoading && !isAuthenticated) {
