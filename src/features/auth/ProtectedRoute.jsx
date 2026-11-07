@@ -55,7 +55,7 @@ export function ProtectedRoute({ roles, children }) {
           <h1 className="mb-2 font-display text-2xl font-bold text-ink">Access Restricted</h1>
           <p className="font-body text-sm text-surface-muted">
             This section is reserved for {roles.join(' or ')} accounts. Your account has the role{' '}
-            <strong className="text-ink">{effectiveRole || 'guest'}</strong>.
+            <strong className="text-ink">{role || 'guest'}</strong>.
           </p>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
             <Link to="/dashboard">
