@@ -278,7 +278,7 @@ export function PassportPage() {
                   <Share2 className="h-4 w-4 text-teal" aria-hidden="true" />
                 )
               }
-              aria-label="Copy public passport link"
+              aria-label={isCopied ? 'Link Copied - public passport URL' : 'Copy Link - public passport URL'}
             >
               {isCopied ? 'Link Copied!' : 'Copy Link'}
             </Button>
@@ -292,7 +292,7 @@ export function PassportPage() {
             onClick={handleDownloadPdf}
             disabled={isDownloading}
             leftIcon={<Download className="h-4 w-4 text-teal" aria-hidden="true" />}
-            aria-label="Download verified Impact Passport PDF certificate"
+            aria-label={isDownloading ? 'Downloading - verified Impact Passport PDF' : 'Download PDF - verified Impact Passport'}
           >
             {isDownloading ? 'Downloading...' : 'Download PDF'}
           </Button>
@@ -304,7 +304,7 @@ export function PassportPage() {
             size="sm"
             onClick={handlePrint}
             leftIcon={<Printer className="h-4 w-4" aria-hidden="true" />}
-            aria-label="Print verified Impact Passport"
+            aria-label="Print - verified Impact Passport"
           >
             Print
           </Button>

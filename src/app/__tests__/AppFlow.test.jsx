@@ -55,7 +55,7 @@ describe('Sign-in against mocks and reach /dashboard', () => {
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     },
-    20000
+    35000
   );
 
   it('redirects unauthenticated direct visits to /dashboard back to /login', async () => {

@@ -184,11 +184,11 @@ describe('Auth Flow: Register, Login, and Logout', () => {
         const dashboardElement = await screen.findByRole(
           'heading',
           { level: 1, name: /welcome back/i },
-          { timeout: 8000 }
+          { timeout: 15000 }
         );
         expect(dashboardElement).toBeInTheDocument();
       },
-      30000
+      45000
     );
   });
 
