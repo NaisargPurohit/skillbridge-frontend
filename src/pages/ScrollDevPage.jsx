@@ -15,7 +15,7 @@ import { Link } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '../lib/gsap/register.js';
 import { useMotion } from '../lib/gsap/motionPrefs.js';
-import { useLenis } from '../lib/scroll/ScrollProvider.jsx';
+import { useLenis, ScrollProvider } from '../lib/scroll/ScrollProvider.jsx';
 import { useScrollProgress } from '../lib/scroll/useScrollProgress.js';
 import { useRefreshOnReady } from '../lib/scroll/useRefreshOnReady.js';
 import { Button } from '../components/ui/Button.jsx';
@@ -30,7 +30,7 @@ import {
   Layers,
 } from 'lucide-react';
 
-export function ScrollDevPage() {
+function ScrollDevContent() {
   const containerRef = useRef(null);
   const { reduced: systemReduced, isMobile } = useMotion();
   const [overrideReduced, setOverrideReduced] = useState(false);
@@ -315,6 +315,14 @@ export function ScrollDevPage() {
         </p>
       </footer>
     </div>
+  );
+}
+
+export function ScrollDevPage() {
+  return (
+    <ScrollProvider>
+      <ScrollDevContent />
+    </ScrollProvider>
   );
 }
 

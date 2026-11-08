@@ -6,6 +6,7 @@ import { Scene } from '../components/story/Scene.jsx';
 import { StoryFooter } from '../components/story/StoryFooter.jsx';
 import { sceneRegistry } from '../components/story/sceneRegistry.js';
 import { useRefreshOnReady } from '../lib/scroll/useRefreshOnReady.js';
+import { ScrollProvider } from '../lib/scroll/ScrollProvider.jsx';
 
 /**
  * LandingPage
@@ -21,7 +22,7 @@ import { useRefreshOnReady } from '../lib/scroll/useRefreshOnReady.js';
  * - Normal story footer following the final pinned scene.
  * - Fully accessible and compliant with prefers-reduced-motion.
  */
-export function LandingPage() {
+function LandingContent() {
   // Re-calculate ScrollTrigger triggers once fonts and resources are ready
   useRefreshOnReady();
 
@@ -45,6 +46,14 @@ export function LandingPage() {
       {/* Normal Landing Footer Landmark After Pinned Scenes */}
       <StoryFooter />
     </div>
+  );
+}
+
+export function LandingPage() {
+  return (
+    <ScrollProvider>
+      <LandingContent />
+    </ScrollProvider>
   );
 }
 
