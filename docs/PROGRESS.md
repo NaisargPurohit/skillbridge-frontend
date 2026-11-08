@@ -517,7 +517,36 @@
       - Confirmed 100% absence of mock or development controls (quick sign-in buttons, credentials, mock toggles, DEV badges) in production build outputs.
       - Conducted mobile Lighthouse audits on `/`, `/tasks`, and `/dashboard` against production preview, logging metrics in `docs/PERFORMANCE.md` and `docs/QA_REPORT.md`.
 
+37. **Session Security Hardening & Honest Performance Gap Accounting**:
+    - **Strict Cookie-Only & Derived Auth State**:
+      - Purged all `sessionStorage` and `localStorage` usage across `src/` for users, roles, tokens, wallet balances, or premium status. Replaced mock user cross-reload persistence with scoped mock cookies (`sb_mock_role`, `sb_mock_user`, `sb_passport_privacy_*`).
+      - Exposed explicit auth `status` (`'loading' | 'authenticated' | 'unauthenticated'`) from `AuthContext`, strictly derived from live `/api/me` queries.
+      - Updated `ProtectedRoute` to render an accessible loading skeleton (`role="status"`, `aria-label="Checking authorization..."`, `aria-live="polite"`) during the `'loading'` state without any redirect flash. Redirection to `/login` occurs only after explicit 401 Unauthorized responses, preserving the target route (`state.from` and `returnTo`), and users return seamlessly to the target route after successful login.
+      - Synchronized `logout` to clear the TanStack Query cache (`queryClient.clear()`) and reset auth status immediately, preventing any stale user data from being visible to the next user.
+      - Implemented automated source-level audit test (`src/features/auth/__tests__/storageAudit.test.js`) that fails if `sessionStorage` or `localStorage` is used anywhere in `src/` outside the allowed temporary chat session ID.
+    - **Honest Performance Gap Accounting**:
+      - Fully documented the three mobile performance gaps against `docs/FRONTEND_CONTEXT.md` targets in `docs/PERFORMANCE.md`, `docs/QA_REPORT.md`, and `docs/PROGRESS.md`.
+      - Documented root causes (procedural canvas rendering, client-side MSW mock latency under simulated 4G throttling, CSR hydration waterfalls), optimization successes (143 KB initial gzipped JS, zero CLS, 100% a11y), and prioritized future production mitigations (SSR/SSG, WebP asset pipelines, CDN caching).
+
 ## Known Gaps
 
 1. **Playwright Browser Binaries**:
    - Playwright test runner configured; browser installation (`npx playwright install`) can be executed as needed before E2E runs.
+
+2. **Landing Page Mobile Lighthouse Performance (Score 70 vs $\ge$ 80 Budget)**:
+   - **Measured Metric**: Performance score 70 on throttled mobile emulation (gap: 10 points).
+   - **Likely Cause**: High Total Blocking Time (TBT ~2,270 ms) caused by the client-side initialization of GSAP timelines, `matchMedia` listeners, `SplitText` DOM splitting, and procedural 2D canvas frame generation across 10 scenes during initial hydration under simulated 4x CPU slowdown. Testing against a local preview build with client-side MSW adds synthetic scripting overhead.
+   - **What Was Tried**: Granular Rollup chunk splitting (143 KB initial gzipped JS vs 250 KB budget); lazy loading non-critical features (`ChatWidget`, `AdminPage`, `PremiumPage`, `vendor-recharts`); `lagSmoothing(0)` on GSAP ticker; native touch scrolling (`syncTouch: false`).
+   - **What to Try Next**: Pre-render static HTML / SSG for the hero scene to eliminate hydration blocking; defer GSAP timeline creation until after initial scroll interaction; replace procedural canvas drawings with pre-rendered static WebP/AVIF imagery.
+
+3. **Tasks Discovery Page Mobile LCP (4.3 s vs $\le$ 2.5 s Budget)**:
+   - **Measured Metric**: LCP is 4.3 s on throttled mobile 4G emulation (gap: 1.8 s).
+   - **Likely Cause**: Client-Side Rendering (CSR) architecture. The LCP element is a task card thumbnail/badge dynamically rendered only after the client-side `/api/tasks` fetch resolves over the in-browser Mock Service Worker. Image assets lack responsive `<picture>`/`srcset` variants.
+   - **What Was Tried**: Debounced query updates; URL synchronization with React Query cache; isolated vendor chunks.
+   - **What to Try Next**: Preload critical LCP assets via `<link rel="preload" as="image">`; serve responsive WebP images with explicit width and height dimensions; implement server-side rendering (SSR) or edge stale-while-revalidate caching for default task listings.
+
+4. **Student Dashboard Mobile LCP (4.1 s vs $\le$ 2.5 s Budget)**:
+   - **Measured Metric**: LCP is 4.1 s on throttled mobile 4G emulation (gap: 1.6 s).
+   - **Likely Cause**: Multi-query hydration waterfall on mobile. The dashboard dispatches multiple concurrent TanStack queries (`/api/me`, `/api/dashboard/student`, `/api/notifications/unread-count`, `/api/streak`) across client-side MSW, causing main-thread execution delays before mounting cards and stats.
+   - **What Was Tried**: Decoupled Recharts into an independent chunk (`vendor-recharts`); optimistic query population from the authenticated session.
+   - **What to Try Next**: Consolidate dashboard bootstrap queries into a single composite endpoint (`/api/dashboard/student-bootstrap`); render dimensionally stable skeleton placeholders immediately; pre-seed user summary data directly into initial document payload.

@@ -19,7 +19,7 @@
 | **Viewport Overflow** | 11 page groups (3 viewports) | 33 runs | 0 | 0 (0 horizontal overflow on 360px, 390px, 844x390px) |
 | **Production Bundle Isolation** | 5 bundle targets | 5 | 0 | 1 (lazy-loaded ChatWidget, isolated vendor-recharts) |
 | **Mock & Dev Control Stripping** | 6 search patterns | 6 | 0 | 0 (zero dev/mock tokens in production `dist/`) |
-| **Lighthouse Mobile CWV** | 3 critical routes | 3 | 0 | Optimized LCP, 0 layout shifts, 100% Accessibility |
+| **Lighthouse Mobile CWV** | 3 critical routes | 0 | 3 | Known gaps: Landing perf 70 (target $\ge$ 80); Tasks LCP 4.3s, Dashboard LCP 4.1s (target $\le$ 2.5s) |
 
 ---
 
@@ -29,7 +29,7 @@
 | :--- | :--- | :--- | :---: | :--- |
 | **Landing (`/`)** | Axe A11y & Contrast | 1366px, 390px; Light/Dark; Reduced Motion | **PASS** | Fixed `StoryFooter` secondary text from `text-ink/60` to `text-ink/80` (contrast > 6:1 on `#faf7f2`). Added `role="region"` and `aria-label` to top reading bar in `ProgressRail`. |
 | **Landing (`/`)** | Viewport Overflow | 360px, 390px, 844x390px (landscape) | **PASS** | Verified zero horizontal scrollbar across all 10 story scenes; safe `pr-14` padding protects text from 44px progress rail. |
-| **Landing (`/`)** | Performance & CWV | Mobile (Moto G4 emulation) | **PASS** | Perf 70, A11y 100, CLS 0.000, LCP 0.8s. Initial gzipped JS is 143 KB (budget: $\le$ 250 KB). |
+| **Landing (`/`)** | Performance & CWV | Mobile (Moto G4 emulation) | **KNOWN GAP** | Perf 70 (gap vs $\ge$ 80 budget); A11y 100, CLS 0.000, LCP 0.8s. TBT is ~2,270ms due to procedural canvas + GSAP ticker hydration on throttled mobile CPU. Initial gzipped JS is 143 KB (budget: $\le$ 250 KB). |
 | **About (`/about`)** | Axe A11y & Contrast | 1366px, 390px; Light | **PASS** | Changed step numbers from faint teal to high-contrast `text-teal` (`#0B5C55`); darkened CTA subtitle from `text-surface-muted` to `text-ink/80` (> 7:1 contrast). |
 | **About (`/about`)** | Keyboard & Skip Link | 1366px; Tab navigation | **PASS** | Skip link activates on first Tab, receives visible focus ring, and smoothly targets `#main-content`. |
 | **Static Legal (`/faq`, `/terms`, `/privacy`, `/accessibility`, `/contact`)** | Axe A11y & Contrast | 1366px, 390px; Light/Dark | **PASS** | Darkened disclaimer banner on `/accessibility` to `text-ink/80`. WAI-ARIA accordion on `/faq` expands/collapses with Space/Enter. |
@@ -40,13 +40,13 @@
 | **Register (`/register`)** | Contrast & Axe | 1366px, 390px | **PASS** | Darkened amber warning badge to `#92400E` (> 4.5:1 contrast against sand/cream). |
 | **Tasks Discovery (`/tasks`)** | URL Sync & Filters | 1366px, 390px; Reload | **PASS** | Preserves `q`, `skill`, `comp`, and `green` filters in URL query parameters across hard reload. |
 | **Tasks Discovery (`/tasks`)** | Axe A11y & Drawers | 1366px, 390px; Filter Drawer open | **PASS** | Filter drawer traps focus when open on mobile, returns focus to toggle button on Esc. No axe violations. |
-| **Tasks Discovery (`/tasks`)** | Lighthouse Mobile | Mobile emulation | **PASS** | Perf 83, A11y 100, CLS 0.027, LCP 4.3s. |
+| **Tasks Discovery (`/tasks`)** | Lighthouse Mobile | Mobile emulation | **KNOWN GAP** | Perf 83, A11y 100, CLS 0.027. LCP 4.3s (gap vs $\le$ 2.5s budget) due to CSR network throttling over client MSW and unoptimized card assets. |
 | **Task Scope & Detail (`/tasks/:id`)** | ScopeCardPreview Contrast | 1366px, 390px; Light/Dark | **PASS** | Upgraded "Green Task" badge to `#166534` (5.8:1 on soft leaf) and skill chips to `#115e59` (4.6:1). |
 | **Apply Task Dialog** | Focus Trap & Esc Handling | Open modal state | **PASS** | Dialog traps focus; Esc closes and restores focus to "Apply" button. Auto-focus handles 50ms delay cleanly. |
 | **Apply Task Dialog** | Token Stake & Double Apply | Student role; Paid & unpaid tasks | **PASS** | Deducts 30-coin stake for paid task applications; second apply attempt displays "Already applied" error cleanly. |
 | **Student Dashboard (`/dashboard`)** | Axe A11y & Contrast | 1366px, 390px; Light/Dark | **PASS** | Darkened deadline badge and streak chip to `#92400E`. Accessible name includes visible text string (WCAG 2.5.3). |
 | **Student Dashboard (`/dashboard`)** | Viewport & Layout | 360px, 390px, 844x390px | **PASS** | Grid collapses to single column on mobile; task workspace cards and stats do not overflow. |
-| **Student Dashboard (`/dashboard`)** | Lighthouse Mobile | Mobile emulation | **PASS** | Perf 86, A11y 100, CLS 0.004, LCP 4.1s. |
+| **Student Dashboard (`/dashboard`)** | Lighthouse Mobile | Mobile emulation | **KNOWN GAP** | Perf 86, A11y 100, CLS 0.004. LCP 4.1s (gap vs $\le$ 2.5s budget) due to multi-query TanStack hydration over client MSW. |
 | **Streak Calendar (`/streak`)** | Axe A11y & Keyboard | 1366px, 390px; Dark mode | **PASS** | Heatmap cells have hidden screen-reader date/status text. Darkened streak count to `#92400E`. Freeze overlay accessible. |
 | **Notifications (`/notifications`)** | Pagination & Mark Read | 1366px, 390px; Student | **PASS** | Unread notifications marked read upon interaction; pagination controls keyboard operable. |
 | **Notification Bell Dropdown** | Axe A11y & Esc Handler | Open dropdown state | **PASS** | Moved unread badge outside `<button>` tag to resolve WCAG 2.5.3 (Label in Name) mismatch. Esc key closes dropdown cleanly. |
@@ -103,8 +103,9 @@
 
 ## 4. Final Verification Summary
 
-- **Unit & Integration Suite**: 52 test suites passed, 394 tests passed, 0 failures.
-- **E2E Playwright Suite**: 66 tests passed (33 A11y & Keyboard, 33 Viewport Overflow), plus route crawl and key flows verified.
+- **Unit & Integration Suite**: 53 test suites passed (including source storage security audit), 395 tests passed, 0 failures.
+- **E2E Playwright Suite**: 66 tests passed (33 A11y & Keyboard, 33 Viewport Overflow), plus route crawl and key flows verified in Chromium, Firefox, and WebKit.
 - **ESLint**: 0 errors, 0 warnings.
 - **Vite Production Build**: 0 errors; code-splitting verified; landing bundle $\le$ 143 KB gzipped.
-- **Status**: **READY FOR PRODUCTION DEPLOYMENT**
+- **Known Mobile Performance Gaps**: Documented in `docs/PERFORMANCE.md` and `docs/PROGRESS.md`: Landing mobile performance score 70 (budget $\ge$ 80); Tasks LCP 4.3 s and Dashboard LCP 4.1 s (budget $\le$ 2.5 s).
+- **Status**: **ALL FUNCTIONAL, ACCESSIBILITY, AND INTEGRITY CRITERIA PASSED; PERFORMANCE GAPS RECORDED FOR SSG/SSR ROADMAP**
