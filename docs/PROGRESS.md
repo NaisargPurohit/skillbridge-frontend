@@ -555,6 +555,11 @@
       - Confirmed 100% absence of mock or development controls (quick sign-in buttons, credentials, mock toggles, DEV badges) in production build outputs.
       - Conducted mobile Lighthouse audits on `/`, `/tasks`, and `/dashboard` against production preview, logging metrics in `docs/PERFORMANCE.md` and `docs/QA_REPORT.md`.
 
+39. **Production Bundle Clean-Up, Manual Chunks Optimization & Dev Route Pruning**:
+    - Eliminated Vite circular chunk warnings (`vendor-common` $\leftrightarrow$ `vendor-react`) by grouping `@remix-run` with `vendor-react` and form packages into `vendor-utils`.
+    - Isolated shared UI components into `ui-primitives` and shared utilities into `shared-helpers`, kept `feature-chat` and scene chunks strictly isolated, and scoped `ScrollProvider` to only `LandingPage.jsx` and `ScrollDevPage.jsx` so static pages and `/login` load zero GSAP or Recharts.
+    - Tree-shook dev showcase pages (`/dev/ui`, `/dev/scroll`, `/dev/media`) from production builds, cutting gzipped payload sizes on `/login` (-46.3%), `/contact` (-46.8%), `/tasks` (-26.1%), and `/dashboard` (-45.5%).
+
 ## Before Submission
 
 List of remaining placeholders and pre-launch checkpoints:
