@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { siteConfig } from '../config/site.js';
 import { Badge } from '../components/ui/Badge.jsx';
 import { Card } from '../components/ui/Card.jsx';
 import { Button } from '../components/ui/Button.jsx';
@@ -60,8 +61,8 @@ export function AccessibilityPage() {
               <span>High Color Contrast &amp; Non-Color Cues</span>
             </div>
             <p className="text-xs text-surface-muted leading-relaxed">
-              Text contrast meets or exceeds 4.5:1 against all backgrounds. Statuses use icons and text labels
-              in addition to color.
+              We aim for text contrast of at least 4.5:1 against all backgrounds and test every release with
+              automated audits. Statuses use icons and text labels in addition to color.
             </p>
           </Card>
 
@@ -132,11 +133,11 @@ export function AccessibilityPage() {
 
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <a
-            href="mailto:accessibility@skillbridge.edu"
+            href={`mailto:${siteConfig.contact.accessibilityEmail}`}
             className="inline-flex items-center gap-2 rounded-card bg-teal px-4 py-2.5 text-xs font-semibold text-white shadow-soft hover:bg-teal/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
-            <span>accessibility@skillbridge.edu</span>
+            <span>{siteConfig.contact.accessibilityEmail}</span>
           </a>
           <Link to="/contact">
             <Button variant="outline" rightIcon={<ArrowRight className="h-4 w-4" />}>

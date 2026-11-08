@@ -2,6 +2,7 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '../lib/api/client.js';
 import { queryKeys } from '../lib/api/query.js';
+import { siteConfig, EFFECTIVE_DATE } from '../config/site.js';
 import { Badge } from '../components/ui/Badge.jsx';
 import { Card } from '../components/ui/Card.jsx';
 import { Clock, Lock, UserCheck, Trash2, Download } from 'lucide-react';
@@ -41,7 +42,7 @@ export function PrivacyPage() {
           Your Privacy &amp; Data Protection
         </h1>
         <p className="text-xs text-surface-muted">
-          Last updated: October 2026 &bull; Strict educational privacy principles
+          Effective date: {EFFECTIVE_DATE} &bull; Strict educational privacy principles
         </p>
       </section>
 
@@ -184,10 +185,10 @@ export function PrivacyPage() {
           <p className="text-xs text-surface-muted">
             To submit an export or deletion request, contact our Data Protection Officer at{' '}
             <a
-              href="mailto:privacy@skillbridge.edu"
+              href={`mailto:${siteConfig.contact.privacyEmail}`}
               className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
-              privacy@skillbridge.edu
+              {siteConfig.contact.privacyEmail}
             </a>{' '}
             or visit the{' '}
             <a

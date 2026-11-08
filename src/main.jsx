@@ -5,10 +5,14 @@ import { router } from './routes/index.jsx';
 import './styles/globals.css';
 
 /**
- * Initializes mock service worker if VITE_USE_MOCKS is enabled in .env.
+ * Initializes mock service worker if VITE_USE_MOCKS is enabled in development,
+ * or if VITE_DEMO_MODE is enabled in production (standalone faculty demo).
  */
 async function prepareApp() {
-  const useMocks = import.meta.env.VITE_USE_MOCKS === 'true';
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true';
+  const useMocks =
+    isDemoMode ||
+    (import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true');
 
   if (useMocks) {
     try {
@@ -19,14 +23,14 @@ async function prepareApp() {
       if (typeof window !== 'undefined') {
         window.__MSW_ACTIVE__ = true;
       }
-      if (import.meta.env.DEV) {
+      if (import.meta.env.DEV || isDemoMode) {
         console.info('[SkillBridge Mock] Mock Service Worker (MSW) active.');
       }
     } catch (err) {
       if (typeof window !== 'undefined') {
         window.__MSW_ACTIVE__ = false;
       }
-      if (import.meta.env.DEV) {
+      if (import.meta.env.DEV || isDemoMode) {
         console.warn(
           '[SkillBridge Mock] Failed to initialize Mock Service Worker. Ensure public/mockServiceWorker.js exists (run: npx msw init public/ --save):',
           err
