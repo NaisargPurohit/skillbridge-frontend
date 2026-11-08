@@ -1,7 +1,7 @@
-import React, { createContext, useContext, useCallback } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import React, { createContext, useContext, useCallback, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../../lib/api/client.js';
-import { queryClient, queryKeys } from '../../lib/api/query.js';
+import { queryKeys } from '../../lib/api/query.js';
 
 export const AuthContext = createContext(null);
 
@@ -11,14 +11,19 @@ export const AuthContext = createContext(null);
  * and auth mutation functions (login, register, logout).
  *
  * Enforces security rules:
- * - Never store tokens in localStorage (cookies only).
+ * - Never store tokens or identity in localStorage / sessionStorage (cookies only).
  * - Never trust client for role or premium: always read from /api/me.
+ * - Explicit status: 'loading' | 'authenticated' | 'unauthenticated'.
  */
 export function AuthProvider({ children }) {
+  const queryClient = useQueryClient();
+  const [authOverride, setAuthOverride] = useState(null); // 'authenticated' | 'unauthenticated' | null
+
   const {
     data: user = null,
     isLoading,
-    isFetching,
+    isSuccess,
+    isError,
     error,
     refetch,
   } = useQuery({
@@ -41,18 +46,38 @@ export function AuthProvider({ children }) {
     retry: false,
   });
 
+  const cachedUser = queryClient.getQueryData(queryKeys.auth.me);
+  const resolvedUser = user || cachedUser || null;
+
+  // Calculate status strictly derived from /api/me query and explicit actions
+  let status = 'loading';
+  if (authOverride) {
+    status = authOverride;
+  } else if (resolvedUser) {
+    status = 'authenticated';
+  } else if (isLoading) {
+    status = 'loading';
+  } else if (isSuccess) {
+    status = user ? 'authenticated' : 'unauthenticated';
+  } else if (isError) {
+    status = 'unauthenticated';
+  }
+
+  const activeUser = status === 'authenticated' ? resolvedUser : null;
+
   const login = useCallback(async ({ email, password }) => {
     const res = await apiClient.post(
       '/api/auth/login',
       { email, password },
       { skipErrorToast: true }
     );
-    if (res?.user) {
-      queryClient.setQueryData(queryKeys.auth.me, res.user);
+    const loggedInUser = res?.user || res?.data?.user;
+    if (loggedInUser) {
+      queryClient.setQueryData(queryKeys.auth.me, loggedInUser);
+      setAuthOverride('authenticated');
     }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
     return res;
-  }, []);
+  }, [queryClient]);
 
   const register = useCallback(async ({ name, email, password, college, role, captchaToken }) => {
     const res = await apiClient.post(
@@ -67,12 +92,13 @@ export function AuthProvider({ children }) {
       },
       { skipErrorToast: true }
     );
-    if (res?.user) {
-      queryClient.setQueryData(queryKeys.auth.me, res.user);
+    const registeredUser = res?.user || res?.data?.user;
+    if (registeredUser) {
+      queryClient.setQueryData(queryKeys.auth.me, registeredUser);
+      setAuthOverride('authenticated');
     }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
     return res;
-  }, []);
+  }, [queryClient]);
 
   const forgotPassword = useCallback(async ({ email }) => {
     return await apiClient.post(
@@ -92,26 +118,33 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     try {
+      setAuthOverride('unauthenticated');
       await apiClient.post('/api/auth/logout', {});
     } finally {
+      queryClient.setQueryData(queryKeys.auth.me, null);
       queryClient.clear();
+      setAuthOverride('unauthenticated');
     }
-  }, []);
+  }, [queryClient]);
 
   const value = {
-    user,
-    isAuthenticated: Boolean(user),
-    role: user?.role || null,
-    isPremium: Boolean(user?.isPremium),
-    coins: user?.coins ?? 0,
-    isLoading: isLoading || (isFetching && !user),
+    user: activeUser,
+    status, // 'loading' | 'authenticated' | 'unauthenticated'
+    isAuthenticated: status === 'authenticated',
+    role: activeUser?.role || null,
+    isPremium: Boolean(activeUser?.isPremium),
+    coins: activeUser?.coins ?? 0,
+    isLoading: status === 'loading',
     error,
     login,
     register,
     forgotPassword,
     resetPassword,
     logout,
-    refreshUser: refetch,
+    refreshUser: useCallback(async () => {
+      setAuthOverride(null);
+      return refetch();
+    }, [refetch]),
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

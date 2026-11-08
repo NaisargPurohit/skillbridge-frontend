@@ -143,6 +143,7 @@ export function WorkPage() {
     return (
       <div className="mx-auto max-w-3xl py-12 text-center" data-testid="work-page-not-found">
         <EmptyState
+          titleLevel="h1"
           title="Task Workspace Not Found"
           description="The requested micro-task does not exist or has not been assigned to you."
           action={

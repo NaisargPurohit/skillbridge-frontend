@@ -33,7 +33,7 @@ export function WalletPage() {
       </div>
 
       {/* Notice Banner: No cash value note & 100 welcome coins note */}
-      <div className="flex items-start gap-3.5 rounded-card border border-amber/30 bg-amber/10 p-4 text-xs text-[#B45309]">
+      <div className="flex items-start gap-3.5 rounded-card border border-amber/30 bg-amber/10 p-4 text-xs text-[#92400E] dark:text-amber">
         <div className="shrink-0 pt-0.5">
           <Coin size={26} ariaHidden />
         </div>
@@ -133,9 +133,9 @@ export function WalletPage() {
                     <div
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-chip ${
                         isEarned
-                          ? 'bg-leaf/15 text-leaf'
+                          ? 'bg-leaf/15 text-[#15803d] dark:text-leaf'
                           : isBonus
-                          ? 'bg-amber/15 text-[#B45309]'
+                          ? 'bg-amber/15 text-[#92400E] dark:text-amber'
                           : 'bg-danger/15 text-danger'
                       }`}
                     >
@@ -161,7 +161,7 @@ export function WalletPage() {
 
                   <span
                     className={`font-display text-sm font-bold tabular-nums ${
-                      tx.amount > 0 ? 'text-leaf' : 'text-danger'
+                      tx.amount > 0 ? 'text-[#15803d] dark:text-leaf' : 'text-danger'
                     }`}
                   >
                     {tx.amount > 0 ? `+${tx.amount}` : tx.amount} coins

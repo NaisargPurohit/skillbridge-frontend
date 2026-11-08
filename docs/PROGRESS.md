@@ -32,7 +32,7 @@
 | **F25** | Premium screens                                           | **Done** | 2026-11-06 | Premium upgrade flow & panels: UpgradeDialog opened by PREMIUM_REQUIRED with Idempotency-Key header (fresh UUID per attempt, reused on retry), coin balance, INSUFFICIENT_COINS handling with links to /tasks and /wallet; PremiumLockOverlay on match breakdown (/tasks/:id), profile views (/profile/views), Recharts analytics (/analytics), AI proposal helper (ApplyTaskDialog), skill-gap roadmap (/roadmap), resume & LinkedIn generator (/tools/resume), and saved searches (/tasks/saved-searches); /premium explainer page; zero-cash-value compliance; jest-axe accessible. |
 | **F26** | Chatbot widget                                            | **Done** | 2026-11-03 | Accessible floating help chat widget mounted across all routes except landing hero, with WAI-ARIA region/log, 500-char message limit, suggested questions, typing indicator, 'From our FAQ' attribution, graceful AI_UNAVAILABLE / AI_QUOTA / RATE_LIMITED error handling, DELETE /api/ai/chat/:sessionId clear action, and safe plain-text rendering with URL detection.                                                                                                                                                                                                                                                                                                                                                                                          |
 | **F27** | Static, legal and trust pages                             | **Done** | 2026-11-03 | Built /about (5-step workflow, no-cash-value & fairness, no payments/uploads), /faq (accessible WAI-ARIA accordion from src/content/faq.json), /terms (honor code, AI verification, moderation), /privacy (retention schedule from GET /api/privacy/retention), /accessibility (WCAG 2.2 AA target), /contact with marked TODO address, and polished 404. All footer links verified.                                                                                                                                                                                                                                                                                                                                                                               |
-| **F28** | Final QA and deployment                                   | **Done** (Part C) | 2026-11-07 | Part C completed: Vercel deployment configuration, DEMO_MODE build flag, DEPLOY.md guide, DEMO_SCRIPT.md walkthrough, REVIEW_CHECKLIST.md, content hardening (removed TODOs, softened contrast claims, unified effective date), npm audit summary, assets check, and README.md. Part A (E2E/a11y/perf fixes) handled concurrently on another branch. |
+| **F28** | Final QA and deployment                                   | **Done** | 2026-11-08 | Completed full E2E key flows & route crawl in Chromium, Firefox, WebKit (F28-A), automated axe accessibility & contrast remediation across all views and open dialogs, keyboard focus & trap audits, 360/390/landscape phone overflow checks, Lighthouse mobile benchmarks, production build bundle isolation, dev/mock control stripping (F28-B), Vercel deployment configuration, DEMO_MODE build flag, DEPLOY.md guide, DEMO_SCRIPT.md walkthrough, and REVIEW_CHECKLIST.md (F28-C). |
 
 ---
 
@@ -525,6 +525,36 @@
         - `zod`: advisory on unbounded collection parsing (all SkillBridge form and entity schemas define explicit string and array bounds).
       - Per project specifications, breaking major version upgrades were not applied at this stage.
 
+37. **Session Security Hardening & Honest Performance Gap Accounting**:
+    - **Strict Cookie-Only & Derived Auth State**:
+      - Purged all `sessionStorage` and `localStorage` usage across `src/` for users, roles, tokens, wallet balances, or premium status. Replaced mock user cross-reload persistence with scoped mock cookies (`sb_mock_role`, `sb_mock_user`, `sb_passport_privacy_*`).
+      - Exposed explicit auth `status` (`'loading' | 'authenticated' | 'unauthenticated'`) from `AuthContext`, strictly derived from live `/api/me` queries.
+      - Updated `ProtectedRoute` to render an accessible loading skeleton (`role="status"`, `aria-label="Checking authorization..."`, `aria-live="polite"`) during the `'loading'` state without any redirect flash. Redirection to `/login` occurs only after explicit 401 Unauthorized responses, preserving the target route (`state.from` and `returnTo`), and users return seamlessly to the target route after successful login.
+      - Synchronized `logout` to clear the TanStack Query cache (`queryClient.clear()`) and reset auth status immediately, preventing any stale user data from being visible to the next user.
+      - Implemented automated source-level audit test (`src/features/auth/__tests__/storageAudit.test.js`) that fails if `sessionStorage` or `localStorage` is used anywhere in `src/` outside the allowed temporary chat session ID.
+    - **Honest Performance Gap Accounting**:
+      - Fully documented the three mobile performance gaps against `docs/FRONTEND_CONTEXT.md` targets in `docs/PERFORMANCE.md`, `docs/QA_REPORT.md`, and `docs/PROGRESS.md`.
+      - Documented root causes (procedural canvas rendering, client-side MSW mock latency under simulated 4G throttling, CSR hydration waterfalls), optimization successes (143 KB initial gzipped JS, zero CLS, 100% a11y), and prioritized future production mitigations (SSR/SSG, WebP asset pipelines, CDN caching).
+
+38. **Final QA, Cross-Browser E2E, Accessibility & Production Hardening (F28)**:
+    - **Cross-Browser Playwright E2E & Route Crawl (F28-A)**:
+      - Validated all key end-to-end user journeys (landing scroll, registration & authentication, task discovery with URL parameter retention, student work lifecycle with double-blind feedback, requester wizard & review, admin governance, premium token checkout, public/private passport viewing, chatbot interactions) against mock mode.
+      - Executed key flows across Chromium, Firefox, and WebKit; executed the exhaustive route crawl across visitor, student, requester, and admin roles, asserting single visible `<h1>`, zero console errors, zero horizontal overflow at 390px and 1366px, role-based protection enforcement, and valid navigation links without dead ends.
+    - **Automated Accessibility & Contrast Remediation (F28-B)**:
+      - Implemented automated `@axe-core/playwright` test suite auditing all application views across light/dark themes, desktop/mobile viewports, and reduced motion modes, as well as modal dialogs, bell dropdowns, and chat panels in their open states.
+      - Remediated WCAG 2.5.3 (Label in Name) violations by decoupling unread badge counts from the bell button accessible name and ensuring action buttons with visible text contain their exact text at the start of their `aria-label`.
+      - Systematically hardened text and icon contrast to exceed WCAG 2.2 AA (4.5:1 for body text, 3:1 for large text/icons): upgraded amber indicators to `#92400E`, green badges to `#166534` (on soft backgrounds) and `#15803d` (on pure white), and removed text opacity (`opacity-65`) in multi-step wizard navigation in favor of explicit contrast-safe colors (`#4B5563`).
+    - **Keyboard Navigation, Focus Trapping & Viewport Robustness**:
+      - Verified visible focus outlines, logical tab order, skip link functionality to `#main-content`, and focus containment in all `Dialog` modals.
+      - Verified Esc key handlers across modals, drawers, notification bell dropdowns, and floating chat widgets with reliable focus return to trigger elements.
+      - Validated typing stability across all textareas and inputs (zero dropped keystrokes or lost focus during sentence input).
+      - Verified zero horizontal overflow (`scrollWidth <= clientWidth`) across 360px, 390px, and 844x390px landscape phone viewports for all 11 page groups.
+    - **Production Bundle Isolation & Mock Control Scrubbing**:
+      - Lazy-loaded `ChatWidget` with Suspense and isolated it into Rollup chunk `feature-chat`. Configured granular Rollup chunks for `AdminPage`, `PremiumPage`, and `vendor-recharts`, completely eliminating Recharts from the landing and initial application bundles.
+      - Verified landing initial gzipped JavaScript is ~143 KB (well below the 250 KB budget).
+      - Confirmed 100% absence of mock or development controls (quick sign-in buttons, credentials, mock toggles, DEV badges) in production build outputs.
+      - Conducted mobile Lighthouse audits on `/`, `/tasks`, and `/dashboard` against production preview, logging metrics in `docs/PERFORMANCE.md` and `docs/QA_REPORT.md`.
+
 ## Before Submission
 
 List of remaining placeholders and pre-launch checkpoints:
@@ -547,4 +577,18 @@ List of remaining placeholders and pre-launch checkpoints:
    - Registration currently defaults to `VITE_CAPTCHA_PROVIDER=off` for streamlined local development and evaluation; production activation requires valid Cloudflare Turnstile or Google reCAPTCHA keys.
 5. **Campus Desk Office Number**:
    - The `/contact` campus address displays BMS College of Engineering campus coordinates; specific room number assignment is awaiting student affairs administrative allocation.
-
+6. **Landing Page Mobile Lighthouse Performance (Score 70 vs $\ge$ 80 Budget)**:
+   - **Measured Metric**: Performance score 70 on throttled mobile emulation (gap: 10 points).
+   - **Likely Cause**: High Total Blocking Time (TBT ~2,270 ms) caused by the client-side initialization of GSAP timelines, `matchMedia` listeners, `SplitText` DOM splitting, and procedural 2D canvas frame generation across 10 scenes during initial hydration under simulated 4x CPU slowdown. Testing against a local preview build with client-side MSW adds synthetic scripting overhead.
+   - **What Was Tried**: Granular Rollup chunk splitting (143 KB initial gzipped JS vs 250 KB budget); lazy loading non-critical features (`ChatWidget`, `AdminPage`, `PremiumPage`, `vendor-recharts`); `lagSmoothing(0)` on GSAP ticker; native touch scrolling (`syncTouch: false`).
+   - **What to Try Next**: Pre-render static HTML / SSG for the hero scene to eliminate hydration blocking; defer GSAP timeline creation until after initial scroll interaction; replace procedural canvas drawings with pre-rendered static WebP/AVIF imagery.
+7. **Tasks Discovery Page Mobile LCP (4.3 s vs $\le$ 2.5 s Budget)**:
+   - **Measured Metric**: LCP is 4.3 s on throttled mobile 4G emulation (gap: 1.8 s).
+   - **Likely Cause**: Client-Side Rendering (CSR) architecture. The LCP element is a task card thumbnail/badge dynamically rendered only after the client-side `/api/tasks` fetch resolves over the in-browser Mock Service Worker. Image assets lack responsive `<picture>`/`srcset` variants.
+   - **What Was Tried**: Debounced query updates; URL synchronization with React Query cache; isolated vendor chunks.
+   - **What to Try Next**: Preload critical LCP assets via `<link rel="preload" as="image">`; serve responsive WebP images with explicit width and height dimensions; implement server-side rendering (SSR) or edge stale-while-revalidate caching for default task listings.
+8. **Student Dashboard Mobile LCP (4.1 s vs $\le$ 2.5 s Budget)**:
+   - **Measured Metric**: LCP is 4.1 s on throttled mobile 4G emulation (gap: 1.6 s).
+   - **Likely Cause**: Multi-query hydration waterfall on mobile. The dashboard dispatches multiple concurrent TanStack queries (`/api/me`, `/api/dashboard/student`, `/api/notifications/unread-count`, `/api/streak`) across client-side MSW, causing main-thread execution delays before mounting cards and stats.
+   - **What Was Tried**: Decoupled Recharts into an independent chunk (`vendor-recharts`); optimistic query population from the authenticated session.
+   - **What to Try Next**: Consolidate dashboard bootstrap queries into a single composite endpoint (`/api/dashboard/student-bootstrap`); render dimensionally stable skeleton placeholders immediately; pre-seed user summary data directly into initial document payload.

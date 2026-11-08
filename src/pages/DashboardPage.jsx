@@ -69,7 +69,7 @@ export function DashboardPage() {
                 <Clock className="h-5 w-5 text-amber" />
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-display text-3xl font-extrabold text-[#B45309]">2</span>
+                <span className="font-display text-3xl font-extrabold text-[#92400E] dark:text-amber">2</span>
                 <span className="text-xs text-[#4B5563]">awaiting review</span>
               </div>
             </div>

@@ -124,7 +124,7 @@ export function RequesterDashboard() {
         <div className="mt-6 border-t border-teal/10 pt-4">
           {orgStatus === 'verified' && (
             <div className="flex items-center justify-between rounded-chip border border-leaf/30 bg-leaf/10 px-4 py-2 text-xs">
-              <div className="flex items-center gap-2 font-semibold text-leaf">
+              <div className="flex items-center gap-2 font-semibold text-[#166534] dark:text-leaf">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>Verified Organisation: {org?.name}</span>
               </div>

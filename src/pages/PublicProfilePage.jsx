@@ -69,6 +69,7 @@ export function PublicProfilePage() {
     return (
       <main className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
         <EmptyState
+          titleLevel="h1"
           title={isNotFound ? 'Profile Not Available' : 'Unable to Load Profile'}
           description={
             isNotFound
@@ -159,7 +160,7 @@ export function PublicProfilePage() {
           {/* Quick Metrics Badges */}
           <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
             {profile.streak > 0 && (
-              <div className="flex items-center gap-1.5 rounded-chip bg-amber/15 px-3 py-1 text-xs font-bold text-[#B45309]">
+              <div className="flex items-center gap-1.5 rounded-chip bg-amber/15 px-3 py-1 text-xs font-bold text-[#92400E] dark:text-amber">
                 <Flame className="h-4 w-4 text-amber" aria-hidden="true" />
                 <span>{profile.streak}-Day Streak</span>
               </div>

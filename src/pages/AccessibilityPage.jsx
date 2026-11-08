@@ -126,7 +126,7 @@ export function AccessibilityPage() {
         <h2 id="contact-heading" className="font-display text-xl font-bold text-ink">
           Accessibility Feedback &amp; Assistance
         </h2>
-        <p className="text-sm text-surface-muted leading-relaxed">
+        <p className="text-sm text-ink/80 leading-relaxed font-normal">
           If you encounter an accessibility barrier or require an accommodation on SkillBridge, please contact us.
           We welcome your feedback and aim to respond within two business days.
         </p>

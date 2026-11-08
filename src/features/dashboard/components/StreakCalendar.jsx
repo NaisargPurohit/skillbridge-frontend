@@ -78,7 +78,7 @@ export function StreakCalendar({
             <span
               data-testid="streak-count"
               className={`streak-count font-display text-xl font-bold tracking-tight ${
-                isLight ? 'text-[#B45309]' : 'text-amber'
+                isLight ? 'text-[#92400E]' : 'text-amber'
               }`}
             >
               {streakLabel}

@@ -278,7 +278,7 @@ export function PassportPage() {
                   <Share2 className="h-4 w-4 text-teal" aria-hidden="true" />
                 )
               }
-              aria-label="Copy public passport link"
+              aria-label={isCopied ? 'Link Copied - public passport URL' : 'Copy Link - public passport URL'}
             >
               {isCopied ? 'Link Copied!' : 'Copy Link'}
             </Button>
@@ -292,7 +292,7 @@ export function PassportPage() {
             onClick={handleDownloadPdf}
             disabled={isDownloading}
             leftIcon={<Download className="h-4 w-4 text-teal" aria-hidden="true" />}
-            aria-label="Download verified Impact Passport PDF certificate"
+            aria-label={isDownloading ? 'Downloading - verified Impact Passport PDF' : 'Download PDF - verified Impact Passport'}
           >
             {isDownloading ? 'Downloading...' : 'Download PDF'}
           </Button>
@@ -304,7 +304,7 @@ export function PassportPage() {
             size="sm"
             onClick={handlePrint}
             leftIcon={<Printer className="h-4 w-4" aria-hidden="true" />}
-            aria-label="Print verified Impact Passport"
+            aria-label="Print - verified Impact Passport"
           >
             Print
           </Button>
@@ -320,8 +320,8 @@ export function PassportPage() {
           <div className="flex items-start gap-2.5">
             <Lock className="h-4 w-4 text-amber shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <p className="font-bold text-amber-900">Your Impact Passport is Private</p>
-              <p className="text-surface-muted mt-0.5">
+              <p className="font-bold text-[#92400E]">Your Impact Passport is Private</p>
+              <p className="text-[#92400E] mt-0.5">
                 Only you can view this certificate. External visitors cannot access this link unless made public.
               </p>
             </div>

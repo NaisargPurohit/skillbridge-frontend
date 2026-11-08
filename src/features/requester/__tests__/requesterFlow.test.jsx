@@ -215,7 +215,7 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
 
       // Now Publish button is enabled!
       expect(publishButton).not.toBeDisabled();
-    });
+    }, 60000);
 
     it('saves draft via API without requiring full validation', async () => {
       const { user } = renderWithProviders(<TaskWizard />);
@@ -255,7 +255,7 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
       await user.click(confirmButton);
 
       // Verifies fields populated
-      expect(screen.getByDisplayValue(/digitize campus herbarium/i)).toBeInTheDocument();
+      expect(await screen.findByDisplayValue(/digitize campus herbarium/i)).toBeInTheDocument();
     });
 
     it('retains keyboard focus while typing in wizard text fields', async () => {

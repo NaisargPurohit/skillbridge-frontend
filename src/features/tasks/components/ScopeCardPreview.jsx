@@ -89,9 +89,9 @@ export function ScopeCardPreview({
           {/* Green Task Leaf Badge */}
           <span
             data-testid="green-task-badge"
-            className="scope-badge-green inline-flex items-center gap-1.5 rounded-chip border border-leaf/40 bg-leaf/10 px-2.5 py-1 text-xs font-semibold text-leaf"
+            className="scope-badge-green inline-flex items-center gap-1.5 rounded-chip border border-leaf/40 bg-leaf/10 px-2.5 py-1 text-xs font-semibold text-[#166534] dark:text-leaf"
           >
-            <Leaf className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <Leaf className="h-3.5 w-3.5 shrink-0 text-[#166534] dark:text-leaf" aria-hidden="true" />
             <span>Green Task</span>
           </span>
 
@@ -199,10 +199,10 @@ export function ScopeCardPreview({
             {skills.map((skill, idx) => (
               <span
                 key={idx}
-                className="scope-skill-chip inline-flex items-center gap-1.5 rounded-chip border border-teal/25 bg-teal/10 px-3 py-1 text-xs font-semibold text-teal"
+                className="scope-skill-chip inline-flex items-center gap-1.5 rounded-chip border border-teal/30 bg-teal/10 px-3 py-1 text-xs font-semibold text-[#115e59] dark:text-teal"
               >
                 <span>{skill.name}</span>
-                <span className="rounded-full bg-teal/20 px-1.5 py-0.5 text-[10px] font-bold">
+                <span className="rounded-full bg-teal/20 px-1.5 py-0.5 text-[10px] font-bold text-[#115e59] dark:text-teal">
                   {skill.level}
                 </span>
               </span>

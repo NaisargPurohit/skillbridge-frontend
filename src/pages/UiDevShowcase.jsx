@@ -66,14 +66,14 @@ export function UiDevShowcase() {
   };
 
   return (
-    <div className="min-h-screen bg-sand text-surface-text">
+    <div className="min-h-screen bg-sand text-surface-text overflow-x-hidden">
       <SkipLink targetId="showcase-main" />
 
       {/* Header */}
-      <header className="bg-sand/90 sticky top-0 z-40 border-b border-surface-border px-6 py-4 shadow-soft backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <div className="flex items-center gap-3">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
+      <header className="bg-sand/90 sticky top-0 z-40 border-b border-surface-border px-4 py-3 sm:px-6 sm:py-4 shadow-soft backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-ink">
               SkillBridge UI Showcase
             </h1>
             <Badge variant="info">Development Route /dev/ui</Badge>
@@ -85,7 +85,7 @@ export function UiDevShowcase() {
         </div>
       </header>
 
-      <main id="showcase-main" className="mx-auto max-w-7xl space-y-12 p-6 sm:p-10">
+      <main id="showcase-main" className="mx-auto max-w-7xl space-y-12 p-4 sm:p-10">
         {/* Buttons & IconButtons */}
         <section className="space-y-4">
           <h2 className="font-display text-xl font-bold text-ink">1. Buttons & Icon Buttons</h2>

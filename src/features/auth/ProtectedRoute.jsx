@@ -1,7 +1,6 @@
 import React from 'react';
 import { Navigate, useLocation, Outlet, Link } from 'react-router-dom';
 import { useAuth } from './AuthContext.jsx';
-import { queryClient, queryKeys } from '../../lib/api/query.js';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
@@ -11,21 +10,18 @@ import { isRoleAuthorized } from './roles.js';
  * ProtectedRoute component for route authorization.
  *
  * Checks if user is authenticated and verifies their role against authorized roles.
- * Reads verified session from /api/me and TanStack cache.
+ * Reads verified session directly from useAuth (derived from GET /api/me).
  *
  * @param {Object} props
  * @param {string[]} [props.roles] - Optional list of authorized roles (e.g. ['admin'], ['student'])
  * @param {React.ReactNode} [props.children] - Child elements or Outlet fallback
  */
 export function ProtectedRoute({ roles, children }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { status, role, isLoading } = useAuth();
   const location = useLocation();
 
-  const cachedUser = queryClient.getQueryData(queryKeys.auth.me);
-  const isAuthed = isAuthenticated || Boolean(cachedUser);
-  const effectiveRole = role || cachedUser?.role || null;
-
-  if (isLoading && !isAuthed) {
+  // While /api/me is resolving, render accessible loading status and never redirect
+  if (status === 'loading' || isLoading) {
     return (
       <div
         role="status"
@@ -42,12 +38,20 @@ export function ProtectedRoute({ roles, children }) {
     );
   }
 
-  if (!isAuthed) {
-    const returnTo = `${location.pathname}${location.search}`;
-    return <Navigate to={`/login?returnTo=${encodeURIComponent(returnTo)}`} replace />;
+  // Once /api/me has answered UNAUTHORIZED, redirect to /login remembering intended destination
+  if (status === 'unauthenticated') {
+    const returnTo = `${location.pathname}${location.search}${location.hash || ''}`;
+    return (
+      <Navigate
+        to={`/login?returnTo=${encodeURIComponent(returnTo)}`}
+        state={{ from: location }}
+        replace
+      />
+    );
   }
 
-  if (roles && roles.length > 0 && !isRoleAuthorized(roles, effectiveRole)) {
+  // Once role is known, if not authorized for this section, display accessible 403 Forbidden
+  if (roles && roles.length > 0 && !isRoleAuthorized(roles, role)) {
     return (
       <div
         role="alert"
@@ -57,10 +61,10 @@ export function ProtectedRoute({ roles, children }) {
           <div className="bg-danger/10 mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-danger">
             <ShieldAlert className="h-8 w-8" aria-hidden="true" />
           </div>
-          <h2 className="mb-2 font-display text-2xl font-bold text-ink">Access Restricted</h2>
+          <h1 className="mb-2 font-display text-2xl font-bold text-ink">Access Restricted</h1>
           <p className="font-body text-sm text-surface-muted">
             This section is reserved for {roles.join(' or ')} accounts. Your account has the role{' '}
-            <strong className="text-ink">{effectiveRole || 'guest'}</strong>.
+            <strong className="text-ink">{role || 'guest'}</strong>.
           </p>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
             <Link to="/dashboard">

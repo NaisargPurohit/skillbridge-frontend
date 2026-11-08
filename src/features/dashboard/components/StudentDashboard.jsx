@@ -69,8 +69,8 @@ export function StudentDashboard() {
             <CoinChip amount={wallet.available} size="lg" animateBounce />
             <Link
               to="/streak"
-              className="flex items-center gap-1.5 rounded-chip border border-amber/30 bg-amber/15 px-3 py-1 text-sm font-bold text-[#B45309] hover:bg-amber/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
-              aria-label={`View streak calendar: current streak is ${streak.currentStreak} days`}
+              className="flex items-center gap-1.5 rounded-chip border border-amber/30 bg-amber/15 px-3 py-1 text-sm font-bold text-[#92400E] dark:text-amber hover:bg-amber/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+              aria-label={`${streak.currentStreak} Day Streak - view calendar`}
             >
               <Flame className="h-4 w-4 text-amber" aria-hidden="true" />
               <span>{streak.currentStreak} Day Streak</span>
@@ -404,7 +404,7 @@ export function StudentDashboard() {
                     </div>
 
                     <div className="shrink-0">
-                      <span className="rounded-chip border border-amber/30 bg-amber/15 px-2.5 py-1 text-[11px] font-bold text-[#B45309]">
+                      <span className="rounded-chip border border-amber/30 bg-amber/15 px-2.5 py-1 text-[11px] font-bold text-[#92400E] dark:text-amber">
                         Due in {item.daysRemaining} days
                       </span>
                     </div>

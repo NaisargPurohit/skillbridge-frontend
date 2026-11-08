@@ -100,7 +100,7 @@ export function CoinChip({
       role="status"
       data-testid="coin-chip"
       aria-label={`${numericAmount} SkillCoins`}
-      className={`border-amber/30 bg-amber/15 inline-flex items-center rounded-chip border font-bold text-[#B45309] shadow-soft dark:text-amber ${
+      className={`border-amber/30 bg-amber/15 inline-flex items-center rounded-chip border font-bold text-[#92400E] shadow-soft dark:text-amber ${
         sizeClasses[size] || sizeClasses.md
       } ${bounceClass} ${className}`.trim()}
       {...props}

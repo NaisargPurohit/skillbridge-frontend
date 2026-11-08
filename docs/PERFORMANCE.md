@@ -150,3 +150,66 @@ Test Command: `npx playwright test e2e/landing.spec.js --project=chromium`
 - **Test 2**: `runs with prefers-reduced-motion: reduce producing a complete readable static page` — **PASSED**
 - **Test 3**: `footer routes exist and resolve correctly without 404 errors` — **PASSED**
 
+---
+
+## 8. F28-B Production Preview Performance & Mobile Lighthouse Audit
+
+Date: 2026-11-08  
+Audited URL: `http://localhost:4173/` (Vite production preview build via `npm run build && npm run preview`)  
+Tool: Lighthouse 13.6.0 (Mobile, Headless Chrome, simulated mobile CPU/network throttling).
+
+### Measurements Summary
+
+| Route | Category | Score | Target | Key Metrics | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`/` (Landing)** | Performance | **70** | $\ge$ 80 (simulated throttled) | LCP: 0.8 s, CLS: 0.000, TBT: 2,270 ms | **KNOWN GAP** (Target $\ge$ 80) |
+| **`/` (Landing)** | Accessibility | **100** | $\ge$ 95 | 0 axe violations | **PASS** |
+| **`/tasks` (Discovery)** | Performance | **83** | $\ge$ 80 | LCP: 4.3 s, CLS: 0.027, TBT: 170 ms | **KNOWN GAP** (LCP Target $\le$ 2.5 s) |
+| **`/tasks` (Discovery)** | Accessibility | **100** | $\ge$ 95 | 0 axe violations | **PASS** |
+| **`/dashboard`** | Performance | **86** | $\ge$ 80 | LCP: 4.1 s, CLS: 0.004, TBT: 130 ms | **KNOWN GAP** (LCP Target $\le$ 2.5 s) |
+| **`/dashboard`** | Accessibility | **100** | $\ge$ 95 | 0 axe violations | **PASS** |
+
+### 8.1 Known Performance Gaps & Root Cause Analysis
+
+While accessibility (100/100), Cumulative Layout Shift (0.000 to 0.027), and JavaScript initial payload (143 KB gzipped vs 250 KB budget) comfortably beat their targets, three specific Core Web Vitals metrics exhibit known gaps against the strict budgets specified in `docs/FRONTEND_CONTEXT.md`:
+
+1. **Landing Mobile Lighthouse Performance: 70 (Budget $\ge$ 80)**:
+   - **Measured Gap**: Score is 70, missing the $\ge$ 80 threshold by 10 points.
+   - **Primary Cause**: Total Blocking Time (TBT) of ~2,270 ms under simulated 4x CPU slowdown on mobile emulation. Driven by client-side initialization of the GSAP animation engine, ScrollTrigger scene timeline registrations, SplitText DOM tree splitting, and procedural 2D canvas frame generation across the 10 story scenes.
+   - **Secondary Cause**: Testing against a local preview build with MSW running client-side adds synthetic CPU scripting overhead compared to a compiled production environment without mock interception.
+   - **What Was Tried**: Granular Rollup code-splitting (reducing initial landing bundle from ~450 KB to 143 KB gzipped); deferring all 9 non-hero scenes; lazy-loading non-critical plugins (Flip, ChatWidget); setting `lagSmoothing(0)` and native touch scrolling (`syncTouch: false`).
+   - **What to Try Next**:
+     - Pre-render static HTML / SSG for the initial hero scene so the browser paints without waiting for React/GSAP hydration.
+     - Defer GSAP timeline creation until after first user scroll interaction via `requestIdleCallback` or intersection observer.
+     - Replace dynamic procedural 2D canvas rendering with pre-rendered AVIF/WebP static poster images.
+
+2. **Tasks Discovery Page Mobile LCP: 4.3 s (Budget $\le$ 2.5 s)**:
+   - **Measured Gap**: LCP is 4.3 s, exceeding the 2.5 s ceiling by 1.8 s.
+   - **Primary Cause**: Client-Side Rendering (CSR) architecture paired with simulated mobile 4G network throttling and MSW mock API latency. The Largest Contentful Paint element is the hero card image/badge within the dynamically fetched task list. Until `/api/tasks` resolves over the mock service worker and React finishes rendering the card grid, the LCP element cannot be painted.
+   - **Secondary Cause**: Unoptimized card image and avatar assets loaded without explicit `width`/`height` and without modern responsive `<picture>` / `srcset` sizing.
+   - **What Was Tried**: Debounced query updates; URL synchronization with React Query cache; isolated vendor chunks.
+   - **What to Try Next**:
+     - Preload critical LCP assets via `<link rel="preload" as="image">` or inline SVG placeholders for instant rendering.
+     - Implement responsive image sizing with WebP formats and explicit aspect ratios.
+     - Deploy server-side rendering (SSR) or stale-while-revalidate edge caching for default task listings.
+
+3. **Student Dashboard Mobile LCP: 4.1 s (Budget $\le$ 2.5 s)**:
+   - **Measured Gap**: LCP is 4.1 s, exceeding the 2.5 s ceiling by 1.6 s.
+   - **Primary Cause**: Multi-query hydration waterfall on mobile. The dashboard initiates parallel TanStack queries (`/api/me`, `/api/dashboard/student`, `/api/notifications/unread-count`, `/api/streak`) across client-side MSW, causing client main-thread contention while assembling the dashboard layout.
+   - **Secondary Cause**: Avatar image rendering and chart container mounting during initial render.
+   - **What Was Tried**: Decoupled Recharts into an asynchronous chunk (`vendor-recharts`, saving ~58 KB gzipped from the initial bundle); optimistic query data population from the auth session.
+   - **What to Try Next**:
+     - Consolidate dashboard bootstrap queries into a single composite endpoint (`/api/dashboard/student-bootstrap`).
+     - Render accessible skeleton placeholders immediately with fixed dimensional bounding boxes to establish FCP/LCP before dynamic data settles.
+     - Pre-seed critical user profile and streak summary data directly into the initial HTML document payload.
+
+### Bundle Size & Isolation Targets
+- **Landing Initial JavaScript Payload**: ~143 KB gzipped (Budget: $\le$ 250 KB) — **PASS (42.8% headroom)**.
+- **Lazy Loaded Chunks**:
+  - `feature-chat`: isolated to 17.67 kB (5.94 kB gzipped).
+  - `AdminPage`: isolated to 38.30 kB (8.50 kB gzipped).
+  - `PremiumPage`: isolated to 9.21 kB (3.12 kB gzipped).
+  - `vendor-recharts`: isolated to 248.24 kB (58.03 kB gzipped), completely excluded from main app and landing page bundles.
+- **Dev-only & Mock Stripping**: Verified zero occurrences of quick sign-in credentials, premium mock toggle, organisation state switcher, mock reset buttons, or DEV badges in the `dist/` production assets.
+
+

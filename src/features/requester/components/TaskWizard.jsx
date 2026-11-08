@@ -414,20 +414,18 @@ export function TaskWizard({ initialTask = null }) {
                   className={`flex w-full flex-col text-left transition-colors duration-micro rounded-chip p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
                     isCurrent
                       ? 'bg-teal-soft/80 border border-teal/30'
-                      : isCompleted
-                      ? 'hover:bg-sand/60'
-                      : 'opacity-65 hover:opacity-100'
+                      : 'hover:bg-sand/60'
                   }`}
                 >
                   <span
                     className={`flex items-center gap-1.5 text-xs font-bold ${
-                      isCurrent ? 'text-teal' : isCompleted ? 'text-leaf' : 'text-surface-muted'
+                      isCurrent ? 'text-teal' : isCompleted ? 'text-[#166534] dark:text-leaf' : 'text-[#4B5563]'
                     }`}
                   >
                     {isCompleted ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-leaf shrink-0" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#166534] dark:text-leaf shrink-0" />
                     ) : (
-                      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-sand-dark/20 text-[10px]">
+                      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-sand-dark/30 text-[10px] text-ink">
                         {s.id}
                       </span>
                     )}

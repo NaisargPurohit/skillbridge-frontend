@@ -79,6 +79,20 @@ To connect the frontend to the real Express/Node backend:
 
 ---
 
+### Option C: Running End-to-End Tests (Playwright)
+
+End-to-end tests run against mock mode (`VITE_USE_MOCKS=true`) across desktop and mobile viewports:
+
+```bash
+# Run full E2E test suite in Chromium
+npm run test:e2e
+
+# Run with interactive Playwright UI
+npm run test:e2e:ui
+```
+
+---
+
 ## Available Scripts
 
 | Script | Command | Description |
@@ -87,6 +101,8 @@ To connect the frontend to the real Express/Node backend:
 | `npm run build` | `vite build` | Compiles production assets into `dist/`. |
 | `npm run preview` | `vite preview` | Serves the production build locally at `http://localhost:4173`. |
 | `npm test` | `vitest run` | Runs unit, integration, and accessibility tests via Vitest. |
+| `npm run test:e2e` | `playwright test` | Runs Playwright end-to-end tests against mocks in Chromium. |
+| `npm run test:e2e:ui` | `playwright test --ui` | Runs Playwright interactive UI test runner. |
 | `npm run lint` | `eslint src/ --max-warnings 0` | Lints JavaScript and JSX with strict `jsx-a11y` accessibility rules. |
 | `npm run format` | `prettier --write ...` | Formats all code, docs, and JSON files with Prettier. |
 | `npm run format:check` | `prettier --check ...` | Verifies code formatting compliance in CI. |
@@ -102,12 +118,14 @@ skillbridge-frontend/
 ├── docs/
 │   ├── FRONTEND_CONTEXT.md  # Core context, brand rules, visual identity, architecture
 │   ├── PROGRESS.md          # Prompts tracker (F0 - F28), decisions, and audit records
+│   ├── QA_REPORT.md         # Comprehensive QA audit matrix (E2E flows, route crawl, WCAG 2.2 AA)
 │   ├── DEPLOY.md            # Step-by-step Vercel guide & CORS/cookie configuration
 │   ├── DEMO_SCRIPT.md       # 3-min and 6-min timed faculty walkthrough scripts
 │   ├── REVIEW_CHECKLIST.md  # Pre-demo 1-page health and accessibility checklist
 │   ├── ASSETS.md            # Teammate guide for story media transcoding and budgets
 │   ├── MOCK_SHAPES.md       # API request/response contracts for MSW handlers
 │   └── PERFORMANCE.md       # Core Web Vitals, Lighthouse metrics, and bundle audits
+├── e2e/                     # Playwright end-to-end test suite (key flows, route crawl, a11y)
 ├── public/
 │   ├── favicon.svg          # SkillBridge bridge emblem favicon
 │   ├── mockServiceWorker.js # MSW service worker registration script
@@ -157,8 +175,10 @@ skillbridge-frontend/
 
 - [docs/FRONTEND_CONTEXT.md](docs/FRONTEND_CONTEXT.md): Mandatory rules, brand voice, visual tokens, and API error code conventions.
 - [docs/PROGRESS.md](docs/PROGRESS.md): Detailed progress from F0 through F28, architecture decisions, and pre-submission checklist.
+- [docs/QA_REPORT.md](docs/QA_REPORT.md): Comprehensive final QA report covering all key user journeys, route crawl, and WCAG AA verification.
 - [docs/DEPLOY.md](docs/DEPLOY.md): Step-by-step Vercel deployment guide for real backend and standalone demo modes.
 - [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): Step-by-step presentation script for evaluators.
 - [docs/REVIEW_CHECKLIST.md](docs/REVIEW_CHECKLIST.md): One-page pre-flight checklist before faculty review.
 - [docs/ASSETS.md](docs/ASSETS.md): Asset transcoding and budget specifications.
 - [docs/MOCK_SHAPES.md](docs/MOCK_SHAPES.md): API contract and data shapes.
+- [docs/PERFORMANCE.md](docs/PERFORMANCE.md): Core Web Vitals, Lighthouse metrics, and bundle audits.
