@@ -1100,12 +1100,29 @@ export function resetMockProjects() {
   resetMockWork();
 }
 
+function getMockCookie(name) {
+  if (typeof document !== 'undefined' && document.cookie) {
+    const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return match ? decodeURIComponent(match[1]) : null;
+  }
+  return null;
+}
+
+function setMockCookie(name, value) {
+  if (typeof document !== 'undefined') {
+    if (value === null || value === undefined) {
+      document.cookie = `${name}=; path=/; max-age=0; SameSite=Lax`;
+    } else {
+      document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=86400; SameSite=Lax`;
+    }
+  }
+}
+
 function getInitialMockUser() {
-  if (typeof window === 'undefined') return { ...MOCK_STUDENT };
-  const storedRole = window.sessionStorage.getItem('sb_mock_role');
+  const storedRole = getMockCookie('sb_mock_role');
   if (storedRole === 'visitor' || storedRole === 'guest') return null;
 
-  const storedUser = window.sessionStorage.getItem('sb_mock_user');
+  const storedUser = getMockCookie('sb_mock_user');
   if (storedUser) {
     try {
       const parsed = JSON.parse(storedUser);
@@ -1132,14 +1149,12 @@ let mockStreakFreezeActive = false;
  */
 export function setMockUser(user) {
   currentMockUser = user ? { ...user } : null;
-  if (typeof window !== 'undefined') {
-    if (!currentMockUser) {
-      window.sessionStorage.setItem('sb_mock_role', 'visitor');
-      window.sessionStorage.removeItem('sb_mock_user');
-    } else {
-      window.sessionStorage.setItem('sb_mock_role', currentMockUser.role || 'student');
-      window.sessionStorage.setItem('sb_mock_user', JSON.stringify(currentMockUser));
-    }
+  if (!currentMockUser) {
+    setMockCookie('sb_mock_role', 'visitor');
+    setMockCookie('sb_mock_user', null);
+  } else {
+    setMockCookie('sb_mock_role', currentMockUser.role || 'student');
+    setMockCookie('sb_mock_user', JSON.stringify(currentMockUser));
   }
 }
 
@@ -3002,9 +3017,9 @@ export const handlers = [
         mockPassports[currentMockUser.id].isPublic = body.passportPublic;
       }
     }
-    if (body.passportPublic !== undefined && typeof window !== 'undefined' && window.sessionStorage) {
-      window.sessionStorage.setItem('sb_passport_privacy_usr_std_01', String(body.passportPublic));
-      window.sessionStorage.setItem('sb_passport_privacy_pass_maya_01', String(body.passportPublic));
+    if (body.passportPublic !== undefined) {
+      setMockCookie('sb_passport_privacy_usr_std_01', String(body.passportPublic));
+      setMockCookie('sb_passport_privacy_pass_maya_01', String(body.passportPublic));
     }
     return HttpResponse.json({
       success: true,
@@ -4315,13 +4330,11 @@ export const handlers = [
 
     let isPassportPublic = passport.isPublic;
 
-    if (typeof window !== 'undefined' && window.sessionStorage) {
-      const persisted =
-        window.sessionStorage.getItem(`sb_passport_privacy_${passport.userId}`) ||
-        window.sessionStorage.getItem(`sb_passport_privacy_${passport.id}`);
-      if (persisted !== null) {
-        isPassportPublic = persisted === 'true';
-      }
+    const persisted =
+      getMockCookie(`sb_passport_privacy_${passport.userId}`) ||
+      getMockCookie(`sb_passport_privacy_${passport.id}`);
+    if (persisted !== null) {
+      isPassportPublic = persisted === 'true';
     }
 
     if (!isPassportPublic && !isOwner) {
@@ -4433,9 +4446,7 @@ export const handlers = [
       currentMockUser.coins = remaining;
       currentMockUser.isPremium = true;
       currentMockUser.premiumExpiresAt = new Date(Date.now() + days * 86400000).toISOString();
-      if (typeof window !== 'undefined' && window.sessionStorage) {
-        window.sessionStorage.setItem('sb_mock_user', JSON.stringify(currentMockUser));
-      }
+      setMockCookie('sb_mock_user', JSON.stringify(currentMockUser));
     }
 
     const responseData = {

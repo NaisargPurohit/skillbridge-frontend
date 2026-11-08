@@ -4192,3 +4192,35 @@ Deletes a saved search.
   }
 }
 ```
+
+---
+
+## Testing & Mock Controls (`/api/mock/*`)
+
+### `POST /api/mock/reset` (Mock & Demo Testing Only)
+Registered strictly through the Mock Service Worker (MSW) in mock development and testing environments (`VITE_USE_MOCKS=true`). This endpoint does not exist in production builds or against live production backends. It resets all in-memory mock stores (tasks, applications, work submissions, notifications, wallet balance, organisation verification states, and mock user sessions) to clean initial fixtures between E2E and unit test runs.
+
+**Request Body** (optional):
+```json
+{
+  "role": "student", // "visitor" | "student" | "requester" | "admin"
+  "user": null // optional custom user override object or null
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "user": {
+      "id": "usr_std_01",
+      "name": "Maya Lin",
+      "email": "maya.lin@skillbridge.edu",
+      "role": "student",
+      "coins": 120,
+      "isPremium": false
+    }
+  }
+}
+```

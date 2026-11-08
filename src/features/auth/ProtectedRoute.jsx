@@ -1,8 +1,6 @@
 import React from 'react';
 import { Navigate, useLocation, Outlet, Link } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from './AuthContext.jsx';
-import { queryKeys } from '../../lib/api/query.js';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
@@ -12,21 +10,18 @@ import { isRoleAuthorized } from './roles.js';
  * ProtectedRoute component for route authorization.
  *
  * Checks if user is authenticated and verifies their role against authorized roles.
- * Reads verified session from /api/me and TanStack cache.
+ * Reads verified session directly from useAuth (derived from GET /api/me).
  *
  * @param {Object} props
  * @param {string[]} [props.roles] - Optional list of authorized roles (e.g. ['admin'], ['student'])
  * @param {React.ReactNode} [props.children] - Child elements or Outlet fallback
  */
 export function ProtectedRoute({ roles, children }) {
-  const { isAuthenticated: contextAuth, role: contextRole, isLoading } = useAuth();
-  const queryClient = useQueryClient();
-  const cachedUser = queryClient.getQueryData(queryKeys.auth.me);
-  const isAuthenticated = contextAuth || Boolean(cachedUser);
-  const role = contextRole || cachedUser?.role;
+  const { status, role, isLoading } = useAuth();
   const location = useLocation();
 
-  if (isLoading && !isAuthenticated) {
+  // While /api/me is resolving, render accessible loading status and never redirect
+  if (status === 'loading' || isLoading) {
     return (
       <div
         role="status"
@@ -43,11 +38,19 @@ export function ProtectedRoute({ roles, children }) {
     );
   }
 
-  if (!isAuthenticated) {
-    const returnTo = `${location.pathname}${location.search}`;
-    return <Navigate to={`/login?returnTo=${encodeURIComponent(returnTo)}`} replace />;
+  // Once /api/me has answered UNAUTHORIZED, redirect to /login remembering intended destination
+  if (status === 'unauthenticated') {
+    const returnTo = `${location.pathname}${location.search}${location.hash || ''}`;
+    return (
+      <Navigate
+        to={`/login?returnTo=${encodeURIComponent(returnTo)}`}
+        state={{ from: location }}
+        replace
+      />
+    );
   }
 
+  // Once role is known, if not authorized for this section, display accessible 403 Forbidden
   if (roles && roles.length > 0 && !isRoleAuthorized(roles, role)) {
     return (
       <div

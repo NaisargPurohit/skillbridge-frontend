@@ -36,7 +36,7 @@ export async function resetMockState(page, options = { role: 'student' }) {
       localStorage.clear();
       sessionStorage.clear();
       const targetRole = opts?.role || 'student';
-      sessionStorage.setItem('sb_mock_role', targetRole);
+      document.cookie = `sb_mock_role=${encodeURIComponent(targetRole)}; path=/; max-age=86400; SameSite=Lax`;
     } catch {
       // ignore
     }
