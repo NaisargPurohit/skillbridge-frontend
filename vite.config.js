@@ -25,17 +25,16 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules')) {
             if (
-              id.includes('react') ||
-              id.includes('react-dom') ||
-              id.includes('react-router-dom') ||
-              id.includes('scheduler')
+              /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|@remix-run)[\\/]/.test(
+                id
+              )
             ) {
               return 'vendor-react';
             }
-            if (id.includes('recharts')) {
+            if (id.includes('recharts') || id.includes('d3-') || id.includes('victory-vendor')) {
               return 'vendor-recharts';
             }
-            if (id.includes('gsap')) {
+            if (id.includes('gsap') || id.includes('@gsap')) {
               return 'vendor-gsap';
             }
             if (id.includes('lucide-react')) {
@@ -44,12 +43,34 @@ export default defineConfig({
             if (id.includes('@tanstack')) {
               return 'vendor-query';
             }
-            if (id.includes('clsx') || id.includes('tailwind-merge') || id.includes('zod')) {
+            if (
+              id.includes('clsx') ||
+              id.includes('tailwind-merge') ||
+              id.includes('zod') ||
+              id.includes('react-hook-form') ||
+              id.includes('@hookform')
+            ) {
               return 'vendor-utils';
             }
             return 'vendor-common';
           }
-          if (id.includes('src/features/chat')) {
+          if (id.includes('preload') || id.includes('vite/')) {
+            return 'shared-helpers';
+          }
+          if (id.includes('src/components/ui/')) {
+            return 'ui-primitives';
+          }
+          if (
+            id.includes('src/config/') ||
+            id.includes('src/lib/api/') ||
+            id.includes('src/lib/utils/')
+          ) {
+            return 'shared-helpers';
+          }
+          if (id.includes('src/lib/gsap/')) {
+            return 'vendor-gsap';
+          }
+          if (id.includes('src/features/chat/')) {
             return 'feature-chat';
           }
           if (id.includes('src/components/story/scenes/')) {

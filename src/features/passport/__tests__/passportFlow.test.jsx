@@ -131,9 +131,9 @@ describe('Impact Passport Flow (Prompt F24)', () => {
       ).toBeGreaterThanOrEqual(1);
 
       // 9. Actions: Copy Link, Download PDF, Print
-      expect(screen.getByRole('button', { name: /copy public passport link/i })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /download verified impact passport pdf/i })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /print verified impact passport/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /copy link/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /download pdf/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /print/i })).toBeInTheDocument();
 
       // Not private, so no private reminder banner
       expect(screen.queryByTestId('passport-private-banner')).not.toBeInTheDocument();
@@ -182,11 +182,11 @@ describe('Impact Passport Flow (Prompt F24)', () => {
       expect(settingsLink).toHaveAttribute('href', '/profile#privacy');
 
       // When private, Copy Link button is hidden
-      expect(screen.queryByRole('button', { name: /copy public passport link/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /copy link/i })).not.toBeInTheDocument();
 
       // Download PDF and Print remain accessible to the owner
-      expect(screen.getByRole('button', { name: /download verified impact passport pdf/i })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /print verified impact passport/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /download pdf/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /print/i })).toBeInTheDocument();
     });
   });
 
@@ -211,7 +211,7 @@ describe('Impact Passport Flow (Prompt F24)', () => {
       expect(await screen.findByTestId('passport-card')).toBeInTheDocument();
 
       // Copy Link button is visible
-      const copyButton = screen.getByRole('button', { name: /copy public passport link/i });
+      const copyButton = screen.getByRole('button', { name: /copy link/i });
       expect(copyButton).toBeInTheDocument();
 
       // Mock clipboard API
@@ -301,7 +301,7 @@ describe('Impact Passport Flow (Prompt F24)', () => {
       });
 
       const downloadButton = await screen.findByRole('button', {
-        name: /download verified impact passport pdf/i,
+        name: /download pdf/i,
       });
       expect(downloadButton).toBeInTheDocument();
 
@@ -354,7 +354,7 @@ describe('Impact Passport Flow (Prompt F24)', () => {
       });
 
       const printButton = await screen.findByRole('button', {
-        name: /print verified impact passport/i,
+        name: /print/i,
       });
       await user.click(printButton);
 

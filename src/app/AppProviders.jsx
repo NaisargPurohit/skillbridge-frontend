@@ -5,11 +5,10 @@ import { AuthProvider } from '../features/auth/AuthContext.jsx';
 import { ToastProvider } from '../components/ui/Toast.jsx';
 import { GlobalApiToast } from '../components/ui/GlobalApiToast.jsx';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary.jsx';
-import { ScrollProvider } from '../lib/scroll/ScrollProvider.jsx';
 
 /**
  * AppProviders composes global state, network queries, authentication,
- * toast notifications, scroll engine, and error boundary wrappers.
+ * toast notifications, and error boundary wrappers.
  */
 export function AppProviders({ children }) {
   return (
@@ -17,10 +16,8 @@ export function AppProviders({ children }) {
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <ToastProvider>
-            <ScrollProvider>
-              <GlobalApiToast />
-              {children}
-            </ScrollProvider>
+            <GlobalApiToast />
+            {children}
           </ToastProvider>
         </AuthProvider>
       </QueryClientProvider>
