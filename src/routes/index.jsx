@@ -48,9 +48,6 @@ const PrivacyPage = lazy(() => import('../pages/PrivacyPage.jsx'));
 const AccessibilityPage = lazy(() => import('../pages/AccessibilityPage.jsx'));
 const ContactPage = lazy(() => import('../pages/ContactPage.jsx'));
 const NotFound = lazy(() => import('../pages/NotFound.jsx'));
-const UiDevShowcase = lazy(() => import('../pages/UiDevShowcase.jsx'));
-const ScrollDevPage = lazy(() => import('../pages/ScrollDevPage.jsx'));
-const MediaDevPage = lazy(() => import('../pages/MediaDevPage.jsx'));
 
 export function RouteLoadingFallback() {
   return (
@@ -271,21 +268,23 @@ export const routes = [
           },
         ],
       },
-      // Component Showcase Route (preserved from F1)
-      {
-        path: '/dev/ui',
-        element: withSuspense(UiDevShowcase),
-      },
-      // Scroll Engine Demonstration Route (Prompt F3)
-      {
-        path: '/dev/scroll',
-        element: withSuspense(ScrollDevPage),
-      },
-      // Media & Asset Engine Showcase Route (Prompt F4)
-      {
-        path: '/dev/media',
-        element: withSuspense(MediaDevPage),
-      },
+      // Development-only routes (tree-shaken from normal production builds)
+      ...(import.meta.env.DEV
+        ? [
+            {
+              path: '/dev/ui',
+              element: withSuspense(lazy(() => import('../pages/UiDevShowcase.jsx'))),
+            },
+            {
+              path: '/dev/scroll',
+              element: withSuspense(lazy(() => import('../pages/ScrollDevPage.jsx'))),
+            },
+            {
+              path: '/dev/media',
+              element: withSuspense(lazy(() => import('../pages/MediaDevPage.jsx'))),
+            },
+          ]
+        : []),
       // 404 Catch-All Route
       {
         path: '*',

@@ -212,4 +212,51 @@ While accessibility (100/100), Cumulative Layout Shift (0.000 to 0.027), and Jav
   - `vendor-recharts`: isolated to 248.24 kB (58.03 kB gzipped), completely excluded from main app and landing page bundles.
 - **Dev-only & Mock Stripping**: Verified zero occurrences of quick sign-in credentials, premium mock toggle, organisation state switcher, mock reset buttons, or DEV badges in the `dist/` production assets.
 
+---
+
+## 9. Production Bundle Cleanup & Route Payload Optimization
+
+Date: 2026-11-08  
+Audited URL: `http://localhost:4173/` (Vite production build)  
+Context: Resolution of Vite circular chunk warnings (`vendor-common` $\leftrightarrow$ `vendor-react`), isolation of shared UI primitives and helpers, elimination of app-shell GSAP/Lenis leakage into static pages, and tree-shaking development-only showcase routes.
+
+### 9.1 Root Causes & Resolutions
+
+1. **Circular Chunk Warning (`vendor-common -> vendor-react -> vendor-common`)**:
+   - **Root Cause**: `react-router` and `@remix-run/router` were split across chunks: `react-router` was assigned to `vendor-react` while `@remix-run/router` fell into `vendor-common`. Dependencies in `vendor-common` referenced React, while `vendor-react` imported router internals from `@remix-run/router`.
+   - **Resolution**: Scoped `vendor-react` to explicitly encompass `react`, `react-dom`, `react-router`, `react-router-dom`, `scheduler`, and `@remix-run`. Scoped form validation utilities (`@hookform`, `react-hook-form`, `zod`, `clsx`, `tailwind-merge`) into `vendor-utils`. Completely eliminated circular chunk warnings during build.
+
+2. **Misplaced Shared UI Components & GSAP Leakage**:
+   - **Root Cause**: Static pages (such as `/contact`, `/login`, `/about`, `/faq`, `/terms`, `/privacy`, `/accessibility`) were importing `Button` and `Badge` from `feature-chat` and `scene-heroscene` chunks because Rollup shared them into early-referenced dynamic modules. Furthermore, `AppProviders.jsx` mounted `<ScrollProvider>` unconditionally at the app root, causing `register.js` (GSAP, ScrollTrigger, Lenis) to be imported by the root app shell.
+   - **Resolution**:
+     - Created explicit chunk `ui-primitives` for `src/components/ui/` and `shared-helpers` for `src/config/`, `src/lib/api/`, `src/lib/utils/`, and `\0vite/preload-helper`.
+     - Scoped `feature-chat` strictly to `src/features/chat/`.
+     - Removed `<ScrollProvider>` from `AppProviders.jsx` and scoped it exclusively to `LandingPage.jsx` and `ScrollDevPage.jsx`.
+     - Static pages and `/login` now load **ZERO** GSAP (`vendor-gsap`), **ZERO** Recharts (`vendor-recharts`), and **ZERO** landing scene code.
+
+3. **Development-Only Route Chunks in Production**:
+   - **Root Cause**: `/dev/ui` (`UiDevShowcase`), `/dev/scroll` (`ScrollDevPage`), and `/dev/media` (`MediaDevPage`) were statically referenced via top-level `lazy()` declarations in `src/routes/index.jsx`.
+   - **Resolution**: Grouped dev routes inside an `import.meta.env.DEV ? [ ... ] : []` conditional guard with inline dynamic `import()` calls. Dev pages are now completely tree-shaken from standard production builds.
+
+### 9.2 Route JavaScript Payload (Before vs. After Optimization)
+
+Measured total gzipped JavaScript payload loaded on initial route transition:
+
+| Route | Before (KB gzip) | After (KB gzip) | Delta | Reduction | Chunks Loaded After Optimization |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`/` (Landing)** | 288.90 KB | **266.98 KB** | -21.92 KB | -7.6% | `index.js`, `vendor-react`, `vendor-utils`, `vendor-common`, `vendor-lucide`, `ui-primitives`, `shared-helpers`, `vendor-gsap`, `vendor-query`, `LandingPage.js`, `scene-heroscene.js` |
+| **`/login`** | 263.52 KB | **141.54 KB** | **-121.98 KB** | **-46.3%** | `index.js`, `vendor-react`, `vendor-utils`, `vendor-common`, `vendor-lucide`, `ui-primitives`, `shared-helpers`, `LoginPage.js` *(Zero GSAP, Zero Recharts)* |
+| **`/contact`** | 266.29 KB | **141.70 KB** | **-124.59 KB** | **-46.8%** | `index.js`, `vendor-react`, `vendor-utils`, `vendor-common`, `vendor-lucide`, `ui-primitives`, `shared-helpers`, `PublicLayout.js`, `ContactPage.js` *(Zero GSAP, Zero Recharts)* |
+| **`/tasks`** | 274.43 KB | **202.94 KB** | **-71.49 KB** | **-26.1%** | `index.js`, `vendor-react`, `vendor-utils`, `vendor-common`, `vendor-lucide`, `ui-primitives`, `shared-helpers`, `vendor-gsap` *(for Flip)*, `vendor-query`, `PublicLayout.js`, `TasksPage.js` *(Zero Recharts)* |
+| **`/dashboard`** | 269.48 KB | **146.73 KB** | **-122.75 KB** | **-45.5%** | `index.js`, `vendor-react`, `vendor-utils`, `vendor-common`, `vendor-lucide`, `ui-primitives`, `shared-helpers`, `DashboardPage.js` *(Zero GSAP, Zero Recharts)* |
+
+### 9.3 String Verification in Mock-Free Production Build
+
+Verified with `VITE_USE_MOCKS=false` and `VITE_DEMO_MODE=false` against `dist/`:
+- `Quick sign`: **0 occurrences**
+- `sb_mock_role`: **0 occurrences**
+- Mock handlers (`setupWorker`, `handlers` array): **0 occurrences**
+- Dev page component names (`UiDevShowcase`, `ScrollDevPage`, `MediaDevPage`): **0 occurrences**
+
+
 
