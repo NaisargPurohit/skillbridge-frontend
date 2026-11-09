@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Sparkles, ArrowRight, PlusCircle } from 'lucide-react';
 import { Button } from '../../ui/Button.jsx';
 import { SceneMedia } from '../SceneMedia.jsx';
+import { SceneScrim } from '../SceneScrim.jsx';
 import { StoryFooter } from '../StoryFooter.jsx';
 import { BRAND_COLORS } from '../../../lib/assets/placeholders.js';
 import { gsap } from '../../../lib/gsap/register.js';
@@ -46,22 +47,8 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
             className="h-full w-full object-cover"
             altOverride="Illuminated bridge pathway extending into real-world career opportunities and verified alumni paths."
           />
-          {/* Base light tint layer ensuring WCAG AA >= 4.5:1 text contrast */}
-          <div
-            className="finish-scene-base-tint absolute inset-0 bg-sand/75 pointer-events-none"
-            aria-hidden="true"
-          />
-          {/* Warm sunrise gradient overlay */}
-          <div
-            data-testid="finish-scene-overlay"
-            className="finish-scene-overlay absolute inset-0 bg-gradient-to-b from-sand/40 via-sand/70 to-sand/90 pointer-events-none"
-            aria-hidden="true"
-          />
-          {/* Subtle sunrise ambient glow */}
-          <div
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-amber-200/25 via-transparent to-transparent opacity-60 pointer-events-none"
-            aria-hidden="true"
-          />
+          {/* Shared dark ink scrim overlay ensuring >= 4.5:1 text contrast across footage */}
+          <SceneScrim variant="finish" overlayTestId="finish-scene-overlay" />
         </div>
 
         {/* 2. Content Container: Perfectly centered and sized for viewport fit */}
@@ -75,6 +62,11 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
               aria-hidden="true"
             >
               <defs>
+                {/* Dark shadow filter for crisp visibility against footage */}
+                <filter id="finish-bridge-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="1.5" stdDeviation="2" floodColor="#0B1F1D" floodOpacity="0.95" />
+                </filter>
+
                 <linearGradient id="finish-bridge-grad" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stopColor={BRAND_COLORS.teal} />
                   <stop offset="50%" stopColor={BRAND_COLORS.leaf} />
@@ -82,76 +74,78 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
                 </linearGradient>
               </defs>
 
-              {/* Primary Bridge Arch Span (identical coordinates to S1) */}
-              <path
-                d="M 220 390 Q 500 270 780 390"
-                className="finish-bridge-arch finish-bridge-path"
-                fill="none"
-                stroke="url(#finish-bridge-grad)"
-                strokeWidth="6"
-                strokeLinecap="round"
-                pathLength="1000"
-                strokeDasharray="1000"
-                strokeDashoffset="1000"
-              />
+              <g filter="url(#finish-bridge-shadow)">
+                {/* Primary Bridge Arch Span (identical coordinates to S1) */}
+                <path
+                  d="M 220 390 Q 500 270 780 390"
+                  className="finish-bridge-arch finish-bridge-path"
+                  fill="none"
+                  stroke="url(#finish-bridge-grad)"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  pathLength="1000"
+                  strokeDasharray="1000"
+                  strokeDashoffset="1000"
+                />
 
-              {/* Walking Deck */}
-              <path
-                d="M 220 396 Q 500 318 780 396"
-                className="finish-bridge-deck finish-bridge-path"
-                fill="none"
-                stroke={BRAND_COLORS.ink}
-                strokeWidth="4"
-                strokeLinecap="round"
-                pathLength="1000"
-                strokeDasharray="1000"
-                strokeDashoffset="1000"
-                opacity="0.9"
-              />
+                {/* Walking Deck */}
+                <path
+                  d="M 220 396 Q 500 318 780 396"
+                  className="finish-bridge-deck finish-bridge-path"
+                  fill="none"
+                  stroke={BRAND_COLORS.ink}
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  pathLength="1000"
+                  strokeDasharray="1000"
+                  strokeDashoffset="1000"
+                  opacity="0.9"
+                />
 
-              {/* Vertical Suspension Planks */}
-              {[260, 310, 360, 410, 460, 500, 540, 590, 640, 690, 740].map((x, i) => {
-                const t = (x - 220) / (780 - 220);
-                const archY = (1 - t) * (1 - t) * 390 + 2 * (1 - t) * t * 270 + t * t * 390;
-                const deckY = (1 - t) * (1 - t) * 396 + 2 * (1 - t) * t * 318 + t * t * 396;
-                return (
-                  <line
-                    key={i}
-                    x1={x}
-                    y1={archY}
-                    x2={x}
-                    y2={deckY + 4}
-                    className="finish-bridge-plank"
-                    stroke={BRAND_COLORS.teal}
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    style={{ opacity: 0 }}
-                  />
-                );
-              })}
+                {/* Vertical Suspension Planks */}
+                {[260, 310, 360, 410, 460, 500, 540, 590, 640, 690, 740].map((x, i) => {
+                  const t = (x - 220) / (780 - 220);
+                  const archY = (1 - t) * (1 - t) * 390 + 2 * (1 - t) * t * 270 + t * t * 390;
+                  const deckY = (1 - t) * (1 - t) * 396 + 2 * (1 - t) * t * 318 + t * t * 396;
+                  return (
+                    <line
+                      key={i}
+                      x1={x}
+                      y1={archY}
+                      x2={x}
+                      y2={deckY + 4}
+                      className="finish-bridge-plank"
+                      stroke={BRAND_COLORS.tealSoft}
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      style={{ opacity: 0 }}
+                    />
+                  );
+                })}
+              </g>
             </svg>
           </div>
 
-          {/* Heading & Sub-line Section */}
+          {/* Heading & Sub-line Section (Light Text with subtle shadow on Scrim) */}
           <div className="finish-text-group max-w-2xl">
             <div
               data-testid="finish-eyebrow"
-              className="finish-eyebrow mb-2 sm:mb-3 inline-flex items-center gap-1.5 rounded-chip border border-teal/20 bg-teal-soft/80 px-3 py-0.5 text-xs font-semibold text-teal shadow-soft"
+              className="finish-eyebrow mb-2 sm:mb-3 inline-flex items-center gap-1.5 rounded-chip border border-teal-soft/30 bg-ink/80 px-3 py-0.5 text-xs font-semibold text-teal-soft shadow-soft backdrop-blur-sm"
             >
-              <Sparkles className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-              <span>Your Turn</span>
+              <Sparkles className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
+              <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)]">Your Turn</span>
             </div>
 
             <h2
               data-testid="finish-heading"
-              className="finish-heading font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl"
+              className="finish-heading font-display text-3xl font-bold tracking-tight text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl"
             >
               Build your bridge.
             </h2>
 
             <p
               data-testid="finish-subline"
-              className="finish-subline font-body mt-2 mb-2 sm:mt-3 sm:mb-0 text-base sm:text-xl font-medium text-ink/80 leading-relaxed"
+              className="finish-subline font-body mt-2 mb-2 sm:mt-3 sm:mb-0 text-base sm:text-xl font-medium text-sand/90 drop-shadow [text-shadow:_0_1px_2px_rgba(0,0,0,0.8)] leading-relaxed"
             >
               Real tasks. Verified work. Skills that count.
             </p>
@@ -179,7 +173,7 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
                 variant="secondary"
                 size="lg"
                 data-testid="finish-btn-post-task"
-                className="finish-btn-secondary hover:bg-ink/5 transition-transform focus-visible:ring-2 focus-visible:ring-ink"
+                className="finish-btn-secondary border border-sand/40 bg-sand/15 text-sand hover:bg-sand/25 hover:text-white transition-transform focus-visible:ring-2 focus-visible:ring-teal"
                 leftIcon={<PlusCircle className="h-4 w-4" aria-hidden="true" />}
               >
                 Post a task

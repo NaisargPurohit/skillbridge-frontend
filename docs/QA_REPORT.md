@@ -109,3 +109,75 @@
 - **Vite Production Build**: 0 errors; code-splitting verified; landing bundle $\le$ 143 KB gzipped.
 - **Known Mobile Performance Gaps**: Documented in `docs/PERFORMANCE.md` and `docs/PROGRESS.md`: Landing mobile performance score 70 (budget $\ge$ 80); Tasks LCP 4.3 s and Dashboard LCP 4.1 s (budget $\le$ 2.5 s).
 - **Status**: **ALL FUNCTIONAL, ACCESSIBILITY, AND INTEGRITY CRITERIA PASSED; PERFORMANCE GAPS RECORDED FOR SSG/SSR ROADMAP**
+
+---
+
+## 5. Scene S1 Real-Pixel Contrast Audit (Over Footage)
+
+**Audit Tool**: Playwright Automated Canvas Pixel Sampling (`e2e/scene-contrast.spec.js`)  
+**Methodology**: S1 ("The Gap") plays real video footage (`public/story/s1`, golden-hour river, buildings, and sky). At scrub progress points (0.15, 0.40, 0.60, 0.85, 1.00) and under `prefers-reduced-motion: reduce`, the test renders the scene, temporarily hides text elements (`visibility: hidden`) with a double-rAF paint flush, takes a viewport screenshot, and samples the worst-case (maximum) background pixel luminance across each element's exact bounding box using an in-browser canvas. Contrast ratios are computed using the standard WCAG 2.2 AA relative luminance formula against the element's rendered computed text color.
+
+### 5.1 Desktop Viewport (1366x650) Across Progress Points
+
+| Progress | Element | Font Size | Required Contrast | Worst-Case Measured | Status |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| 0.15 | Eyebrow Chip ("The Real-World Disconnect") | 12px | 4.5:1 | **15.19:1** | **PASS** |
+| 0.15 | Line 1 ("Asha has skills.") | 60px | 3.0:1 | **14.97:1** | **PASS** |
+| 0.40 | Eyebrow Chip | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 0.40 | Line 2 ("A campus club has tasks.") | 48px | 3.0:1 | **14.79:1** | **PASS** |
+| 0.40 | Marker "Asha" | 12px | 4.5:1 | **16.00:1** | **PASS** |
+| 0.40 | Marker "Campus club" | 12px | 4.5:1 | **16.00:1** | **PASS** |
+| 0.60 | Eyebrow Chip | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 0.60 | Line 3 ("Between them, a gap.") | 48px | 3.0:1 | **14.95:1** | **PASS** |
+| 0.60 | Marker "Asha" | 12px | 4.5:1 | **16.00:1** | **PASS** |
+| 0.60 | Marker "Campus club" | 12px | 4.5:1 | **16.02:1** | **PASS** |
+| 0.85 | Eyebrow Chip | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 0.85 | Line 4 ("SkillBridge builds the bridge.") | 60px | 3.0:1 | **14.03:1** | **PASS** |
+| 0.85 | Marker "Asha" | 12px | 4.5:1 | **16.02:1** | **PASS** |
+| 0.85 | Marker "Campus club" | 12px | 4.5:1 | **16.03:1** | **PASS** |
+| 1.00 | Eyebrow Chip | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 1.00 | Line 4 ("SkillBridge builds the bridge.") | 60px | 3.0:1 | **14.03:1** | **PASS** |
+| 1.00 | Marker "Asha" | 12px | 4.5:1 | **16.00:1** | **PASS** |
+| 1.00 | Marker "Campus club" | 12px | 4.5:1 | **16.03:1** | **PASS** |
+
+### 5.2 Mobile Viewport (390x700) Across Progress Points
+
+| Progress | Element | Font Size | Required Contrast | Worst-Case Measured | Status |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| 0.15 | Eyebrow Chip ("The Real-World Disconnect") | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 0.15 | Line 1 ("Asha has skills.") | 30px | 3.0:1 | **15.14:1** | **PASS** |
+| 0.40 | Eyebrow Chip | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 0.40 | Line 2 ("A campus club has tasks.") | 24px | 3.0:1 | **15.12:1** | **PASS** |
+| 0.40 | Marker "Asha" | 12px | 4.5:1 | **15.99:1** | **PASS** |
+| 0.40 | Marker "Campus club" | 12px | 4.5:1 | **15.99:1** | **PASS** |
+| 0.60 | Eyebrow Chip | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 0.60 | Line 3 ("Between them, a gap.") | 24px | 3.0:1 | **14.97:1** | **PASS** |
+| 0.60 | Marker "Asha" | 12px | 4.5:1 | **15.99:1** | **PASS** |
+| 0.60 | Marker "Campus club" | 12px | 4.5:1 | **15.99:1** | **PASS** |
+| 0.85 | Eyebrow Chip | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 0.85 | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.0:1 | **14.34:1** | **PASS** |
+| 0.85 | Marker "Asha" | 12px | 4.5:1 | **15.99:1** | **PASS** |
+| 0.85 | Marker "Campus club" | 12px | 4.5:1 | **15.99:1** | **PASS** |
+| 1.00 | Eyebrow Chip | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 1.00 | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.0:1 | **14.34:1** | **PASS** |
+| 1.00 | Marker "Asha" | 12px | 4.5:1 | **15.99:1** | **PASS** |
+| 1.00 | Marker "Campus club" | 12px | 4.5:1 | **15.99:1** | **PASS** |
+
+### 5.3 Prefers-Reduced-Motion (Static Poster Layout)
+
+| Viewport | Element | Font Size | Required Contrast | Measured Contrast | Status |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| 1366x650 (Desktop) | Eyebrow Chip | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 1366x650 (Desktop) | Line 1 ("Asha has skills.") | 36px | 3.0:1 | **15.12:1** | **PASS** |
+| 1366x650 (Desktop) | Line 2 ("A campus club has tasks.") | 30px | 3.0:1 | **15.12:1** | **PASS** |
+| 1366x650 (Desktop) | Line 3 ("Between them, a gap.") | 30px | 3.0:1 | **14.79:1** | **PASS** |
+| 1366x650 (Desktop) | Line 4 ("SkillBridge builds the bridge.") | 36px | 3.0:1 | **13.85:1** | **PASS** |
+| 1366x650 (Desktop) | Marker "Asha" | 12px | 4.5:1 | **16.00:1** | **PASS** |
+| 1366x650 (Desktop) | Marker "Campus club" | 12px | 4.5:1 | **15.85:1** | **PASS** |
+| 390x700 (Mobile) | Eyebrow Chip | 12px | 4.5:1 | **15.18:1** | **PASS** |
+| 390x700 (Mobile) | Line 1 ("Asha has skills.") | 24px | 3.0:1 | **14.98:1** | **PASS** |
+| 390x700 (Mobile) | Line 2 ("A campus club has tasks.") | 20px | 3.0:1 | **15.12:1** | **PASS** |
+| 390x700 (Mobile) | Line 3 ("Between them, a gap.") | 20px | 3.0:1 | **14.98:1** | **PASS** |
+| 390x700 (Mobile) | Line 4 ("SkillBridge builds the bridge.") | 24px | 3.0:1 | **14.20:1** | **PASS** |
+| 390x700 (Mobile) | Marker "Asha" | 12px | 4.5:1 | **15.85:1** | **PASS** |
+| 390x700 (Mobile) | Marker "Campus club" | 12px | 4.5:1 | **15.85:1** | **PASS** |

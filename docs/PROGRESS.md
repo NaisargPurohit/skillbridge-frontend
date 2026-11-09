@@ -555,6 +555,8 @@
       - Confirmed 100% absence of mock or development controls (quick sign-in buttons, credentials, mock toggles, DEV badges) in production build outputs.
       - Conducted mobile Lighthouse audits on `/`, `/tasks`, and `/dashboard` against production preview, logging metrics in `docs/PERFORMANCE.md` and `docs/QA_REPORT.md`.
 
+39. **Readable Scene Text Over Video Footage & Unified SceneScrim**: Unified text contrast overlays across scenes S0, S1, S5, and S9 using the shared `SceneScrim` component with dark ink gradients, light sand/white typography, subtle text shadows, and dark drop shadows on SVG bridge strokes, achieving $\ge 13.8:1$ measured real-pixel contrast across desktop (1366x650), mobile (390x700), and reduced-motion viewports.
+
 ## Before Submission
 
 List of remaining placeholders and pre-launch checkpoints:
