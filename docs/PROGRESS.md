@@ -555,10 +555,14 @@
       - Confirmed 100% absence of mock or development controls (quick sign-in buttons, credentials, mock toggles, DEV badges) in production build outputs.
       - Conducted mobile Lighthouse audits on `/`, `/tasks`, and `/dashboard` against production preview, logging metrics in `docs/PERFORMANCE.md` and `docs/QA_REPORT.md`.
 
+<<<<<<< HEAD
+39. **Readable Scene Text Over Video Footage & Unified SceneScrim**: Unified text contrast overlays across scenes S0, S1, S5, and S9 using the shared `SceneScrim` component with dark ink gradients, light sand/white typography, subtle text shadows, and dark drop shadows on SVG bridge strokes, achieving $\ge 13.8:1$ measured real-pixel contrast across desktop (1366x650), mobile (390x700), and reduced-motion viewports.
+=======
 39. **Production Bundle Clean-Up, Manual Chunks Optimization & Dev Route Pruning**:
     - Eliminated Vite circular chunk warnings (`vendor-common` $\leftrightarrow$ `vendor-react`) by grouping `@remix-run` with `vendor-react` and form packages into `vendor-utils`.
     - Isolated shared UI components into `ui-primitives` and shared utilities into `shared-helpers`, kept `feature-chat` and scene chunks strictly isolated, and scoped `ScrollProvider` to only `LandingPage.jsx` and `ScrollDevPage.jsx` so static pages and `/login` load zero GSAP or Recharts.
     - Tree-shook dev showcase pages (`/dev/ui`, `/dev/scroll`, `/dev/media`) from production builds, cutting gzipped payload sizes on `/login` (-46.3%), `/contact` (-46.8%), `/tasks` (-26.1%), and `/dashboard` (-45.5%).
+>>>>>>> origin/main
 
 ## Before Submission
 

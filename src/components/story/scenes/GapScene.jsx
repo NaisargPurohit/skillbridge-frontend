@@ -1,5 +1,6 @@
 import React, { useRef, useId } from 'react';
 import { SceneMedia } from '../SceneMedia.jsx';
+import { SceneScrim } from '../SceneScrim.jsx';
 import { useSceneMedia } from '../../../lib/assets/useSceneMedia.js';
 import { BRAND_COLORS } from '../../../lib/assets/placeholders.js';
 import { User, Users } from 'lucide-react';
@@ -56,16 +57,11 @@ export function GapScene({ scene, isMobile, reduced }) {
           sceneId={scene?.manifestId || 's1'}
           className="h-full w-full object-cover"
         />
-        {/* Subtle ambient gradient overlay for readability */}
-        <div
-          className="absolute inset-0 bg-sand/30 backdrop-blur-[1px]"
-          aria-hidden="true"
-        />
       </div>
 
       {/* 2. Middle Layer: Code-drawn SVG Overlay */}
       <div
-        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+        className="pointer-events-none absolute inset-0 z-5 h-full w-full"
         aria-hidden="true"
       >
         <svg
@@ -74,6 +70,11 @@ export function GapScene({ scene, isMobile, reduced }) {
           className="h-full w-full"
         >
           <defs>
+            {/* Dark outline/shadow filter for bridge stroke on both light water and dark trees */}
+            <filter id={`${clipId}-bridge-shadow`} x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="1.5" stdDeviation="2" floodColor="#0B1F1D" floodOpacity="0.95" />
+            </filter>
+
             <linearGradient id={`${clipId}-bridge-grad`} x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor={BRAND_COLORS.teal} />
               <stop offset="50%" stopColor={BRAND_COLORS.tealSoft} />
@@ -142,8 +143,8 @@ export function GapScene({ scene, isMobile, reduced }) {
             </g>
           )}
 
-          {/* Bridge Arch Paths (Connecting 220,390 to 780,390) */}
-          <g className="gap-bridge-group">
+          {/* Bridge Arch Paths (Connecting 220,390 to 780,390) with dark outline/shadow */}
+          <g className="gap-bridge-group" filter={`url(#${clipId}-bridge-shadow)`}>
             {/* Primary Arch Span */}
             <path
               d="M 220 390 Q 500 270 780 390"
@@ -185,7 +186,7 @@ export function GapScene({ scene, isMobile, reduced }) {
                   x2={x}
                   y2={deckY + 4}
                   className="gap-bridge-plank"
-                  stroke={BRAND_COLORS.teal}
+                  stroke={BRAND_COLORS.tealSoft}
                   strokeWidth="2"
                   strokeLinecap="round"
                   opacity={reduced ? 1 : 0}
@@ -195,19 +196,19 @@ export function GapScene({ scene, isMobile, reduced }) {
           </g>
         </svg>
 
-        {/* Bank Markers with Labels */}
+        {/* Bank Markers with High-Contrast Labels on Dark Ink Badge */}
         {/* Left Marker: Asha */}
         <div
           style={{ left: 'var(--bank-left-x)', top: 'var(--bank-left-y)' }}
           className="gap-marker gap-marker-asha absolute -translate-x-1/2 -translate-y-full pb-3 text-center"
         >
           <div className="flex flex-col items-center">
-            <div className="flex items-center gap-1.5 rounded-chip border border-teal/30 bg-sand/95 px-3 py-1 text-xs font-bold text-teal shadow-soft backdrop-blur-sm">
-              <User className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Asha</span>
+            <div className="flex items-center gap-1.5 rounded-chip border border-teal/40 bg-ink/95 px-3 py-1 text-xs font-bold text-sand shadow-soft backdrop-blur-sm">
+              <User className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
+              <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)]">Asha</span>
             </div>
             <div className="relative mt-1 flex h-4 w-4 items-center justify-center">
-              <span className="absolute h-3 w-3 rounded-full bg-teal" />
+              <span className="absolute h-3 w-3 rounded-full bg-teal ring-2 ring-ink/80 shadow-md" />
               <span className="absolute h-full w-full animate-ping rounded-full bg-teal opacity-60" />
             </div>
           </div>
@@ -219,54 +220,57 @@ export function GapScene({ scene, isMobile, reduced }) {
           className="gap-marker gap-marker-club absolute -translate-x-1/2 -translate-y-full pb-3 text-center"
         >
           <div className="flex flex-col items-center">
-            <div className="flex items-center gap-1.5 rounded-chip border border-amber/40 bg-sand/95 px-3 py-1 text-xs font-bold text-ink shadow-soft backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 rounded-chip border border-amber/40 bg-ink/95 px-3 py-1 text-xs font-bold text-sand shadow-soft backdrop-blur-sm">
               <Users className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
-              <span>Campus club</span>
+              <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)]">Campus club</span>
             </div>
             <div className="relative mt-1 flex h-4 w-4 items-center justify-center">
-              <span className="absolute h-3 w-3 rounded-full bg-amber" />
+              <span className="absolute h-3 w-3 rounded-full bg-amber ring-2 ring-ink/80 shadow-md" />
               <span className="absolute h-full w-full animate-ping rounded-full bg-amber opacity-60" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* 3. Top Layer: Text Layer (Real H2 and Paragraphs) */}
-      <div className="gap-text-layer relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-start px-4 pt-20 text-center sm:px-6 lg:px-8">
+      {/* Shared dark ink scrim layer behind text area ensuring >= 4.5:1 text contrast across footage */}
+      <SceneScrim variant="top" overlayTestId="gap-scene-overlay" className="z-10" />
+
+      {/* 3. Top Layer: Text Layer (Real H2 and Paragraphs, Light Text on Scrim) */}
+      <div className="gap-text-layer relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-start pl-4 pr-14 pt-20 text-center sm:px-6 lg:px-8">
         {/* Eyebrow badge */}
-        <div className="mb-4 inline-flex items-center gap-2 rounded-chip border border-teal/20 bg-teal-soft/80 px-3.5 py-1 text-xs font-semibold text-teal shadow-soft">
-          <span>The Real-World Disconnect</span>
+        <div className="mb-4 inline-flex items-center gap-2 rounded-chip border border-teal-soft/30 bg-ink/90 px-3.5 py-1 text-xs font-semibold text-teal-soft shadow-soft backdrop-blur-sm">
+          <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)]">The Real-World Disconnect</span>
         </div>
 
         {reduced ? (
-          /* Reduced Motion: All four lines stacked and fully readable */
+          /* Reduced Motion: All four lines stacked and fully readable with light text and subtle shadow */
           <div className="gap-lines-stacked flex flex-col items-center gap-3">
-            <h2 className="gap-line gap-line-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="gap-line gap-line-1 font-display text-2xl font-bold tracking-tight text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-4xl">
               Asha has skills.
             </h2>
-            <p className="gap-line gap-line-2 font-body text-xl font-medium text-surface-muted sm:text-3xl">
+            <p className="gap-line gap-line-2 font-body text-xl font-medium text-sand/90 drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-3xl">
               A campus club has tasks.
             </p>
-            <p className="gap-line gap-line-3 font-body text-xl font-semibold text-amber sm:text-3xl">
+            <p className="gap-line gap-line-3 font-body text-xl font-semibold text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-3xl">
               Between them, a gap.
             </p>
-            <p className="gap-line gap-line-4 font-display text-2xl font-bold tracking-tight text-teal sm:text-4xl">
+            <p className="gap-line gap-line-4 font-display text-2xl font-bold tracking-tight text-teal-soft drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-4xl">
               SkillBridge builds the bridge.
             </p>
           </div>
         ) : (
-          /* Scrubbed Story Stage: Lines fade and rise in sequence into stage */
+          /* Scrubbed Story Stage: Lines fade and rise in sequence into stage with light text and subtle shadow */
           <div className="gap-stage relative flex h-32 w-full max-w-3xl items-center justify-center sm:h-36">
-            <h2 className="gap-line gap-line-1 absolute font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl md:text-6xl">
+            <h2 className="gap-line gap-line-1 absolute font-display text-3xl font-bold tracking-tight text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-5xl md:text-6xl">
               Asha has skills.
             </h2>
-            <p className="gap-line gap-line-2 absolute font-body text-2xl font-medium text-surface-muted sm:text-4xl md:text-5xl">
+            <p className="gap-line gap-line-2 absolute font-body text-2xl font-medium text-sand/90 drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-4xl md:text-5xl">
               A campus club has tasks.
             </p>
-            <p className="gap-line gap-line-3 absolute font-body text-2xl font-semibold text-amber sm:text-4xl md:text-5xl">
+            <p className="gap-line gap-line-3 absolute font-body text-2xl font-semibold text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-4xl md:text-5xl">
               Between them, a gap.
             </p>
-            <p className="gap-line gap-line-4 absolute font-display text-3xl font-bold tracking-tight text-teal sm:text-5xl md:text-6xl">
+            <p className="gap-line gap-line-4 absolute font-display text-3xl font-bold tracking-tight text-teal-soft drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-5xl md:text-6xl">
               SkillBridge builds the bridge.
             </p>
           </div>
