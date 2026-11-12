@@ -49,6 +49,9 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
   for (const vp of VIEWPORTS) {
     test(`samples real pixels and verifies contrast >= 4.5:1 at ${vp.name}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.addInitScript(() => {
+        window.__SB_TEST__ = true;
+      });
       await page.goto('/');
 
       // Wait for main content to mount
@@ -82,6 +85,15 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
 
         // Allow frame and sequence drawing to settle
         await page.waitForTimeout(250);
+
+        // Capture full visual screenshot at 0.4, 0.6, and 1.0 for manual and QA visual verification
+        if ([0.4, 0.6, 1.0].includes(progress)) {
+          const fs = await import('fs');
+          if (!fs.existsSync('test-results/screenshots')) {
+            fs.mkdirSync('test-results/screenshots', { recursive: true });
+          }
+          await page.screenshot({ path: `test-results/screenshots/s1-${vp.width}x${vp.height}-p${progress}.png` });
+        }
 
         // Identify candidate elements for current progress
         const elementConfigs = [
@@ -302,6 +314,9 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
         viewport: { width: vp.width, height: vp.height },
       });
       const page = await context.newPage();
+      await page.addInitScript(() => {
+        window.__SB_TEST__ = true;
+      });
       await page.goto('/');
 
       const main = page.locator('#main-content');

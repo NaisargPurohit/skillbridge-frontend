@@ -22,9 +22,15 @@ if (typeof SplitTextPlugin.register !== 'function') {
 // Register above-the-fold critical plugins
 gsap.registerPlugin(ScrollTrigger, SplitTextPlugin);
 
-if (import.meta.env.DEV && typeof window !== 'undefined') {
-  window.gsap = gsap
-  window.ScrollTrigger = ScrollTrigger
+// Expose GSAP and ScrollTrigger only during dev or when automated test flag is active
+if (
+  (import.meta.env.DEV ||
+    import.meta.env.MODE === 'test' ||
+    Boolean(typeof window !== 'undefined' && window.__SB_TEST__)) &&
+  typeof window !== 'undefined'
+) {
+  window.gsap = gsap;
+  window.ScrollTrigger = ScrollTrigger;
 }
 
 // Set global ScrollTrigger defaults per specification

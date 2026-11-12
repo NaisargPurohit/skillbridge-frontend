@@ -62,9 +62,10 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
               aria-hidden="true"
             >
               <defs>
-                {/* Dark shadow filter for crisp visibility against footage */}
-                <filter id="finish-bridge-shadow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="1.5" stdDeviation="2" floodColor="#0B1F1D" floodOpacity="0.95" />
+                {/* Dual dark shadow filter for crisp visibility against footage */}
+                <filter id="finish-bridge-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="2.5" floodColor="#061211" floodOpacity="0.95" />
+                  <feDropShadow dx="0" dy="2.5" stdDeviation="4" floodColor="#061211" floodOpacity="0.9" />
                 </filter>
 
                 <linearGradient id="finish-bridge-grad" x1="0" y1="0" x2="1" y2="0">
@@ -81,7 +82,7 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
                   className="finish-bridge-arch finish-bridge-path"
                   fill="none"
                   stroke="url(#finish-bridge-grad)"
-                  strokeWidth="6"
+                  strokeWidth="7"
                   strokeLinecap="round"
                   pathLength="1000"
                   strokeDasharray="1000"
@@ -94,7 +95,7 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
                   className="finish-bridge-deck finish-bridge-path"
                   fill="none"
                   stroke={BRAND_COLORS.ink}
-                  strokeWidth="4"
+                  strokeWidth="5"
                   strokeLinecap="round"
                   pathLength="1000"
                   strokeDasharray="1000"
@@ -116,7 +117,7 @@ export function FinishScene({ scene, isMobile: _isMobile = false, includeFooter 
                       y2={deckY + 4}
                       className="finish-bridge-plank"
                       stroke={BRAND_COLORS.tealSoft}
-                      strokeWidth="2.5"
+                      strokeWidth="3"
                       strokeLinecap="round"
                       style={{ opacity: 0 }}
                     />

@@ -48,14 +48,10 @@ export function SceneScrim({
         aria-hidden="true"
         className={`scene-scrim scene-scrim-center pointer-events-none absolute inset-0 z-10 ${className}`}
       >
-        {/* Base dark tint layer */}
-        <div
-          className={`absolute inset-0 bg-ink/70 pointer-events-none ${baseClassName}`}
-        />
-        {/* Centered dark gradient overlay */}
+        {/* Centered dark gradient overlay protecting headline without crushing video brightness */}
         <div
           data-testid={overlayTestId || 'hero-scene-overlay'}
-          className="hero-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/75 to-ink/90 pointer-events-none"
+          className="hero-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/40 via-45% to-ink/70 pointer-events-none"
         />
       </div>
     );
@@ -65,20 +61,12 @@ export function SceneScrim({
     return (
       <div
         aria-hidden="true"
-        className={`scene-scrim scene-scrim-finish pointer-events-none absolute inset-0 z-10 ${className}`}
+        className={`scene-scrim scene-scrim-finish pointer-events-none absolute inset-x-0 bottom-0 h-[52%] z-10 ${className}`}
       >
-        {/* Base dark tint layer replacing previous light sand tint */}
-        <div
-          className={`finish-scene-base-tint absolute inset-0 bg-ink/75 pointer-events-none ${baseClassName}`}
-        />
-        {/* Warm sunrise dark gradient overlay */}
+        {/* Warm sunrise dark gradient concentrated behind bottom text, leaving upper bridge and sky bright */}
         <div
           data-testid={overlayTestId || 'finish-scene-overlay'}
-          className="finish-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/85 to-ink/95 pointer-events-none"
-        />
-        {/* Subtle sunrise ambient glow */}
-        <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent opacity-40 pointer-events-none"
+          className="finish-scene-overlay absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/50 via-40% to-transparent pointer-events-none"
         />
       </div>
     );
@@ -88,16 +76,16 @@ export function SceneScrim({
   return (
     <div
       aria-hidden="true"
-      className={`scene-scrim scene-scrim-top pointer-events-none absolute inset-0 z-10 ${className}`}
+      className={`scene-scrim scene-scrim-top pointer-events-none absolute inset-x-0 top-0 h-[49%] z-10 ${className}`}
     >
-      {/* Base dark tint layer ensuring no bright river/sky pixels leak through without sufficient darkening */}
-      <div
-        className={`gap-scene-base-dark absolute inset-0 bg-ink/70 pointer-events-none ${baseClassName}`}
-      />
-      {/* Dark ink gradient concentrated from the top behind the narrative text area */}
+      {/* Dark ink gradient concentrated behind narrative text block, fading to fully transparent before the lower half */}
       <div
         data-testid={overlayTestId || 'gap-scene-overlay'}
-        className="gap-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/95 via-ink/90 via-45% to-ink/40 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(11, 31, 29, 0.96) 0%, rgba(11, 31, 29, 0.92) 82%, rgba(11, 31, 29, 0) 100%)',
+        }}
+        className="gap-scene-overlay absolute inset-0 pointer-events-none"
       />
     </div>
   );

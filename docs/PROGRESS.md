@@ -555,14 +555,14 @@
       - Confirmed 100% absence of mock or development controls (quick sign-in buttons, credentials, mock toggles, DEV badges) in production build outputs.
       - Conducted mobile Lighthouse audits on `/`, `/tasks`, and `/dashboard` against production preview, logging metrics in `docs/PERFORMANCE.md` and `docs/QA_REPORT.md`.
 
-<<<<<<< HEAD
-39. **Readable Scene Text Over Video Footage & Unified SceneScrim**: Unified text contrast overlays across scenes S0, S1, S5, and S9 using the shared `SceneScrim` component with dark ink gradients, light sand/white typography, subtle text shadows, and dark drop shadows on SVG bridge strokes, achieving $\ge 13.8:1$ measured real-pixel contrast across desktop (1366x650), mobile (390x700), and reduced-motion viewports.
-=======
 39. **Production Bundle Clean-Up, Manual Chunks Optimization & Dev Route Pruning**:
     - Eliminated Vite circular chunk warnings (`vendor-common` $\leftrightarrow$ `vendor-react`) by grouping `@remix-run` with `vendor-react` and form packages into `vendor-utils`.
     - Isolated shared UI components into `ui-primitives` and shared utilities into `shared-helpers`, kept `feature-chat` and scene chunks strictly isolated, and scoped `ScrollProvider` to only `LandingPage.jsx` and `ScrollDevPage.jsx` so static pages and `/login` load zero GSAP or Recharts.
     - Tree-shook dev showcase pages (`/dev/ui`, `/dev/scroll`, `/dev/media`) from production builds, cutting gzipped payload sizes on `/login` (-46.3%), `/contact` (-46.8%), `/tasks` (-26.1%), and `/dashboard` (-45.5%).
->>>>>>> origin/main
+
+40. **Readable Scene Text Over Video Footage & Unified SceneScrim**: Unified text contrast overlays across scenes S0, S1, S5, and S9 using the shared `SceneScrim` component with dark ink gradients, light sand/white typography, subtle text shadows, and dark drop shadows on SVG bridge strokes, achieving $\ge 13.8:1$ measured real-pixel contrast across desktop (1366x650), mobile (390x700), and reduced-motion viewports.
+
+41. **Tuned SceneScrim and High-Visibility Bridge**: Confined top and bottom `SceneScrim` gradients (`h-[49%]` for S1/S0 and bottom `h-[52%]` for S9) to eliminate full-scene blackouts and preserve vivid golden-hour footage lighting, elevated bank markers to `z-20` above all overlay layers, increased SVG bridge strokes (arch: 7px, deck: 5px, planks: 3px) with dual drop-shadow outlines for crisp visibility across river water and foliage, animated the primary bridge arch from 0.28 to 0.50 so it is prominently visible from progress 0.40 through 1.0, gated global `window.gsap` and `window.ScrollTrigger` exposure strictly behind `import.meta.env.DEV` or test flag `window.__SB_TEST__`, and proved WCAG contrast $\ge 4.5:1$ / $3:1$ via Playwright real-pixel audit.
 
 ## Before Submission
 
