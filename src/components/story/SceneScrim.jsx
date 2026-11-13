@@ -17,21 +17,22 @@ export function SceneScrim({
   variant = 'top',
   overlayTestId,
   className = '',
+  reduced = false,
 }) {
   if (variant === 'left') {
     return (
       <div
         aria-hidden="true"
-        className={`scene-scrim scene-scrim-left pointer-events-none absolute inset-y-0 left-0 w-full sm:w-[60%] z-10 ${className}`}
+        className={`scene-scrim scene-scrim-left pointer-events-none absolute inset-0 z-10 flex items-start justify-start ${className}`}
       >
-        {/* Soft directional gradient focused behind left-column text, fading out smoothly to the right */}
+        {/* Soft, feathered radial gradient centered on left text block, fading to 0 at edge */}
         <div
           data-testid={overlayTestId || 'work-scene-overlay'}
           style={{
             background:
-              'linear-gradient(to right, rgba(11, 31, 29, 0.90) 0%, rgba(11, 31, 29, 0.75) 25%, rgba(11, 31, 29, 0.50) 50%, rgba(11, 31, 29, 0.20) 75%, rgba(11, 31, 29, 0) 100%)',
+              'radial-gradient(ellipse at center, rgba(11, 31, 29, 0.45) 0%, rgba(11, 31, 29, 0.28) 45%, rgba(11, 31, 29, 0.10) 70%, rgba(11, 31, 29, 0) 100%)',
           }}
-          className="work-scene-overlay absolute inset-0 pointer-events-none"
+          className="work-scene-overlay pointer-events-none absolute top-16 left-4 sm:left-12 h-[340px] w-[90%] max-w-[560px]"
         />
       </div>
     );
@@ -41,16 +42,16 @@ export function SceneScrim({
     return (
       <div
         aria-hidden="true"
-        className={`scene-scrim scene-scrim-center pointer-events-none absolute inset-x-0 top-1/4 h-[50%] z-10 ${className}`}
+        className={`scene-scrim scene-scrim-center pointer-events-none absolute inset-0 z-10 flex items-center justify-center ${className}`}
       >
-        {/* Soft radial/eased gradient protecting headline without full-scene darkening */}
+        {/* Soft, feathered radial gradient centered on hero headline and actions, fading to 0 at edge */}
         <div
           data-testid={overlayTestId || 'hero-scene-overlay'}
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(11, 31, 29, 0.70) 0%, rgba(11, 31, 29, 0.50) 35%, rgba(11, 31, 29, 0.20) 65%, rgba(11, 31, 29, 0) 100%)',
+              'radial-gradient(ellipse at center, rgba(11, 31, 29, 0.45) 0%, rgba(11, 31, 29, 0.28) 45%, rgba(11, 31, 29, 0.08) 70%, rgba(11, 31, 29, 0) 100%)',
           }}
-          className="hero-scene-overlay absolute inset-0 pointer-events-none"
+          className="hero-scene-overlay pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[92%] max-w-[880px]"
         />
       </div>
     );
@@ -60,16 +61,16 @@ export function SceneScrim({
     return (
       <div
         aria-hidden="true"
-        className={`scene-scrim scene-scrim-finish pointer-events-none absolute inset-x-0 bottom-0 h-[45%] z-10 ${className}`}
+        className={`scene-scrim scene-scrim-finish pointer-events-none absolute inset-0 z-10 flex items-end justify-center ${className}`}
       >
-        {/* Soft gradient concentrated behind bottom text, fading smoothly upward */}
+        {/* Soft, feathered radial gradient centered on bottom text block, fading to 0 at edge */}
         <div
           data-testid={overlayTestId || 'finish-scene-overlay'}
           style={{
             background:
-              'linear-gradient(to top, rgba(11, 31, 29, 0.85) 0%, rgba(11, 31, 29, 0.65) 25%, rgba(11, 31, 29, 0.40) 50%, rgba(11, 31, 29, 0.15) 75%, rgba(11, 31, 29, 0) 100%)',
+              'radial-gradient(ellipse at center, rgba(11, 31, 29, 0.45) 0%, rgba(11, 31, 29, 0.28) 45%, rgba(11, 31, 29, 0.08) 70%, rgba(11, 31, 29, 0) 100%)',
           }}
-          className="finish-scene-overlay absolute inset-0 pointer-events-none"
+          className="finish-scene-overlay pointer-events-none absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 h-[260px] w-[92%] max-w-[820px]"
         />
       </div>
     );
@@ -79,16 +80,20 @@ export function SceneScrim({
   return (
     <div
       aria-hidden="true"
-      className={`scene-scrim scene-scrim-top pointer-events-none absolute inset-x-0 top-0 h-[56%] z-10 ${className}`}
+      className={`scene-scrim scene-scrim-top pointer-events-none absolute inset-0 z-5 flex items-start justify-center ${className}`}
     >
-      {/* Multi-stop eased dark ink gradient behind narrative text block, fading to exactly 0 with no visible edge */}
+      {/* Soft, feathered radial or elliptical gradient centred on text block, only slightly larger than the text (~15-25%), fading to fully transparent at its edge */}
       <div
         data-testid={overlayTestId || 'gap-scene-overlay'}
         style={{
           background:
-            'linear-gradient(to bottom, rgba(11, 31, 29, 0.92) 0%, rgba(11, 31, 29, 0.88) 30%, rgba(11, 31, 29, 0.82) 60%, rgba(11, 31, 29, 0.72) 84%, rgba(11, 31, 29, 0.32) 94%, rgba(11, 31, 29, 0) 100%)',
+            'radial-gradient(ellipse at center, rgba(11, 31, 29, 0.65) 0%, rgba(11, 31, 29, 0.62) 60%, rgba(11, 31, 29, 0.45) 80%, rgba(11, 31, 29, 0.18) 92%, rgba(11, 31, 29, 0) 100%)',
         }}
-        className="gap-scene-overlay absolute inset-0 pointer-events-none"
+        className={`gap-scene-overlay pointer-events-none absolute ${
+          reduced
+            ? 'top-[95px] h-[255px] sm:top-[95px] sm:h-[245px]'
+            : 'top-[105px] h-[170px] sm:top-[100px] sm:h-[190px]'
+        } w-[96%] max-w-[940px]`}
       />
     </div>
   );

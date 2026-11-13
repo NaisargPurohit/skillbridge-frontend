@@ -108,25 +108,25 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
           {
             name: 'Line 1 ("Asha has skills.")',
             selector: '.gap-line-1',
-            minRatio: 3.0,
+            minRatio: 3.5,
             activeAt: (p) => p <= 0.28,
           },
           {
             name: 'Line 2 ("A campus club has tasks.")',
             selector: '.gap-line-2',
-            minRatio: 3.0,
+            minRatio: 3.5,
             activeAt: (p) => p >= 0.28 && p <= 0.50,
           },
           {
             name: 'Line 3 ("Between them, a gap.")',
             selector: '.gap-line-3',
-            minRatio: 3.0,
+            minRatio: 3.5,
             activeAt: (p) => p >= 0.50 && p <= 0.68,
           },
           {
             name: 'Line 4 ("SkillBridge builds the bridge.")',
             selector: '.gap-line-4',
-            minRatio: 3.0,
+            minRatio: 3.5,
             activeAt: (p) => p >= 0.68,
           },
           {
