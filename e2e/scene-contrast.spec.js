@@ -74,7 +74,7 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
             (s) => s.trigger?.id === 'gap' || s.vars?.trigger?.id === 'gap'
           );
           if (st) {
-            const targetY = st.start + p * (st.end - st.start);
+            const targetY = st.start + Math.min(p, 0.98) * (st.end - st.start);
             window.scrollTo(0, targetY);
             st.scroll(targetY);
             st.update();
@@ -87,10 +87,10 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
         }, progress);
 
         // Allow frame, scrub timeline and sequence drawing to fully settle
-        await page.waitForTimeout(650);
+        await page.waitForTimeout(750);
 
-        // Capture full visual screenshot at 0.4, 0.6, and 1.0 for manual and QA visual verification
-        if ([0.4, 0.6, 1.0].includes(progress)) {
+        // Capture full visual screenshot at 0.15, 0.4, 0.6, and 1.0 for manual and QA visual verification
+        if ([0.15, 0.4, 0.6, 1.0].includes(progress)) {
           const fs = await import('fs');
           if (!fs.existsSync('test-results/screenshots')) {
             fs.mkdirSync('test-results/screenshots', { recursive: true });

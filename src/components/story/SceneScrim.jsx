@@ -1,6 +1,42 @@
 import React from 'react';
 
 /**
+ * LineScrim
+ *
+ * Feathered elliptical radial gradient scrim attached directly to each individual
+ * text line wrapper. Sized dynamically to the line's real dimensions:
+ * ~1.5x line width (-inset-x-[28%]) and ~2.5x to 2.8x line height (-inset-y-[90%]).
+ *
+ * Radial gradient ellipse falls smoothly to exactly zero opacity at the outer boundary:
+ * radial-gradient(ellipse closest-side, rgba(11,31,29,A) 0%, rgba(11,31,29,A*0.94) 60%, rgba(11,31,29,A*0.71) 80%, rgba(11,31,29,A*0.31) 93%, rgba(11,31,29,0) 100%)
+ *
+ * Guarantees NO visible edge anywhere, 0 layout shift, aria-hidden="true",
+ * and animates only opacity and transform alongside the line.
+ */
+export function LineScrim({
+  opacity = 0.70,
+  insetX = '-inset-x-[25%]',
+  insetY = '-inset-y-[85%]',
+  className = '',
+}) {
+  const A = opacity;
+  const a1 = (A * 0.94).toFixed(3);
+  const a2 = (A * 0.71).toFixed(3);
+  const a3 = (A * 0.31).toFixed(3);
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`gap-line-scrim pointer-events-none absolute ${insetX} ${insetY} ${className}`}
+      style={{
+        background: `radial-gradient(ellipse closest-side, rgba(11, 31, 29, ${A}) 0%, rgba(11, 31, 29, ${a1}) 60%, rgba(11, 31, 29, ${a2}) 80%, rgba(11, 31, 29, ${a3}) 93%, rgba(11, 31, 29, 0) 100%)`,
+        visibility: 'visible',
+      }}
+    />
+  );
+}
+
+/**
  * SceneScrim
  *
  * One unified, reusable scrim layer for text over media (LoopVideo / SceneMedia).
@@ -11,15 +47,23 @@ import React from 'react';
  * - Fixed in size (causes 0 layout shift).
  * - aria-hidden="true", pointer-events-none.
  * - Operates on opacity and transform only.
- * - Sits strictly behind text areas; fades out with no visible edge using multi-stop eased gradients.
+ * - Uses radial-gradient ellipse closest-side with smooth multi-stop falloff to exactly zero.
  */
 export function SceneScrim({
   variant = 'top',
   overlayTestId,
   className = '',
-  reduced = false,
+  opacity,
 }) {
+  if (variant === 'line') {
+    return <LineScrim opacity={opacity} className={className} />;
+  }
+
   if (variant === 'left') {
+    const A = opacity ?? 0.45;
+    const a1 = (A * 0.94).toFixed(3);
+    const a2 = (A * 0.71).toFixed(3);
+    const a3 = (A * 0.31).toFixed(3);
     return (
       <div
         aria-hidden="true"
@@ -29,8 +73,7 @@ export function SceneScrim({
         <div
           data-testid={overlayTestId || 'work-scene-overlay'}
           style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(11, 31, 29, 0.45) 0%, rgba(11, 31, 29, 0.28) 45%, rgba(11, 31, 29, 0.10) 70%, rgba(11, 31, 29, 0) 100%)',
+            background: `radial-gradient(ellipse closest-side, rgba(11, 31, 29, ${A}) 0%, rgba(11, 31, 29, ${a1}) 60%, rgba(11, 31, 29, ${a2}) 80%, rgba(11, 31, 29, ${a3}) 93%, rgba(11, 31, 29, 0) 100%)`,
           }}
           className="work-scene-overlay pointer-events-none absolute top-16 left-4 sm:left-12 h-[340px] w-[90%] max-w-[560px]"
         />
@@ -39,6 +82,10 @@ export function SceneScrim({
   }
 
   if (variant === 'center' || variant === 'hero') {
+    const A = opacity ?? 0.45;
+    const a1 = (A * 0.94).toFixed(3);
+    const a2 = (A * 0.71).toFixed(3);
+    const a3 = (A * 0.31).toFixed(3);
     return (
       <div
         aria-hidden="true"
@@ -48,8 +95,7 @@ export function SceneScrim({
         <div
           data-testid={overlayTestId || 'hero-scene-overlay'}
           style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(11, 31, 29, 0.45) 0%, rgba(11, 31, 29, 0.28) 45%, rgba(11, 31, 29, 0.08) 70%, rgba(11, 31, 29, 0) 100%)',
+            background: `radial-gradient(ellipse closest-side, rgba(11, 31, 29, ${A}) 0%, rgba(11, 31, 29, ${a1}) 60%, rgba(11, 31, 29, ${a2}) 80%, rgba(11, 31, 29, ${a3}) 93%, rgba(11, 31, 29, 0) 100%)`,
           }}
           className="hero-scene-overlay pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[92%] max-w-[880px]"
         />
@@ -58,6 +104,10 @@ export function SceneScrim({
   }
 
   if (variant === 'bottom' || variant === 'finish') {
+    const A = opacity ?? 0.45;
+    const a1 = (A * 0.94).toFixed(3);
+    const a2 = (A * 0.71).toFixed(3);
+    const a3 = (A * 0.31).toFixed(3);
     return (
       <div
         aria-hidden="true"
@@ -67,8 +117,7 @@ export function SceneScrim({
         <div
           data-testid={overlayTestId || 'finish-scene-overlay'}
           style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(11, 31, 29, 0.45) 0%, rgba(11, 31, 29, 0.28) 45%, rgba(11, 31, 29, 0.08) 70%, rgba(11, 31, 29, 0) 100%)',
+            background: `radial-gradient(ellipse closest-side, rgba(11, 31, 29, ${A}) 0%, rgba(11, 31, 29, ${a1}) 60%, rgba(11, 31, 29, ${a2}) 80%, rgba(11, 31, 29, ${a3}) 93%, rgba(11, 31, 29, 0) 100%)`,
           }}
           className="finish-scene-overlay pointer-events-none absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 h-[260px] w-[92%] max-w-[820px]"
         />
@@ -76,26 +125,13 @@ export function SceneScrim({
     );
   }
 
-  // Default: 'top' (Scene S1 The Gap)
+  // Top variant for S1: legacy fixed-width block removed; per-line LineScrim attached to each line wrapper
   return (
     <div
       aria-hidden="true"
-      className={`scene-scrim scene-scrim-top pointer-events-none absolute inset-0 z-5 flex items-start justify-center ${className}`}
-    >
-      {/* Soft, feathered radial or elliptical gradient centred on text block, only slightly larger than the text (~15-25%), fading to fully transparent at its edge */}
-      <div
-        data-testid={overlayTestId || 'gap-scene-overlay'}
-        style={{
-          background:
-            'radial-gradient(ellipse at center, rgba(11, 31, 29, 0.65) 0%, rgba(11, 31, 29, 0.62) 60%, rgba(11, 31, 29, 0.45) 80%, rgba(11, 31, 29, 0.18) 92%, rgba(11, 31, 29, 0) 100%)',
-        }}
-        className={`gap-scene-overlay pointer-events-none absolute ${
-          reduced
-            ? 'top-[95px] h-[255px] sm:top-[95px] sm:h-[245px]'
-            : 'top-[105px] h-[170px] sm:top-[100px] sm:h-[190px]'
-        } w-[96%] max-w-[940px]`}
-      />
-    </div>
+      data-testid={overlayTestId || 'gap-scene-overlay'}
+      className="pointer-events-none absolute inset-0"
+    />
   );
 }
 

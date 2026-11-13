@@ -1,6 +1,6 @@
 import React, { useRef, useId } from 'react';
 import { SceneMedia } from '../SceneMedia.jsx';
-import { SceneScrim } from '../SceneScrim.jsx';
+import { SceneScrim, LineScrim } from '../SceneScrim.jsx';
 import { useSceneMedia } from '../../../lib/assets/useSceneMedia.js';
 import { BRAND_COLORS } from '../../../lib/assets/placeholders.js';
 import { User, Users } from 'lucide-react';
@@ -246,32 +246,40 @@ export function GapScene({ scene, isMobile, reduced }) {
         {reduced ? (
           /* Reduced Motion: All four lines stacked and fully readable with light text and subtle shadow */
           <div className="gap-lines-stacked flex flex-col items-center gap-3">
-            <h2 className="gap-line gap-line-1 font-display text-2xl font-bold tracking-tight story-text-legible sm:text-4xl">
+            <h2 className="gap-line gap-line-1 relative inline-block w-fit font-display text-2xl font-bold tracking-tight story-text-legible sm:text-4xl">
+              <LineScrim />
               Asha has skills.
             </h2>
-            <p className="gap-line gap-line-2 font-body text-xl font-medium story-text-legible sm:text-3xl">
+            <p className="gap-line gap-line-2 relative inline-block w-fit font-body text-xl font-medium story-text-legible sm:text-3xl">
+              <LineScrim />
               A campus club has tasks.
             </p>
-            <p className="gap-line gap-line-3 font-body text-xl font-semibold story-text-legible sm:text-3xl">
+            <p className="gap-line gap-line-3 relative inline-block w-fit font-body text-xl font-semibold story-text-legible sm:text-3xl">
+              <LineScrim />
               Between them, a gap.
             </p>
-            <p className="gap-line gap-line-4 font-display text-2xl font-bold tracking-tight story-text-legible sm:text-3xl">
+            <p className="gap-line gap-line-4 relative inline-block w-fit font-display text-2xl font-bold tracking-tight story-text-legible sm:text-3xl">
+              <LineScrim />
               SkillBridge builds the bridge.
             </p>
           </div>
         ) : (
           /* Scrubbed Story Stage: Lines fade and rise in sequence into stage with light text and subtle shadow */
           <div className="gap-stage relative flex h-32 w-full max-w-3xl items-center justify-center sm:h-36">
-            <h2 className="gap-line gap-line-1 absolute font-display text-3xl font-bold tracking-tight story-text-legible sm:text-5xl md:text-6xl">
+            <h2 className="gap-line gap-line-1 absolute w-fit font-display text-3xl font-bold tracking-tight story-text-legible sm:text-5xl md:text-6xl">
+              <LineScrim />
               Asha has skills.
             </h2>
-            <p className="gap-line gap-line-2 absolute font-body text-2xl font-medium story-text-legible sm:text-4xl md:text-5xl">
+            <p className="gap-line gap-line-2 absolute w-fit font-body text-2xl font-medium story-text-legible sm:text-4xl md:text-5xl">
+              <LineScrim />
               A campus club has tasks.
             </p>
-            <p className="gap-line gap-line-3 absolute font-body text-2xl font-semibold story-text-legible sm:text-4xl md:text-5xl">
+            <p className="gap-line gap-line-3 absolute w-fit font-body text-2xl font-semibold story-text-legible sm:text-4xl md:text-5xl">
+              <LineScrim />
               Between them, a gap.
             </p>
-            <p className="gap-line gap-line-4 absolute font-display text-3xl font-bold tracking-tight story-text-legible sm:text-5xl md:text-6xl">
+            <p className="gap-line gap-line-4 absolute w-fit font-display text-3xl font-bold tracking-tight story-text-legible sm:text-5xl md:text-6xl">
+              <LineScrim insetX="-inset-x-[25%] sm:-inset-x-[18%]" insetY="-inset-y-[85%] sm:-inset-y-[55%]" />
               SkillBridge builds the bridge.
             </p>
           </div>
