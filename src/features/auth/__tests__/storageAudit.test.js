@@ -57,8 +57,8 @@ describe('Storage Audit (Security Architecture Rule)', () => {
       const lines = withoutBlockComments.split('\n');
 
       lines.forEach((line, index) => {
-        // Strip line comments
-        const cleanLine = line.replace(/\/\/.*$/, '').trim();
+        // Strip line comments (handling both CRLF and LF)
+        const cleanLine = line.replace(/\r/g, '').replace(/\/\/.*$/, '').trim();
 
         // Check for localStorage in any file
         if (/\b(?:window\.)?localStorage\b/.test(cleanLine)) {

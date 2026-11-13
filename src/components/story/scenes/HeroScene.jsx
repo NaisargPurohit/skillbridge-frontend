@@ -2,7 +2,6 @@ import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../ui/Button.jsx';
 import { LoopVideo } from '../LoopVideo.jsx';
-import { SceneScrim } from '../SceneScrim.jsx';
 import { splitText } from '../../../lib/gsap/splitText.js';
 import { useMotion } from '../../../lib/gsap/motionPrefs.js';
 import { useLenis } from '../../../lib/scroll/ScrollProvider.jsx';
@@ -115,7 +114,7 @@ export function HeroScene({ _scene, _isMobile, reduced, renderNavbar = true }) {
 
   return (
     <div className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-ink text-sand">
-      {/* Background Media with Parallax container + Shared SceneScrim */}
+      {/* Background Media with Parallax container */}
       <div
         className="hero-bg pointer-events-none absolute inset-0 z-0 h-[120%] w-full"
         aria-hidden="true"
@@ -127,8 +126,8 @@ export function HeroScene({ _scene, _isMobile, reduced, renderNavbar = true }) {
           bg={BRAND_COLORS.ink}
           className="h-full w-full object-cover"
         />
-        {/* Shared dark ink scrim overlay to guarantee contrast */}
-        <SceneScrim variant="hero" overlayTestId="hero-scene-overlay" />
+        {/* Subtle overlay gradient to guarantee contrast */}
+        <div className="absolute inset-0 bg-ink/60" />
       </div>
 
       {/* Navbar with logo, Login and Sign up */}
@@ -143,19 +142,19 @@ export function HeroScene({ _scene, _isMobile, reduced, renderNavbar = true }) {
         {/* Mandatory scene H2 (eyebrow badge) */}
         <h2 className="hero-eyebrow mb-6 inline-flex items-center gap-2 rounded-chip border border-teal/40 bg-teal/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-soft shadow-soft">
           <Sparkles className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-          <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)]">Campus Micro-Work Platform</span>
+          <span>Campus Micro-Work Platform</span>
         </h2>
 
         {/* The ONLY <h1> on the page */}
         <h1
           ref={headlineRef}
-          className="font-display text-4xl font-extrabold tracking-tight text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.8)] sm:text-6xl md:text-7xl"
+          className="font-display text-4xl font-extrabold tracking-tight text-sand sm:text-6xl md:text-7xl"
         >
           Skills meet real work.
         </h1>
 
         {/* One-line sub-headline */}
-        <p className="hero-sub font-body mx-auto mt-6 max-w-2xl text-base leading-relaxed text-sand/90 drop-shadow [text-shadow:_0_1px_2px_rgba(0,0,0,0.8)] sm:text-xl">
+        <p className="hero-sub font-body mx-auto mt-6 max-w-2xl text-base leading-relaxed text-sand/80 sm:text-xl">
           Complete fixed-scope campus micro-tasks, earn virtual SkillCoins, and build your verified Impact Passport.
         </p>
 

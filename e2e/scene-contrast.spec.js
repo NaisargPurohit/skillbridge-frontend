@@ -78,13 +78,16 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
             window.scrollTo(0, targetY);
             st.scroll(targetY);
             st.update();
+            if (st.animation) {
+              st.animation.progress(p);
+            }
           } else {
             window.scrollTo(0, window.innerHeight * 1.5 * p);
           }
         }, progress);
 
-        // Allow frame and sequence drawing to settle
-        await page.waitForTimeout(250);
+        // Allow frame, scrub timeline and sequence drawing to fully settle
+        await page.waitForTimeout(650);
 
         // Capture full visual screenshot at 0.4, 0.6, and 1.0 for manual and QA visual verification
         if ([0.4, 0.6, 1.0].includes(progress)) {

@@ -9,13 +9,14 @@ import { User, Users } from 'lucide-react';
  * GapScene (Scene S1: The Gap)
  *
  * Layers (bottom to top):
- * 1. SceneMedia for 'gap' (ScrollSequence or procedural placeholder).
- * 2. Code-drawn SVG overlay with:
+ * 1. SceneMedia for 'gap' (ScrollSequence or procedural placeholder) with ambient overlay.
+ * 2. Shared soft top SceneScrim layer positioned behind text block (z-5, eased multi-stop gradient).
+ * 3. Code-drawn SVG overlay with bank markers (z-10, exact values from 9bc196f):
  *    - Two bank anchor points positioned with CSS variables (--bank-left-x, --bank-left-y, etc.)
  *    - Markers that pop in with labels 'Asha' and 'Campus club'
  *    - An arch bridge path animated via stroke-dasharray and stroke-dashoffset plus plank marks
  *    - Simple SVG cliffs and water fallback when media is in placeholder mode
- * 3. Text layer (real h2 and paragraphs):
+ * 4. Text layer (z-20, real h2 and paragraphs with light text and subtle shadow):
  *    - Line 1: 'Asha has skills.'
  *    - Line 2: 'A campus club has tasks.'
  *    - Line 3: 'Between them, a gap.'
@@ -57,11 +58,19 @@ export function GapScene({ scene, isMobile, reduced }) {
           sceneId={scene?.manifestId || 's1'}
           className="h-full w-full object-cover"
         />
+        {/* Subtle ambient gradient overlay for readability (values from 9bc196f) */}
+        <div
+          className="absolute inset-0 bg-sand/30 backdrop-blur-[1px]"
+          aria-hidden="true"
+        />
       </div>
+
+      {/* Shared soft top scrim layer behind text area (no visible edge, eased gradient) */}
+      <SceneScrim variant="top" overlayTestId="gap-scene-overlay" className="z-5" />
 
       {/* 2. Middle Layer: Code-drawn SVG Overlay */}
       <div
-        className="pointer-events-none absolute inset-0 z-15 h-full w-full"
+        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
         aria-hidden="true"
       >
         <svg
@@ -70,12 +79,6 @@ export function GapScene({ scene, isMobile, reduced }) {
           className="h-full w-full"
         >
           <defs>
-            {/* Dual dark outline/shadow filter for bridge stroke on both light water and dark trees */}
-            <filter id={`${clipId}-bridge-shadow`} x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="0" stdDeviation="2.5" floodColor="#061211" floodOpacity="0.95" />
-              <feDropShadow dx="0" dy="2.5" stdDeviation="4" floodColor="#061211" floodOpacity="0.9" />
-            </filter>
-
             <linearGradient id={`${clipId}-bridge-grad`} x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor={BRAND_COLORS.teal} />
               <stop offset="50%" stopColor={BRAND_COLORS.tealSoft} />
@@ -144,15 +147,15 @@ export function GapScene({ scene, isMobile, reduced }) {
             </g>
           )}
 
-          {/* Bridge Arch Paths (Connecting 220,390 to 780,390) with dark outline/shadow */}
-          <g className="gap-bridge-group" filter={`url(#${clipId}-bridge-shadow)`}>
+          {/* Bridge Arch Paths (Connecting 220,390 to 780,390) - values restored from 9bc196f */}
+          <g className="gap-bridge-group">
             {/* Primary Arch Span */}
             <path
               d="M 220 390 Q 500 270 780 390"
-              className="gap-bridge-arch gap-bridge-path"
+              className="gap-bridge-path"
               fill="none"
               stroke={`url(#${clipId}-bridge-grad)`}
-              strokeWidth="7"
+              strokeWidth="5"
               strokeLinecap="round"
               pathLength="1000"
               strokeDasharray="1000"
@@ -165,7 +168,7 @@ export function GapScene({ scene, isMobile, reduced }) {
               className="gap-bridge-deck gap-bridge-path"
               fill="none"
               stroke={BRAND_COLORS.ink}
-              strokeWidth="5"
+              strokeWidth="3.5"
               strokeLinecap="round"
               pathLength="1000"
               strokeDasharray="1000"
@@ -187,8 +190,8 @@ export function GapScene({ scene, isMobile, reduced }) {
                   x2={x}
                   y2={deckY + 4}
                   className="gap-bridge-plank"
-                  stroke={BRAND_COLORS.tealSoft}
-                  strokeWidth="3"
+                  stroke={BRAND_COLORS.teal}
+                  strokeWidth="2"
                   strokeLinecap="round"
                   opacity={reduced ? 1 : 0}
                 />
@@ -196,28 +199,20 @@ export function GapScene({ scene, isMobile, reduced }) {
             })}
           </g>
         </svg>
-      </div>
 
-      {/* Shared dark ink scrim layer behind text area ensuring >= 4.5:1 text contrast across footage */}
-      <SceneScrim variant="top" overlayTestId="gap-scene-overlay" className="z-10" />
-
-      {/* Bank Markers with High-Contrast Labels on Dark Ink Badge - positioned above scrim */}
-      <div
-        className="pointer-events-none absolute inset-0 z-20 h-full w-full"
-        aria-hidden="true"
-      >
+        {/* Bank Markers with Labels - values and structure restored from 9bc196f */}
         {/* Left Marker: Asha */}
         <div
           style={{ left: 'var(--bank-left-x)', top: 'var(--bank-left-y)' }}
           className="gap-marker gap-marker-asha absolute -translate-x-1/2 -translate-y-full pb-3 text-center"
         >
           <div className="flex flex-col items-center">
-            <div className="flex items-center gap-1.5 rounded-chip border border-teal/40 bg-ink/95 px-3 py-1 text-xs font-bold text-sand shadow-soft backdrop-blur-sm">
-              <User className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
-              <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)]">Asha</span>
+            <div className="flex items-center gap-1.5 rounded-chip border border-teal/30 bg-sand/95 px-3 py-1 text-xs font-bold text-teal shadow-soft backdrop-blur-sm">
+              <User className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Asha</span>
             </div>
             <div className="relative mt-1 flex h-4 w-4 items-center justify-center">
-              <span className="absolute h-3 w-3 rounded-full bg-teal ring-2 ring-ink/80 shadow-md" />
+              <span className="absolute h-3 w-3 rounded-full bg-teal" />
               <span className="absolute h-full w-full animate-ping rounded-full bg-teal opacity-60" />
             </div>
           </div>
@@ -229,12 +224,12 @@ export function GapScene({ scene, isMobile, reduced }) {
           className="gap-marker gap-marker-club absolute -translate-x-1/2 -translate-y-full pb-3 text-center"
         >
           <div className="flex flex-col items-center">
-            <div className="flex items-center gap-1.5 rounded-chip border border-amber/40 bg-ink/95 px-3 py-1 text-xs font-bold text-sand shadow-soft backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 rounded-chip border border-amber/40 bg-sand/95 px-3 py-1 text-xs font-bold text-ink shadow-soft backdrop-blur-sm">
               <Users className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
-              <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)]">Campus club</span>
+              <span>Campus club</span>
             </div>
             <div className="relative mt-1 flex h-4 w-4 items-center justify-center">
-              <span className="absolute h-3 w-3 rounded-full bg-amber ring-2 ring-ink/80 shadow-md" />
+              <span className="absolute h-3 w-3 rounded-full bg-amber" />
               <span className="absolute h-full w-full animate-ping rounded-full bg-amber opacity-60" />
             </div>
           </div>
@@ -242,22 +237,22 @@ export function GapScene({ scene, isMobile, reduced }) {
       </div>
 
       {/* 3. Top Layer: Text Layer (Real H2 and Paragraphs, Light Text on Scrim) */}
-      <div className="gap-text-layer relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-start pl-4 pr-14 pt-14 text-center sm:px-6 sm:pt-16 lg:px-8">
+      <div className="gap-text-layer relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-start pl-4 pr-14 pt-20 text-center sm:px-6 lg:px-8">
         {/* Eyebrow badge */}
-        <div className="mb-3 inline-flex items-center gap-2 rounded-chip border border-teal-soft/30 bg-ink/90 px-3.5 py-1 text-xs font-semibold text-teal-soft shadow-soft backdrop-blur-sm sm:mb-4">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-chip border border-teal-soft/30 bg-ink/90 px-3.5 py-1 text-xs font-semibold text-teal-soft shadow-soft backdrop-blur-sm">
           <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)]">The Real-World Disconnect</span>
         </div>
 
         {reduced ? (
           /* Reduced Motion: All four lines stacked and fully readable with light text and subtle shadow */
-          <div className="gap-lines-stacked flex flex-col items-center gap-2 sm:gap-2.5">
-            <h2 className="gap-line gap-line-1 font-display text-2xl font-bold tracking-tight text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-3xl">
+          <div className="gap-lines-stacked flex flex-col items-center gap-3">
+            <h2 className="gap-line gap-line-1 font-display text-2xl font-bold tracking-tight text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-4xl">
               Asha has skills.
             </h2>
-            <p className="gap-line gap-line-2 font-body text-lg font-medium text-sand/90 drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-2xl">
+            <p className="gap-line gap-line-2 font-body text-xl font-medium text-sand/90 drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-3xl">
               A campus club has tasks.
             </p>
-            <p className="gap-line gap-line-3 font-body text-lg font-semibold text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-2xl">
+            <p className="gap-line gap-line-3 font-body text-xl font-semibold text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-3xl">
               Between them, a gap.
             </p>
             <p className="gap-line gap-line-4 font-display text-2xl font-bold tracking-tight text-sand drop-shadow-md [text-shadow:_0_2px_4px_rgba(0,0,0,0.9),_0_1px_2px_rgba(0,0,0,0.8)] sm:text-3xl">
@@ -291,11 +286,12 @@ export function GapScene({ scene, isMobile, reduced }) {
 
 /**
  * Builds the GSAP timeline mapping for Scene S1:
+ * Values restored from 9bc196f:
  * - 0 to 1 drives sequence frame index.
  * - 0.08 to 0.28: Line 1 ('Asha has skills.')
- * - 0.28 to 0.50: Line 2 ('A campus club has tasks.') + markers ('Asha' & 'Campus club') pop in + bridge arch spans across.
- * - 0.50 to 0.68: Line 3 ('Between them, a gap.') + bridge deck traces across.
- * - 0.68 to 0.95: Planks illuminate across the bridge, and final line ('SkillBridge builds the bridge.') appears.
+ * - 0.28 to 0.50: Line 2 ('A campus club has tasks.') + markers ('Asha' & 'Campus club') pop in.
+ * - 0.50 to 0.68: Line 3 ('Between them, a gap.')
+ * - 0.68 to 0.95: Bridge draws across + planks fade in, and final line ('SkillBridge builds the bridge.') appears.
  * - 0.95 to 1.00: Hold final state.
  *
  * @param {object} ctx GSAP context object
@@ -309,8 +305,6 @@ export function build(ctx) {
   const line3 = q('.gap-line-3');
   const line4 = q('.gap-line-4');
   const markers = q('.gap-marker');
-  const bridgeArch = q('.gap-bridge-arch');
-  const bridgeDeck = q('.gap-bridge-deck');
   const bridgePaths = q('.gap-bridge-path');
   const bridgePlanks = q('.gap-bridge-plank');
 
@@ -371,13 +365,6 @@ export function build(ctx) {
     0.44
   );
 
-  // Bridge Arch begins spanning at 0.28 so it is clearly visible at 0.40 and 0.60
-  timeline.to(
-    bridgeArch,
-    { strokeDashoffset: 0, ease: 'power1.inOut', duration: 0.22 },
-    0.28
-  );
-
   // 3. Line 3: 0.50 to 0.68
   timeline.fromTo(
     line3,
@@ -391,16 +378,16 @@ export function build(ctx) {
     0.62
   );
 
-  // 4. Bridge walking deck completes, vertical suspension planks fade in, and Final line appears
+  // 4. Bridge draws and Final line appears: 0.68 to 0.95
   timeline.to(
-    bridgeDeck,
-    { strokeDashoffset: 0, ease: 'power1.inOut', duration: 0.24 },
-    0.48
+    bridgePaths,
+    { strokeDashoffset: 0, ease: 'none', duration: 0.22 },
+    0.68
   );
   timeline.to(
     bridgePlanks,
-    { opacity: 1, stagger: 0.015, ease: 'power1.out', duration: 0.18 },
-    0.68
+    { opacity: 1, stagger: 0.015, ease: 'power1.out', duration: 0.15 },
+    0.74
   );
   timeline.fromTo(
     line4,
