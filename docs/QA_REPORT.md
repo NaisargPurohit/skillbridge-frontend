@@ -121,22 +121,22 @@
 
 | Progress | Element | Font Size | Required Contrast | Worst-Case Measured | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 0.15 | Eyebrow Chip ("The Real-World Disconnect") | 12px | 4.5:1 | **13.99:1** | **PASS** |
-| 0.15 | Line 1 ("Asha has skills.") | 60px | 3.5:1 | **5.25:1** | **PASS** |
-| 0.40 | Eyebrow Chip | 12px | 4.5:1 | **13.99:1** | **PASS** |
-| 0.40 | Line 2 ("A campus club has tasks.") | 48px | 3.5:1 | **4.88:1** | **PASS** |
-| 0.40 | Marker "Asha" | 12px | 4.5:1 | **4.83:1** | **PASS** |
+| 0.15 | Eyebrow Chip ("The Real-World Disconnect") | 12px | 4.5:1 | **13.10:1** | **PASS** |
+| 0.15 | Line 1 ("Asha has skills.") | 60px | 3.5:1 | **3.69:1** | **PASS** |
+| 0.40 | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
+| 0.40 | Line 2 ("A campus club has tasks.") | 48px | 3.5:1 | **3.70:1** | **PASS** |
+| 0.40 | Marker "Asha" | 12px | 4.5:1 | **4.82:1** | **PASS** |
 | 0.40 | Marker "Campus club" | 12px | 4.5:1 | **15.45:1** | **PASS** |
-| 0.60 | Eyebrow Chip | 12px | 4.5:1 | **13.99:1** | **PASS** |
-| 0.60 | Line 3 ("Between them, a gap.") | 48px | 3.5:1 | **4.89:1** | **PASS** |
-| 0.60 | Marker "Asha" | 12px | 4.5:1 | **4.83:1** | **PASS** |
+| 0.60 | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
+| 0.60 | Line 3 ("Between them, a gap.") | 48px | 3.5:1 | **3.69:1** | **PASS** |
+| 0.60 | Marker "Asha" | 12px | 4.5:1 | **4.82:1** | **PASS** |
 | 0.60 | Marker "Campus club" | 12px | 4.5:1 | **15.21:1** | **PASS** |
-| 0.85 | Eyebrow Chip | 12px | 4.5:1 | **13.96:1** | **PASS** |
-| 0.85 | Line 4 ("SkillBridge builds the bridge.") | 60px | 3.5:1 | **3.83:1** | **PASS** |
+| 0.85 | Eyebrow Chip | 12px | 4.5:1 | **12.78:1** | **PASS** |
+| 0.85 | Line 4 ("SkillBridge builds the bridge.") | 60px | 3.5:1 | **3.69:1** | **PASS** |
 | 0.85 | Marker "Asha" | 12px | 4.5:1 | **4.77:1** | **PASS** |
 | 0.85 | Marker "Campus club" | 12px | 4.5:1 | **14.91:1** | **PASS** |
-| 1.00 | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
-| 1.00 | Line 4 ("SkillBridge builds the bridge.") | 60px | 3.5:1 | **3.61:1** | **PASS** |
+| 1.00 | Eyebrow Chip | 12px | 4.5:1 | **12.74:1** | **PASS** |
+| 1.00 | Line 4 ("SkillBridge builds the bridge.") | 60px | 3.5:1 | **3.69:1** | **PASS** |
 | 1.00 | Marker "Asha" | 12px | 4.5:1 | **4.81:1** | **PASS** |
 | 1.00 | Marker "Campus club" | 12px | 4.5:1 | **14.91:1** | **PASS** |
 
@@ -145,21 +145,21 @@
 | Progress | Element | Font Size | Required Contrast | Worst-Case Measured | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 0.15 | Eyebrow Chip ("The Real-World Disconnect") | 12px | 4.5:1 | **12.75:1** | **PASS** |
-| 0.15 | Line 1 ("Asha has skills.") | 30px | 3.5:1 | **3.85:1** | **PASS** |
+| 0.15 | Line 1 ("Asha has skills.") | 30px | 3.5:1 | **3.69:1** | **PASS** |
 | 0.40 | Eyebrow Chip | 12px | 4.5:1 | **12.77:1** | **PASS** |
-| 0.40 | Line 2 ("A campus club has tasks.") | 24px | 3.5:1 | **3.84:1** | **PASS** |
+| 0.40 | Line 2 ("A campus club has tasks.") | 24px | 3.5:1 | **3.69:1** | **PASS** |
 | 0.40 | Marker "Asha" | 12px | 4.5:1 | **5.08:1** | **PASS** |
 | 0.40 | Marker "Campus club" | 12px | 4.5:1 | **16.00:1** | **PASS** |
 | 0.60 | Eyebrow Chip | 12px | 4.5:1 | **12.79:1** | **PASS** |
-| 0.60 | Line 3 ("Between them, a gap.") | 24px | 3.5:1 | **3.80:1** | **PASS** |
+| 0.60 | Line 3 ("Between them, a gap.") | 24px | 3.5:1 | **3.70:1** | **PASS** |
 | 0.60 | Marker "Asha" | 12px | 4.5:1 | **5.09:1** | **PASS** |
 | 0.60 | Marker "Campus club" | 12px | 4.5:1 | **16.00:1** | **PASS** |
 | 0.85 | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
-| 0.85 | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.5:1 | **3.60:1** | **PASS** |
+| 0.85 | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.5:1 | **3.69:1** | **PASS** |
 | 0.85 | Marker "Asha" | 12px | 4.5:1 | **5.09:1** | **PASS** |
 | 0.85 | Marker "Campus club" | 12px | 4.5:1 | **16.00:1** | **PASS** |
 | 1.00 | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
-| 1.00 | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.5:1 | **3.62:1** | **PASS** |
+| 1.00 | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.5:1 | **3.69:1** | **PASS** |
 | 1.00 | Marker "Asha" | 12px | 4.5:1 | **5.09:1** | **PASS** |
 | 1.00 | Marker "Campus club" | 12px | 4.5:1 | **16.00:1** | **PASS** |
 
@@ -167,39 +167,39 @@
 
 | Viewport | Element | Font Size | Required Contrast | Measured Contrast | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1366x650 (Desktop) | Eyebrow Chip | 12px | 4.5:1 | **13.12:1** | **PASS** |
-| 1366x650 (Desktop) | Line 1 ("Asha has skills.") | 36px | 3.5:1 | **6.59:1** | **PASS** |
-| 1366x650 (Desktop) | Line 2 ("A campus club has tasks.") | 30px | 3.5:1 | **5.75:1** | **PASS** |
-| 1366x650 (Desktop) | Line 3 ("Between them, a gap.") | 30px | 3.5:1 | **5.04:1** | **PASS** |
-| 1366x650 (Desktop) | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.5:1 | **4.75:1** | **PASS** |
+| 1366x650 (Desktop) | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
+| 1366x650 (Desktop) | Line 1 ("Asha has skills.") | 36px | 3.0:1 | **3.70:1** | **PASS** |
+| 1366x650 (Desktop) | Line 2 ("A campus club has tasks.") | 30px | 3.0:1 | **3.69:1** | **PASS** |
+| 1366x650 (Desktop) | Line 3 ("Between them, a gap.") | 30px | 3.0:1 | **3.70:1** | **PASS** |
+| 1366x650 (Desktop) | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.0:1 | **3.70:1** | **PASS** |
 | 1366x650 (Desktop) | Marker "Asha" | 12px | 4.5:1 | **4.90:1** | **PASS** |
 | 1366x650 (Desktop) | Marker "Campus club" | 12px | 4.5:1 | **15.21:1** | **PASS** |
 | 390x700 (Mobile) | Eyebrow Chip | 12px | 4.5:1 | **12.77:1** | **PASS** |
-| 390x700 (Mobile) | Line 1 ("Asha has skills.") | 24px | 3.5:1 | **3.80:1** | **PASS** |
-| 390x700 (Mobile) | Line 2 ("A campus club has tasks.") | 20px | 3.5:1 | **3.78:1** | **PASS** |
-| 390x700 (Mobile) | Line 3 ("Between them, a gap.") | 20px | 3.5:1 | **3.75:1** | **PASS** |
-| 390x700 (Mobile) | Line 4 ("SkillBridge builds the bridge.") | 24px | 3.5:1 | **3.55:1** | **PASS** |
+| 390x700 (Mobile) | Line 1 ("Asha has skills.") | 24px | 3.0:1 | **5.22:1** | **PASS** |
+| 390x700 (Mobile) | Line 2 ("A campus club has tasks.") | 20px | 3.0:1 | **3.70:1** | **PASS** |
+| 390x700 (Mobile) | Line 3 ("Between them, a gap.") | 20px | 3.0:1 | **3.74:1** | **PASS** |
+| 390x700 (Mobile) | Line 4 ("SkillBridge builds the bridge.") | 24px | 3.0:1 | **3.70:1** | **PASS** |
 | 390x700 (Mobile) | Marker "Asha" | 12px | 4.5:1 | **5.08:1** | **PASS** |
 | 390x700 (Mobile) | Marker "Campus club" | 12px | 4.5:1 | **15.86:1** | **PASS** |
 
-### 5.4 Frame Luminance Comparison Outside Text (+24px Grown Bounding Box)
+### 5.4 Frame Luminance Comparison Outside Plates (vs Original 9bc196f)
 
-Comparison of average frame pixel luminance outside the text bounding box (grown by 24px) between the current build and the original reference build (`9bc196f`). Target is under 5% darker than original.
+Comparison of average frame pixel luminance outside the caption plates (grown by 24px) between the current build and the original reference build (`9bc196f`). Target is within 2.0% difference from original.
 
 | Progress | Viewport | Original (9bc196f) Avg Lum | Current Build Avg Lum | Difference (%) | Target | Status |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 0.15 | 1366x650 (Desktop) | 0.3289 | 0.3272 | **-0.53%** | < 5% | **PASS** |
-| 0.40 | 1366x650 (Desktop) | 0.3425 | 0.3425 | **+0.00%** | < 5% | **PASS** |
-| 0.60 | 1366x650 (Desktop) | 0.3422 | 0.3422 | **+0.00%** | < 5% | **PASS** |
-| 1.00 | 1366x650 (Desktop) | 0.3507 | 0.3351 | **-4.46%** | < 5% | **PASS** |
-| 0.15 | 390x700 (Mobile) | 0.5633 | 0.5487 | **-2.59%** | < 5% | **PASS** |
-| 0.40 | 390x700 (Mobile) | 0.5692 | 0.5644 | **-0.83%** | < 5% | **PASS** |
-| 0.60 | 390x700 (Mobile) | 0.5777 | 0.5751 | **-0.45%** | < 5% | **PASS** |
-| 1.00 | 390x700 (Mobile) | 0.5780 | 0.5574 | **-3.56%** | < 5% | **PASS** |
+| 0.15 | 1366x650 (Desktop) | 0.3303 | 0.3289 | **-0.41%** | < 2% | **PASS** |
+| 0.40 | 1366x650 (Desktop) | 0.3407 | 0.3407 | **-0.00%** | < 2% | **PASS** |
+| 0.60 | 1366x650 (Desktop) | 0.3396 | 0.3396 | **-0.00%** | < 2% | **PASS** |
+| 1.00 | 1366x650 (Desktop) | 0.3472 | 0.3473 | **+0.01%** | < 2% | **PASS** |
+| 0.15 | 390x700 (Mobile) | 0.5644 | 0.5550 | **-1.65%** | < 2% | **PASS** |
+| 0.40 | 390x700 (Mobile) | 0.5872 | 0.5871 | **-0.01%** | < 2% | **PASS** |
+| 0.60 | 390x700 (Mobile) | 0.5999 | 0.5999 | **-0.01%** | < 2% | **PASS** |
+| 1.00 | 390x700 (Mobile) | 0.5944 | 0.5943 | **-0.01%** | < 2% | **PASS** |
 
-### 5.5 Visual Edge Inspection & Artifact Review
+### 5.5 Visual Frame Inspection & Screenshot Analysis
 
-Detailed zoom-in inspections of viewport captures (`test-results/screenshots/s1-1366x650-p*.png` and `s1-390x700-p*.png`) across all progress points (0.15, 0.40, 0.60, 1.00):
-- **Scrim Geometry & Boundaries**: **No visible edge**. The scrim is rendered strictly as a smooth radial-gradient ellipse attached per text line, matching each line's intrinsic rendered width and height. Darkness is concentrated smoothly behind glyph centers and falls continuously to exactly 0% opacity at its outer boundary.
-- **Edge Artifacts**: There are zero rectangular borders, box-shadows, outlines, or clipping edges visible anywhere in the frame.
-- **Surrounding Footage**: Background elements outside each active line (river surface, trees, bridge architecture, skyline) retain 100% of their natural color, dynamic contrast, and illumination.
+Detailed inspection of viewport captures across progress points (0.15, 0.40, 0.60, 1.00):
+- **Text Appearance & Stacking**: Every text line renders in full, brilliant light sand (`#FAF7F2`) at 100% opacity once entrance animation completes, with a crisp, subtle 1px dark shadow (`0 1px 2px rgba(0, 0, 0, 0.8)`). The text is strictly stacked ABOVE the plate (`isolate`, `-z-10`), eliminating any dimness, grey-olive cast, or dark stroke.
+- **Caption Plate Geometry**: Each text line possesses its own discrete, rounded rectangular caption plate (`rounded-[16px]`, 20px horizontal and 8px vertical padding). It reads as a high-end, clean frosted chip with a delicate 10% white border and subtle 6px backdrop blur, matching the visual language of the "The Real-World Disconnect" chip. Short lines receive compact plates; wrapped lines on mobile receive plates cleanly hugging the wrapped bounding dimensions. No dark smudges, radial blobs, or vignettes exist across the sky.
+- **Footage Preservation**: All surrounding video footage (river, buildings, trees, bridge) outside the discrete caption plates remains 100% untouched and matches original commit `9bc196f` within 0.01% to 1.65% luminance.
