@@ -1,44 +1,69 @@
 import React from 'react';
 
 /**
+ * CaptionPlate (formerly LineScrim)
+ *
+ * A small caption plate per text line:
+ * - A rounded rectangle (16px radius) hugging that line's real width
+ *   with comfortable padding (20px horizontal and 8px vertical).
+ * - Background: brand ink (#0B1F1D) at about 50 to 60 percent opacity (55%),
+ *   with a no-blur fallback of about 62% ink opacity if backdrop-filter is unsupported.
+ * - Border: thin light border (1px solid rgba(255, 255, 255, 0.10)).
+ * - Backdrop filter: blur(6px) for a subtle frosted glass effect.
+ * - Matches the look of the "The Real-World Disconnect" chip so they feel like one family.
+ * - aria-hidden="true", pointer-events-none, -z-10 (strictly behind text in stacking context).
+ * - Zero layout shift, animates opacity and transform together with the line.
+ */
+export function CaptionPlate({
+  className = '',
+  insetX = '-inset-x-5',
+  insetY = '-inset-y-2',
+  style = {},
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`caption-plate gap-line-plate pointer-events-none absolute ${insetX} ${insetY} rounded-[16px] -z-10 ${className}`}
+      style={{
+        visibility: 'visible',
+        ...style,
+      }}
+    />
+  );
+}
+
+// Backward compatibility alias for LineScrim
+export const LineScrim = CaptionPlate;
+
+/**
  * SceneScrim
  *
- * One unified, reusable scrim layer for text over media (LoopVideo / SceneMedia).
- * Creates a dark ink gradient behind text areas to guarantee WCAG 2.2 AA (>= 4.5:1)
- * contrast across bright footage, golden-hour skies, or busy video sequences.
+ * Shared scene overlay container for story scenes.
+ * Maintains DOM data-testid markers (e.g. gap-scene-overlay, work-scene-overlay)
+ * without drawing any full-screen darkening, bands, vignettes, or smudges.
  *
  * Rules:
  * - Fixed in size (causes 0 layout shift).
  * - aria-hidden="true", pointer-events-none.
  * - Operates on opacity and transform only.
- * - Shared across S0 (Hero), S1 (Gap), S5 (Work), and S9 (Finish).
+ * - No dark blobs, bands, or tints outside the per-line caption plates.
  */
 export function SceneScrim({
   variant = 'top',
   overlayTestId,
   className = '',
-  baseClassName = '',
 }) {
+  if (variant === 'line') {
+    return <CaptionPlate className={className} />;
+  }
+
   if (variant === 'left') {
     return (
       <div
         aria-hidden="true"
+        data-testid={overlayTestId || 'work-scene-overlay'}
         className={`scene-scrim scene-scrim-left pointer-events-none absolute inset-0 z-10 ${className}`}
-      >
-        {/* Base dark tint layer ensuring high contrast over all footage */}
-        <div
-          className={`work-scene-base-dark absolute inset-0 bg-ink/75 pointer-events-none ${baseClassName}`}
-        />
-        {/* Directional gradient focused behind left-column text */}
-        <div
-          data-testid={overlayTestId || 'work-scene-overlay'}
-          className="work-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/95 via-ink/90 to-ink/95 sm:bg-gradient-to-r sm:from-ink/95 sm:via-ink/90 sm:to-ink/85 pointer-events-none"
-        />
-        {/* Ambient subtle teal glow */}
-        <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-teal/15 via-transparent to-transparent opacity-60 pointer-events-none"
-        />
-      </div>
+      />
     );
   }
 
@@ -46,18 +71,9 @@ export function SceneScrim({
     return (
       <div
         aria-hidden="true"
+        data-testid={overlayTestId || 'hero-scene-overlay'}
         className={`scene-scrim scene-scrim-center pointer-events-none absolute inset-0 z-10 ${className}`}
-      >
-        {/* Base dark tint layer */}
-        <div
-          className={`absolute inset-0 bg-ink/70 pointer-events-none ${baseClassName}`}
-        />
-        {/* Centered dark gradient overlay */}
-        <div
-          data-testid={overlayTestId || 'hero-scene-overlay'}
-          className="hero-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/75 to-ink/90 pointer-events-none"
-        />
-      </div>
+      />
     );
   }
 
@@ -65,43 +81,20 @@ export function SceneScrim({
     return (
       <div
         aria-hidden="true"
+        data-testid={overlayTestId || 'finish-scene-overlay'}
         className={`scene-scrim scene-scrim-finish pointer-events-none absolute inset-0 z-10 ${className}`}
-      >
-        {/* Base dark tint layer replacing previous light sand tint */}
-        <div
-          className={`finish-scene-base-tint absolute inset-0 bg-ink/75 pointer-events-none ${baseClassName}`}
-        />
-        {/* Warm sunrise dark gradient overlay */}
-        <div
-          data-testid={overlayTestId || 'finish-scene-overlay'}
-          className="finish-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/85 to-ink/95 pointer-events-none"
-        />
-        {/* Subtle sunrise ambient glow */}
-        <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent opacity-40 pointer-events-none"
-        />
-      </div>
+      />
     );
   }
 
-  // Default: 'top' (e.g. S1 The Gap)
+  // Top variant for S1
   return (
     <div
       aria-hidden="true"
-      className={`scene-scrim scene-scrim-top pointer-events-none absolute inset-0 z-10 ${className}`}
-    >
-      {/* Base dark tint layer ensuring no bright river/sky pixels leak through without sufficient darkening */}
-      <div
-        className={`gap-scene-base-dark absolute inset-0 bg-ink/70 pointer-events-none ${baseClassName}`}
-      />
-      {/* Dark ink gradient concentrated from the top behind the narrative text area */}
-      <div
-        data-testid={overlayTestId || 'gap-scene-overlay'}
-        className="gap-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/95 via-ink/90 via-45% to-ink/40 pointer-events-none"
-      />
-    </div>
+      data-testid={overlayTestId || 'gap-scene-overlay'}
+      className={`scene-scrim scene-scrim-top pointer-events-none absolute inset-0 ${className}`}
+    />
   );
 }
 
 export default SceneScrim;
-

@@ -110,4 +110,22 @@ test.describe('Landing Page End-to-End Smoke Tests @key-flow', () => {
       await expect(link).toBeAttached();
     }
   });
+
+  test('confirms no horizontal scroll at 360px and 390px viewports', async ({ page }) => {
+    for (const width of [360, 390]) {
+      await page.setViewportSize({ width, height: 740 });
+      await page.goto('/');
+      const main = page.locator('#main-content');
+      await expect(main).toBeVisible({ timeout: 15000 });
+      await page.waitForTimeout(500);
+
+      const hasHorizontalScroll = await page.evaluate(() => {
+        return (
+          document.documentElement.scrollWidth > window.innerWidth ||
+          document.body.scrollWidth > window.innerWidth
+        );
+      });
+      expect(hasHorizontalScroll).toBe(false);
+    }
+  });
 });

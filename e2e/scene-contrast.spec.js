@@ -49,6 +49,9 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
   for (const vp of VIEWPORTS) {
     test(`samples real pixels and verifies contrast >= 4.5:1 at ${vp.name}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.addInitScript(() => {
+        window.__SB_TEST__ = true;
+      });
       await page.goto('/');
 
       // Wait for main content to mount
@@ -71,17 +74,29 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
             (s) => s.trigger?.id === 'gap' || s.vars?.trigger?.id === 'gap'
           );
           if (st) {
-            const targetY = st.start + p * (st.end - st.start);
+            const targetY = st.start + Math.min(p, 0.98) * (st.end - st.start);
             window.scrollTo(0, targetY);
             st.scroll(targetY);
             st.update();
+            if (st.animation) {
+              st.animation.progress(p);
+            }
           } else {
             window.scrollTo(0, window.innerHeight * 1.5 * p);
           }
         }, progress);
 
-        // Allow frame and sequence drawing to settle
-        await page.waitForTimeout(250);
+        // Allow frame, scrub timeline and sequence drawing to fully settle
+        await page.waitForTimeout(750);
+
+        // Capture full visual screenshot at 0.15, 0.4, 0.6, and 1.0 for manual and QA visual verification
+        if ([0.15, 0.4, 0.6, 1.0].includes(progress)) {
+          const fs = await import('fs');
+          if (!fs.existsSync('test-results/screenshots')) {
+            fs.mkdirSync('test-results/screenshots', { recursive: true });
+          }
+          await page.screenshot({ path: `test-results/screenshots/s1-${vp.width}x${vp.height}-p${progress}.png` });
+        }
 
         // Identify candidate elements for current progress
         const elementConfigs = [
@@ -93,25 +108,25 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
           {
             name: 'Line 1 ("Asha has skills.")',
             selector: '.gap-line-1',
-            minRatio: 3.0,
+            minRatio: 3.5,
             activeAt: (p) => p <= 0.28,
           },
           {
             name: 'Line 2 ("A campus club has tasks.")',
             selector: '.gap-line-2',
-            minRatio: 3.0,
+            minRatio: 3.5,
             activeAt: (p) => p >= 0.28 && p <= 0.50,
           },
           {
             name: 'Line 3 ("Between them, a gap.")',
             selector: '.gap-line-3',
-            minRatio: 3.0,
+            minRatio: 3.5,
             activeAt: (p) => p >= 0.50 && p <= 0.68,
           },
           {
             name: 'Line 4 ("SkillBridge builds the bridge.")',
             selector: '.gap-line-4',
-            minRatio: 3.0,
+            minRatio: 3.5,
             activeAt: (p) => p >= 0.68,
           },
           {
@@ -302,6 +317,9 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
         viewport: { width: vp.width, height: vp.height },
       });
       const page = await context.newPage();
+      await page.addInitScript(() => {
+        window.__SB_TEST__ = true;
+      });
       await page.goto('/');
 
       const main = page.locator('#main-content');

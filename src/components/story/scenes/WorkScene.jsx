@@ -1,7 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { Sparkles, Coins, Check, Zap } from 'lucide-react';
 import { SceneMedia } from '../SceneMedia.jsx';
-import { SceneScrim } from '../SceneScrim.jsx';
 import { TimelineStepper, WORK_TIMELINE_STEPS } from '../TimelineStepper.jsx';
 import { StreakCalendar } from '../../../features/dashboard/components/StreakCalendar.jsx';
 
@@ -200,8 +199,22 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
           className="h-full w-full object-cover"
           altOverride="Afternoon to evening sequence showing focused campus project execution."
         />
-        {/* Shared dark ink scrim overlay ensuring WCAG 2.2 AA (>= 4.5:1) contrast across all scroll positions */}
-        <SceneScrim variant="left" overlayTestId="work-scene-overlay" />
+        {/* Base dark tint layer ensuring no text ever sits on pale or white placeholder areas */}
+        <div
+          className="work-scene-base-dark absolute inset-0 bg-ink/75 pointer-events-none"
+          aria-hidden="true"
+        />
+        {/* Strong dark ink gradient overlay ensuring WCAG 2.2 AA (>= 4.5:1) contrast across all scroll positions */}
+        <div
+          data-testid="work-scene-overlay"
+          className="work-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/95 via-ink/90 to-ink/95 sm:bg-gradient-to-r sm:from-ink/95 sm:via-ink/90 sm:to-ink/85 pointer-events-none"
+          aria-hidden="true"
+        />
+        {/* Ambient subtle teal glow */}
+        <div
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-teal/15 via-transparent to-transparent opacity-60 pointer-events-none"
+          aria-hidden="true"
+        />
       </div>
 
       {/* 2. Content Container: Left Heading + Right Glass-Style Panel */}
