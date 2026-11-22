@@ -14,7 +14,7 @@ const DEFAULT_PROJECT_ROOT = path.resolve(__dirname, '..');
 export const RAW_FILE_MAPPINGS = {
   gap: { sceneId: 's1', type: 'sequence', filename: 'gap.mp4' },
   work: { sceneId: 's5', type: 'sequence', filename: 'work.mp4' },
-  impact: { sceneId: 's7', type: 'sequence', filename: 'impact.mp4' },
+  impact: { sceneId: 's9', type: 'sequence', filename: 'impact.mp4' },
   'hero-loop': { sceneId: 's2', type: 'loop', filename: 'hero-loop.mp4' },
   // Direct scene ID mappings
   s0: { sceneId: 's0', type: 'sequence', filename: 's0.mp4' },
@@ -193,7 +193,7 @@ export async function processAssets({
     console.log('   Expected inputs (drop any into assets-raw/):');
     console.log('   - gap.mp4       -> Scene S1 (Sequence)');
     console.log('   - work.mp4      -> Scene S5 (Sequence)');
-    console.log('   - impact.mp4    -> Scene S7 (Sequence)');
+    console.log('   - impact.mp4    -> Scene S9 (Sequence)');
     console.log('   - hero-loop.mp4 -> Scene S2 (Loop)');
     console.log('   - or s0.mp4..s9.mp4 for direct scene numbering.\n');
     console.log('Website continues running safely with procedural placeholders.\n');

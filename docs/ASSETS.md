@@ -13,7 +13,7 @@ Drop raw source clips (from Google Flow or 3D animations) into the `assets-raw/`
 assets-raw/
   ├── gap.mp4       # Scene S1 (Sequence: Classroom vs Real Work)
   ├── work.mp4      # Scene S5 (Sequence: Milestone Momentum & Streak)
-  ├── impact.mp4    # Scene S7 (Sequence: Verified Impact Passport)
+  ├── impact.mp4    # Scene S9 (Sequence: Build Your Bridge)
   ├── hero-loop.mp4 # Scene S2 (Loop: 100 SkillCoins rotating balance)
   └── [or s0.mp4..s9.mp4 for direct scene numbering]
 ```
