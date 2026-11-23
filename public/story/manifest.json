@@ -217,19 +217,19 @@
     "s9": {
       "type": "sequence",
       "dir": "/story/s9",
-      "frames": 90,
+      "frames": 120,
       "start": 0,
       "digits": 4,
       "ext": "webp",
       "desktop": {
-        "folder": "desktop",
-        "width": 1920,
-        "height": 1080
+        "folder": "d",
+        "width": 1280,
+        "height": 720
       },
       "mobile": {
-        "folder": "mobile",
-        "width": 768,
-        "height": 1024
+        "folder": "m",
+        "width": 720,
+        "height": 406
       },
       "poster": "/story/s9/poster.webp",
       "focal": [
