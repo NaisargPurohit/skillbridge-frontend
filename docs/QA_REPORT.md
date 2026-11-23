@@ -203,3 +203,83 @@ Detailed inspection of viewport captures across progress points (0.15, 0.40, 0.6
 - **Text Appearance & Stacking**: Every text line renders in full, brilliant light sand (`#FAF7F2`) at 100% opacity once entrance animation completes, with a crisp, subtle 1px dark shadow (`0 1px 2px rgba(0, 0, 0, 0.8)`). The text is strictly stacked ABOVE the plate (`isolate`, `-z-10`), eliminating any dimness, grey-olive cast, or dark stroke.
 - **Caption Plate Geometry**: Each text line possesses its own discrete, rounded rectangular caption plate (`rounded-[16px]`, 20px horizontal and 8px vertical padding). It reads as a high-end, clean frosted chip with a delicate 10% white border and subtle 6px backdrop blur, matching the visual language of the "The Real-World Disconnect" chip. Short lines receive compact plates; wrapped lines on mobile receive plates cleanly hugging the wrapped bounding dimensions. No dark smudges, radial blobs, or vignettes exist across the sky.
 - **Footage Preservation**: All surrounding video footage (river, buildings, trees, bridge) outside the discrete caption plates remains 100% untouched and matches original commit `9bc196f` within 0.01% to 1.65% luminance.
+
+---
+
+## 5.6 Scene S9 Real-Pixel Contrast Audit ("Build your bridge")
+
+**Audit Tool**: Playwright Chromium real-pixel frame sampler (`e2e/scene-contrast.spec.js`)  
+**Standard**: WCAG 2.2 Level AA ($\ge 4.5:1$ for normal text, $\ge 3.0:1$ for text $\ge 24\text{px}$, $\ge 3.0:1$ for graphical/button edges)  
+**Footage Integrity Target**: Average frame luminance outside caption plates ($\ge 24\text{px}$ buffer) within 2.0% difference from raw footage.
+
+### 5.6.1 Desktop (1366x650) Scrubbing Sequence
+
+| Progress | Element | Font Size | Required Contrast | Measured Contrast | Status |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| 0.50 | Eyebrow Chip ("Your Turn") | 12px | 4.5:1 | **13.64:1** | **PASS** |
+| 0.50 | Heading ("Build your bridge.") | 36px | 3.0:1 | **8.51:1** | **PASS** |
+| 0.50 | Sub-line ("Real tasks. Verified work...") | 18px | 4.5:1 | **8.51:1** | **PASS** |
+| 0.80 | Eyebrow Chip ("Your Turn") | 12px | 4.5:1 | **13.78:1** | **PASS** |
+| 0.80 | Heading ("Build your bridge.") | 36px | 3.0:1 | **8.51:1** | **PASS** |
+| 0.80 | Sub-line ("Real tasks. Verified work...") | 18px | 4.5:1 | **8.50:1** | **PASS** |
+| 0.80 | Primary CTA ("Create your account") | 14px | 4.5:1 | **5.12:1** | **PASS** |
+| 0.80 | Secondary CTA ("Post a task") | 14px | 4.5:1 | **4.86:1** | **PASS** |
+| 1.00 | Eyebrow Chip ("Your Turn") | 12px | 4.5:1 | **13.49:1** | **PASS** |
+| 1.00 | Heading ("Build your bridge.") | 36px | 3.0:1 | **8.52:1** | **PASS** |
+| 1.00 | Sub-line ("Real tasks. Verified work...") | 18px | 4.5:1 | **8.49:1** | **PASS** |
+| 1.00 | Primary CTA ("Create your account") | 14px | 4.5:1 | **5.12:1** | **PASS** |
+| 1.00 | Secondary CTA ("Post a task") | 14px | 4.5:1 | **4.86:1** | **PASS** |
+
+### 5.6.2 Mobile (390x700) Scrubbing Sequence
+
+| Progress | Element | Font Size | Required Contrast | Measured Contrast | Status |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| 0.50 | Eyebrow Chip ("Your Turn") | 12px | 4.5:1 | **11.79:1** | **PASS** |
+| 0.50 | Heading ("Build your bridge.") | 30px | 3.0:1 | **11.24:1** | **PASS** |
+| 0.50 | Sub-line ("Real tasks. Verified work...") | 16px | 4.5:1 | **8.52:1** | **PASS** |
+| 0.80 | Eyebrow Chip ("Your Turn") | 12px | 4.5:1 | **11.79:1** | **PASS** |
+| 0.80 | Heading ("Build your bridge.") | 30px | 3.0:1 | **11.08:1** | **PASS** |
+| 0.80 | Sub-line ("Real tasks. Verified work...") | 16px | 4.5:1 | **8.52:1** | **PASS** |
+| 0.80 | Primary CTA ("Create your account") | 14px | 4.5:1 | **5.12:1** | **PASS** |
+| 0.80 | Secondary CTA ("Post a task") | 14px | 4.5:1 | **4.86:1** | **PASS** |
+| 1.00 | Eyebrow Chip ("Your Turn") | 12px | 4.5:1 | **11.64:1** | **PASS** |
+| 1.00 | Heading ("Build your bridge.") | 30px | 3.0:1 | **9.51:1** | **PASS** |
+| 1.00 | Sub-line ("Real tasks. Verified work...") | 16px | 4.5:1 | **8.64:1** | **PASS** |
+| 1.00 | Primary CTA ("Create your account") | 14px | 4.5:1 | **5.12:1** | **PASS** |
+| 1.00 | Secondary CTA ("Post a task") | 14px | 4.5:1 | **4.86:1** | **PASS** |
+
+### 5.6.3 Prefers-Reduced-Motion (Static Layout)
+
+| Viewport | Element | Font Size | Required Contrast | Measured Contrast | Status |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| 1366x650 (Desktop) | Eyebrow Chip ("Your Turn") | 12px | 4.5:1 | **13.64:1** | **PASS** |
+| 1366x650 (Desktop) | Heading ("Build your bridge.") | 36px | 3.0:1 | **8.51:1** | **PASS** |
+| 1366x650 (Desktop) | Sub-line ("Real tasks. Verified work...") | 18px | 4.5:1 | **8.51:1** | **PASS** |
+| 1366x650 (Desktop) | Primary CTA ("Create your account") | 14px | 4.5:1 | **5.12:1** | **PASS** |
+| 1366x650 (Desktop) | Secondary CTA ("Post a task") | 14px | 4.5:1 | **4.86:1** | **PASS** |
+| 390x700 (Mobile) | Eyebrow Chip ("Your Turn") | 12px | 4.5:1 | **11.79:1** | **PASS** |
+| 390x700 (Mobile) | Heading ("Build your bridge.") | 30px | 3.0:1 | **11.24:1** | **PASS** |
+| 390x700 (Mobile) | Sub-line ("Real tasks. Verified work...") | 16px | 4.5:1 | **8.52:1** | **PASS** |
+| 390x700 (Mobile) | Primary CTA ("Create your account") | 14px | 4.5:1 | **5.12:1** | **PASS** |
+| 390x700 (Mobile) | Secondary CTA ("Post a task") | 14px | 4.5:1 | **4.86:1** | **PASS** |
+
+### 5.6.4 Frame Luminance Outside Plates Comparison (Raw Footage vs With UI Plates)
+
+Comparison of average frame pixel luminance outside the caption plates (grown by 24px) against raw footage with all overlays hidden. Target is within 2.0% difference.
+
+| Progress | Viewport | Raw Footage Avg Lum | Current Build Avg Lum | Difference (%) | Target | Status |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0.50 | 1366x650 (Desktop) | 0.1847 | 0.1847 | **0.00%** | < 2% | **PASS** |
+| 0.80 | 1366x650 (Desktop) | 0.1806 | 0.1806 | **0.00%** | < 2% | **PASS** |
+| 1.00 | 1366x650 (Desktop) | 0.2038 | 0.2038 | **0.00%** | < 2% | **PASS** |
+| 0.50 | 390x700 (Mobile) | 0.4418 | 0.4418 | **0.00%** | < 2% | **PASS** |
+| 0.80 | 390x700 (Mobile) | 0.4446 | 0.4446 | **0.00%** | < 2% | **PASS** |
+| 1.00 | 390x700 (Mobile) | 0.4599 | 0.4599 | **0.00%** | < 2% | **PASS** |
+
+### 5.6.5 Visual Frame Inspection & Footbridge Preservation
+
+- **Full-Strength Footage**: With the elimination of the 90% opaque pale sand tint and bottom radial glow, the rich sunrise morning footage of the finished footbridge, pedestrians crossing, lanterns, and golden horizon renders at full optical fidelity.
+- **Finished Bridge Visibility**: Relocating text and CTA buttons to the upper third leaves the lower two-thirds of the viewport completely clear across both desktop and mobile resolutions. The viewer clearly sees the physical bridge rather than having it obscured by text blocks.
+- **Omission of SVG Arc**: In real footage mode, the drawn SVG bridge arc is suppressed so it no longer floats disconnected from the physical structure. In placeholder mode, the drawn arc remains active.
+- **F15 Keyboard Accessibility**: Buttons remain un-focusable (`tabindex="-1"`, `aria-hidden="true"`) until the reveal completes at progress $\ge 0.80$, at which point keyboard focus and Tab traversal function smoothly without trapping.
+- **No Progress Rail Interference**: Safe mobile layout (`pl-4 pr-14`) prevents any text or button elements from colliding with the 44px right-hand progress rail at 360px and 390px viewports with zero horizontal scroll.
