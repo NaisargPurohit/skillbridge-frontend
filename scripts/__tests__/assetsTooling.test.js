@@ -314,7 +314,7 @@ describe('Raw file mapping and ffmpeg detector', () => {
   it('maps key scene names to correct scene IDs', () => {
     expect(RAW_FILE_MAPPINGS.gap.sceneId).toBe('s1');
     expect(RAW_FILE_MAPPINGS.work.sceneId).toBe('s5');
-    expect(RAW_FILE_MAPPINGS.impact.sceneId).toBe('s7');
+    expect(RAW_FILE_MAPPINGS.impact.sceneId).toBe('s9');
     expect(RAW_FILE_MAPPINGS['hero-loop'].sceneId).toBe('s2');
   });
 
