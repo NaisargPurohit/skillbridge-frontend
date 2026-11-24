@@ -85,6 +85,8 @@ export function useSceneMedia(sceneId = 's0') {
     type: effectiveType,
     frameCount,
     getFrameUrl,
+    mp4: scene?.mp4 || '',
+    webm: scene?.webm || '',
     poster: scene?.poster || '',
     alt: scene?.alt || '',
     bg: scene?.bg || '#0B1F1D',

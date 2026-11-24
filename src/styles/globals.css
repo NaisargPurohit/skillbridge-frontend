@@ -102,6 +102,22 @@
     }
   }
 
+  /* Hero scene caption plate: dark frosted plate ensuring >= 4.5:1 text contrast over corridor footage */
+  .hero-caption-plate {
+    background-color: rgba(11, 31, 29, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+
+  @supports (backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px)) {
+    .hero-caption-plate {
+      background-color: rgba(11, 31, 29, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  }
+
   /* Work scene caption plate: solid dark frosted plate ensuring >= 4.5:1 / 3:1 text contrast over window footage */
   .work-caption-plate {
     background-color: rgba(11, 31, 29, 0.92);

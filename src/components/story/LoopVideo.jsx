@@ -25,6 +25,7 @@ export function LoopVideo({
   const containerRef = useRef(null);
   const [canPlay, setCanPlay] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [posterError, setPosterError] = useState(false);
   const { reduced } = useMotion();
 
   const saveData = useMemo(() => {
@@ -34,7 +35,20 @@ export function LoopVideo({
     return false;
   }, []);
 
-  const shouldRenderPosterOnly = reduced || saveData || isPlaceholder || hasError;
+  const hasSources = Boolean(
+    (webm && typeof webm === 'string' && webm.trim().length > 0) ||
+    (mp4 && typeof mp4 === 'string' && mp4.trim().length > 0)
+  );
+
+  const shouldRenderPosterOnly = Boolean(
+    reduced || saveData || isPlaceholder || hasError || !hasSources
+  );
+
+  useEffect(() => {
+    if (!hasSources) {
+      setCanPlay(false);
+    }
+  }, [hasSources]);
 
   // Pause playback when video is off screen
   useEffect(() => {
@@ -80,10 +94,11 @@ export function LoopVideo({
       aria-label={alt || `Scene ${sceneId} loop`}
     >
       {/* 1. Poster / Static fallback layer */}
-      {poster && !isPlaceholder ? (
+      {poster && !isPlaceholder && !posterError ? (
         <img
           src={poster}
           alt={alt || `Scene ${sceneId} preview`}
+          onError={() => setPosterError(true)}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
             canPlay && !shouldRenderPosterOnly ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
@@ -107,8 +122,8 @@ export function LoopVideo({
         </div>
       )}
 
-      {/* 2. Video element (rendered only when full motion & data allowed) */}
-      {!shouldRenderPosterOnly && (webm || mp4) && (
+      {/* 2. Video element (rendered only when full motion & data allowed and sources exist) */}
+      {!shouldRenderPosterOnly && hasSources && (
         <video
           ref={videoRef}
           muted
@@ -125,8 +140,8 @@ export function LoopVideo({
           }`}
           style={{ objectPosition }}
         >
-          {webm && <source src={webm} type="video/webm" />}
-          {mp4 && <source src={mp4} type="video/mp4" />}
+          {webm && <source src={webm} type="video/webm" onError={() => setHasError(true)} />}
+          {mp4 && <source src={mp4} type="video/mp4" onError={() => setHasError(true)} />}
         </video>
       )}
     </div>
