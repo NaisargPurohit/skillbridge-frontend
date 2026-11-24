@@ -61,7 +61,6 @@ export function FinishScene({ scene, isMobile: _isMobile = false, reduced = fals
         <SceneScrim
           variant="finish"
           overlayTestId="finish-scene-overlay"
-          className="z-5"
           reduced={reduced}
         />
 
