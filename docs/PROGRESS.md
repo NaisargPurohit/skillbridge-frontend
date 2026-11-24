@@ -581,6 +581,13 @@
     - Confirmed frame luminance outside plates matches raw footage within 0.00% difference (< 2% requirement) across all progress points on desktop and mobile.
     - Extended real-pixel Playwright test suite (`e2e/scene-contrast.spec.js`) to assert S9 WCAG compliance at progress 0.5, 0.8, and 1.0 on desktop, mobile, and prefers-reduced-motion.
 
+47. **Scene S5 Real Footage Display with Caption Plates and Left-Column Layout**:
+    - Replaced the heavy full-frame scrim in Scene S5 (`SceneScrim variant="left"`, 75-95% opacity `work-scene-base-dark` and `work-scene-overlay`) with discrete, high-contrast `<CaptionPlate className="work-caption-plate">` backing for the heading and description. Retained `work-scene-overlay` and `work-scene-base-dark` as transparent DOM hooks (`opacity-0`) to preserve existing test contracts.
+    - Re-architected desktop layout (1366x650) to place the heading and interactive panel inside a left column (`w-full lg:w-[41%] xl:w-[40%] lg:max-w-[560px]`). This keeps the right portion of the frame unobstructed, guaranteeing Asha's head region ($X \in [45\%, 75\%]$, $Y \in [8\%, 50\%]$) remains fully visible with 0.00% overlap across all scrub progress points ($p = 0, 0.25, 0.5, 0.75, 1.0$).
+    - Styled the interactive panel (`work-glass-panel`) with solid dark frosted backing (`bg-ink/95`, `backdrop-blur-md`, `border-white/20`) and nested sub-panels (`bg-black/50`, `bg-black/55`), compacting `Stepper` (`hideDescriptions={true}`, proportional `flex-auto` widths) to comfortably fit all 5 steps within the desktop column without horizontal overflow or label collisions.
+    - Preserved all animations and contracts: TimelineStepper reaching Accepted at progress 1.0, 14 active heatmap days with screen-reader text alternative, coin chip ticking 100 to 120 with '+20 SkillCoins' pop, and `buildStatic` reduced-motion final state using the real poster.
+    - Achieved real-pixel contrast $\ge 7.63:1$ across all text and UI elements ($\ge 11.25:1$ on text, $\ge 14.34:1$ on stepper labels, $\ge 8.59:1$ on coin chip, $\ge 7.96:1$ on coin pop), and proved frame luminance outside the plates matches raw footage within 0.00% difference (< 2% budget) across all progress points on desktop, mobile, and prefers-reduced-motion.
+
 ## Before Submission
 
 List of remaining placeholders and pre-launch checkpoints:

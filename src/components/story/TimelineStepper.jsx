@@ -27,6 +27,7 @@ export function TimelineStepper({
   currentStep = 0,
   className = '',
   ariaLabel = 'Task workflow steps',
+  hideDescriptions = true,
 }) {
   return (
     <div
@@ -39,6 +40,7 @@ export function TimelineStepper({
         ariaLabel={ariaLabel}
         className="w-full"
         variant="dark"
+        hideDescriptions={hideDescriptions}
       />
     </div>
   );
