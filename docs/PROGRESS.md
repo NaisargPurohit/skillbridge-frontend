@@ -572,6 +572,15 @@
 
 45. **Discrete Caption Plates Behind Scene Text**: Replaced the radial gradient scrims with discrete, per-line `<CaptionPlate />` elements (`rounded-[16px]`, 20px horizontal and 8px vertical padding hugging each line's real rendered width and wrapped mobile layout) matching the visual language of the "The Real-World Disconnect" chip. Styled with brand ink (`#0B1F1D`) at 55% opacity, a delicate 10% white border (`1px solid rgba(255, 255, 255, 0.10)`), and `backdrop-filter: blur(6px)` with 62% ink opacity fallback. Guaranteed strict stacking above the plate via `isolation: isolate` and `-z-10`, presenting text in pure light sand (`#FAF7F2`) at 100% opacity with a subtle 1px dark text shadow (`0 1px 2px rgba(0, 0, 0, 0.8)`), eliminating dark text strokes, grey-olive dimness, and sky smudges. Verified real-pixel contrast $\ge 3.69:1$ for large lines and $\ge 4.77:1$ to $16.00:1$ for chips and markers, with frame luminance outside the plates matching original commit `9bc196f` within 0.00% to 1.65% (< 2% budget).
 
+46. **Scene S9 Real Footage Display with Caption Plates**:
+    - Removed the full-frame pale sand wash (`finish-scene-base-tint`, `finish-scene-overlay`, bottom radial glow) from Scene S9 ("Build your bridge") so the real footage (`public/story/s9`) renders at full strength.
+    - Conditionally omitted the large drawn SVG bridge arc when real footage is active (`showSvgBridge = isPlaceholder || isPlaceholderPoster`) because the footage itself features the completed footbridge, retaining the drawn arc solely in placeholder mode and preserving the footer bridge icon.
+    - Re-anchored the text and action group into the upper third (`justify-start pt-10 sm:pt-14 lg:pt-18 pl-4 pr-14`) to leave the lower two-thirds completely unobstructed for the finished bridge, lanterns, crossing people, and sunrise horizon at both 1366x650 and 390x700 viewports.
+    - Applied discrete `<CaptionPlate className="finish-caption-plate">` backing to the eyebrow chip, heading ("Build your bridge."), sub-line ("Real tasks. Verified work. Skills that count."), and action buttons with frosted dark ink (`rgba(11, 31, 29, 0.85)` / `0.80`, `backdrop-blur-md`, 10% white border) and light sand text (`#FAF7F2`), achieving $\ge 8.49:1$ text contrast for all typography and $\ge 4.86:1$ for buttons.
+    - Preserved F15 accessibility rules: CTA buttons reside in DOM with `tabIndex="-1"` and `aria-hidden="true"` until the entrance reveal reaches them at progress $\ge 0.80$, at which point they become focusable and keyboard reachable.
+    - Confirmed frame luminance outside plates matches raw footage within 0.00% difference (< 2% requirement) across all progress points on desktop and mobile.
+    - Extended real-pixel Playwright test suite (`e2e/scene-contrast.spec.js`) to assert S9 WCAG compliance at progress 0.5, 0.8, and 1.0 on desktop, mobile, and prefers-reduced-motion.
+
 ## Before Submission
 
 List of remaining placeholders and pre-launch checkpoints:

@@ -10,7 +10,7 @@ import { User, Users } from 'lucide-react';
  *
  * Layers (bottom to top):
  * 1. SceneMedia for 'gap' (ScrollSequence or procedural placeholder) with ambient overlay.
- * 2. Shared soft top SceneScrim layer positioned behind text block (z-5, eased multi-stop gradient).
+ * 2. Shared soft top SceneScrim layer positioned behind text block (default scrim z-index, eased multi-stop gradient).
  * 3. Code-drawn SVG overlay with bank markers (z-10, exact values from 9bc196f):
  *    - Two bank anchor points positioned with CSS variables (--bank-left-x, --bank-left-y, etc.)
  *    - Markers that pop in with labels 'Asha' and 'Campus club'
@@ -66,7 +66,7 @@ export function GapScene({ scene, isMobile, reduced }) {
       </div>
 
       {/* Shared soft local scrim layer behind text area (elliptical gradient, no full-width band) */}
-      <SceneScrim variant="top" overlayTestId="gap-scene-overlay" className="z-5" reduced={reduced} />
+      <SceneScrim variant="top" overlayTestId="gap-scene-overlay" reduced={reduced} />
 
       {/* 2. Middle Layer: Code-drawn SVG Overlay */}
       <div
