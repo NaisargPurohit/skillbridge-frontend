@@ -16,6 +16,7 @@ export function Stepper({
   ariaLabel = 'Progress steps',
   className = '',
   variant = 'light',
+  hideDescriptions = false,
 }) {
   const isLight = variant === 'light';
   return (
@@ -28,28 +29,28 @@ export function Stepper({
           return (
             <li
               key={step.label}
-              className={`relative flex flex-1 items-center ${
+              className={`relative flex ${hideDescriptions ? 'flex-auto' : 'flex-1'} items-center min-w-0 ${
                 idx === steps.length - 1 ? 'flex-none' : ''
               }`}
             >
               <div
-                className="flex items-center gap-2.5"
+                className={`flex items-center ${hideDescriptions ? 'gap-1' : 'gap-1.5'} shrink-0`}
                 aria-current={isCurrent ? 'step' : undefined}
               >
                 {/* Step Circle */}
                 <div
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors duration-micro ${
+                  className={`flex ${hideDescriptions ? 'h-6 w-6 sm:h-6.5 sm:w-6.5' : 'h-6.5 w-6.5 sm:h-7 sm:w-7'} shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors duration-micro ${
                     isCompleted
                       ? 'bg-teal text-white shadow-xs'
                       : isCurrent
                         ? 'border-2 border-teal bg-teal-soft font-extrabold text-teal ring-4 ring-teal/20'
                         : isLight
                           ? 'border border-teal/20 bg-sand/60 text-[#4B5563]'
-                          : 'dark:border-teal-soft/20 border border-surface-border bg-white text-surface-muted dark:bg-[#132B29]'
+                          : 'dark:border-teal-soft/20 border border-surface-border bg-white text-surface-muted dark:bg-[#132B29] dark:text-sand/80'
                   }`}
                 >
                   {isCompleted ? (
-                    <Check className="h-4 w-4" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   ) : (
                     <span className="tabular-nums">{idx + 1}</span>
                   )}
@@ -58,21 +59,21 @@ export function Stepper({
                 {/* Step Label */}
                 <div className="hidden sm:block">
                   <p
-                    className={`text-xs ${
+                    className={`text-[11px] ${hideDescriptions ? '' : 'sm:text-xs'} ${
                       isCurrent
-                        ? 'font-bold text-teal'
+                        ? 'font-bold text-teal dark:text-teal-soft'
                         : isCompleted
                           ? isLight
                             ? 'font-semibold text-ink'
                             : 'text-surface-text dark:text-sand'
                           : isLight
                             ? 'font-medium text-[#4B5563]'
-                            : 'text-surface-muted'
+                            : 'text-surface-muted dark:text-sand/80'
                     }`}
                   >
                     {step.label}
                   </p>
-                  {step.description && (
+                  {!hideDescriptions && step.description && (
                     <p className={`text-[11px] ${isLight ? 'text-[#6B7280]' : 'text-surface-muted'}`}>
                       {step.description}
                     </p>
@@ -83,7 +84,7 @@ export function Stepper({
               {/* Connecting Bar */}
               {idx < steps.length - 1 && (
                 <div
-                  className={`mx-3 hidden h-0.5 flex-1 transition-colors duration-micro sm:block ${
+                  className={`mx-1 ${hideDescriptions ? '' : 'sm:mx-1.5'} hidden h-0.5 min-w-[6px] flex-1 transition-colors duration-micro sm:block ${
                     idx < currentStep
                       ? 'bg-teal'
                       : isLight

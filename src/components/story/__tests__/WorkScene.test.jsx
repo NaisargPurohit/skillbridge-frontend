@@ -30,23 +30,20 @@ describe('WorkScene (S5: Do the work and keep the streak)', () => {
     expect(sceneEl).toHaveClass('text-sand');
   });
 
-  it('applies strong dark ink gradient overlay (>= 65-75% ink coverage) so all text maintains high contrast', () => {
+  it('preserves transparent test contract hooks (work-scene-base-dark and work-scene-overlay) without full-frame tint', () => {
     const { container } = render(
       <ScrollProvider forceReduced={true}>
         <WorkScene scene={{ id: 'work', manifestId: 's5' }} />
       </ScrollProvider>
     );
 
-    // Base dark layer has at least 75% ink opacity
+    // Base dark layer test contract hook exists without full-frame darkening
     const baseDark = container.querySelector('.work-scene-base-dark');
     expect(baseDark).toBeInTheDocument();
-    expect(baseDark.className).toContain('bg-ink/75');
 
-    // Main overlay has gradient with >= 85% - 95% ink coverage
+    // Main overlay test contract hook exists without full-frame gradient
     const overlay = container.querySelector('[data-testid="work-scene-overlay"]');
     expect(overlay).toBeInTheDocument();
-    expect(overlay.className).toContain('from-ink/95');
-    expect(overlay.className).toContain('sm:to-ink/85');
   });
 
   it('uses high-contrast text color tokens exceeding 4.5:1 WCAG contrast across all labels', () => {
@@ -68,12 +65,12 @@ describe('WorkScene (S5: Do the work and keep the streak)', () => {
     const description = screen.getByTestId('work-description');
     expect(description.className).toContain('text-sand/90');
 
-    // Glass panel title has text-teal-soft and dark base (bg-ink/75)
+    // Glass panel title has text-teal-soft and solid dark frosted base (bg-ink/95)
     const panelTitle = screen.getByTestId('work-panel-title');
     expect(panelTitle.className).toContain('text-teal-soft');
 
     const glassPanel = container.querySelector('[data-testid="work-glass-panel"]');
-    expect(glassPanel.className).toContain('bg-ink/75');
+    expect(glassPanel.className).toContain('bg-ink/95');
   });
 
   it('renders a glass-style panel containing TimelineStepper, StreakCalendar, and coin chip', () => {

@@ -283,3 +283,87 @@ Comparison of average frame pixel luminance outside the caption plates (grown by
 - **Omission of SVG Arc**: In real footage mode, the drawn SVG bridge arc is suppressed so it no longer floats disconnected from the physical structure. In placeholder mode, the drawn arc remains active.
 - **F15 Keyboard Accessibility**: Buttons remain un-focusable (`tabindex="-1"`, `aria-hidden="true"`) until the reveal completes at progress $\ge 0.80$, at which point keyboard focus and Tab traversal function smoothly without trapping.
 - **No Progress Rail Interference**: Safe mobile layout (`pl-4 pr-14`) prevents any text or button elements from colliding with the 44px right-hand progress rail at 360px and 390px viewports with zero horizontal scroll.
+
+---
+
+## 5.7 Scene S5 Real Footage & Caption Plates Audit (Task F11/S5)
+
+### 5.7.1 Scope & Context
+- **Scene**: S5 ("Do the work. Keep the streak.") with real footage (`public/story/s5`).
+- **Audit Tool**: Playwright real-pixel audit test suite (`e2e/scene-contrast.spec.js`).
+- **Viewports Tested**: Desktop (1366x650), Mobile (390x700), Prefers-Reduced-Motion.
+- **Scrub Points Tested**: $p = 0.20, 0.50, 0.80, 1.00$ on desktop, and static layout under `prefers-reduced-motion: reduce`.
+- **Asha Face Overlap Tested**: $p = 0, 0.25, 0.50, 0.75, 1.00$ at 1366x650. Target: 0.00% overlap.
+
+### 5.7.2 Worst-Case Desktop Real-Pixel Contrast Summary (1366x650)
+
+| Element | Level / Font Size | Required Ratio | Worst-Case Measured | Scrub Point | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Eyebrow Chip ("Milestone Delivery") | Small (12px) | 4.5:1 | **11.95:1** | $p=0.20$ | **PASS** |
+| Heading ("Do the work. Keep the streak.") | Large (30px) | 3.0:1 | **11.52:1** | $p=0.20$ | **PASS** |
+| Description ("Deliver your project...") | Body (14px) | 4.5:1 | **11.25:1** | $p=0.80$ | **PASS** |
+| Stepper Label 1 ("Applied") | Small (11px) | 4.5:1 | **16.95:1** | $p=0.20$ | **PASS** |
+| Stepper Label 2 ("Assigned") | Small (11px) | 4.5:1 | **17.49:1** | $p=0.20$ | **PASS** |
+| Stepper Label 3 ("Submitted") | Small (11px) | 4.5:1 | **16.70:1** | $p=0.50$ | **PASS** |
+| Stepper Label 4 ("Revision") | Small (11px) | 4.5:1 | **17.49:1** | $p=0.20$ | **PASS** |
+| Stepper Label 5 ("Accepted") | Small (11px) | 4.5:1 | **14.34:1** | $p=1.00$ | **PASS** |
+| Streak Count ("Day 14") | Medium (20px bold) | 4.5:1 | **8.76:1** | $p=0.20$ | **PASS** |
+| Streak Label ("Active Streak") | Small (12px) | 4.5:1 | **17.49:1** | $p=0.20$ | **PASS** |
+| Heatmap Legend ("Active Days") | Small (12px) | 4.5:1 | **11.34:1** | $p=0.20$ | **PASS** |
+| Heatmap Day 1 Label | Small (11px) | 4.5:1 | **12.55:1** | $p=0.80$ | **PASS** |
+| Heatmap Day 7 Label | Small (11px) | 4.5:1 | **11.90:1** | $p=0.50$ | **PASS** |
+| Heatmap Day 14 Label | Small (11px) | 4.5:1 | **12.40:1** | $p=1.00$ | **PASS** |
+| Coin Chip ("100/120 SkillCoins") | Body (14px bold) | 4.5:1 | **8.59:1** | $p=1.00$ | **PASS** |
+| Coin Reward Pop ("+20 SkillCoins") | Small (12px bold) | 4.5:1 | **7.96:1** | $p=1.00$ | **PASS** |
+
+### 5.7.3 Prefers-Reduced-Motion Real-Pixel Contrast Table
+
+| Viewport | Element | Font Size | Required Contrast | Measured Contrast | Status |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| 1366x650 (Desktop) | Eyebrow Chip ("Milestone Delivery") | 12px | 4.5:1 | **12.00:1** | **PASS** |
+| 1366x650 (Desktop) | Heading ("Do the work. Keep the streak.") | 30px | 3.0:1 | **11.74:1** | **PASS** |
+| 1366x650 (Desktop) | Description ("Deliver your project...") | 14px | 4.5:1 | **11.70:1** | **PASS** |
+| 1366x650 (Desktop) | Stepper Label 1 ("Applied") | 11px | 4.5:1 | **17.76:1** | **PASS** |
+| 1366x650 (Desktop) | Stepper Label 5 ("Accepted") | 11px | 4.5:1 | **16.59:1** | **PASS** |
+| 1366x650 (Desktop) | Streak Count ("Day 14") | 20px | 4.5:1 | **8.84:1** | **PASS** |
+| 1366x650 (Desktop) | Streak Label ("Active Streak") | 12px | 4.5:1 | **17.61:1** | **PASS** |
+| 1366x650 (Desktop) | Heatmap Legend ("Active Days") | 12px | 4.5:1 | **11.34:1** | **PASS** |
+| 1366x650 (Desktop) | Heatmap Day 1 Label | 11px | 4.5:1 | **12.56:1** | **PASS** |
+| 1366x650 (Desktop) | Heatmap Day 14 Label | 11px | 4.5:1 | **12.24:1** | **PASS** |
+| 1366x650 (Desktop) | Coin Chip ("120 SkillCoins") | 14px | 4.5:1 | **7.63:1** | **PASS** |
+| 1366x650 (Desktop) | Coin Reward Pop ("+20 SkillCoins") | 12px | 4.5:1 | **7.96:1** | **PASS** |
+| 390x700 (Mobile) | Eyebrow Chip ("Milestone Delivery") | 12px | 4.5:1 | **12.12:1** | **PASS** |
+| 390x700 (Mobile) | Heading ("Do the work. Keep the streak.") | 24px | 3.0:1 | **11.87:1** | **PASS** |
+| 390x700 (Mobile) | Description ("Deliver your project...") | 12px | 4.5:1 | **11.74:1** | **PASS** |
+| 390x700 (Mobile) | Stepper Label 1 ("Applied") | 11px | 4.5:1 | **14.04:1** | **PASS** |
+| 390x700 (Mobile) | Stepper Label 5 ("Accepted") | 11px | 4.5:1 | **13.31:1** | **PASS** |
+| 390x700 (Mobile) | Streak Count ("Day 14") | 20px | 4.5:1 | **8.76:1** | **PASS** |
+| 390x700 (Mobile) | Streak Label ("Active Streak") | 12px | 4.5:1 | **17.76:1** | **PASS** |
+| 390x700 (Mobile) | Heatmap Legend ("Active Days") | 12px | 4.5:1 | **11.34:1** | **PASS** |
+| 390x700 (Mobile) | Heatmap Day 1 Label | 11px | 4.5:1 | **12.21:1** | **PASS** |
+| 390x700 (Mobile) | Heatmap Day 14 Label | 11px | 4.5:1 | **12.53:1** | **PASS** |
+| 390x700 (Mobile) | Coin Chip ("120 SkillCoins") | 14px | 4.5:1 | **7.80:1** | **PASS** |
+| 390x700 (Mobile) | Coin Reward Pop ("+20 SkillCoins") | 12px | 4.5:1 | **7.96:1** | **PASS** |
+
+### 5.7.4 Frame Luminance Outside Plates Comparison (Raw Footage vs With UI Plates)
+
+Comparison of average frame pixel luminance outside the caption plates and frosted panel against raw footage with all overlays hidden. Target is within 2.0% difference.
+
+| Progress | Viewport | Raw Footage Avg Lum | Current Build Avg Lum | Difference (%) | Target | Status |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0.20 | 1366x650 (Desktop) | 0.1608 | 0.1608 | **0.00%** | < 2% | **PASS** |
+| 0.50 | 1366x650 (Desktop) | 0.1389 | 0.1389 | **0.00%** | < 2% | **PASS** |
+| 0.80 | 1366x650 (Desktop) | 0.1296 | 0.1296 | **0.00%** | < 2% | **PASS** |
+| 1.00 | 1366x650 (Desktop) | 0.1515 | 0.1515 | **0.00%** | < 2% | **PASS** |
+
+### 5.7.5 Asha Face Region Overlap Audit (1366x650 Desktop)
+
+Asha's head sits roughly between 45% and 75% of the frame width ($X \in [614.7, 1024.5]$) and between 8% and 50% of the frame height ($Y \in [52.0, 325.0]$). The left column layout pins all caption plates and interactive panels to $X \le 561\text{px}$.
+
+| Progress | Asha Head Bounding Box | UI Max X Extent | Overlap Fraction | Target | Status |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 0.00 | `[614.7 - 1024.5, 52.0 - 325.0]` | 0.0px (hidden) | **0.00%** | 0.00% | **PASS** |
+| 0.25 | `[614.7 - 1024.5, 52.0 - 325.0]` | 557.5px | **0.00%** | 0.00% | **PASS** |
+| 0.50 | `[614.7 - 1024.5, 52.0 - 325.0]` | 557.5px | **0.00%** | 0.00% | **PASS** |
+| 0.75 | `[614.7 - 1024.5, 52.0 - 325.0]` | 557.5px | **0.00%** | 0.00% | **PASS** |
+| 1.00 | `[614.7 - 1024.5, 52.0 - 325.0]` | 557.5px | **0.00%** | 0.00% | **PASS** |

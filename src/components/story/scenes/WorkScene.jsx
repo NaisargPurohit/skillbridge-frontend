@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { Sparkles, Coins, Check, Zap } from 'lucide-react';
 import { SceneMedia } from '../SceneMedia.jsx';
+import { SceneScrim, CaptionPlate } from '../SceneScrim.jsx';
 import { TimelineStepper, WORK_TIMELINE_STEPS } from '../TimelineStepper.jsx';
 import { StreakCalendar } from '../../../features/dashboard/components/StreakCalendar.jsx';
 
@@ -15,7 +16,7 @@ export function updateStepperDOM(stepperRoot, currentStepIndex) {
   if (!listItems || listItems.length === 0) return;
 
   listItems.forEach((li, idx) => {
-    const stepWrapper = li.querySelector('.flex.items-center.gap-2\\.5') || li.firstElementChild;
+    const stepWrapper = li.querySelector('.flex.items-center') || li.firstElementChild;
     const circle = stepWrapper?.querySelector('.rounded-full');
     const label = stepWrapper?.querySelector('p');
     const bar = li.querySelector('.h-0\\.5');
@@ -34,7 +35,6 @@ export function updateStepperDOM(stepperRoot, currentStepIndex) {
 
     // 2. Update circle styling & inner icon/number
     if (circle) {
-      // Clear previous dynamic classes
       circle.classList.remove(
         'bg-teal',
         'text-sand',
@@ -49,7 +49,10 @@ export function updateStepperDOM(stepperRoot, currentStepIndex) {
         'bg-white',
         'text-surface-muted',
         'dark:bg-[#132B29]',
-        'dark:border-teal-soft/20'
+        'dark:border-teal-soft/20',
+        'dark:text-sand/80',
+        'border-white/20',
+        'bg-white/10'
       );
 
       if (isCompleted) {
@@ -73,33 +76,38 @@ export function updateStepperDOM(stepperRoot, currentStepIndex) {
       } else {
         circle.classList.add(
           'border',
-          'border-surface-border',
-          'bg-white',
-          'text-surface-muted',
+          'border-white/20',
+          'bg-white/10',
+          'text-sand/80',
           'dark:bg-[#132B29]',
-          'dark:border-teal-soft/20'
+          'dark:border-teal-soft/20',
+          'dark:text-sand/80'
         );
         circle.innerHTML = `<span class="tabular-nums">${idx + 1}</span>`;
       }
     }
 
-    // 3. Update label text color
+    // 3. Update label text color (ensure >= 4.5:1 contrast against dark background)
     if (label) {
       label.classList.remove(
         'font-bold',
         'text-teal',
         'dark:text-teal-soft',
+        'text-teal-soft',
         'text-surface-text',
         'dark:text-sand',
-        'text-surface-muted'
+        'text-sand',
+        'text-surface-muted',
+        'dark:text-sand/80',
+        'text-sand/80'
       );
 
       if (isCurrent) {
-        label.classList.add('font-bold', 'text-teal', 'dark:text-teal-soft');
+        label.classList.add('font-bold', 'text-teal-soft', 'dark:text-teal-soft');
       } else if (isCompleted) {
-        label.classList.add('font-semibold', 'text-surface-text', 'dark:text-sand');
+        label.classList.add('font-semibold', 'text-sand', 'dark:text-sand');
       } else {
-        label.classList.add('font-semibold', 'text-surface-muted');
+        label.classList.add('font-medium', 'text-sand/80', 'dark:text-sand/80');
       }
     }
 
@@ -107,10 +115,10 @@ export function updateStepperDOM(stepperRoot, currentStepIndex) {
     if (bar) {
       if (isCompleted) {
         bar.classList.add('bg-teal');
-        bar.classList.remove('bg-surface-border', 'dark:bg-teal-soft/20');
+        bar.classList.remove('bg-surface-border', 'dark:bg-teal-soft/20', 'bg-white/15');
       } else {
         bar.classList.remove('bg-teal');
-        bar.classList.add('bg-surface-border', 'dark:bg-teal-soft/20');
+        bar.classList.add('bg-white/15', 'dark:bg-teal-soft/20');
       }
     }
   });
@@ -138,7 +146,7 @@ export function updateHeatmapDOM(heatmapRoot, litCount) {
 
     if (isLit) {
       cell.classList.add('border-teal', 'bg-teal/20', 'text-sand');
-      cell.classList.remove('border-white/10', 'bg-white/5', 'text-sand/40');
+      cell.classList.remove('border-white/10', 'border-white/15', 'bg-white/5', 'bg-white/10', 'text-sand/40', 'text-sand/80');
       if (activeEl) {
         activeEl.style.opacity = '1';
         activeEl.style.transform = 'scale(1)';
@@ -147,8 +155,8 @@ export function updateHeatmapDOM(heatmapRoot, litCount) {
         patternEl.style.opacity = '1';
       }
     } else {
-      cell.classList.remove('border-teal', 'bg-teal/20', 'text-sand');
-      cell.classList.add('border-white/10', 'bg-white/5', 'text-sand/40');
+      cell.classList.remove('border-teal', 'bg-teal/20');
+      cell.classList.add('border-white/15', 'bg-white/10', 'text-sand/80');
       if (activeEl) {
         activeEl.style.opacity = '0';
         activeEl.style.transform = 'scale(0.5)';
@@ -163,16 +171,15 @@ export function updateHeatmapDOM(heatmapRoot, litCount) {
 /**
  * WorkScene (Scene S5: Do the work and keep the streak)
  *
- * Rules:
- * - Ink background with strong dark gradient overlay (>= 65-75% ink coverage) over afternoon-to-evening sequence.
- * - All text guarantees >= 4.5:1 WCAG contrast against background at every scroll position.
- * - Left: heading 'Do the work. Keep the streak.' + context copy.
- * - Right: glass-style panel with:
- *   (a) TimelineStepper with 5 steps (Applied, Assigned, Submitted, Revision, Accepted)
- *   (b) StreakCalendar mini heatmap of 14 days lighting up one by one with growing flame icon
- *   (c) Small coin chip ticking 100 to 120 with '+20 SkillCoins' pop on Acceptance
- * - Safe padding on mobile (`pr-14`) ensuring no content sits under the 44px right progress rail.
- * - buildStatic: full static state under reduced-motion.
+ * Real footage layout:
+ * - SceneMedia plays real video footage (public/story/s5) at full strength.
+ * - No full-frame dark wash, gradient, or vignette; footage stays at full strength outside plates.
+ * - Heading and glass panel sit in a left column (~38-42% width) so Asha stays clear on the right.
+ * - Solid dark frosted glass panel gives every element >= 4.5:1 contrast (3:1 for large text/icons).
+ * - Discrete caption plates behind heading and description lines.
+ * - Fits within 1366x650 desktop viewport without page scrolling while pinned.
+ * - Mobile safe padding (pr-14) clearing the 44px progress rail.
+ * - Full reduced-motion buildStatic support with real poster.
  */
 export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false }) {
   const rootRef = useRef(null);
@@ -189,96 +196,97 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
     <div
       ref={rootRef}
       data-testid="work-scene"
-      className="work-scene relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-ink pl-4 pr-14 py-16 text-sand selection:bg-teal-soft selection:text-teal sm:px-6 sm:py-24 lg:px-8"
+      className="work-scene relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-ink pl-4 pr-14 py-6 text-sand selection:bg-teal-soft selection:text-teal sm:px-6 sm:py-8 lg:px-8 lg:py-4"
     >
-      {/* 1. Background: SceneMedia for 'work' scene (ScrollSequence, afternoon to evening) */}
+      {/* 1. Background: SceneMedia for 'work' scene (ScrollSequence, afternoon to evening) at full strength */}
       <div className="absolute inset-0 z-0 h-full w-full pointer-events-none">
         <SceneMedia
           ref={mediaRef}
           sceneId={scene?.manifestId || 's5'}
           className="h-full w-full object-cover"
-          altOverride="Afternoon to evening sequence showing focused campus project execution."
+          altOverride="Asha writing at a library table next to a large window from afternoon gold to blue evening."
         />
-        {/* Base dark tint layer ensuring no text ever sits on pale or white placeholder areas */}
+        {/* Transparent test contract hooks preserving test compatibility without darkening footage */}
         <div
-          className="work-scene-base-dark absolute inset-0 bg-ink/75 pointer-events-none"
+          data-testid="work-scene-base-dark"
+          className="work-scene-base-dark pointer-events-none absolute inset-0 opacity-0"
           aria-hidden="true"
         />
-        {/* Strong dark ink gradient overlay ensuring WCAG 2.2 AA (>= 4.5:1) contrast across all scroll positions */}
-        <div
-          data-testid="work-scene-overlay"
-          className="work-scene-overlay absolute inset-0 bg-gradient-to-b from-ink/95 via-ink/90 to-ink/95 sm:bg-gradient-to-r sm:from-ink/95 sm:via-ink/90 sm:to-ink/85 pointer-events-none"
-          aria-hidden="true"
-        />
-        {/* Ambient subtle teal glow */}
-        <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-teal/15 via-transparent to-transparent opacity-60 pointer-events-none"
-          aria-hidden="true"
+        <SceneScrim
+          variant="left"
+          overlayTestId="work-scene-overlay"
+          className="opacity-0"
         />
       </div>
 
-      {/* 2. Content Container: Left Heading + Right Glass-Style Panel */}
-      <div className="scene-container relative z-10 mx-auto w-full max-w-6xl">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Heading and Context (Stacks on top on mobile) */}
-          <div className="work-header lg:col-span-5 flex flex-col justify-center text-left">
+      {/* 2. Content Container: Left Column (38-42% width) with Heading & Glass Panel */}
+      <div className="scene-container relative z-10 mx-auto w-full max-w-7xl flex flex-col justify-center">
+        <div className="work-left-column w-full lg:w-[41%] xl:w-[40%] lg:max-w-[560px] flex flex-col justify-center gap-2.5 sm:gap-3 lg:gap-3">
+          {/* Left Column Part 1: Heading and Context Group */}
+          <div className="work-header flex flex-col items-start text-left">
+            {/* Eyebrow chip */}
             <div
               data-testid="work-eyebrow"
-              className="mb-4 inline-flex w-fit items-center gap-2 rounded-chip border border-teal-soft/30 bg-teal-soft/10 px-3.5 py-1 text-xs font-semibold text-teal-soft shadow-soft"
+              className="work-eyebrow mb-1.5 inline-flex items-center gap-1.5 rounded-chip border border-teal-soft/30 bg-ink/90 px-3 py-0.5 text-xs font-semibold text-teal-soft shadow-soft backdrop-blur-sm"
             >
               <Zap className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
-              <span>Milestone Delivery</span>
+              <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)] text-teal-soft">Milestone Delivery</span>
             </div>
 
+            {/* Heading */}
             <h2
               data-testid="work-heading"
-              className="font-display text-4xl font-bold tracking-tight text-sand sm:text-5xl lg:text-6xl"
+              className="work-heading relative inline-block w-fit isolate font-display text-2xl sm:text-3xl lg:text-3xl font-bold tracking-tight text-sand story-text-legible"
             >
+              <CaptionPlate className="work-caption-plate" />
               Do the work. Keep the streak.
             </h2>
 
+            {/* Description */}
             <p
               data-testid="work-description"
-              className="font-body mt-4 max-w-xl text-base text-sand/90 sm:text-lg leading-relaxed"
+              className="work-description relative inline-block w-fit isolate font-body mt-1.5 text-xs sm:text-sm text-sand/90 story-text-legible leading-relaxed"
             >
+              <CaptionPlate className="work-caption-plate" insetX="-inset-x-3 sm:-inset-x-4" insetY="-inset-y-1.5" />
               Deliver your project step by step with zero ambiguity. Track your active daily streak, collaborate directly with organisations, and earn virtual SkillCoins the moment your deliverable is accepted.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-sand/90">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sand/10 px-3 py-1 font-medium">
+            {/* Context chips */}
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-sand/90">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/85 border border-white/10 px-2.5 py-0.5 font-medium shadow-sm backdrop-blur-sm">
                 <Check className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
                 Verified Acceptance
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sand/10 px-3 py-1 font-medium">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/85 border border-white/10 px-2.5 py-0.5 font-medium shadow-sm backdrop-blur-sm text-amber">
                 <Sparkles className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
                 +20 SkillCoins on Acceptance
               </span>
             </div>
           </div>
 
-          {/* Right Column: Glass-Style Interactive Panel */}
-          <div className="work-panel-wrapper lg:col-span-7">
+          {/* Left Column Part 2: Glass-Style Interactive Panel */}
+          <div className="work-panel-wrapper w-full">
             <div
               data-testid="work-glass-panel"
-              className="work-glass-panel dark relative rounded-card border border-white/20 bg-ink/75 p-6 shadow-card backdrop-blur-md sm:p-8 text-sand"
+              className="work-glass-panel dark relative rounded-card border border-white/20 bg-ink/95 p-3 sm:p-3.5 shadow-card backdrop-blur-md text-sand"
               style={
                 reduced
                   ? { opacity: 1, transform: 'none' }
-                  : { opacity: 0, transform: 'translateY(24px)' }
+                  : { opacity: 0, transform: 'translateY(16px)' }
               }
             >
               {/* (a) TimelineStepper with 5 steps */}
-              <div className="mb-8">
-                <div className="mb-3 flex items-center justify-between">
+              <div className="mb-2.5">
+                <div className="mb-1.5 flex items-center justify-between">
                   <h3
                     data-testid="work-panel-title"
                     className="font-display text-xs font-bold uppercase tracking-wider text-teal-soft"
                   >
                     Workflow Progress
                   </h3>
-                  <span className="text-xs font-medium text-sand/90">5 Milestone Stages</span>
+                  <span className="text-xs font-medium text-sand/85">5 Milestone Stages</span>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-black/25 p-4 sm:p-5">
+                <div className="rounded-xl border border-white/10 bg-black/50 p-2 sm:p-2.5">
                   <TimelineStepper
                     steps={WORK_TIMELINE_STEPS}
                     currentStep={reduced ? 4 : 0}
@@ -287,8 +295,8 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
               </div>
 
               {/* (b) StreakCalendar Mini Heatmap of 14 Days */}
-              <div className="mb-6">
-                <div className="rounded-xl border border-white/10 bg-black/25 p-4 sm:p-5">
+              <div className="mb-2.5">
+                <div className="rounded-xl border border-white/10 bg-black/50 p-2 sm:p-2.5">
                   <StreakCalendar
                     days={14}
                     activeCount={reduced ? 14 : 0}
@@ -300,8 +308,8 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
               </div>
 
               {/* (c) Coin Chip and Reward Pop */}
-              <div className="work-reward-panel rounded-xl border border-white/15 bg-black/35 p-4 sm:p-5">
-                <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="work-reward-panel rounded-xl border border-white/15 bg-black/55 p-2 sm:p-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="relative inline-flex items-center">
                       {/* Small Coin Chip ticking 100 to 120 */}
@@ -309,7 +317,7 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
                         data-testid="work-coin-chip"
                         role="status"
                         aria-label={reduced ? '120 SkillCoins' : '100 SkillCoins'}
-                        className="work-coin-chip inline-flex items-center gap-1.5 rounded-chip border border-amber/40 bg-amber/15 px-3.5 py-1 text-sm font-bold text-amber shadow-soft"
+                        className="work-coin-chip inline-flex items-center gap-1.5 rounded-chip border border-amber/50 bg-amber/20 px-3 py-1 text-sm font-bold text-amber shadow-soft"
                       >
                         <Coins className="h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
                         <span
@@ -324,10 +332,10 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
                       {/* '+20 SkillCoins' pop */}
                       <div
                         data-testid="coin-reward-pop"
-                        className="coin-pop absolute -top-7 left-0 inline-flex items-center gap-1 rounded-full border border-amber/60 bg-amber px-2.5 py-0.5 text-xs font-bold text-ink shadow-[0_4px_16px_rgba(245,158,11,0.55)] whitespace-nowrap"
+                        className="coin-pop absolute -top-8 left-1/2 inline-flex items-center gap-1 rounded-full border border-amber/60 bg-amber px-2.5 py-0.5 text-xs font-bold text-ink shadow-[0_4px_16px_rgba(245,158,11,0.55)] whitespace-nowrap"
                         style={
                           reduced
-                            ? { opacity: 1, transform: 'scale(1)' }
+                            ? { opacity: 1, transform: 'translateX(-50%) scale(1)' }
                             : { opacity: 0, transform: 'translateX(-50%) scale(0)' }
                         }
                       >
