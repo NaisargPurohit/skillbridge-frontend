@@ -1690,6 +1690,11 @@ test.describe('Scene S0 Real-Pixel Contrast Audit', () => {
             minRatio: 4.5,
           },
           {
+            name: 'Scroll Hint ("Scroll to explore")',
+            selector: '[data-testid="hero-scroll-hint"] span',
+            minRatio: 4.5,
+          },
+          {
             name: 'Navbar Logo ("SkillBridge")',
             selector: '.hero-navbar a span.font-display',
             minRatio: 4.5,
@@ -1922,6 +1927,11 @@ test.describe('Scene S0 Real-Pixel Contrast Audit', () => {
         {
           name: 'Button "See how it works"',
           selector: '[data-testid="hero-btn-see-how"] span',
+          minRatio: 4.5,
+        },
+        {
+          name: 'Scroll Hint ("Scroll to explore")',
+          selector: '[data-testid="hero-scroll-hint"] span',
           minRatio: 4.5,
         },
         {

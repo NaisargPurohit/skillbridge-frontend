@@ -215,11 +215,19 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
 
         {/* Scroll Hint */}
         <div
-          className="hero-scroll-hint mt-12 flex flex-col items-center gap-2 text-xs font-medium text-sand/60 transition-opacity hover:text-sand"
+          data-testid="hero-scroll-hint"
+          className="hero-scroll-hint relative isolate mt-12 inline-flex flex-col items-center gap-1.5"
           aria-hidden="true"
         >
-          <span>Scroll to explore</span>
-          <ChevronDown className="h-4 w-4 animate-bounce text-teal" />
+          <CaptionPlate
+            className="hero-caption-plate"
+            insetX="-inset-x-4"
+            insetY="-inset-y-1.5"
+          />
+          <span className="text-xs font-medium text-sand story-text-legible">
+            Scroll to explore
+          </span>
+          <ChevronDown className="h-4 w-4 animate-bounce text-teal-soft" aria-hidden="true" />
         </div>
       </div>
 
