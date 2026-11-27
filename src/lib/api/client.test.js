@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { server } from '../../mocks/server.js';
-import { apiClient, ApiError, API_EVENTS } from './client.js';
+import { apiClient, ApiError, API_EVENTS, buildApiUrl } from './client.js';
 
 describe('API Client & ApiError mapping', () => {
   beforeEach(() => {
@@ -207,6 +207,83 @@ describe('API Client & ApiError mapping', () => {
     } catch (err) {
       expect(err.code).toBe('TASK_ALREADY_ASSIGNED');
     }
+  });
+
+  describe('buildApiUrl URL normalization', () => {
+    it('normalizes VITE_API_URL=/api with or without caller /api prefix', () => {
+      expect(buildApiUrl('/me', '/api')).toBe('/api/me');
+      expect(buildApiUrl('/api/me', '/api')).toBe('/api/me');
+      expect(buildApiUrl('me', '/api')).toBe('/api/me');
+      expect(buildApiUrl('api/me', '/api')).toBe('/api/me');
+    });
+
+    it('normalizes trailing slashes on base URL', () => {
+      expect(buildApiUrl('/me', '/api/')).toBe('/api/me');
+      expect(buildApiUrl('/api/me', '/api/')).toBe('/api/me');
+    });
+
+    it('normalizes https://host without /api to include exactly one /api prefix', () => {
+      expect(buildApiUrl('/me', 'https://api.skillbridge.edu')).toBe('https://api.skillbridge.edu/api/me');
+      expect(buildApiUrl('/api/me', 'https://api.skillbridge.edu')).toBe('https://api.skillbridge.edu/api/me');
+      expect(buildApiUrl('/me', 'https://api.skillbridge.edu/')).toBe('https://api.skillbridge.edu/api/me');
+      expect(buildApiUrl('/api/me', 'https://api.skillbridge.edu/')).toBe('https://api.skillbridge.edu/api/me');
+    });
+
+    it('normalizes https://host/api with or without caller /api prefix', () => {
+      expect(buildApiUrl('/me', 'https://api.skillbridge.edu/api')).toBe('https://api.skillbridge.edu/api/me');
+      expect(buildApiUrl('/api/me', 'https://api.skillbridge.edu/api')).toBe('https://api.skillbridge.edu/api/me');
+      expect(buildApiUrl('/me', 'https://api.skillbridge.edu/api/')).toBe('https://api.skillbridge.edu/api/me');
+      expect(buildApiUrl('/api/me', 'https://api.skillbridge.edu/api/')).toBe('https://api.skillbridge.edu/api/me');
+    });
+
+    it('normalizes dev default http://localhost:5001/api', () => {
+      expect(buildApiUrl('/me', 'http://localhost:5001/api')).toBe('http://localhost:5001/api/me');
+      expect(buildApiUrl('/api/me', 'http://localhost:5001/api')).toBe('http://localhost:5001/api/me');
+      expect(buildApiUrl('/projects?q=test', 'http://localhost:5001/api')).toBe('http://localhost:5001/api/projects?q=test');
+      expect(buildApiUrl('/api/projects?q=test', 'http://localhost:5001/api')).toBe('http://localhost:5001/api/projects?q=test');
+    });
+
+    it('preserves absolute URLs passed directly', () => {
+      expect(buildApiUrl('https://custom-cdn.com/asset.pdf', '/api')).toBe('https://custom-cdn.com/asset.pdf');
+      expect(buildApiUrl('http://custom-cdn.com/asset.pdf', '/api')).toBe('http://custom-cdn.com/asset.pdf');
+    });
+  });
+
+  describe('binary blob downloads via apiClient', () => {
+    it('downloads binary blob when responseType is blob', async () => {
+      server.use(
+        http.get('*/api/test-pdf', () => {
+          return new HttpResponse(new Uint8Array([1, 2, 3]), {
+            headers: {
+              'Content-Type': 'application/pdf',
+            },
+          });
+        })
+      );
+
+      const blob = await apiClient('/test-pdf', { responseType: 'blob' });
+      expect(blob).toBeInstanceOf(Blob);
+      expect(blob.size).toBe(3);
+    });
+
+    it('handles server errors during blob download', async () => {
+      server.use(
+        http.get('*/api/test-pdf-error', () => {
+          return HttpResponse.json(
+            {
+              success: false,
+              error: {
+                code: 'NOT_FOUND',
+                message: 'Certificate not generated yet',
+              },
+            },
+            { status: 404 }
+          );
+        })
+      );
+
+      await expect(apiClient('/test-pdf-error', { responseType: 'blob' })).rejects.toThrow(ApiError);
+    });
   });
 });
 

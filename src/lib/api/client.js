@@ -119,20 +119,50 @@ export function handleApiError(error, options = {}) {
 }
 
 /**
+ * Normalizes an API endpoint and base URL so that exactly one `/api` prefix
+ * exists across all VITE_API_URL configurations and caller conventions.
+ *
+ * @param {string} endpoint - The requested endpoint path or full URL
+ * @param {string} [customBaseUrl] - Optional base URL override (defaults to VITE_API_URL)
+ * @returns {string} The fully resolved URL
+ */
+export function buildApiUrl(endpoint, customBaseUrl) {
+  if (!endpoint) return '';
+  if (endpoint.startsWith('http://') || endpoint.startsWith('https://')) {
+    return endpoint;
+  }
+
+  const defaultApiUrl =
+    typeof import.meta !== 'undefined' && import.meta.env?.DEV
+      ? 'http://localhost:5001/api'
+      : '/api';
+
+  const rawBase =
+    customBaseUrl !== undefined
+      ? customBaseUrl
+      : (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) || defaultApiUrl;
+
+  const trimmedBase = (rawBase || '/api').trim().replace(/\/+$/, '');
+  const baseHasApi = /(?:^|\/)api$/i.test(trimmedBase);
+  const normalizedBase = baseHasApi ? trimmedBase : `${trimmedBase}/api`;
+
+  let cleanEndpoint = endpoint.trim().replace(/^\/+/, '');
+  if (/^api(?:\/|$)/i.test(cleanEndpoint)) {
+    cleanEndpoint = cleanEndpoint.replace(/^api(?:\/|$)/i, '');
+  }
+
+  return cleanEndpoint ? `${normalizedBase}/${cleanEndpoint}` : normalizedBase;
+}
+
+/**
  * Standard fetch wrapper for SkillBridge backend.
  *
  * @param {string} endpoint - Path relative to base API URL or absolute URL
- * @param {RequestInit & { skipAuthRedirect?: boolean, skipErrorToast?: boolean }} [options={}]
+ * @param {RequestInit & { skipAuthRedirect?: boolean, skipErrorToast?: boolean, responseType?: 'json' | 'blob', asBlob?: boolean }} [options={}]
  * @returns {Promise<any>}
  */
 export async function apiClient(endpoint, options = {}) {
-  const envUrl = import.meta.env?.VITE_API_URL || '/api';
-  const baseUrl = envUrl.replace(/\/+$/, '');
-
-  const url =
-    endpoint.startsWith('http://') || endpoint.startsWith('https://')
-      ? endpoint
-      : `${baseUrl}/${endpoint.replace(/^\/+/, '')}`;
+  const url = buildApiUrl(endpoint);
 
   const headers = new Headers(options.headers || {});
   let body = options.body;
@@ -163,6 +193,23 @@ export async function apiClient(endpoint, options = {}) {
     );
     handleApiError(error, options);
     throw error;
+  }
+
+  // Handle binary / blob response
+  if (options.responseType === 'blob' || options.asBlob) {
+    if (!response.ok) {
+      let errorMessage = response.statusText || 'Failed to download file';
+      try {
+        const errorJson = await response.json();
+        errorMessage = errorJson?.error?.message || errorMessage;
+      } catch {
+        // Not JSON
+      }
+      const error = new ApiError('SERVER_ERROR', errorMessage, null, response.status);
+      handleApiError(error, options);
+      throw error;
+    }
+    return await response.blob();
   }
 
   // Parse JSON response safely

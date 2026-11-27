@@ -9,7 +9,8 @@ export const passportApi = {
    * @param {string} userId - Student ID, passport reference ID, or 'me'
    */
   async getPassport(userId = 'me') {
-    return apiClient.get(`/api/passport/${encodeURIComponent(userId)}`);
+    const endpoint = userId === 'me' ? '/passport/me' : `/passport/${encodeURIComponent(userId)}`;
+    return apiClient.get(endpoint);
   },
 
   /**
@@ -18,25 +19,14 @@ export const passportApi = {
    * @returns {Promise<Blob>}
    */
   async downloadPdf(userId = 'me') {
-    const response = await fetch(`/api/passport/${encodeURIComponent(userId)}/pdf`, {
+    const endpoint = userId === 'me' ? '/passport/me/pdf' : `/passport/${encodeURIComponent(userId)}/pdf`;
+    return apiClient(endpoint, {
       method: 'GET',
+      responseType: 'blob',
       headers: {
         Accept: 'application/pdf',
       },
     });
-
-    if (!response.ok) {
-      let errorMessage = 'Failed to download passport PDF.';
-      try {
-        const errorJson = await response.json();
-        errorMessage = errorJson?.error?.message || errorMessage;
-      } catch {
-        // Response was not JSON
-      }
-      throw new Error(errorMessage);
-    }
-
-    return response.blob();
   },
 };
 
