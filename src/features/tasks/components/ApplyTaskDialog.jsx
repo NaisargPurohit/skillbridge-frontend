@@ -31,6 +31,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
   const auth = useContext(AuthContext);
   const user = auth?.user ?? null;
   const [note, setNote] = useState('');
+  const [teamMembersInput, setTeamMembersInput] = useState('');
   const [apiError, setApiError] = useState(null);
   const [isDrafting, setIsDrafting] = useState(false);
   const [isAiDrafted, setIsAiDrafted] = useState(false);
@@ -39,6 +40,8 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
   const toast = useToast();
 
   const isPaid = task?.compensation === 'Paid';
+  const teamSize = Number(task?.teamSize) || 1;
+  const isTeamTask = teamSize > 1;
 
   const handleAiDraft = async () => {
     if (!user?.isPremium) {
@@ -83,8 +86,14 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
     mutationFn: async () => {
       setApiError(null);
       const noteToSend = note.trim() || 'Applying for this verified campus project.';
+      const teamMembers = teamMembersInput
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
       return apiClient.post(`/api/projects/${task.id}/apply`, {
         note: noteToSend,
+        ...(teamMembers.length > 0 ? { teamMembers } : {}),
       });
     },
     onSuccess: (data) => {
@@ -98,6 +107,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
       queryClient.invalidateQueries(queryKeys.wallet.root);
 
       setNote('');
+      setTeamMembersInput('');
       setIsAiDrafted(false);
       setApiError(null);
       onClose();
@@ -232,6 +242,27 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
             </span>
           </div>
         </div>
+
+        {/* Team Application: Teammate invitations */}
+        {isTeamTask && (
+          <div className="rounded-card border border-teal/20 bg-teal-soft/20 p-3 space-y-1.5 text-xs">
+            <label htmlFor="team-members-input" className="font-semibold text-ink flex items-center justify-between">
+              <span>Team Application (Team Size: {teamSize})</span>
+              <span className="text-[#4B5563] font-normal">Max {teamSize - 1} teammate(s)</span>
+            </label>
+            <input
+              id="team-members-input"
+              type="text"
+              placeholder="Teammate student IDs or usernames (comma-separated)"
+              value={teamMembersInput}
+              onChange={(e) => setTeamMembersInput(e.target.value)}
+              className="w-full rounded-md border border-teal/20 bg-white px-3 py-1.5 text-xs text-ink focus:border-teal focus:outline-none"
+            />
+            <p className="text-[11px] text-[#4B5563]">
+              Invited teammates will receive an invitation on their dashboard with 48 hours to confirm participation.
+            </p>
+          </div>
+        )}
 
         {/* Structured error handling display */}
         {apiError && (

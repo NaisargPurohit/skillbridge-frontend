@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { requesterApi } from '../api/requesterApi.js';
 import { Card } from '../../../components/ui/Card.jsx';
 import { StatCard } from '../../../components/ui/StatCard.jsx';
 import { Button } from '../../../components/ui/Button.jsx';
 import { Badge } from '../../../components/ui/Badge.jsx';
+import { Dialog } from '../../../components/ui/Dialog.jsx';
+import { useToast } from '../../../components/ui/Toast.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton.jsx';
 import { EmptyState } from '../../../components/ui/EmptyState.jsx';
 import {
@@ -19,6 +21,7 @@ import {
   ArrowRight,
   FileEdit,
   MessageSquare,
+  Trash2,
 } from 'lucide-react';
 
 /**
@@ -27,6 +30,28 @@ import {
  * applicant counts, active review queues, and organisation verification states.
  */
 export function RequesterDashboard() {
+  const [deleteDraftTarget, setDeleteDraftTarget] = useState(null);
+  const [deleteError, setDeleteError] = useState('');
+  const toast = useToast();
+  const queryClient = useQueryClient();
+
+  const deleteDraftMutation = useMutation({
+    mutationFn: (projectId) => requesterApi.deleteDraftProject(projectId),
+    onSuccess: () => {
+      toast.success('Draft project deleted permanently.');
+      setDeleteDraftTarget(null);
+      setDeleteError('');
+      queryClient.invalidateQueries({ queryKey: ['requester-dashboard'] });
+    },
+    onError: (err) => {
+      if (err?.code === 'CANNOT_DELETE_NON_DRAFT') {
+        setDeleteError('Only draft tasks can be deleted. Published tasks cannot be deleted.');
+      } else {
+        setDeleteError(err?.message || 'Failed to delete draft.');
+      }
+    },
+  });
+
   const {
     data: dashboardData,
     isLoading,
@@ -370,11 +395,25 @@ export function RequesterDashboard() {
                     )}
 
                     {task.status === 'draft' && (
-                      <Link to="/requester/tasks/new">
-                        <Button variant="outline" size="xs" leftIcon={<FileEdit className="h-3.5 w-3.5" />}>
-                          Continue Draft
+                      <div className="flex items-center gap-2">
+                        <Link to="/requester/tasks/new">
+                          <Button variant="outline" size="xs" leftIcon={<FileEdit className="h-3.5 w-3.5" />}>
+                            Continue Draft
+                          </Button>
+                        </Link>
+                        <Button
+                          variant="danger"
+                          size="xs"
+                          leftIcon={<Trash2 className="h-3.5 w-3.5" />}
+                          onClick={() => {
+                            setDeleteDraftTarget(task);
+                            setDeleteError('');
+                          }}
+                          data-testid={`delete-draft-btn-${task.id}`}
+                        >
+                          Delete Draft
                         </Button>
-                      </Link>
+                      </div>
                     )}
 
                     {task.status === 'completed' && (
@@ -391,6 +430,58 @@ export function RequesterDashboard() {
           </div>
         )}
       </Card>
+
+      {/* Delete Draft Confirmation Dialog */}
+      <Dialog
+        isOpen={Boolean(deleteDraftTarget)}
+        onClose={() => {
+          setDeleteDraftTarget(null);
+          setDeleteError('');
+        }}
+        title="Delete Draft Task"
+        description="Permanently remove draft project"
+        size="sm"
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-[#4B5563]">
+            Are you sure you want to permanently delete draft project{' '}
+            <strong className="text-ink">{deleteDraftTarget?.title}</strong>?
+          </p>
+          <p className="text-xs text-[#4B5563]">
+            This action cannot be undone. All draft Scope Clarity Card details will be removed.
+          </p>
+
+          {deleteError && (
+            <div role="alert" className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{deleteError}</span>
+            </div>
+          )}
+
+          <div className="flex items-center justify-end gap-3 pt-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setDeleteDraftTarget(null);
+                setDeleteError('');
+              }}
+              disabled={deleteDraftMutation.isPending}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="danger"
+              size="sm"
+              onClick={() => deleteDraftMutation.mutate(deleteDraftTarget.id)}
+              isLoading={deleteDraftMutation.isPending}
+              data-testid="confirm-delete-draft-btn"
+            >
+              Delete Draft
+            </Button>
+          </div>
+        </div>
+      </Dialog>
     </div>
   );
 }

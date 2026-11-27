@@ -104,6 +104,7 @@ export function TaskWizard({ initialTask = null }) {
     paidAmount: initialTask?.paidAmount || 60,
     rewardCoins: initialTask?.rewardCoins || 25,
     revisionLimit: initialTask?.revisionLimit ? Number(initialTask.revisionLimit) : 2,
+    teamSize: initialTask?.teamSize ? Number(initialTask.teamSize) : 1,
   });
 
   const [fieldErrors, setFieldErrors] = useState({});
@@ -299,6 +300,7 @@ export function TaskWizard({ initialTask = null }) {
         ? `$${formData.paidAmount} (paid by the college outside the app)`
         : 'Volunteer',
     revisionLimit: String(formData.revisionLimit),
+    teamSize: Number(formData.teamSize) || 1,
     isGreen: formData.isGreen,
     rewardCoins: formData.rewardCoins,
   };
@@ -845,6 +847,24 @@ export function TaskWizard({ initialTask = null }) {
                   />
                   <p className="font-body text-xs text-surface-muted mt-1">
                     Protects student time. Once the limit is reached, work must either be accepted or escalated.
+                  </p>
+                </div>
+
+                <div className="border-t border-teal/10 pt-4">
+                  <Select
+                    label="Team Size"
+                    id="task-team-size"
+                    variant="light"
+                    value={String(formData.teamSize || 1)}
+                    onChange={(e) => handleFieldChange('teamSize', parseInt(e.target.value, 10))}
+                    options={[
+                      { value: '1', label: '1 Student (Solo task)' },
+                      { value: '2', label: '2 Students (Collaborative pair)' },
+                      { value: '3', label: '3 Students (Small sprint team)' },
+                    ]}
+                  />
+                  <p className="font-body text-xs text-surface-muted mt-1">
+                    1 for solo tasks, 2-3 for small collaborative sprints.
                   </p>
                 </div>
               </div>

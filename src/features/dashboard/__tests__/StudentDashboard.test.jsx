@@ -234,4 +234,47 @@ describe('StudentDashboard Component (Prompt F20)', () => {
 
     expect(await screen.findByText(/You have already boosted an application this week/i)).toBeInTheDocument();
   });
+
+  it('confirms team invite and calls POST /api/applications/:id/confirm', async () => {
+    let confirmCalledWith = null;
+    server.use(
+      http.get('*/api/dashboard/student', () => {
+        return HttpResponse.json({
+          wallet: { available: 100, locked: 0, lifetimeEarned: 100 },
+          streak: { currentStreak: 3, longestStreak: 5, freezesRemaining: 1 },
+          activeTasks: [],
+          recentApplications: [
+            {
+              id: 'app_invite_01',
+              taskId: 'proj_02',
+              taskTitle: 'Design Flyer for Mental Health Peer Support',
+              organization: 'Student Wellbeing Center',
+              status: 'invited',
+              isInvite: true,
+            },
+          ],
+          upcomingDeadlines: [],
+          feedbackToGive: [],
+          recentRevealedFeedback: [],
+        });
+      }),
+      http.post('*/api/applications/:id/confirm', ({ params }) => {
+        confirmCalledWith = params.id;
+        return HttpResponse.json({
+          success: true,
+          data: { confirmed: true, application: { id: params.id, status: 'applied' } },
+        });
+      })
+    );
+
+    renderDashboard();
+
+    const confirmBtn = await screen.findByTestId('confirm-invite-app_invite_01');
+    expect(confirmBtn).toBeInTheDocument();
+    fireEvent.click(confirmBtn);
+
+    await waitFor(() => {
+      expect(confirmCalledWith).toBe('app_invite_01');
+    });
+  });
 });

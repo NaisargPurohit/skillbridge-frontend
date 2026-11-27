@@ -5,6 +5,8 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { axe } from 'jest-axe';
+import { http, HttpResponse } from 'msw';
+import { server } from '../../../mocks/server.js';
 import { AuthContext } from '../../auth/AuthContext.jsx';
 import { ToastProvider } from '../../../components/ui/Toast.jsx';
 import { RequesterDashboard } from '../components/RequesterDashboard.jsx';
@@ -96,6 +98,33 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
       // Review queue & feedback queue
       expect(screen.getByText(/submissions awaiting your review/i)).toBeInTheDocument();
       expect(screen.getByText(/leave student feedback/i)).toBeInTheDocument();
+    });
+
+    it('opens delete draft confirmation dialog and deletes draft project', async () => {
+      let deletedId = null;
+      server.use(
+        http.delete('*/api/projects/:id', ({ params }) => {
+          deletedId = params.id;
+          return HttpResponse.json({
+            success: true,
+            data: { message: 'Project deleted successfully' },
+          });
+        })
+      );
+
+      const { user } = renderWithProviders(<RequesterDashboard />);
+
+      const deleteDraftBtn = await screen.findByTestId('delete-draft-btn-proj_draft_01');
+      expect(deleteDraftBtn).toBeInTheDocument();
+      await user.click(deleteDraftBtn);
+
+      expect(screen.getByRole('heading', { name: /Delete Draft Task/i })).toBeInTheDocument();
+      const confirmBtn = screen.getByTestId('confirm-delete-draft-btn');
+      await user.click(confirmBtn);
+
+      await waitFor(() => {
+        expect(deletedId).toBe('proj_draft_01');
+      });
     });
 
     it('passes jest-axe accessibility audit on the requester dashboard', async () => {
@@ -290,6 +319,17 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
       slider.focus();
       await user.keyboard('{ArrowRight}');
       expect(slider).toHaveAttribute('aria-valuenow', '5');
+    });
+
+    it('renders team size select field in step 5 with solo and collaborative options', async () => {
+      const { user } = renderWithProviders(<TaskWizard />);
+
+      const step5Button = await screen.findByRole('button', { name: /step 5/i });
+      await user.click(step5Button);
+
+      const teamSizeSelect = await screen.findByLabelText(/Team Size/i);
+      expect(teamSizeSelect).toBeInTheDocument();
+      expect(screen.getByText(/1 for solo tasks, 2-3 for small collaborative sprints/i)).toBeInTheDocument();
     });
 
     it('passes jest-axe accessibility audit on the task wizard', async () => {

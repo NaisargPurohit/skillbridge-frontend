@@ -80,6 +80,27 @@ export function StudentDashboard() {
     },
   });
 
+  const confirmInviteMutation = useMutation({
+    mutationFn: async ({ id, accept }) => {
+      return apiClient.post(`/api/applications/${encodeURIComponent(id)}/confirm`, { accept });
+    },
+    onSuccess: (_, variables) => {
+      toast.success(
+        variables.accept
+          ? 'Team invitation confirmed! You are now part of the task application.'
+          : 'Team invitation declined.'
+      );
+      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.student });
+    },
+    onError: (err) => {
+      if (err.code === 'INVITE_EXPIRED') {
+        toast.error('This team invitation has expired (48-hour limit).');
+      } else {
+        toast.error(err.message || 'Failed to update team invitation.');
+      }
+    },
+  });
+
   const {
     data: dashboardData,
     isLoading,
@@ -404,7 +425,8 @@ export function StudentDashboard() {
             ) : recentApplications.length > 0 ? (
               <div className="space-y-2.5" data-testid="recent-apps-list">
                 {recentApplications.map((app) => {
-                  const isPending = app.status === 'pending' || app.status === 'applied';
+                  const isInvited = Boolean(app.isInvite || app.needsConfirmation || app.status === 'invited');
+                  const isPending = (app.status === 'pending' || app.status === 'applied') && !isInvited;
                   const isAccepted = app.status === 'accepted' || app.status === 'selected';
                   const isBoosted = Boolean(app.boosted || app.isBoosted);
                   return (
@@ -432,6 +454,33 @@ export function StudentDashboard() {
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
+                        {isInvited && (
+                          <div className="flex items-center gap-1.5">
+                            <Badge variant="teal" size="sm">
+                              Team Invite
+                            </Badge>
+                            <Button
+                              variant="primary"
+                              size="sm"
+                              onClick={() => confirmInviteMutation.mutate({ id: app.id, accept: true })}
+                              isLoading={confirmInviteMutation.isPending}
+                              className="py-0.5 px-2 text-[11px] h-7"
+                              data-testid={`confirm-invite-${app.id}`}
+                            >
+                              Confirm
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => confirmInviteMutation.mutate({ id: app.id, accept: false })}
+                              isLoading={confirmInviteMutation.isPending}
+                              className="py-0.5 px-2 text-[11px] h-7 text-danger hover:bg-danger/10"
+                              data-testid={`decline-invite-${app.id}`}
+                            >
+                              Decline
+                            </Button>
+                          </div>
+                        )}
                         {isPending && (
                           <>
                             <Badge variant="amber" size="sm">

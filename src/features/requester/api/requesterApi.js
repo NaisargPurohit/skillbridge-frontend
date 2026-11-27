@@ -122,6 +122,16 @@ export const requesterApi = {
   },
 
   /**
+   * Permanently deletes a project draft.
+   * Backend route: DELETE /api/projects/:id
+   * @param {string} projectId
+   */
+  async deleteDraftProject(projectId) {
+    const res = await apiClient.delete(`/api/projects/${encodeURIComponent(projectId)}`);
+    return res?.data ?? res;
+  },
+
+  /**
    * Publishes a project (or creates/updates and then publishes).
    * Backend route: POST /api/projects/:id/publish
    * @param {string | Object} taskOrId

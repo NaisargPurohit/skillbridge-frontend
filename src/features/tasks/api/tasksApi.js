@@ -198,6 +198,11 @@ export const tasksApi = {
     const res = await apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/match/full`);
     return res?.data ?? res;
   },
+
+  async confirmTeamApplication(applicationId, payload = {}) {
+    const res = await apiClient.post(`/api/applications/${encodeURIComponent(applicationId)}/confirm`, payload);
+    return res?.data ?? res;
+  },
 };
 
 export default tasksApi;

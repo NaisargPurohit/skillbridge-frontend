@@ -4197,7 +4197,48 @@ export const handlers = [
     });
   }),
 
-  // POST /api/projects/:id/publish (Contract: publish project)
+    // DELETE /api/projects/:id (Contract: delete draft project)
+  http.delete('*/api/projects/:id', ({ params }) => {
+    const { id } = params;
+    if (id === 'proj_non_draft') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'CANNOT_DELETE_NON_DRAFT',
+            message: 'Attempting to delete a Published or active project.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const idx = MOCK_PROJECTS.findIndex((p) => p.id === id);
+    if (idx !== -1) {
+      if (MOCK_PROJECTS[idx].status && MOCK_PROJECTS[idx].status !== 'draft') {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'CANNOT_DELETE_NON_DRAFT',
+              message: 'Attempting to delete a Published or active project.',
+            },
+          },
+          { status: 400 }
+        );
+      }
+      MOCK_PROJECTS.splice(idx, 1);
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        message: 'Project deleted successfully',
+      },
+    });
+  }),
+
+// POST /api/projects/:id/publish (Contract: publish project)
   http.post('*/api/projects/:id/publish', async ({ params, request }) => {
     const { id } = params;
     let body = {};
@@ -4448,7 +4489,63 @@ export const handlers = [
     });
   }),
 
-  // POST /api/applications/:id/boost (Boost application)
+    // POST /api/applications/:id/confirm (Contract: teammate confirmation)
+  http.post('*/api/applications/:id/confirm', async ({ params, request }) => {
+    const { id } = params;
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      // body optional
+    }
+
+    if (id === 'app_expired_invite') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'INVITE_EXPIRED',
+            message: 'The 48-hour confirmation window has expired.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (id === 'app_already_confirmed') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'CANNOT_CONFIRM',
+            message: 'Application is not in applied status.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const isAccepted = body?.accept !== false;
+    return HttpResponse.json({
+      success: true,
+      data: {
+        confirmed: isAccepted,
+        application: {
+          id,
+          status: isAccepted ? 'applied' : 'declined',
+          teamConfirmations: [
+            {
+              userId: 'usr_std_01',
+              status: isAccepted ? 'confirmed' : 'declined',
+              confirmedAt: new Date().toISOString(),
+            },
+          ],
+        },
+      },
+    });
+  }),
+
+// POST /api/applications/:id/boost (Boost application)
   http.post('*/api/applications/:id/boost', ({ params }) => {
     const { id } = params;
     if (id === 'app_boost_limit') {
