@@ -63,7 +63,12 @@ export function AuthProvider({ children }) {
     status = 'unauthenticated';
   }
 
-  const activeUser = status === 'authenticated' ? resolvedUser : null;
+  const rawUser = status === 'authenticated' ? resolvedUser : null;
+  const isPremium = Boolean(
+    rawUser?.isPremium ||
+      (rawUser?.premiumUntil && new Date(rawUser.premiumUntil).getTime() > Date.now())
+  );
+  const activeUser = rawUser ? { ...rawUser, isPremium } : null;
 
   const login = useCallback(async ({ email, password }) => {
     const res = await apiClient.post(
@@ -132,7 +137,7 @@ export function AuthProvider({ children }) {
     status, // 'loading' | 'authenticated' | 'unauthenticated'
     isAuthenticated: status === 'authenticated',
     role: activeUser?.role || null,
-    isPremium: Boolean(activeUser?.isPremium),
+    isPremium,
     coins: activeUser?.coins ?? 0,
     isLoading: status === 'loading',
     error,

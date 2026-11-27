@@ -56,6 +56,19 @@ export function GlobalApiToast() {
             err.message ||
             'Another student was already assigned this task. Explore other active opportunities!';
           break;
+        case 'AI_QUOTA':
+        case 'AI_QUOTA_EXCEEDED':
+          title = 'AI Quota Exceeded';
+          message =
+            err.message ||
+            'You have reached your daily AI usage limit. Upgrade to Premium for higher quota.';
+          break;
+        case 'ALREADY_APPLIED':
+          title = 'Already Applied';
+          message =
+            err.message ||
+            'You have already submitted an application for this task.';
+          break;
         case 'ILLEGAL_TRANSITION':
           title = 'Invalid Action';
           message = err.message || 'This task cannot transition into the requested state.';

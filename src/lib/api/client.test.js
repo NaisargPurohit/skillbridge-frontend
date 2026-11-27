@@ -209,6 +209,137 @@ describe('API Client & ApiError mapping', () => {
     }
   });
 
+  it('triggers UNAUTHORIZED event on 401 status even without explicit code', async () => {
+    server.use(
+      http.get('*/api/test-401-status', () => {
+        return HttpResponse.json(
+          { success: false, error: { message: 'Authentication required' } },
+          { status: 401 }
+        );
+      })
+    );
+
+    const eventSpy = vi.fn();
+    window.addEventListener(API_EVENTS.UNAUTHORIZED, eventSpy);
+
+    try {
+      await apiClient.get('/test-401-status');
+    } catch (err) {
+      expect(err.status).toBe(401);
+      expect(err.code).toBe('UNAUTHORIZED');
+    }
+
+    expect(eventSpy).toHaveBeenCalledTimes(1);
+    window.removeEventListener(API_EVENTS.UNAUTHORIZED, eventSpy);
+  });
+
+  it('triggers PREMIUM_REQUIRED event on 403 status with PREMIUM_REQUIRED code', async () => {
+    server.use(
+      http.get('*/api/test-403-premium', () => {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'PREMIUM_REQUIRED',
+              message: 'Premium membership required',
+              details: { requiredPlan: '7d' },
+            },
+          },
+          { status: 403 }
+        );
+      })
+    );
+
+    const eventSpy = vi.fn();
+    window.addEventListener(API_EVENTS.PREMIUM_REQUIRED, eventSpy);
+
+    try {
+      await apiClient.get('/test-403-premium');
+    } catch (err) {
+      expect(err.code).toBe('PREMIUM_REQUIRED');
+      expect(err.status).toBe(403);
+    }
+
+    expect(eventSpy).toHaveBeenCalledTimes(1);
+    expect(eventSpy.mock.calls[0][0].detail).toEqual({ requiredPlan: '7d' });
+    window.removeEventListener(API_EVENTS.PREMIUM_REQUIRED, eventSpy);
+  });
+
+  it('handles 409 TASK_ALREADY_ASSIGNED conflict with correct status and code', async () => {
+    server.use(
+      http.post('*/api/test-409-conflict', () => {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'TASK_ALREADY_ASSIGNED',
+              message: 'This task has already been assigned to another student.',
+            },
+          },
+          { status: 409 }
+        );
+      })
+    );
+
+    try {
+      await apiClient.post('/test-409-conflict', {});
+    } catch (err) {
+      expect(err.code).toBe('TASK_ALREADY_ASSIGNED');
+      expect(err.status).toBe(409);
+      expect(err.message).toBe('This task has already been assigned to another student.');
+    }
+  });
+
+  it('handles 429 RATE_LIMITED status with friendly rate limit message', async () => {
+    server.use(
+      http.get('*/api/test-429-rate', () => {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'RATE_LIMITED',
+              message: 'Rate limit exceeded. Please wait a minute and try again.',
+            },
+          },
+          { status: 429 }
+        );
+      })
+    );
+
+    try {
+      await apiClient.get('/test-429-rate');
+    } catch (err) {
+      expect(err.code).toBe('RATE_LIMITED');
+      expect(err.status).toBe(429);
+      expect(err.message).toContain('Rate limit exceeded');
+    }
+  });
+
+  it('maps 422 Unprocessable Entity to VALIDATION_ERROR', async () => {
+    server.use(
+      http.post('*/api/test-422-validation', () => {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              message: 'Unprocessable input schema',
+              details: { title: ['Title is required'] },
+            },
+          },
+          { status: 422 }
+        );
+      })
+    );
+
+    try {
+      await apiClient.post('/test-422-validation', {});
+    } catch (err) {
+      expect(err.code).toBe('VALIDATION_ERROR');
+      expect(err.status).toBe(422);
+      expect(err.details).toEqual({ title: ['Title is required'] });
+    }
+  });
+
   describe('buildApiUrl URL normalization', () => {
     it('normalizes VITE_API_URL=/api with or without caller /api prefix', () => {
       expect(buildApiUrl('/me', '/api')).toBe('/api/me');

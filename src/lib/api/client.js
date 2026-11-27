@@ -78,8 +78,8 @@ export function redirectToLogin(returnTo) {
 export function handleApiError(error, options = {}) {
   if (typeof window === 'undefined') return;
 
-  // React to UNAUTHORIZED
-  if (error.code === 'UNAUTHORIZED') {
+  // React to UNAUTHORIZED or 401 status
+  if (error.code === 'UNAUTHORIZED' || error.status === 401) {
     window.dispatchEvent(new CustomEvent(API_EVENTS.UNAUTHORIZED, { detail: error }));
     if (!options.skipAuthRedirect) {
       redirectToLogin();
@@ -261,6 +261,7 @@ export async function apiClient(endpoint, options = {}) {
 function mapStatusToCode(status) {
   switch (status) {
     case 400:
+    case 422:
       return 'VALIDATION_ERROR';
     case 401:
       return 'UNAUTHORIZED';
