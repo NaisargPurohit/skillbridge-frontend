@@ -159,3 +159,17 @@ npm run preview
 - Verify the **Quick Sign In (Demo Mode)** buttons appear (Student, Requester, Admin).
 - Click **Student** &rarr; verify instant sign-in, redirect to `/dashboard`, and active wallet balance.
 
+### C. Go-Live Smoke Checklist (Real Backend)
+Before declaring a deployment production-ready with the live backend:
+1. **Health & Me Endpoint**: Load the app; observe initial `GET /api/me` returning 401 (guest) or 200 (authenticated) with envelope `{ success: true, data: { ... } }`.
+2. **Cookie Credentials**: In browser DevTools &rarr; Network, confirm requests send `credentials: 'include'` and the `token` cookie is present on authenticated calls. Confirm no JWT or identity keys are stored in `localStorage` or `sessionStorage`.
+3. **CORS Headers**: Ensure response headers from API include `Access-Control-Allow-Origin: <exact frontend origin>` and `Access-Control-Allow-Credentials: true`.
+4. **Login / Register**: Submit credentials; verify 200 response with `user` and `wallet` data, and immediate session transition without full page reload.
+5. **Role Transitions**:
+   - Verify `student` role lands on `/dashboard`.
+   - Verify `requester` role lands on `/requester`.
+   - Verify `moderator` role accesses `/admin` console (`canAccessAdmin`).
+6. **Task Actions & Stakes**: Verify applying for paid tasks passes `Idempotency-Key` header and respects 30-coin stake rules.
+7. **Error Handling**: Test invalid credentials (401), validation errors (422), rate limits (429), or insufficient coins (409) and verify user-friendly toast and field feedback without crashing.
+8. **Static Files**: Confirm `/robots.txt` and `/sitemap.xml` resolve cleanly with 200 OK and valid XML/text content.
+
