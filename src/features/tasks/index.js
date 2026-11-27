@@ -5,3 +5,5 @@ export { TaskFilterBar } from './components/TaskFilterBar.jsx';
 export { ApplyTaskDialog } from './components/ApplyTaskDialog.jsx';
 export { captureFlipState, popFlipState } from './lib/flipTransition.js';
 export { formatDueDate, getEarlyAccessCountdown, formatCompensationLabel } from './lib/formatters.js';
+export { tasksApi, normalizeTask } from './api/tasksApi.js';
+

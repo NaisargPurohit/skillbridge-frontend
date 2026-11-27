@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useContext } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { apiClient } from '../lib/api/client.js';
 import { queryKeys } from '../lib/api/query.js';
 import {
   ScopeCardPreview,
@@ -10,6 +9,7 @@ import {
   formatDueDate,
   formatCompensationLabel,
   getEarlyAccessCountdown,
+  tasksApi,
 } from '../features/tasks/index.js';
 import { ProgressRing } from '../components/ui/ProgressRing.jsx';
 import { Button } from '../components/ui/Button.jsx';
@@ -50,7 +50,7 @@ export function TaskDetailPage() {
 
   const { data: task, isLoading, error } = useQuery({
     queryKey: queryKeys.projects.detail(id),
-    queryFn: () => apiClient.get(`/api/projects/${id}`),
+    queryFn: () => tasksApi.getTask(id),
   });
 
   // Entrance motion: GSAP Flip with plain fade fallback

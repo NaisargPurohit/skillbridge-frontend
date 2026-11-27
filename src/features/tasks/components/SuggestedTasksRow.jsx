@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { apiClient } from '../../../lib/api/client.js';
+import { tasksApi } from '../api/tasksApi.js';
 import { queryKeys } from '../../../lib/api/query.js';
 import { ProgressRing } from '../../../components/ui/ProgressRing.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton.jsx';
@@ -19,10 +19,10 @@ import { Sparkles, ArrowRight, Leaf, Clock } from 'lucide-react';
 export function SuggestedTasksRow() {
   const { data, isLoading, error } = useQuery({
     queryKey: queryKeys.projects.matches,
-    queryFn: () => apiClient.get('/api/projects/matches'),
+    queryFn: () => tasksApi.getMatches(),
   });
 
-  const matches = data?.matches || [];
+  const matches = data?.matches || data?.items || (Array.isArray(data) ? data : []);
 
   if (error || (!isLoading && matches.length === 0)) {
     return null; // Gracefully degrade if no matches or service temporarily down

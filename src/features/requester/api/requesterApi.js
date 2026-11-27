@@ -10,7 +10,30 @@ export const requesterApi = {
    * Backend route: GET /api/dashboard/requester
    */
   async getDashboard() {
-    return apiClient.get('/api/dashboard/requester');
+    const res = await apiClient.get('/api/dashboard/requester');
+    const data = res?.data ?? res;
+    if (!data) return data;
+
+    const taskCounts = data.taskCounts || {};
+    const activeCount = (taskCounts.Published || 0) + (taskCounts.Assigned || 0) + (taskCounts.Submitted || 0) + (taskCounts.Revision || 0);
+    const completedCount = (taskCounts.Accepted || 0) + (taskCounts.Closed || 0);
+    const reviewQueue = data.reviewQueue || [];
+    const publishedTasks = data.publishedTasks || [];
+    const totalApplicants = publishedTasks.reduce((acc, t) => acc + (t.applicantCount || 0), 0);
+
+    return {
+      ...data,
+      metrics: data.metrics || {
+        activeTasks: activeCount,
+        totalApplicants,
+        pendingReviews: reviewQueue.length,
+        completedTasks: completedCount,
+      },
+      activeTasks: data.activeTasks || publishedTasks,
+      reviewQueue,
+      feedbackToGive: data.feedbackToGive || [],
+      organisation: data.organisation,
+    };
   },
 
   /**

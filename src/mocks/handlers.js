@@ -2531,6 +2531,7 @@ export const handlers = [
     return HttpResponse.json({
       success: true,
       data: {
+        items: paginated,
         projects: paginated,
         total,
         page,
@@ -2711,10 +2712,25 @@ export const handlers = [
     const coins = mockWalletBalance !== null
       ? mockWalletBalance
       : (currentMockUser ? currentMockUser.coins : 120);
+    const entries = MOCK_TRANSACTIONS.map((tx) => ({
+      ...tx,
+      id: tx.id,
+      userId: 'mock-user-1',
+      delta: tx.amount,
+      type: tx.amount > 0 ? 'earn' : 'spend',
+      reason: tx.type === 'bonus' ? 'signup_bonus' : (tx.amount > 0 ? 'task_completed' : 'task_stake'),
+      balanceAfter: coins,
+      createdAt: tx.date,
+      description: tx.description,
+      meta: {
+        note: tx.description,
+      },
+    }));
     return HttpResponse.json({
       success: true,
       data: {
         balance: coins,
+        entries,
         pendingBalance: 20,
         lifetimeEarned: coins + 120,
         transactions: MOCK_TRANSACTIONS,
@@ -2724,9 +2740,27 @@ export const handlers = [
 
   // GET /api/wallet/history
   http.get('*/api/wallet/history', () => {
+    const items = MOCK_TRANSACTIONS.map((tx) => ({
+      ...tx,
+      id: tx.id,
+      userId: 'mock-user-1',
+      delta: tx.amount,
+      type: tx.amount > 0 ? 'earn' : 'spend',
+      reason: tx.type === 'bonus' ? 'signup_bonus' : (tx.amount > 0 ? 'task_completed' : 'task_stake'),
+      balanceAfter: 120,
+      createdAt: tx.date,
+      description: tx.description,
+      meta: {
+        note: tx.description,
+      },
+    }));
     return HttpResponse.json({
       success: true,
       data: {
+        items,
+        total: items.length,
+        page: 1,
+        limit: 20,
         transactions: MOCK_TRANSACTIONS,
       },
     });
@@ -5007,24 +5041,39 @@ export const handlers = [
       data: {
         plans: [
           {
+            plan: '7d',
+            days: 7,
+            coins: ECONOMY.PREMIUM_7_DAYS_COST,
+            description: '7-day premium access',
             id: '7_days',
             name: '7-Day Sprint Pass',
             duration: '7 days',
-            days: 7,
             cost: ECONOMY.PREMIUM_7_DAYS_COST,
             badge: 'Popular',
-            description: 'Unlock all premium features, roadmaps, and analytics for 1 week.',
           },
           {
+            plan: '30d',
+            days: 30,
+            coins: ECONOMY.PREMIUM_30_DAYS_COST,
+            description: '30-day premium access',
             id: '30_days',
             name: '30-Day Semester Pass',
             duration: '30 days',
-            days: 30,
             cost: ECONOMY.PREMIUM_30_DAYS_COST,
             badge: 'Best Value',
-            description:
-              'Extended pass for active contributors. Save coins while building your verified Impact Passport.',
           },
+        ],
+        features: [
+          { key: 'explainable_match', name: 'Explainable Match', description: 'AI and breakdown for task matches' },
+          { key: 'profile_views', name: 'Profile Views', description: 'See who viewed your student profile' },
+          { key: 'proposal_helper', name: 'Proposal Helper', description: 'AI assistant for drafting task proposals' },
+          { key: 'analytics', name: 'Analytics', description: 'In-depth performance and activity analytics' },
+          { key: 'roadmap', name: 'Roadmap', description: 'Personalised skill and learning roadmap' },
+          { key: 'resume', name: 'Resume Generator', description: 'Export verified skill and experience resume' },
+          { key: 'saved_searches', name: 'Saved Searches', description: 'Save search filters and get alerts' },
+          { key: 'team_tasks', name: 'Team Tasks', description: 'Collaborate with peers on team tasks' },
+          { key: 'streak_freeze', name: 'Streak Freeze', description: 'Protect your active streak during missed days' },
+          { key: 'early_access', name: 'Early Access', description: '6-hour early access window to newly published tasks' },
         ],
         balance: coins,
         disclaimer: PRICING_COPY.NO_CASH_VALUE,

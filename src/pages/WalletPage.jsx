@@ -20,7 +20,30 @@ export function WalletPage() {
   });
 
   const isLoading = isWalletLoading || isHistoryLoading;
-  const transactions = historyData?.transactions || wallet?.transactions || [];
+  const rawList = historyData?.items || historyData?.transactions || wallet?.entries || wallet?.transactions || [];
+  const transactions = rawList.map((tx) => {
+    const delta = tx.delta ?? tx.amount ?? 0;
+    const isEarned = tx.type === 'earned' || tx.type === 'earn' || delta > 0;
+    const isBonus = tx.type === 'bonus' || tx.reason === 'signup_bonus';
+    const description = tx.description || tx.meta?.note || (tx.reason ? tx.reason.replace(/_/g, ' ') : (delta > 0 ? 'Verified task reward' : 'Coin stake/spend'));
+    const formattedDesc = description.charAt(0).toUpperCase() + description.slice(1);
+    const date = tx.createdAt || tx.date || new Date().toISOString();
+    return {
+      ...tx,
+      id: tx.id || tx._id || `${date}-${delta}`,
+      amount: delta,
+      isEarned,
+      isBonus,
+      description: formattedDesc,
+      date,
+    };
+  });
+
+  const lifetimeEarned = transactions.length > 0
+    ? transactions.filter((tx) => tx.amount > 0).reduce((acc, tx) => acc + tx.amount, 0)
+    : (wallet?.lifetimeEarned ?? wallet?.balance ?? 0);
+
+  const hasPending = wallet?.pendingBalance != null;
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -49,7 +72,7 @@ export function WalletPage() {
       </div>
 
       {/* Balance Metric Cards */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className={`grid gap-4 ${hasPending ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
         <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
             Current Balance
@@ -63,20 +86,22 @@ export function WalletPage() {
           </div>
         </div>
 
-        <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
-            Pending Verification
-          </span>
-          <div className="mt-3 flex items-center gap-2">
-            {isLoading ? (
-              <Skeleton className="h-8 w-20" />
-            ) : (
-              <span className="font-display text-2xl font-bold text-[#4B5563] tabular-nums">
-                +{wallet?.pendingBalance ?? 0}
-              </span>
-            )}
+        {hasPending && (
+          <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+              Pending Verification
+            </span>
+            <div className="mt-3 flex items-center gap-2">
+              {isLoading ? (
+                <Skeleton className="h-8 w-20" />
+              ) : (
+                <span className="font-display text-2xl font-bold text-[#4B5563] tabular-nums">
+                  +{wallet?.pendingBalance ?? 0}
+                </span>
+              )}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
@@ -87,7 +112,7 @@ export function WalletPage() {
               <Skeleton className="h-8 w-20" />
             ) : (
               <span className="font-display text-2xl font-bold text-ink tabular-nums">
-                {wallet?.lifetimeEarned ?? 0}
+                {lifetimeEarned}
               </span>
             )}
           </div>
@@ -125,8 +150,8 @@ export function WalletPage() {
         ) : (
           <div className="mt-4 divide-y divide-teal/10">
             {transactions.map((tx) => {
-              const isEarned = tx.type === 'earned';
-              const isBonus = tx.type === 'bonus';
+              const isEarned = tx.isEarned;
+              const isBonus = tx.isBonus;
 
               return (
                 <div key={tx.id} className="flex items-center justify-between py-3.5">

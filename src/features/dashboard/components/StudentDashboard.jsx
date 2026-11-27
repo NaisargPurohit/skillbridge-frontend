@@ -33,7 +33,37 @@ export function StudentDashboard() {
     queryKey: queryKeys.dashboard.student,
     queryFn: async () => {
       const res = await apiClient.get('/api/dashboard/student');
-      return res?.data ?? res;
+      const raw = res?.data ?? res;
+      if (!raw) return null;
+      const rawWallet = raw.wallet || {};
+      const balance = rawWallet.balance ?? raw.walletBalance ?? rawWallet.available ?? 0;
+      const rawStreak = raw.streak || {};
+      const currentStreak = rawStreak.current ?? rawStreak.currentStreak ?? 0;
+      const longestStreak = rawStreak.longest ?? rawStreak.longestStreak ?? 0;
+      return {
+        ...raw,
+        wallet: {
+          ...rawWallet,
+          balance,
+          available: balance,
+          lifetimeEarned: rawWallet.lifetimeEarned ?? balance,
+          locked: rawWallet.locked ?? 0,
+        },
+        streak: {
+          ...rawStreak,
+          current: currentStreak,
+          currentStreak,
+          longest: longestStreak,
+          longestStreak,
+          freezesRemaining: rawStreak.freezesRemaining ?? (rawStreak.freezeUsedThisMonth ? 0 : 1),
+        },
+        activeTasks: raw.activeTasks || [],
+        upcomingDeadlines: raw.upcomingDeadlines || [],
+        recentApplications: raw.recentApplications || [],
+        recentFeedback: raw.recentFeedback || raw.recentRevealedFeedback || [],
+        recentRevealedFeedback: raw.recentFeedback || raw.recentRevealedFeedback || [],
+        feedbackToGive: raw.feedbackToGive || [],
+      };
     },
     staleTime: 1000 * 60 * 2,
   });
