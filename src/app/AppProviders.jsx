@@ -18,8 +18,8 @@ export function AppProviders({ children }) {
         <AuthProvider>
           <ToastProvider>
             <GlobalApiToast />
-            <CookieNotice />
             {children}
+            <CookieNotice />
           </ToastProvider>
         </AuthProvider>
       </QueryClientProvider>

@@ -154,8 +154,6 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-screen bg-sand text-surface-text">
-      <SkipLink targetId="app-content" />
-
       {/* Desktop Sidebar */}
       <aside
         aria-label="Sidebar Navigation"
@@ -241,6 +239,7 @@ export function AppLayout() {
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Top Navbar */}
         <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-teal/10 bg-white/95 px-4 backdrop-blur-md sm:px-6">
+          <SkipLink targetId="app-content" />
           <div className="flex items-center gap-3">
             {/* Mobile Menu Toggle Button */}
             <button

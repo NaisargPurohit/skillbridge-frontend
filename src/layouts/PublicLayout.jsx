@@ -36,10 +36,9 @@ export function PublicLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-sand text-surface-text selection:bg-teal-soft selection:text-teal">
-      <SkipLink targetId="main-content" />
-
       {/* Public Header */}
       <header className="sticky top-0 z-40 border-b border-teal/10 bg-sand/90 backdrop-blur-md">
+        <SkipLink targetId="main-content" />
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
           <Link

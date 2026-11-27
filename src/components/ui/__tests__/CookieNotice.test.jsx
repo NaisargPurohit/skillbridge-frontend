@@ -1,11 +1,14 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { axe } from 'jest-axe';
 import { CookieNotice } from '../CookieNotice.jsx';
 
 describe('CookieNotice Component', () => {
+  beforeEach(() => {
+    document.cookie = 'sb_cookie_consent=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+  });
   it('renders privacy-first cookie notice with explanation and link to privacy policy', () => {
     render(
       <MemoryRouter>
