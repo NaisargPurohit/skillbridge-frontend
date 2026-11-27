@@ -4,6 +4,7 @@ import { SceneMedia } from '../SceneMedia.jsx';
 import { SceneScrim, CaptionPlate } from '../SceneScrim.jsx';
 import { TimelineStepper, WORK_TIMELINE_STEPS } from '../TimelineStepper.jsx';
 import { StreakCalendar } from '../../../features/dashboard/components/StreakCalendar.jsx';
+import { ECONOMY } from '../../../config/economy.js';
 
 /**
  * Helper to mutate the Stepper DOM elements synchronously during GSAP scrub.
@@ -259,7 +260,7 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/85 border border-white/10 px-2.5 py-0.5 font-medium shadow-sm backdrop-blur-sm text-amber">
                 <Sparkles className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
-                +20 SkillCoins on Acceptance
+                +{ECONOMY.TASK_COMPLETED_REWARD} SkillCoins on Acceptance
               </span>
             </div>
           </div>
@@ -340,7 +341,7 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
                         }
                       >
                         <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        <span>+20 SkillCoins</span>
+                        <span>+{ECONOMY.TASK_COMPLETED_REWARD} SkillCoins</span>
                       </div>
                     </div>
 

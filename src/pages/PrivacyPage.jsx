@@ -8,11 +8,14 @@ import { Card } from '../components/ui/Card.jsx';
 import { Clock, Lock, UserCheck, Trash2, Download } from 'lucide-react';
 
 const STATIC_RETENTION = {
+  profileViews: '30 days before automatic deletion',
+  chatSessions: '90 days for temporary support sessions',
+  notifications: '60 days in user notification inbox',
   activeAccounts: 'Retained while account is active plus 365 days after last login',
   passportRecords: '5 years after graduation or last activity for verification',
   taskApplications: 'Deleted 30 days after task assignment concludes',
   auditLogs: '90 days for security review and anomaly detection',
-  messages: '180 days after project signoff',
+  messages: '90 days after project signoff',
 };
 
 export function PrivacyPage() {
@@ -115,22 +118,30 @@ export function PrivacyPage() {
             We retain information only as long as necessary for educational verification and account integrity:
           </p>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-teal">Profile Views</span>
+              <p className="mt-1 font-semibold text-ink">{retention.profileViews || '30 days before automatic deletion'}</p>
+            </div>
+            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-teal">Chat Sessions</span>
+              <p className="mt-1 font-semibold text-ink">{retention.chatSessions || '90 days for temporary support sessions'}</p>
+            </div>
+            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-teal">Notifications</span>
+              <p className="mt-1 font-semibold text-ink">{retention.notifications || '60 days in user notification inbox'}</p>
+            </div>
             <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
               <span className="text-xs font-semibold uppercase text-teal">Active Accounts</span>
               <p className="mt-1 font-semibold text-ink">{retention.activeAccounts}</p>
             </div>
             <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-              <span className="text-xs font-semibold uppercase text-teal">Impact Passport Records</span>
-              <p className="mt-1 font-semibold text-ink">{retention.passportRecords}</p>
-            </div>
-            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-              <span className="text-xs font-semibold uppercase text-teal">Task Applications</span>
-              <p className="mt-1 font-semibold text-ink">{retention.taskApplications}</p>
-            </div>
-            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
               <span className="text-xs font-semibold uppercase text-teal">Security &amp; Audit Logs</span>
               <p className="mt-1 font-semibold text-ink">{retention.auditLogs}</p>
+            </div>
+            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-teal">Impact Passport Records</span>
+              <p className="mt-1 font-semibold text-ink">{retention.passportRecords}</p>
             </div>
           </div>
         </section>

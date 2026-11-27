@@ -3137,16 +3137,33 @@ export const handlers = [
     });
   }),
 
-  // GET /api/privacy/retention (Prompt F27)
+  // GET /api/privacy/retention (Prompt F27 & Round 1 contract alignment)
   http.get('*/api/privacy/retention', () => {
     return HttpResponse.json({
       success: true,
       data: {
+        profileViews: '30 days before automatic deletion',
+        chatSessions: '90 days for temporary support sessions',
+        notifications: '60 days in user notification inbox',
         activeAccounts: 'Retained while account is active plus 365 days after last login',
         passportRecords: '5 years after graduation or last activity for verification',
         taskApplications: 'Deleted 30 days after task assignment concludes',
         auditLogs: '90 days for security review and anomaly detection',
-        messages: '180 days after project signoff',
+        messages: '90 days after project signoff',
+        retention: {
+          profileViews: 30,
+          chatSessions: 90,
+          notifications: 60,
+          account: 365,
+          audit: 90,
+        },
+        days: {
+          profileViews: 30,
+          chatSessions: 90,
+          notifications: 60,
+          account: 365,
+          audit: 90,
+        },
       },
     });
   }),

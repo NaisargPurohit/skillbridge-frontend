@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { Coin } from '../Coin.jsx';
 import { VisuallyHidden } from '../../ui/VisuallyHidden.jsx';
+import { ECONOMY } from '../../../config/economy.js';
 import { Sparkles, ShieldCheck, Check } from 'lucide-react';
 
 /**
@@ -73,7 +74,7 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
           </div>
 
           <h2 className="join-heading font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            Join and get 100 SkillCoins.
+            Join and get {ECONOMY.INITIAL_WELCOME_COINS} SkillCoins.
           </h2>
 
           <p className="join-subtext font-body mt-4 max-w-lg text-lg text-surface-muted sm:text-xl">
@@ -113,10 +114,10 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
               <div className="relative shrink-0">
                 <div
                   className="join-wallet-chip relative z-10 inline-flex min-w-[9.75rem] items-center justify-center rounded-chip border border-amber/40 bg-amber/15 px-3.5 py-1.5 font-bold text-[#B45309] shadow-soft whitespace-nowrap select-none"
-                  aria-label="Wallet: 100 SkillCoins"
+                  aria-label={`Wallet: ${ECONOMY.INITIAL_WELCOME_COINS} SkillCoins`}
                 >
                   {/* Final value exposed to screen readers once */}
-                  <VisuallyHidden>100 SkillCoins</VisuallyHidden>
+                  <VisuallyHidden>{ECONOMY.INITIAL_WELCOME_COINS} SkillCoins</VisuallyHidden>
 
                   {/* Animated visual presentation, aria-hidden to prevent live announcements while rolling */}
                   <span aria-hidden="true" className="flex items-center gap-1.5 whitespace-nowrap">

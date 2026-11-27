@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { ECONOMY } from '../../../config/economy.js';
 import {
   Coins,
   CheckCircle2,
@@ -15,7 +16,7 @@ export function StakePanel({ stake = null, compensation = 'Volunteer' }) {
   }
 
   const status = stake?.status || 'held';
-  const amount = stake?.amount || 30;
+  const amount = stake?.amount || ECONOMY.PAID_WORK_CLAIM_STAKE;
 
   const isHeld = status === 'held';
   const isReleased = status === 'released';
@@ -86,7 +87,7 @@ export function StakePanel({ stake = null, compensation = 'Volunteer' }) {
             {isHeld &&
               'Currently locked while you complete deliverables. Returned in full to your wallet once task is Accepted.'}
             {isReleased &&
-              'Task was officially accepted! Your 30 SkillCoins commitment stake has been returned in full.'}
+              `Task was officially accepted! Your ${ECONOMY.PAID_WORK_CLAIM_STAKE} SkillCoins commitment stake has been returned in full.`}
             {isForfeited &&
               'Task was abandoned or expired without delivery. Commitment stake was forfeited.'}
           </p>

@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { Lock, ShieldCheck, CheckCheck, Check, Coins, Star } from 'lucide-react';
 import { SceneMedia } from '../SceneMedia.jsx';
 import { gsap } from '../../../lib/gsap/register.js';
+import { ECONOMY } from '../../../config/economy.js';
 
 /**
  * Helper to update the submission progress star indicators on the hidden card backs.
@@ -461,7 +462,7 @@ export function ReviewScene({ scene }) {
                       className="review-coin-pop inline-flex items-center gap-1.5 rounded-chip border border-amber/40 bg-amber/20 px-3 py-1 text-xs font-bold text-amber shadow-soft"
                     >
                       <Coins className="h-3.5 w-3.5 text-amber shrink-0" aria-hidden="true" />
-                      <span>+5 SkillCoins</span>
+                      <span>+{ECONOMY.RATING_BONUS_REWARD} SkillCoins</span>
                     </div>
                   </div>
                 </div>

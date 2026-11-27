@@ -9,6 +9,7 @@ import { CaptchaField } from '../features/auth/components/CaptchaField.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Input } from '../components/ui/Input.jsx';
 import { Coin } from '../components/story/Coin.jsx';
+import { ECONOMY } from '../config/economy.js';
 import { Sparkles, UserPlus, Info } from 'lucide-react';
 
 const registerSchema = z.object({
@@ -108,7 +109,7 @@ export function RegisterPage() {
           </div>
           <div className="space-y-1">
             <p className="font-semibold text-ink">
-              New accounts receive 100 SkillCoins on sign up!
+              New accounts receive {ECONOMY.INITIAL_WELCOME_COINS} SkillCoins on sign up!
             </p>
             <p className="text-[#92400E]">
               SkillCoins are campus micro-work recognition points with <strong>no cash value</strong> that cannot be bought or redeemed for money.
@@ -235,7 +236,7 @@ export function RegisterPage() {
             disabled={isSubmitting}
             rightIcon={<UserPlus className="h-4 w-4" />}
           >
-            Create Account &amp; Receive 100 Coins
+            Create Account &amp; Receive {ECONOMY.INITIAL_WELCOME_COINS} Coins
           </Button>
         </form>
 

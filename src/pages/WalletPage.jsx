@@ -5,6 +5,7 @@ import { queryKeys } from '../lib/api/query.js';
 import { CoinChip } from '../components/ui/CoinChip.jsx';
 import { Coin } from '../components/story/Coin.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
+import { ECONOMY } from '../config/economy.js';
 import { ArrowDownLeft, ArrowUpRight, Gift, Coins } from 'lucide-react';
 
 export function WalletPage() {
@@ -42,7 +43,7 @@ export function WalletPage() {
             SkillCoins have no cash value and cannot be bought
           </p>
           <p className="text-[#92400E]">
-            New accounts receive <strong>100 SkillCoins</strong> upon sign up. SkillCoins are virtual campus micro-work recognition points with <strong>no cash value</strong> that cannot be bought or exchanged for money. They are spent only on premium features and a 30-coin paid-task stake that is returned if you are not selected.
+            New accounts receive <strong>{ECONOMY.INITIAL_WELCOME_COINS} SkillCoins</strong> upon sign up. SkillCoins are virtual campus micro-work recognition points with <strong>no cash value</strong> that cannot be bought or exchanged for money. They are spent only on premium features and a {ECONOMY.PAID_WORK_CLAIM_STAKE}-coin paid-task stake that is returned if you are not selected.
           </p>
         </div>
       </div>
@@ -118,7 +119,7 @@ export function WalletPage() {
             <Coins className="mx-auto h-8 w-8 text-[#4B5563]" aria-hidden="true" />
             <p className="mt-2 text-sm font-medium text-ink">No transactions recorded yet</p>
             <p className="mt-1 text-xs text-[#4B5563]">
-              Complete your first verified micro-task to earn +20 SkillCoins!
+              Complete your first verified micro-task to earn +{ECONOMY.TASK_COMPLETED_REWARD} SkillCoins!
             </p>
           </div>
         ) : (
