@@ -60,24 +60,22 @@ export function WorkPage() {
   } = useQuery({
     queryKey: queryKeys.work.project(projectId),
     queryFn: async () => {
-      try {
-        const res = await apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/work`);
-        if (res?.project || res?.data?.project) return res?.data ?? res;
-      } catch {
-        // live backend split routes
-      }
-      const [projectRes, submissionsRes, feedbackRes] = await Promise.all([
+      const [projectRes, submissionsRes, feedbackRes, stakesRes] = await Promise.all([
         apiClient.get(`/api/projects/${encodeURIComponent(projectId)}`),
         apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/submissions`).catch(() => ({ data: [] })),
         apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/feedback`).catch(() => ({ data: null })),
+        apiClient.get('/api/stakes/me').catch(() => ({ data: [] })),
       ]);
       const project = projectRes?.data ?? projectRes;
       const submissions = submissionsRes?.data ?? (Array.isArray(submissionsRes) ? submissionsRes : []);
       const feedback = feedbackRes?.data ?? feedbackRes ?? { status: 'not_started' };
+      const stakesList = stakesRes?.items || stakesRes?.stakes || (Array.isArray(stakesRes) ? stakesRes : (stakesRes?.data ?? []));
+      const stake = Array.isArray(stakesList) ? stakesList.find((s) => s.projectId === projectId || s.taskId === projectId) : null;
       return {
         project,
         submissions: Array.isArray(submissions) ? submissions : [],
         feedback,
+        stake: stake || project?.stake || null,
       };
     },
     staleTime: 1000 * 30,
@@ -175,8 +173,30 @@ export function WorkPage() {
 
   const submissions = workData?.submissions || [];
   const feedback = workData?.feedback || { status: 'not_started' };
-  const currentStep = mapStatusToStep(project.status, project.currentStep);
-  const isAccepted = project.status === 'accepted';
+
+  // Derive workspace status from submissions and feedback if backend project object is open
+  let effectiveStatus = project.status;
+  if (!effectiveStatus || effectiveStatus === 'open') {
+    if (
+      feedback?.revealed ||
+      feedback?.isRevealed ||
+      feedback?.status === 'revealed' ||
+      feedback?.status === 'waiting_for_other' ||
+      feedback?.studentReview ||
+      submissions.some((s) => s.status === 'accepted')
+    ) {
+      effectiveStatus = 'accepted';
+    } else if (submissions.some((s) => s.status === 'revision_requested')) {
+      effectiveStatus = 'revision_requested';
+    } else if (submissions.some((s) => s.status === 'submitted')) {
+      effectiveStatus = 'submitted';
+    } else {
+      effectiveStatus = 'assigned';
+    }
+  }
+
+  const currentStep = mapStatusToStep(effectiveStatus, project.currentStep);
+  const isAccepted = effectiveStatus === 'accepted';
   const isSubmissionActive = !isAccepted;
 
   // Find associated stake
@@ -221,7 +241,7 @@ export function WorkPage() {
 
         <div className="flex items-center gap-2">
           <Badge variant={isAccepted ? 'teal' : 'neutral'} size="sm">
-            {project.status.replace('_', ' ').toUpperCase()}
+            {effectiveStatus.replace('_', ' ').toUpperCase()}
           </Badge>
           <Link
             to={`/tasks/${project.id}`}
@@ -294,7 +314,7 @@ export function WorkPage() {
               dueDate={project.dueDate}
               revisionsUsed={project.revisionsUsed}
               revisionLimit={project.revisionLimit}
-              status={project.status}
+              status={effectiveStatus}
               onSuccess={() => refetch()}
             />
           )}

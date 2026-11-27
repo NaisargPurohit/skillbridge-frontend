@@ -40,12 +40,26 @@ export function TwoWayFeedback({
   const [comment, setComment] = useState('');
   const [commentError, setCommentError] = useState(null);
 
-  const {
-    status = 'not_started',
-    studentReview = null,
-    requesterReview = null,
-    isRevealed = false,
-  } = feedback;
+  const isRevealed = Boolean(feedback.isRevealed ?? feedback.revealed ?? false);
+  const studentReview =
+    feedback.studentReview ||
+    (feedback.myFeedback?.fromRole === 'student' ? feedback.myFeedback : null) ||
+    (feedback.counterpartFeedback?.fromRole === 'student' ? feedback.counterpartFeedback : null) ||
+    (feedback.myFeedback?.ratings?.clarity ? feedback.myFeedback : null) ||
+    (feedback.counterpartFeedback?.ratings?.clarity ? feedback.counterpartFeedback : null);
+
+  const requesterReview =
+    feedback.requesterReview ||
+    (feedback.myFeedback?.fromRole === 'requester' ? feedback.myFeedback : null) ||
+    (feedback.counterpartFeedback?.fromRole === 'requester' ? feedback.counterpartFeedback : null) ||
+    (feedback.myFeedback?.ratings?.quality ? feedback.myFeedback : null) ||
+    (feedback.counterpartFeedback?.ratings?.quality ? feedback.counterpartFeedback : null);
+
+  const status =
+    feedback.status ||
+    (isRevealed
+      ? 'revealed'
+      : (studentReview || feedback.myFeedback ? 'waiting_for_other' : 'not_started'));
 
   const isWaiting = status === 'waiting_for_other' || (Boolean(studentReview) && !isRevealed);
 

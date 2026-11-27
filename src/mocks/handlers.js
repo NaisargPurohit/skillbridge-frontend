@@ -2148,21 +2148,6 @@ export function resetAllMocks(options = {}) {
 }
 
 export const handlers = [
-  // POST /api/mock/reset
-  http.post('*/api/mock/reset', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-    resetAllMocks(body);
-    return HttpResponse.json({
-      success: true,
-      data: { user: currentMockUser },
-    });
-  }),
-
   // POST /api/auth/login
   http.post('*/api/auth/login', async ({ request }) => {
     let body = {};
@@ -2579,9 +2564,12 @@ export const handlers = [
   }),
 
   // GET /api/projects/:id
-  http.get('*/api/projects/:id', ({ params }) => {
-    const project = MOCK_PROJECTS.find((p) => p.id === params.id);
-    if (!project) {
+  http.get('*/api/projects/:id', ({ params, request }) => {
+    const baseProject = MOCK_PROJECTS.find((p) => p.id === params.id);
+    const workEntry = mockWorkProjects[params.id]?.project;
+    const reviewState = mockRequesterTaskReviews[params.id];
+
+    if (!baseProject && !workEntry) {
       return HttpResponse.json(
         {
           success: false,
@@ -2594,12 +2582,33 @@ export const handlers = [
       );
     }
 
+    const url = new URL(request.url);
+    const isReviewContext = url.searchParams.get('context') === 'review';
+
+    let chosenStatus = baseProject?.status || 'open';
+    let chosenRevisionsUsed = workEntry?.revisionsUsed ?? baseProject?.revisionsUsed ?? 0;
+    let chosenRevisionLimit = workEntry?.revisionLimit ?? baseProject?.revisionLimit ?? 2;
+
+    if (isReviewContext && reviewState) {
+      chosenStatus = reviewState.status;
+      chosenRevisionsUsed = reviewState.revisionsUsed ?? 1;
+      chosenRevisionLimit = reviewState.revisionLimit ?? 2;
+    } else if (workEntry && !baseProject) {
+      chosenStatus = workEntry.status;
+    }
+
+    const project = {
+      ...(workEntry || {}),
+      ...(baseProject || {}),
+      status: chosenStatus,
+      revisionsUsed: chosenRevisionsUsed,
+      revisionLimit: chosenRevisionLimit,
+      applied: appliedTaskIds.has(params.id) || Boolean(baseProject?.applied),
+    };
+
     return HttpResponse.json({
       success: true,
-      data: {
-        ...project,
-        applied: appliedTaskIds.has(project.id) || Boolean(project.applied),
-      },
+      data: project,
     });
   }),
 
@@ -2825,15 +2834,6 @@ export const handlers = [
     });
   }),
 
-  // POST /api/notifications/:id/read
-  http.post('*/api/notifications/:id/read', ({ params }) => {
-    const notif = mockNotifications.find((n) => n.id === params.id);
-    if (notif) notif.read = true;
-    return HttpResponse.json({
-      success: true,
-      data: { id: params.id, read: true },
-    });
-  }),
 
   // PATCH /api/notifications/:id/read
   http.patch('*/api/notifications/:id/read', ({ params }) => {
@@ -2856,15 +2856,6 @@ export const handlers = [
     });
   }),
 
-  http.post('*/api/notifications/mark-all-read', () => {
-    mockNotifications.forEach((n) => {
-      n.read = true;
-    });
-    return HttpResponse.json({
-      success: true,
-      data: { message: 'All notifications marked as read.' },
-    });
-  }),
 
   // GET /api/streak
   http.get('*/api/streak', () => {
@@ -3110,30 +3101,6 @@ export const handlers = [
     });
   }),
 
-  // PATCH /api/profile/privacy (Mock shortcut for privacy settings)
-  http.patch('*/api/profile/privacy', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-    if (currentMockUser) {
-      currentMockUser = { ...currentMockUser, ...body };
-      if (body.passportPublic !== undefined && currentMockUser.id && mockPassports[currentMockUser.id]) {
-        mockPassports[currentMockUser.id].isPublic = body.passportPublic;
-      }
-    }
-    if (body.passportPublic !== undefined) {
-      setMockCookie('sb_passport_privacy_usr_std_01', String(body.passportPublic));
-      setMockCookie('sb_passport_privacy_pass_maya_01', String(body.passportPublic));
-    }
-    return HttpResponse.json({
-      success: true,
-      data: currentMockUser,
-    });
-  }),
-
   // GET /api/students/:id (Public profile for requesters & students)
   // NEVER returns email!
   http.get('*/api/students/:id', ({ params }) => {
@@ -3346,47 +3313,6 @@ export const handlers = [
         cleared: true,
         sessionId,
       },
-    });
-  }),
-
-  // GET /api/projects/:id/work (Prompt F21)
-  http.get('*/api/projects/:id/work', ({ params }) => {
-    const { id } = params;
-    const work = mockWorkProjects[id];
-    if (!work) {
-      const p = MOCK_PROJECTS.find((proj) => proj.id === id);
-      if (!p) {
-        return HttpResponse.json(
-          {
-            success: false,
-            error: {
-              code: 'NOT_FOUND',
-              message: `Project #${id} was not found.`,
-            },
-          },
-          { status: 404 }
-        );
-      }
-      return HttpResponse.json({
-        success: true,
-        data: {
-          project: {
-            ...p,
-            currentStep: 1,
-            revisionLimit: 2,
-            revisionsUsed: 0,
-            status: 'assigned',
-          },
-          submissions: [],
-          feedback: { status: 'not_started', studentReview: null, requesterReview: null, isRevealed: false },
-          stake: p.compensation === 'Paid' ? { status: 'held', amount: 30, required: true } : null,
-        },
-      });
-    }
-
-    return HttpResponse.json({
-      success: true,
-      data: work,
     });
   }),
 
@@ -3687,24 +3613,6 @@ export const handlers = [
     });
   }),
 
-  http.get('*/api/admin/organisations', ({ request }) => {
-    const url = new URL(request.url);
-    const status = url.searchParams.get('status') || 'pending';
-
-    let filtered = adminOrganisations;
-    if (status && status !== 'all') {
-      filtered = adminOrganisations.filter((o) => o.status === status || (status === 'verified' && o.status === 'approved'));
-    }
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisations: filtered,
-        total: filtered.length,
-      },
-    });
-  }),
-
   // PATCH /api/admin/orgs/:id/verify (Contract route)
   http.patch('*/api/admin/orgs/:id/verify', async ({ params, request }) => {
     const { id } = params;
@@ -3792,111 +3700,6 @@ export const handlers = [
         timestamp: new Date().toISOString(),
       });
     }
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisation: org,
-      },
-    });
-  }),
-
-  // POST /api/admin/organisations/:id/approve (legacy)
-  http.post('*/api/admin/organisations/:id/approve', ({ params }) => {
-    const { id } = params;
-    const org = adminOrganisations.find((o) => o.id === id);
-
-    if (!org) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'NOT_FOUND',
-            message: 'Organisation verification request not found.',
-          },
-        },
-        { status: 404 }
-      );
-    }
-
-    org.status = 'approved';
-
-    adminAuditLogs.unshift({
-      id: `aud_${Date.now()}`,
-      action: 'APPROVED_ORGANIZATION',
-      targetType: 'organisation',
-      targetId: org.id,
-      targetName: org.name,
-      actorName: currentMockUser?.name || 'Admin Sarah',
-      actorEmail: currentMockUser?.email || 'admin@skillbridge.edu',
-      details: `Approved verification request for ${org.name}.`,
-      timestamp: new Date().toISOString(),
-    });
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisation: org,
-      },
-    });
-  }),
-
-  // POST /api/admin/organisations/:id/reject
-  http.post('*/api/admin/organisations/:id/reject', async ({ params, request }) => {
-    const { id } = params;
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    const reason = (body.reason || '').trim();
-
-    if (!reason) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'VALIDATION_ERROR',
-            message: 'Rejection reason is required.',
-            details: {
-              reason: 'Please provide a valid reason for rejecting this organisation.',
-            },
-          },
-        },
-        { status: 400 }
-      );
-    }
-
-    const org = adminOrganisations.find((o) => o.id === id);
-    if (!org) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'NOT_FOUND',
-            message: 'Organisation verification request not found.',
-          },
-        },
-        { status: 404 }
-      );
-    }
-
-    org.status = 'rejected';
-    org.rejectionReason = reason;
-
-    adminAuditLogs.unshift({
-      id: `aud_${Date.now()}`,
-      action: 'REJECTED_ORGANIZATION',
-      targetType: 'organisation',
-      targetId: org.id,
-      targetName: org.name,
-      actorName: currentMockUser?.name || 'Admin Sarah',
-      actorEmail: currentMockUser?.email || 'admin@skillbridge.edu',
-      details: `Rejected organisation: ${reason}`,
-      timestamp: new Date().toISOString(),
-    });
 
     return HttpResponse.json({
       success: true,
@@ -4087,105 +3890,8 @@ export const handlers = [
     });
   }),
 
-  // POST /api/admin/reports/:id/action (legacy)
-  http.post('*/api/admin/reports/:id/action', async ({ params, request }) => {
-    const { id } = params;
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    const action = body.action || '';
-    const note = (body.note || '').trim();
-
-    if (!note) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'VALIDATION_ERROR',
-            message: 'An action note is required.',
-            details: {
-              note: 'Please provide a note or rationale for this moderation action.',
-            },
-          },
-        },
-        { status: 400 }
-      );
-    }
-
-    const report = adminReports.find((r) => r.id === id);
-    if (!report) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'NOT_FOUND',
-            message: 'Report not found.',
-          },
-        },
-        { status: 404 }
-      );
-    }
-
-    report.status = action === 'dismiss' ? 'dismissed' : 'resolved';
-    report.actionTaken = action;
-    report.resolutionNote = note;
-
-    const actionNameMap = {
-      dismiss: 'DISMISS',
-      warn: 'WARN',
-      remove_content: 'REMOVE_CONTENT',
-      suspend_user: 'SUSPEND_USER',
-    };
-
-    adminAuditLogs.unshift({
-      id: `aud_${Date.now()}`,
-      action: actionNameMap[action] || action.toUpperCase(),
-      targetType: report.targetType,
-      targetId: report.targetId,
-      targetName: report.targetTitle,
-      actorName: currentMockUser?.name || 'Admin Sarah',
-      actorEmail: currentMockUser?.email || 'admin@skillbridge.edu',
-      details: `Moderation action (${action}): ${note}`,
-      timestamp: new Date().toISOString(),
-    });
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        report,
-      },
-    });
-  }),
-
-  // GET /api/admin/audit (contract) & GET /api/admin/audit-log (legacy)
+  // GET /api/admin/audit (contract)
   http.get('*/api/admin/audit', ({ request }) => {
-    const url = new URL(request.url);
-    const page = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10));
-    const limit = Math.max(1, parseInt(url.searchParams.get('limit') || '10', 10));
-
-    const startIndex = (page - 1) * limit;
-    const pagedLogs = adminAuditLogs.slice(startIndex, startIndex + limit);
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        logs: pagedLogs,
-        pagination: {
-          page,
-          limit,
-          total: adminAuditLogs.length,
-          totalPages: Math.ceil(adminAuditLogs.length / limit) || 1,
-        },
-      },
-    });
-  }),
-
-  // GET /api/admin/audit-log?page=1&limit=10
-  http.get('*/api/admin/audit-log', ({ request }) => {
     const url = new URL(request.url);
     const page = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10));
     const limit = Math.max(1, parseInt(url.searchParams.get('limit') || '10', 10));
@@ -4245,7 +3951,7 @@ export const handlers = [
     });
   }),
 
-  // GET /api/orgs/me (contract) & GET /api/organisations/me (legacy)
+  // GET /api/orgs/me (contract)
   http.get('*/api/orgs/me', () => {
     return HttpResponse.json({
       success: true,
@@ -4255,16 +3961,7 @@ export const handlers = [
     });
   }),
 
-  http.get('*/api/organisations/me', () => {
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisation: mockRequesterOrganisation,
-      },
-    });
-  }),
-
-  // POST /api/orgs (contract) & POST /api/organisations (legacy)
+  // POST /api/orgs (contract)
   http.post('*/api/orgs', async ({ request }) => {
     let body = {};
     try {
@@ -4305,47 +4002,7 @@ export const handlers = [
     });
   }),
 
-  http.post('*/api/organisations', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    if (!body.name || !body.department) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'VALIDATION_ERROR',
-            message: 'Organisation name and department are required.',
-            details: {
-              name: !body.name ? 'Organisation name is required.' : null,
-              department: !body.department ? 'Department is required.' : null,
-            },
-          },
-        },
-        { status: 400 }
-      );
-    }
-
-    mockRequesterOrganisation = {
-      ...mockRequesterOrganisation,
-      ...body,
-      status: 'pending',
-      rejectionReason: null,
-    };
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisation: mockRequesterOrganisation,
-      },
-    });
-  }),
-
-  // PUT /api/orgs/me (contract) & PUT /api/organisations/me (legacy)
+  // PUT /api/orgs/me (contract)
   http.put('*/api/orgs/me', async ({ request }) => {
     let body = {};
     try {
@@ -4377,72 +4034,6 @@ export const handlers = [
       status: 'pending',
       rejectionReason: null,
     };
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisation: mockRequesterOrganisation,
-      },
-    });
-  }),
-
-  http.put('*/api/organisations/me', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    if (!body.name || !body.department) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'VALIDATION_ERROR',
-            message: 'Organisation name and department are required.',
-            details: {
-              name: !body.name ? 'Organisation name is required.' : null,
-              department: !body.department ? 'Department is required.' : null,
-            },
-          },
-        },
-        { status: 400 }
-      );
-    }
-
-    mockRequesterOrganisation = {
-      ...mockRequesterOrganisation,
-      ...body,
-      status: 'pending',
-      rejectionReason: null,
-    };
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisation: mockRequesterOrganisation,
-      },
-    });
-  }),
-
-  // POST /api/organisations/status-toggle (DEV helper for verifying Pending, Verified, Rejected)
-  http.post('*/api/organisations/status-toggle', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    const nextStatus = body.status || 'verified';
-    mockRequesterOrganisation.status = nextStatus;
-    if (nextStatus === 'rejected') {
-      mockRequesterOrganisation.rejectionReason =
-        body.reason || 'Missing required departmental faculty endorsement letter.';
-    } else {
-      mockRequesterOrganisation.rejectionReason = null;
-    }
 
     return HttpResponse.json({
       success: true,
@@ -4543,107 +4134,6 @@ export const handlers = [
         },
       },
       { status: 200 }
-    );
-  }),
-
-  // POST /api/projects/draft (legacy)
-  http.post('*/api/projects/draft', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    const draftTask = {
-      id: body.id || `proj_draft_${Date.now()}`,
-      ...body,
-      status: 'draft',
-      updatedAt: new Date().toISOString(),
-    };
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        task: draftTask,
-      },
-    });
-  }),
-
-  // POST /api/projects/publish (legacy)
-  http.post('*/api/projects/publish', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    const errors = {};
-    if (!body.title || body.title.trim().length < 5) {
-      errors.title = 'Title is required and must be at least 5 characters.';
-    }
-    if (!body.deliverable || body.deliverable.trim().length < 10) {
-      errors.deliverable = 'Deliverable description is required (at least 10 characters).';
-    }
-    if (!body.criteria || !Array.isArray(body.criteria) || body.criteria.filter((c) => c && c.text && c.text.trim()).length === 0) {
-      errors.criteria = 'At least one verifiable acceptance criterion is required.';
-    }
-    if (!body.skills || !Array.isArray(body.skills) || body.skills.length === 0) {
-      errors.skills = 'At least one skill must be assigned to this task.';
-    }
-    if (!body.effort) {
-      errors.effort = 'Estimated effort in hours is required.';
-    }
-    if (!body.dueDate) {
-      errors.dueDate = 'Due date is required.';
-    }
-
-    if (Object.keys(errors).length > 0) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'VALIDATION_ERROR',
-            message: 'Scope Clarity Card validation failed.',
-            details: errors,
-          },
-        },
-        { status: 400 }
-      );
-    }
-
-    const publishedTask = {
-      id: body.id || `proj_${Date.now()}`,
-      ...body,
-      status: 'open',
-      publishedAt: new Date().toISOString(),
-    };
-
-    mockPublishedTasks.push(publishedTask);
-    mockRequesterDashboard.activeTasks.unshift({
-      id: publishedTask.id,
-      title: publishedTask.title,
-      status: 'open',
-      assignedStudent: null,
-      applicantsCount: 0,
-      revisionsUsed: 0,
-      revisionLimit: Number(publishedTask.revisionLimit) || 2,
-      dueDate: publishedTask.dueDate,
-      compensation: publishedTask.compensation || 'Volunteer',
-      rewardCoins: publishedTask.rewardCoins || 20,
-      effort: publishedTask.effort,
-    });
-
-    return HttpResponse.json(
-      {
-        success: true,
-        data: {
-          task: publishedTask,
-          message: 'Task published successfully to campus discovery board.',
-        },
-      },
-      { status: 201 }
     );
   }),
 
@@ -4817,135 +4307,38 @@ export const handlers = [
     });
   }),
 
-  // GET /api/projects/:id/applicants (legacy)
-  http.get('*/api/projects/:id/applicants', ({ params }) => {
-    const { id } = params;
-    const applicants = mockApplicantsMap[id] || [
-      {
-        id: 'app_default_01',
-        studentId: 'usr_std_boosted',
-        name: 'Jordan Rivera',
-        email: 'jordan.rivera@skillbridge.edu',
-        avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
-        appliedAt: '2026-11-04T12:00:00Z',
-        isBoosted: true,
-        match: {
-          percentage: 94,
-          reasons: ['Figma Level 2 match', 'Graphic Design Level 3', 'Previous Peer Support flyer design'],
-        },
-        note: 'I designed the mental health club orientation guide last semester and would love to build this flyer with accessible contrast!',
-      },
-      {
-        id: 'app_default_02',
-        studentId: 'usr_std_01',
-        name: 'Maya Lin',
-        email: 'student@skillbridge.edu',
-        avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
-        appliedAt: '2026-11-04T10:00:00Z',
-        isBoosted: false,
-        match: {
-          percentage: 82,
-          reasons: ['Figma Level 1 match', 'High reliability score'],
-        },
-        note: 'Experienced with graphic layout in Figma and accessible typography formatting.',
-      },
-    ];
-
-    // Ensure boosted applicants appear first
-    const sorted = [...applicants].sort((a, b) => (b.isBoosted ? 1 : 0) - (a.isBoosted ? 1 : 0));
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        taskId: id,
-        taskTitle: 'Design Flyer for Mental Health Peer Support',
-        status: 'open',
-        applicants: sorted,
-      },
-    });
-  }),
-
-  // POST /api/projects/:id/assign
-  http.post('*/api/projects/:id/assign', async ({ params, request }) => {
-    const { id } = params;
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    if (id === 'proj_already_assigned') {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'TASK_ALREADY_ASSIGNED',
-            message: 'This task has already been assigned to another student.',
-          },
-        },
-        { status: 409 }
-      );
-    }
-
-    // Assign student
-    const studentId = body.studentId;
-    return HttpResponse.json({
-      success: true,
-      data: {
-        taskId: id,
-        assignedStudentId: studentId,
-        status: 'assigned',
-        message: 'Task successfully assigned to student.',
-      },
-    });
-  }),
-
-  // POST /api/projects/:id/applicants/:studentId/reject
-  http.post('*/api/projects/:id/applicants/:studentId/reject', ({ params }) => {
-    const { id, studentId } = params;
-    if (mockApplicantsMap[id]) {
-      mockApplicantsMap[id] = mockApplicantsMap[id].filter((a) => a.studentId !== studentId);
-    }
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        studentId,
-        status: 'rejected',
-        message: 'Applicant declined.',
-      },
-    });
-  }),
-
   // GET /api/projects/:id/submissions (Contract route)
   http.get('*/api/projects/:id/submissions', ({ params }) => {
     const { id } = params;
     const work = mockWorkProjects[id];
-    const reviewState = mockRequesterTaskReviews[id];
 
-    const submissions = work?.submissions || [
-      {
-        id: 'sub_review_01',
-        projectId: id,
-        studentId: 'usr_std_02',
-        studentName: 'Elena Rostova',
-        revisionNo: 1,
-        submittedAt: '2026-11-05T14:30:00Z',
-        createdAt: '2026-11-05T14:30:00Z',
-        note: 'Updated graph axes with kWh labels and adjusted color contrast according to feedback.',
-        links: [
-          { label: 'Interactive Dashboard Preview', url: 'https://dataviz.campus.edu/solar-v2' },
-          { label: 'Cleaned Dataset CSV', url: 'https://drive.google.com/file/d/solar-data' },
-        ],
-        isLate: false,
-        status: reviewState?.status === 'accepted' ? 'accepted' : 'submitted',
-      },
-    ];
+    if (work && Array.isArray(work.submissions)) {
+      return HttpResponse.json({
+        success: true,
+        data: work.submissions,
+      });
+    }
 
     return HttpResponse.json({
       success: true,
-      data: submissions,
+      data: [
+        {
+          id: 'sub_review_01',
+          projectId: id,
+          studentId: 'usr_std_02',
+          studentName: 'Elena Rostova',
+          revisionNo: 1,
+          submittedAt: '2026-11-05T14:30:00Z',
+          createdAt: '2026-11-05T14:30:00Z',
+          note: 'Updated graph axes with kWh labels and adjusted color contrast according to feedback.',
+          links: [
+            { label: 'Interactive Dashboard Preview', url: 'https://dataviz.campus.edu/solar-v2' },
+            { label: 'Cleaned Dataset CSV', url: 'https://drive.google.com/file/d/solar-data' },
+          ],
+          isLate: false,
+          status: 'submitted',
+        },
+      ],
     });
   }),
 
@@ -5032,141 +4425,26 @@ export const handlers = [
     const { id } = params;
     const work = mockWorkProjects[id];
     const reviewState = mockRequesterTaskReviews[id];
+    const currentPath = typeof window !== 'undefined' ? (window.location?.pathname || '') : '';
+    const fb = (currentPath.includes('/review') && reviewState) ? (reviewState.feedback || work?.feedback) : (work?.feedback || reviewState?.feedback);
+    const isRevealed = Boolean(fb?.isRevealed || fb?.revealed || fb?.status === 'revealed');
+    const studentReview = fb?.studentReview || (fb?.fromRole === 'student' ? fb : null);
+    const requesterReview = fb?.requesterReview || (fb?.fromRole === 'requester' ? fb : null);
 
     return HttpResponse.json({
       success: true,
       data: {
-        revealed: false,
-        myFeedback: reviewState?.feedback || work?.feedback || null,
-        counterpartSubmitted: true,
-        counterpartFeedback: null,
+        revealed: isRevealed,
+        isRevealed,
+        status: isRevealed ? 'revealed' : (studentReview ? 'waiting_for_other' : 'not_started'),
+        myFeedback: studentReview || fb || null,
+        studentReview,
+        counterpartSubmitted: Boolean(requesterReview || fb?.counterpartSubmitted),
+        counterpartFeedback: isRevealed ? requesterReview : null,
+        requesterReview: isRevealed ? requesterReview : null,
       },
     });
   }),
-
-  // GET /api/projects/:id/review (legacy)
-  http.get('*/api/projects/:id/review', ({ params }) => {
-    const { id } = params;
-    const work = mockWorkProjects[id];
-    const reviewState = mockRequesterTaskReviews[id];
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        task: {
-          id,
-          title: work?.project?.title || 'Campus Solar Energy Output Dashboard Visuals',
-          status: reviewState?.status || (work?.project?.status === 'accepted' ? 'under_review' : work?.project?.status) || 'under_review',
-          revisionLimit: reviewState?.revisionLimit ?? work?.project?.revisionLimit ?? 2,
-          revisionsUsed: reviewState?.revisionsUsed ?? work?.project?.revisionsUsed ?? 1,
-          deliverable:
-            work?.project?.deliverable ||
-            'Interactive dashboard component showing daily kWh output and discrepancy summaries.',
-          compensation: work?.project?.compensation || 'Paid',
-          paidAmount: 60,
-          rewardCoins: 40,
-        },
-        student: {
-          id: 'usr_std_02',
-          name: 'Elena Rostova',
-          email: 'elena.rostova@skillbridge.edu',
-          avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
-        },
-        latestSubmission: {
-          id: 'sub_review_01',
-          submittedAt: '2026-11-05T14:30:00Z',
-          note: 'Updated graph axes with kWh labels and adjusted color contrast according to feedback.',
-          links: [
-            { label: 'Interactive Dashboard Preview', url: 'https://dataviz.campus.edu/solar-v2' },
-            { label: 'Cleaned Dataset CSV', url: 'https://drive.google.com/file/d/solar-data' },
-          ],
-        },
-        feedback: reviewState?.feedback || work?.feedback || {
-          status: 'not_started',
-          isRevealed: false,
-        },
-      },
-    });
-  }),
-
-  // POST /api/projects/:id/accept
-  http.post('*/api/projects/:id/accept', ({ params }) => {
-    const { id } = params;
-    if (mockRequesterTaskReviews[id]) {
-      mockRequesterTaskReviews[id].status = 'accepted';
-    }
-    if (mockWorkProjects[id]) {
-      mockWorkProjects[id].project.status = 'accepted';
-      mockWorkProjects[id].project.currentStep = 4;
-    }
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        taskId: id,
-        status: 'accepted',
-        message: 'Deliverable accepted. Please leave two-way feedback.',
-      },
-    });
-  }),
-
-  // POST /api/projects/:id/request-revision
-  http.post('*/api/projects/:id/request-revision', async ({ params, request }) => {
-    const { id } = params;
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    const comment = (body.comment || '').trim();
-    if (!comment) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'VALIDATION_ERROR',
-            message: 'A feedback comment is required when requesting a revision.',
-          },
-        },
-        { status: 400 }
-      );
-    }
-
-    const work = mockWorkProjects[id] || { project: { revisionLimit: 2, revisionsUsed: 1 } };
-    if (work.project.revisionsUsed >= work.project.revisionLimit) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'REVISION_LIMIT_REACHED',
-            message: 'Maximum revision limit reached for this task.',
-          },
-        },
-        { status: 400 }
-      );
-    }
-
-    work.project.revisionsUsed += 1;
-    work.project.status = 'revision_requested';
-    if (mockRequesterTaskReviews[id]) {
-      mockRequesterTaskReviews[id].revisionsUsed += 1;
-      mockRequesterTaskReviews[id].status = 'revision_requested';
-    }
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        taskId: id,
-        status: 'revision_requested',
-        revisionsUsed: work.project.revisionsUsed,
-        revisionsLeft: work.project.revisionLimit - work.project.revisionsUsed,
-        message: 'Revision requested from student.',
-      },
-    });
-  }),
-
 
   // GET /api/passport/:userId/pdf (Prompt F24)
   http.get('*/api/passport/:userId/pdf', ({ params }) => {
@@ -5409,27 +4687,6 @@ export const handlers = [
     });
   }),
 
-  // POST /api/premium/mock-toggle
-  http.post('*/api/premium/mock-toggle', () => {
-    if (currentMockUser) {
-      currentMockUser.isPremium = !currentMockUser.isPremium;
-      if (currentMockUser.isPremium) {
-        currentMockUser.premiumUntil = new Date(Date.now() + 30 * 86400000).toISOString();
-        currentMockUser.premiumExpiresAt = currentMockUser.premiumUntil;
-      } else {
-        currentMockUser.premiumUntil = null;
-        currentMockUser.premiumExpiresAt = null;
-      }
-    }
-    return HttpResponse.json({
-      success: true,
-      data: {
-        isPremium: Boolean(currentMockUser?.isPremium),
-        premiumUntil: currentMockUser?.premiumUntil,
-      },
-    });
-  }),
-
   // GET /api/insights/profile-views/summary (Contract route)
   http.get('*/api/insights/profile-views/summary', () => {
     return HttpResponse.json({
@@ -5456,14 +4713,6 @@ export const handlers = [
     });
   }),
 
-  // GET /api/profile/views (legacy)
-  http.get('*/api/profile/views', () => {
-    return HttpResponse.json({
-      success: true,
-      data: MOCK_PROFILE_VIEWS,
-    });
-  }),
-
   // GET /api/insights/analytics (Contract route)
   http.get('*/api/insights/analytics', () => {
     return HttpResponse.json({
@@ -5472,24 +4721,8 @@ export const handlers = [
     });
   }),
 
-  // GET /api/analytics (legacy)
-  http.get('*/api/analytics', () => {
-    return HttpResponse.json({
-      success: true,
-      data: MOCK_ANALYTICS,
-    });
-  }),
-
   // POST /api/ai/roadmap (Contract route)
   http.post('*/api/ai/roadmap', () => {
-    return HttpResponse.json({
-      success: true,
-      data: MOCK_ROADMAP,
-    });
-  }),
-
-  // GET /api/skills/roadmap (legacy)
-  http.get('*/api/skills/roadmap', () => {
     return HttpResponse.json({
       success: true,
       data: MOCK_ROADMAP,
@@ -5525,34 +4758,6 @@ export const handlers = [
     });
   }),
 
-  // POST /api/ai/proposal-helper (legacy)
-  http.post('*/api/ai/proposal-helper', async () => {
-    if (!currentMockUser?.isPremium) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'PREMIUM_REQUIRED',
-            message: 'AI proposal assistant requires an active SkillBridge Premium pass.',
-            details: {
-              feature: 'AI Proposal Writing Assistant',
-              price: ECONOMY.PREMIUM_7_DAYS_COST,
-            },
-          },
-        },
-        { status: 403 }
-      );
-    }
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        draft:
-          "Hi! I am eager to contribute to this micro-task. Having completed related coursework in data management and verified tasks on my Impact Passport, I am confident in delivering clean, accessible work well before the deadline. Looking forward to collaborating!",
-      },
-    });
-  }),
-
   // POST /api/ai/resume (Contract route)
   http.post('*/api/ai/resume', async () => {
     if (!currentMockUser?.isPremium) {
@@ -5580,36 +4785,6 @@ export const handlers = [
         linkedinSummary:
           "Active student contributor on SkillBridge building verified campus software and sustainability tools. Experienced in React, accessible frontend architecture, and UN SDG community alignment. Impact Passport verified across multiple campus organisations.",
         source: 'ai',
-      },
-    });
-  }),
-
-  // POST /api/ai/resume-generator (legacy)
-  http.post('*/api/ai/resume-generator', async () => {
-    if (!currentMockUser?.isPremium) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'PREMIUM_REQUIRED',
-            message:
-              'Resume & LinkedIn bullet generator requires an active SkillBridge Premium pass.',
-            details: {
-              feature: 'Resume & LinkedIn Generator',
-            },
-          },
-        },
-        { status: 403 }
-      );
-    }
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        resumeBullets:
-          "• Engineered accessible campus audit visualization for BMS Sustainability Council using React and Tailwind CSS, reducing reporting turnaround by 40% (SDG 12).\n• Collaborated with campus faculty lead to deliver fixed-scope micro-deliverable within 6 estimated hours, earning verified 5-star rating on Impact Passport.\n• Implemented responsive UI components adhering strictly to WCAG 2.2 AA accessibility standards across 10+ campus testing devices.",
-        linkedinSummary:
-          "Active student contributor on SkillBridge building verified campus software and sustainability tools. Experienced in React, accessible frontend architecture, and UN SDG community alignment. Impact Passport verified across multiple campus organisations.",
       },
     });
   }),
@@ -5695,61 +4870,69 @@ export const handlers = [
     });
   }),
 
-  // GET /api/tasks/saved-searches (legacy)
-  http.get('*/api/tasks/saved-searches', () => {
+  // =========================================================================
+  // DEV & TEST HELPERS (Allowlisted non-contract testing utilities)
+  // =========================================================================
+
+  // POST /api/mock/reset
+  http.post('*/api/mock/reset', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+    resetAllMocks(body);
     return HttpResponse.json({
       success: true,
-      data: mockSavedSearches,
+      data: { user: currentMockUser },
     });
   }),
 
-  // POST /api/tasks/saved-searches (legacy)
-  http.post('*/api/tasks/saved-searches', async ({ request }) => {
-    if (!currentMockUser?.isPremium && mockSavedSearches.length >= 1) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'PREMIUM_REQUIRED',
-            message:
-              'Free students can save 1 search. Upgrade to Premium for unlimited saved searches and instant notifications.',
-            details: {
-              feature: 'Unlimited Saved Searches & Alerts',
-            },
-          },
-        },
-        { status: 403 }
-      );
+  // POST /api/organisations/status-toggle (DEV helper for verifying Pending, Verified, Rejected)
+  http.post('*/api/organisations/status-toggle', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
     }
 
-    const body = await request.json().catch(() => ({}));
-    const newSearch = {
-      id: `search_${Date.now()}`,
-      name: body.name || 'Custom Search',
-      query: body.query || '',
-      alerts: Boolean(body.alerts),
-      createdAt: new Date().toISOString(),
-    };
+    const nextStatus = body.status || 'verified';
+    mockRequesterOrganisation.status = nextStatus;
+    if (nextStatus === 'rejected') {
+      mockRequesterOrganisation.rejectionReason =
+        body.reason || 'Missing required departmental faculty endorsement letter.';
+    } else {
+      mockRequesterOrganisation.rejectionReason = null;
+    }
 
-    mockSavedSearches.push(newSearch);
-
-    return HttpResponse.json(
-      {
-        success: true,
-        data: newSearch,
-      },
-      { status: 201 }
-    );
-  }),
-
-  // DELETE /api/tasks/saved-searches/:id (legacy)
-  http.delete('*/api/tasks/saved-searches/:id', ({ params }) => {
-    const { id } = params;
-    mockSavedSearches = mockSavedSearches.filter((s) => s.id !== id);
     return HttpResponse.json({
       success: true,
-      data: { id },
+      data: {
+        organisation: mockRequesterOrganisation,
+      },
+    });
+  }),
+
+  // POST /api/premium/mock-toggle
+  http.post('*/api/premium/mock-toggle', () => {
+    if (currentMockUser) {
+      currentMockUser.isPremium = !currentMockUser.isPremium;
+      if (currentMockUser.isPremium) {
+        currentMockUser.premiumUntil = new Date(Date.now() + 30 * 86400000).toISOString();
+        currentMockUser.premiumExpiresAt = currentMockUser.premiumUntil;
+      } else {
+        currentMockUser.premiumUntil = null;
+        currentMockUser.premiumExpiresAt = null;
+      }
+    }
+    return HttpResponse.json({
+      success: true,
+      data: {
+        isPremium: Boolean(currentMockUser?.isPremium),
+        premiumUntil: currentMockUser?.premiumUntil,
+      },
     });
   }),
 ];
-
