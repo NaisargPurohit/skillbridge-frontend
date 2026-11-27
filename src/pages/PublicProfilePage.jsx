@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -11,6 +11,7 @@ import {
   ArrowLeft,
   Sparkles,
   Share2,
+  Flag,
 } from 'lucide-react';
 import { apiClient } from '../lib/api/client.js';
 import { queryKeys } from '../lib/api/query.js';
@@ -18,6 +19,7 @@ import { Badge } from '../components/ui/Badge.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
+import { ReportDialog } from '../components/ui/ReportDialog.jsx';
 import { SDG_METADATA } from '../features/profile/components/SdgSelector.jsx';
 
 const LEVEL_LABELS = {
@@ -30,6 +32,7 @@ const LEVEL_LABELS = {
 
 export function PublicProfilePage() {
   const { id } = useParams();
+  const [isReportDialogOpen, setIsReportDialogOpen] = useState(false);
 
   const {
     data: profile,
@@ -99,8 +102,8 @@ export function PublicProfilePage() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-4 py-8 pb-16 sm:px-6 lg:px-8">
-      {/* Back button */}
-      <div>
+      {/* Back button & Report profile */}
+      <div className="flex items-center justify-between">
         <Link
           to="/tasks"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5C55] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
@@ -108,6 +111,18 @@ export function PublicProfilePage() {
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Tasks</span>
         </Link>
+
+        <Button
+          variant="ghost"
+          size="xs"
+          onClick={() => setIsReportDialogOpen(true)}
+          className="text-[#4B5563] hover:text-danger gap-1.5"
+          leftIcon={<Flag className="h-3.5 w-3.5" aria-hidden="true" />}
+          aria-label={`Report profile of ${profile.name || 'student'}`}
+          data-testid="report-profile-btn"
+        >
+          Report Profile
+        </Button>
       </div>
 
       {/* Main Profile Header Card */}
@@ -318,6 +333,15 @@ export function PublicProfilePage() {
           </Link>
         </section>
       )}
+
+      {/* Report Profile Dialog */}
+      <ReportDialog
+        isOpen={isReportDialogOpen}
+        onClose={() => setIsReportDialogOpen(false)}
+        targetType="user"
+        targetId={profile.id || profile.studentId || id}
+        targetTitle={profile.name || 'Student Profile'}
+      />
     </main>
   );
 }

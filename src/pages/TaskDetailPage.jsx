@@ -16,6 +16,7 @@ import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { AuthContext } from '../features/auth/AuthContext.jsx';
 import { MatchBreakdownPanel } from '../features/premium/index.js';
+import { ReportDialog } from '../components/ui/ReportDialog.jsx';
 import { getFlip, gsap } from '../lib/gsap/register.js';
 import {
   ArrowLeft,
@@ -28,6 +29,7 @@ import {
   ShieldCheck,
   Send,
   Briefcase,
+  Flag,
 } from 'lucide-react';
 
 /**
@@ -45,6 +47,7 @@ export function TaskDetailPage() {
   const authContext = useContext(AuthContext);
   const user = authContext?.user || null;
   const [isApplyDialogOpen, setIsApplyDialogOpen] = useState(false);
+  const [isReportDialogOpen, setIsReportDialogOpen] = useState(false);
   const containerRef = useRef(null);
   const scopeCardRef = useRef(null);
 
@@ -178,12 +181,26 @@ export function TaskDetailPage() {
           <span>Back to tasks</span>
         </Link>
 
-        {task.earlyAccess && (
-          <span className="inline-flex items-center gap-1 rounded-chip border border-amber/40 bg-amber/20 px-2.5 py-0.5 text-xs font-bold text-amber-900">
-            <Sparkles className="h-3.5 w-3.5 text-amber" />
-            <span>Early Access • {getEarlyAccessCountdown(task.earlyAccessUntil)}</span>
-          </span>
-        )}
+        <div className="flex items-center gap-3">
+          {task.earlyAccess && (
+            <span className="inline-flex items-center gap-1 rounded-chip border border-amber/40 bg-amber/20 px-2.5 py-0.5 text-xs font-bold text-amber-900">
+              <Sparkles className="h-3.5 w-3.5 text-amber" />
+              <span>Early Access • {getEarlyAccessCountdown(task.earlyAccessUntil)}</span>
+            </span>
+          )}
+
+          <Button
+            variant="ghost"
+            size="xs"
+            onClick={() => setIsReportDialogOpen(true)}
+            className="text-[#4B5563] hover:text-danger gap-1.5"
+            leftIcon={<Flag className="h-3.5 w-3.5" aria-hidden="true" />}
+            aria-label={`Report task ${task.title}`}
+            data-testid="report-task-btn"
+          >
+            Report
+          </Button>
+        </div>
       </div>
 
       {/* Main Grid: Left Scope Clarity Card + Right Match & Apply Sidebar */}
@@ -365,6 +382,15 @@ export function TaskDetailPage() {
         isOpen={isApplyDialogOpen}
         onClose={() => setIsApplyDialogOpen(false)}
         task={task}
+      />
+
+      {/* Report Task Dialog */}
+      <ReportDialog
+        isOpen={isReportDialogOpen}
+        onClose={() => setIsReportDialogOpen(false)}
+        targetType="project"
+        targetId={task.id}
+        targetTitle={task.title}
       />
     </div>
   );
