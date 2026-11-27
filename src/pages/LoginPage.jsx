@@ -10,8 +10,14 @@ import { Input } from '../components/ui/Input.jsx';
 import { Sparkles, LogIn, Shield, Briefcase, GraduationCap, AlertCircle } from 'lucide-react';
 
 const loginSchema = z.object({
-  email: z.string().email('Please enter a valid campus email address'),
-  password: z.string().min(1, 'Password is required'),
+  email: z
+    .string()
+    .email('Please enter a valid campus email address')
+    .max(255, 'Email address must be at most 255 characters'),
+  password: z
+    .string()
+    .min(1, 'Password is required')
+    .max(128, 'Password must be at most 128 characters'),
 });
 
 export function LoginPage() {

@@ -5,7 +5,7 @@ import { getPlaceholderScene } from './placeholders.js';
  * Zod schema for size configuration (folder and dimensions).
  */
 export const SizeFolderSchema = z.object({
-  folder: z.string(),
+  folder: z.string().max(100),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
 });
@@ -15,18 +15,18 @@ export const SizeFolderSchema = z.object({
  */
 export const SequenceSceneSchema = z.object({
   type: z.literal('sequence').default('sequence'),
-  dir: z.string(),
+  dir: z.string().max(200),
   frames: z.number().int().positive(),
   start: z.number().int().default(0),
   digits: z.number().int().positive().default(4),
-  ext: z.string().default('webp'),
-  prefix: z.string().optional().default(''),
+  ext: z.string().max(20).default('webp'),
+  prefix: z.string().max(50).optional().default(''),
   desktop: SizeFolderSchema,
   mobile: SizeFolderSchema,
-  poster: z.string(),
+  poster: z.string().max(300),
   focal: z.tuple([z.number(), z.number()]).default([0.5, 0.5]),
-  alt: z.string().default(''),
-  bg: z.string().default('#0B1F1D'),
+  alt: z.string().max(500).default(''),
+  bg: z.string().max(50).default('#0B1F1D'),
   isPlaceholder: z.boolean().optional().default(false),
 });
 
@@ -35,12 +35,12 @@ export const SequenceSceneSchema = z.object({
  */
 export const LoopSceneSchema = z.object({
   type: z.literal('loop').default('loop'),
-  mp4: z.string(),
-  webm: z.string(),
-  poster: z.string(),
+  mp4: z.string().max(300),
+  webm: z.string().max(300),
+  poster: z.string().max(300),
   focal: z.tuple([z.number(), z.number()]).optional().default([0.5, 0.5]),
-  alt: z.string().default(''),
-  bg: z.string().default('#0B1F1D'),
+  alt: z.string().max(500).default(''),
+  bg: z.string().max(50).default('#0B1F1D'),
   isPlaceholder: z.boolean().optional().default(false),
 });
 
@@ -59,11 +59,11 @@ export const SceneSchema = z.discriminatedUnion('type', [
  *  - scenes as an array of scene objects containing an `id` field
  */
 export const ManifestSchema = z.object({
-  version: z.string().optional(),
+  version: z.string().max(50).optional(),
   totalScenes: z.number().optional(),
   scenes: z.union([
     z.record(SceneSchema),
-    z.array(z.intersection(SceneSchema, z.object({ id: z.string() }))),
+    z.array(z.intersection(SceneSchema, z.object({ id: z.string().max(50) }))).max(50),
   ]),
 });
 

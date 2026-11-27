@@ -13,18 +13,28 @@ import { ECONOMY } from '../config/economy.js';
 import { Sparkles, UserPlus, Info } from 'lucide-react';
 
 const registerSchema = z.object({
-  name: z.string().min(2, 'Full name must be at least 2 characters long'),
-  email: z.string().email('Please enter a valid campus email address'),
+  name: z
+    .string()
+    .min(2, 'Full name must be at least 2 characters long')
+    .max(100, 'Full name must be at most 100 characters'),
+  email: z
+    .string()
+    .email('Please enter a valid campus email address')
+    .max(255, 'Email address must be at most 255 characters'),
   password: z
     .string()
     .min(8, 'Password must be at least 8 characters long')
+    .max(128, 'Password must be at most 128 characters')
     .regex(/[a-zA-Z]/, 'Password must contain at least one letter')
     .regex(/[0-9]/, 'Password must contain at least one number'),
-  college: z.string().min(1, 'Please enter your college or institution'),
+  college: z
+    .string()
+    .min(1, 'Please enter your college or institution')
+    .max(200, 'College name must be at most 200 characters'),
   role: z.enum(['student', 'requester'], {
     errorMap: () => ({ message: 'Please select a valid role' }),
   }),
-  captchaToken: z.string().optional(),
+  captchaToken: z.string().max(2048).optional(),
 });
 
 export function RegisterPage() {
