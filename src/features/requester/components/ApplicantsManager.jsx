@@ -170,7 +170,7 @@ export function ApplicantsManager() {
       ) : (
         <div className="space-y-4" data-testid="applicants-list">
           {applicants.map((applicant) => {
-            const isBoosted = Boolean(applicant.isBoosted);
+            const isBoosted = Boolean(applicant.isBoosted || applicant.boosted);
             return (
               <Card
                 key={applicant.id || applicant.studentId}

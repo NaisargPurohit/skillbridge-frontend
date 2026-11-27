@@ -4307,6 +4307,93 @@ export const handlers = [
     });
   }),
 
+  // DELETE /api/applications/:id (Withdraw application)
+  http.delete('*/api/applications/:id', ({ params }) => {
+    const { id } = params;
+    if (id === 'app_cannot_withdraw') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'CANNOT_WITHDRAW',
+            message: 'Application is not in applied status.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+    if (id === 'app_withdraw_blocked') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'WITHDRAW_BLOCKED',
+            message: 'Cannot withdraw after selection. Please contact the requester.',
+          },
+        },
+        { status: 409 }
+      );
+    }
+    return HttpResponse.json({
+      success: true,
+      data: {
+        id,
+        status: 'withdrawn',
+        message: 'Application withdrawn and stake released.',
+      },
+    });
+  }),
+
+  // POST /api/applications/:id/boost (Boost application)
+  http.post('*/api/applications/:id/boost', ({ params }) => {
+    const { id } = params;
+    if (id === 'app_boost_limit') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'BOOST_LIMIT',
+            message: 'You have already boosted an application this week.',
+          },
+        },
+        { status: 409 }
+      );
+    }
+    if (id === 'app_insufficient_coins') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'INSUFFICIENT_COINS',
+            message: 'Insufficient coins to boost application.',
+          },
+        },
+        { status: 409 }
+      );
+    }
+    if (id === 'app_already_boosted') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'ALREADY_BOOSTED',
+            message: 'This application is already boosted.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+    return HttpResponse.json({
+      success: true,
+      data: {
+        id,
+        status: 'applied',
+        boosted: true,
+        message: 'Application boosted successfully.',
+      },
+    });
+  }),
+
   // GET /api/projects/:id/submissions (Contract route)
   http.get('*/api/projects/:id/submissions', ({ params }) => {
     const { id } = params;

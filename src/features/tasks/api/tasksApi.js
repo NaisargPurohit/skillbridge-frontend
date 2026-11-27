@@ -178,6 +178,16 @@ export const tasksApi = {
       items: matches,
     };
   },
+
+  async withdrawApplication(applicationId) {
+    const res = await apiClient.delete(`/api/applications/${encodeURIComponent(applicationId)}`);
+    return res?.data ?? res;
+  },
+
+  async boostApplication(applicationId) {
+    const res = await apiClient.post(`/api/applications/${encodeURIComponent(applicationId)}/boost`);
+    return res?.data ?? res;
+  },
 };
 
 export default tasksApi;
