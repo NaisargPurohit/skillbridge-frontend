@@ -86,6 +86,12 @@ export const queryKeys = {
     auditLog: (page, limit) => ['admin', 'audit-log', { page, limit }],
     stats: ['admin', 'stats'],
     llmUsage: ['admin', 'llm-usage'],
+    aiReport: (from, to, format) => ['admin', 'ai-report', { from, to, format }],
+    integrity: ['admin', 'integrity'],
+  },
+  system: {
+    health: ['system', 'health'],
+    readiness: ['system', 'health', 'ready'],
   },
   premium: {
     pricing: ['premium', 'pricing'],

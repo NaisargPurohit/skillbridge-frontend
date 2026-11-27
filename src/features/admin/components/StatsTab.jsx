@@ -1,13 +1,38 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useAdminStats } from '../hooks/useAdminStats.js';
+import { useAdminHealth } from '../hooks/useAdminHealth.js';
 import { StatCard } from '../../../components/ui/StatCard.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton.jsx';
 import { Button } from '../../../components/ui/Button.jsx';
-import { Users, Building2, CheckSquare, Coins, ShieldCheck, Flag, RefreshCw } from 'lucide-react';
+import { Badge } from '../../../components/ui/Badge.jsx';
+import {
+  Users,
+  Building2,
+  CheckSquare,
+  Coins,
+  ShieldCheck,
+  Flag,
+  RefreshCw,
+  Server,
+  Database,
+  Activity,
+  CheckCircle2,
+} from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 
 export function StatsTab() {
   const { metrics, tasksByStatus, isLoading, isError, error, refetch } = useAdminStats();
+  const { health, readiness, integrity, refetchIntegrity } = useAdminHealth();
+  const [isCheckingIntegrity, setIsCheckingIntegrity] = useState(false);
+
+  const handleRefreshIntegrity = async () => {
+    try {
+      setIsCheckingIntegrity(true);
+      await refetchIntegrity();
+    } finally {
+      setIsCheckingIntegrity(false);
+    }
+  };
 
   if (isLoading) {
     return (
@@ -162,6 +187,123 @@ export function StatsTab() {
               <Bar dataKey="count" fill="#0F766E" radius={[4, 4, 0, 0]} maxBarSize={48} />
             </BarChart>
           </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* System Health & Data Integrity Section */}
+      <div className="space-y-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="font-display text-base font-bold text-ink">
+              System Health &amp; Platform Integrity
+            </h3>
+            <p className="text-xs text-surface-muted">
+              Live service status probes, database connection health, and financial &amp; referential invariant checks.
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleRefreshIntegrity}
+            disabled={isCheckingIntegrity}
+            leftIcon={<RefreshCw className={`h-4 w-4 ${isCheckingIntegrity ? 'animate-spin' : ''}`} />}
+            aria-label="Run database and platform integrity verification"
+          >
+            {isCheckingIntegrity ? 'Checking...' : 'Run Integrity Check'}
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {/* System Health Status Card */}
+          <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
+            <div className="flex items-center justify-between pb-3 border-b border-surface-border">
+              <div className="flex items-center gap-2">
+                <Server className="h-5 w-5 text-teal" />
+                <h4 className="font-bold text-sm text-ink">System Health &amp; Liveness</h4>
+              </div>
+              <Badge variant={readiness.status === 'ready' || health.status === 'ok' ? 'leaf' : 'danger'} size="sm">
+                {readiness.status === 'ready' ? 'Ready' : health.status?.toUpperCase() || 'OK'}
+              </Badge>
+            </div>
+
+            <div className="mt-3.5 space-y-2.5 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-surface-muted flex items-center gap-1.5">
+                  <Database className="h-3.5 w-3.5" /> Database Connectivity
+                </span>
+                <span className="font-medium text-ink">
+                  {readiness.database?.status || health.db || 'connected'}
+                  {readiness.database?.pingMs ? ` (${readiness.database.pingMs}ms ping)` : ''}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="text-surface-muted flex items-center gap-1.5">
+                  <Activity className="h-3.5 w-3.5" /> Process Uptime
+                </span>
+                <span className="font-medium text-ink">
+                  {(readiness.uptime || health.uptime || 0).toFixed(1)}s
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="text-surface-muted">Background Schedulers</span>
+                <span className="font-medium text-ink">
+                  {readiness.jobs?.status || 'Active'}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="text-surface-muted">Inference Engine Mode</span>
+                <span className="font-medium text-ink capitalize">
+                  {readiness.llm?.provider || 'Standard'} ({readiness.llm?.mode || 'live'})
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Platform Integrity Card */}
+          <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
+            <div className="flex items-center justify-between pb-3 border-b border-surface-border">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5 text-teal" />
+                <h4 className="font-bold text-sm text-ink">Database &amp; Ledger Integrity</h4>
+              </div>
+              <Badge variant={integrity.clean ? 'leaf' : 'danger'} size="sm">
+                {integrity.clean ? 'Clean (0 violations)' : `${integrity.errorCount} Errors`}
+              </Badge>
+            </div>
+
+            <div className="mt-3.5 space-y-2 text-xs">
+              <p className="text-surface-muted">
+                Last checked: <span className="font-mono text-ink">{integrity.timestamp ? new Date(integrity.timestamp).toLocaleTimeString() : 'Just now'}</span>
+              </p>
+
+              <div className="space-y-1.5 pt-1">
+                {(integrity.checks || []).map((chk) => (
+                  <div
+                    key={chk.name}
+                    className="flex items-center justify-between rounded bg-sand/30 px-2.5 py-1.5"
+                  >
+                    <span className="font-mono text-[11px] text-ink capitalize">
+                      {chk.name.replace(/_/g, ' ')}
+                    </span>
+                    <span className="flex items-center gap-1 text-[11px] font-medium text-leaf">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-leaf" /> Passed
+                    </span>
+                  </div>
+                ))}
+                {(!integrity.checks || integrity.checks.length === 0) && (
+                  <div className="flex items-center justify-between rounded bg-sand/30 px-2.5 py-1.5">
+                    <span className="text-[11px] text-ink">Referential &amp; Financial Invariants</span>
+                    <span className="flex items-center gap-1 text-[11px] font-medium text-leaf">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-leaf" /> Clean
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

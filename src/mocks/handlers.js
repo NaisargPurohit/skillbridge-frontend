@@ -1676,6 +1676,85 @@ export const MOCK_ADMIN_STATS = {
   ],
 };
 
+export const MOCK_ADMIN_AI_REPORT = {
+  period: { from: 'all-time', to: 'latest' },
+  totals: {
+    calls: 120,
+    promptTokens: 15000,
+    completionTokens: 5000,
+    totalTokens: 20000,
+    costINR: 0.05,
+    cacheHitRate: 0.15,
+    failureRate: 0.0,
+    refusalRate: 0.0,
+  },
+  latency: { p50: 35, p95: 110 },
+  byFeature: {
+    task_matching: { calls: 80, tokens: 12000, costINR: 0.03 },
+    support_chat: { calls: 40, tokens: 8000, costINR: 0.02 },
+  },
+  byModel: {
+    'gemini-1.5-flash': { calls: 100, tokens: 16000, costINR: 0.04 },
+    'gemini-1.5-pro': { calls: 20, tokens: 4000, costINR: 0.01 },
+  },
+  costProjections: {
+    users_100: 0.4,
+    users_500: 1.98,
+    users_1000: 3.96,
+    budget_limit_inr: 5000,
+  },
+  isSynthetic: true,
+};
+
+export const MOCK_ADMIN_INTEGRITY = {
+  timestamp: '2026-11-23T12:00:00.000Z',
+  clean: true,
+  errorCount: 0,
+  warningCount: 0,
+  checks: [
+    {
+      name: 'referential_integrity',
+      severity: 'error',
+      count: 0,
+      violations: [],
+    },
+    {
+      name: 'financial_ledger_integrity',
+      severity: 'error',
+      count: 0,
+      violations: [],
+    },
+    {
+      name: 'task_lifecycle_integrity',
+      severity: 'warning',
+      count: 0,
+      violations: [],
+    },
+  ],
+};
+
+export const MOCK_HEALTH = {
+  status: 'ok',
+  uptime: 12.45,
+  db: 'connected',
+};
+
+export const MOCK_HEALTH_READY = {
+  status: 'ready',
+  uptime: 14.82,
+  database: {
+    status: 'connected',
+    pingMs: 5,
+  },
+  jobs: {
+    status: 'not configured',
+  },
+  llm: {
+    provider: 'mock',
+    mode: 'mock',
+  },
+};
+
 export const MOCK_ADMIN_LLM_USAGE = {
   summary: {
     callsPerDay: 342,
@@ -4143,6 +4222,78 @@ export const handlers = [
         },
         tasksByStatus: MOCK_ADMIN_STATS.tasksByStatus,
       },
+    });
+  }),
+
+  // GET /api/admin/ai-report
+  http.get('*/api/admin/ai-report', ({ request }) => {
+    if (!currentMockUser || (currentMockUser.role !== 'admin' && currentMockUser.role !== 'moderator')) {
+      return HttpResponse.json(
+        { success: false, error: { code: 'FORBIDDEN', message: 'Moderator role required' } },
+        { status: 403 }
+      );
+    }
+    const url = new URL(request.url);
+    if (url.searchParams.get('format') === 'csv') {
+      const csvData = [
+        'section,metric,value',
+        'totals,calls,120',
+        'totals,promptTokens,15000',
+        'totals,completionTokens,5000',
+        'totals,totalTokens,20000',
+        'totals,costINR,0.05',
+        'totals,cacheHitRate,0.15',
+        'totals,failureRate,0.0',
+        'latency,p50,35',
+        'latency,p95,110',
+        'costProjections,users_100,0.40',
+        'costProjections,users_500,1.98',
+        'costProjections,users_1000,3.96',
+        'costProjections,budget_limit_inr,5000',
+      ].join('\n');
+      return new HttpResponse(csvData, {
+        headers: {
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="ai-telemetry-report.csv"',
+        },
+      });
+    }
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_ADMIN_AI_REPORT,
+    });
+  }),
+
+  // GET /api/admin/integrity
+  http.get('*/api/admin/integrity', () => {
+    if (!currentMockUser || (currentMockUser.role !== 'admin' && currentMockUser.role !== 'moderator')) {
+      return HttpResponse.json(
+        { success: false, error: { code: 'FORBIDDEN', message: 'Moderator role required' } },
+        { status: 403 }
+      );
+    }
+    return HttpResponse.json({
+      success: true,
+      data: {
+        ...MOCK_ADMIN_INTEGRITY,
+        timestamp: new Date().toISOString(),
+      },
+    });
+  }),
+
+  // GET /api/health
+  http.get('*/api/health', () => {
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_HEALTH,
+    });
+  }),
+
+  // GET /api/health/ready
+  http.get('*/api/health/ready', () => {
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_HEALTH_READY,
     });
   }),
 

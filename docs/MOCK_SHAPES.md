@@ -4236,3 +4236,120 @@ Registered strictly through the Mock Service Worker (MSW) in mock development an
   }
 }
 ```
+
+
+---
+
+## Admin AI Telemetry & Health Operations (Round 3)
+
+### `GET /api/admin/ai-report`
+- **Auth**: Moderator/Admin only
+- **Query**: `from`, `to`, `format` (`json` | `csv`)
+- **JSON Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "period": { "from": "all-time", "to": "latest" },
+    "totals": {
+      "calls": 120,
+      "promptTokens": 15000,
+      "completionTokens": 5000,
+      "totalTokens": 20000,
+      "costINR": 0.05,
+      "cacheHitRate": 0.15,
+      "failureRate": 0.0,
+      "refusalRate": 0.0
+    },
+    "latency": { "p50": 35, "p95": 110 },
+    "byFeature": {
+      "task_matching": { "calls": 80, "tokens": 12000, "costINR": 0.03 },
+      "support_chat": { "calls": 40, "tokens": 8000, "costINR": 0.02 }
+    },
+    "byModel": {
+      "gemini-1.5-flash": { "calls": 100, "tokens": 16000, "costINR": 0.04 },
+      "gemini-1.5-pro": { "calls": 20, "tokens": 4000, "costINR": 0.01 }
+    },
+    "costProjections": {
+      "users_100": 0.40,
+      "users_500": 1.98,
+      "users_1000": 3.96,
+      "budget_limit_inr": 5000
+    },
+    "isSynthetic": true
+  }
+}
+```
+
+### `GET /api/admin/integrity`
+- **Auth**: Moderator/Admin only
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "timestamp": "2026-11-23T12:00:00.000Z",
+    "clean": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "checks": [
+      {
+        "name": "referential_integrity",
+        "severity": "error",
+        "count": 0,
+        "violations": []
+      },
+      {
+        "name": "financial_ledger_integrity",
+        "severity": "error",
+        "count": 0,
+        "violations": []
+      },
+      {
+        "name": "task_lifecycle_integrity",
+        "severity": "warning",
+        "count": 0,
+        "violations": []
+      }
+    ]
+  }
+}
+```
+
+### `GET /api/health`
+- **Auth**: Public
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "status": "ok",
+    "uptime": 12.45,
+    "db": "connected"
+  }
+}
+```
+
+### `GET /api/health/ready`
+- **Auth**: Public
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "status": "ready",
+    "uptime": 14.82,
+    "database": {
+      "status": "connected",
+      "pingMs": 5
+    },
+    "jobs": {
+      "status": "not configured"
+    },
+    "llm": {
+      "provider": "mock",
+      "mode": "mock"
+    }
+  }
+}
+```

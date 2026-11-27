@@ -100,6 +100,76 @@ export const adminApi = {
   async getLlmUsage() {
     return apiClient.get('/api/admin/llm-usage');
   },
+
+  /**
+   * Fetches platform-wide AI operational telemetry, token consumption volume,
+   * cost in INR, cache hit rates, latency percentiles, and budget projections.
+   * Backend route: GET /api/admin/ai-report?from=&to=&format=
+   * @param {Object} [options={}]
+   * @param {string} [options.from]
+   * @param {string} [options.to]
+   * @param {'json'|'csv'} [options.format='json']
+   * @returns {Promise<Object>}
+   */
+  async getAiReport(options = {}) {
+    const params = new URLSearchParams();
+    if (options.from) params.set('from', options.from);
+    if (options.to) params.set('to', options.to);
+    if (options.format) params.set('format', options.format);
+    const queryString = params.toString() ? `?${params.toString()}` : '';
+    return apiClient.get(`/api/admin/ai-report${queryString}`);
+  },
+
+  /**
+   * Downloads AI cost and quality telemetry report in CSV format.
+   * Backend route: GET /api/admin/ai-report?format=csv
+   * @param {Object} [options={}]
+   * @returns {Promise<Blob>}
+   */
+  async downloadAiReportCsv(options = {}) {
+    const params = new URLSearchParams({ format: 'csv' });
+    if (options.from) params.set('from', options.from);
+    if (options.to) params.set('to', options.to);
+
+    const baseUrl = import.meta.env.VITE_API_URL || '';
+    const res = await fetch(`${baseUrl}/api/admin/ai-report?${params.toString()}`, {
+      credentials: 'include',
+      headers: {
+        Accept: 'text/csv',
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`Failed to download AI telemetry CSV (status ${res.status})`);
+    }
+    return res.blob();
+  },
+
+  /**
+   * Fetches database referential, financial, and lifecycle integrity status.
+   * Backend route: GET /api/admin/integrity
+   * @returns {Promise<{ timestamp: string, clean: boolean, errorCount: number, warningCount: number, checks: Array }>}
+   */
+  async getIntegrity() {
+    return apiClient.get('/api/admin/integrity');
+  },
+
+  /**
+   * Fetches HTTP server process health and uptime.
+   * Backend route: GET /api/health
+   * @returns {Promise<{ status: string, uptime: number, db: string }>}
+   */
+  async getHealth() {
+    return apiClient.get('/api/health');
+  },
+
+  /**
+   * Fetches database ping, background job scheduler status, and LLM configuration.
+   * Backend route: GET /api/health/ready
+   * @returns {Promise<{ status: string, uptime: number, database: Object, jobs: Object, llm: Object }>}
+   */
+  async getReadiness() {
+    return apiClient.get('/api/health/ready');
+  },
 };
 
 
