@@ -78,6 +78,7 @@ export const queryKeys = {
   },
   privacy: {
     retention: ['privacy', 'retention'],
+    disclosures: ['privacy', 'disclosures'],
   },
   admin: {
     organisations: (status) => ['admin', 'organisations', { status }],

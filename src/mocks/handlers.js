@@ -3270,6 +3270,120 @@ export const handlers = [
     });
   }),
 
+  // GET /api/privacy/disclosures (Contract route)
+  http.get('*/api/privacy/disclosures', () => {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        disclosure:
+          'When you view a student profile on SkillBridge as a verified requester, your verified organisation name is visible to that student in their profile view insights. Individual accounts and personal names are never revealed. Profile view records are retained for 30 days before automatic deletion.',
+        text:
+          'When you view a student profile on SkillBridge as a verified requester, your verified organisation name is visible to that student in their profile view insights. Individual accounts and personal names are never revealed. Profile view records are retained for 30 days before automatic deletion.',
+        profileViews: {
+          retentionDays: 30,
+          organisationVisible: true,
+          individualNamesVisible: false,
+        },
+        protectedAttributesExcluded: [
+          'gender',
+          'caste',
+          'religion',
+          'collegeYear',
+          'gpa',
+          'grades',
+        ],
+      },
+    });
+  }),
+
+  // GET /api/privacy/export (Contract route)
+  http.get('*/api/privacy/export', () => {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        user: {
+          id: currentMockUser?.id || 'usr_std_01',
+          name: currentMockUser?.name || 'Maya Lin',
+          email: currentMockUser?.email || 'maya.lin@campus.edu',
+          role: currentMockUser?.role || 'student',
+        },
+        profile: {
+          bio: 'Environmental science student passionate about campus sustainability.',
+          skills: ['Excel', 'Data Visualization', 'Research', 'Figma'],
+          sdgs: [12, 13],
+          weeklyHours: 10,
+        },
+        applications: [
+          {
+            id: 'app_01',
+            projectId: 'proj_02',
+            taskTitle: 'Design Flyer for Mental Health Peer Support',
+            status: 'applied',
+            createdAt: '2026-11-04T10:00:00Z',
+          },
+        ],
+        submissions: [],
+        feedback: [],
+        ledger: [
+          {
+            id: 'tx_01',
+            amount: 50,
+            type: 'onboarding_grant',
+            description: 'Campus onboarding bonus',
+            createdAt: '2026-11-01T00:00:00Z',
+          },
+        ],
+        notifications: [],
+        exportTimestamp: new Date().toISOString(),
+      },
+    });
+  }),
+
+  // POST /api/privacy/delete-account (Contract route)
+  http.post('*/api/privacy/delete-account', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const confirmVal = body.confirm || body.confirmation;
+    if (confirmVal !== 'DELETE') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Must provide confirmation: "DELETE"',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (body.hasActiveWork || request.headers.get('x-mock-active-work') === 'true') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'ACTIVE_WORK',
+            message: 'Cannot delete account while you have active tasks or reviews in progress. Complete or withdraw them first.',
+          },
+        },
+        { status: 409 }
+      );
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        message: 'Account deleted and personal data anonymised successfully',
+        userId: currentMockUser?.id || 'usr_std_01',
+      },
+    });
+  }),
+
   // GET /api/privacy/retention (Prompt F27 & Round 1 contract alignment)
   http.get('*/api/privacy/retention', () => {
     return HttpResponse.json({
