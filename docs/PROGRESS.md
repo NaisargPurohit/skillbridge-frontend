@@ -597,6 +597,14 @@
     - Remediated Hero "Scroll to explore" hint contrast: enclosed the hint in a frosted dark caption plate (`CaptionPlate`, `.hero-caption-plate`), with `text-sand story-text-legible` and `text-teal-soft` chevron, keeping it decorative (`aria-hidden="true"`) and cleanly separated below the CTAs (`mt-12`). Extended `e2e/scene-contrast.spec.js` S0 audit to sample real background pixels under the hint across all frames and reduced motion: measured 6.11:1 (start, middle, end at 1366x768), 6.85:1 (start, middle, end at 1440x900), and 5.94:1 - 6.80:1 under reduced motion (all exceeding the 4.5:1 minimum).
     - Updated `scripts/processAssets.mjs` and `scripts/__tests__/assetsTooling.test.js` mapping `hero-loop` to `s0`. Confirmed `npm run assets:check` passes with 4 passed scenes, 6 placeholders, and 0 failures.
 
+49. **Gap Scene (S1) Bank Marker Swap, Reversed Gradient, and Pre-Draw Dot Fix**:
+    - Swapped bank marker anchors in `GapScene.jsx` to match real campus footage: "Campus club" (amber, `Users` icon) is now on the left bank (`--bank-left-x/y`), and "Asha" (teal, `User` icon) is now on the right bank (`--bank-right-x/y`).
+    - Reversed the SVG bridge arch gradient (`x1=0` amber, `x2=1` teal) in both `GapScene.jsx` and `FinishScene.jsx` (S9 closing bridge motif) so the amber end connects to the campus club on the left and the teal end connects to Asha on the right.
+    - Preserved left-to-right arch draw and plank stagger (0.68-0.95), smoothly extending from the Campus club across the gap to Asha in forward scroll and retracting cleanly in reverse scroll.
+    - Maintained DOM reading order (Asha preceding Campus club in the DOM) to align with narrative storytelling (Line 1 "Asha has skills", Line 2 "A campus club has tasks") while respecting `aria-hidden="true"`.
+    - Diagnosed and fixed the two stray dots (amber arch cap and ink deck cap) visible under the right pin at progress 0.4: caused by SVG `stroke-linecap: round` rendering the next dash period when `stroke-dasharray` and `stroke-dashoffset` were both 1000 with opacity 1. Fixed by setting `opacity: 0` on `gap-bridge-group` until draw begins at 0.68, and extending dash gap to `strokeDasharray="1000 1100"`.
+    - Verified all 7 unit tests in `GapScene.test.jsx`, 6 unit tests in `SceneSystem.test.jsx`, full real-pixel Playwright contrast audit across desktop and mobile (`e2e/scene-contrast.spec.js`), ESLint, and production build.
+
 ## Before Submission
 
 List of remaining placeholders and pre-launch checkpoints:

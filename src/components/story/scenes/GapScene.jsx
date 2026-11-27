@@ -80,9 +80,9 @@ export function GapScene({ scene, isMobile, reduced }) {
         >
           <defs>
             <linearGradient id={`${clipId}-bridge-grad`} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor={BRAND_COLORS.teal} />
+              <stop offset="0%" stopColor={BRAND_COLORS.amber} />
               <stop offset="50%" stopColor={BRAND_COLORS.tealSoft} />
-              <stop offset="100%" stopColor={BRAND_COLORS.amber} />
+              <stop offset="100%" stopColor={BRAND_COLORS.teal} />
             </linearGradient>
 
             <linearGradient id={`${clipId}-cliff-left`} x1="0" y1="0" x2="1" y2="1">
@@ -117,7 +117,7 @@ export function GapScene({ scene, isMobile, reduced }) {
                 opacity="0.35"
               />
 
-              {/* Left cliff (Asha's bank) */}
+              {/* Left cliff (Campus Club's bank) */}
               <path
                 d="M 0 350 L 220 390 L 190 600 L 0 600 Z"
                 fill={`url(#${clipId}-cliff-left)`}
@@ -131,7 +131,7 @@ export function GapScene({ scene, isMobile, reduced }) {
                 strokeLinecap="round"
               />
 
-              {/* Right cliff (Campus Club's bank) */}
+              {/* Right cliff (Asha's bank) */}
               <path
                 d="M 780 390 L 1000 350 L 1000 600 L 810 600 Z"
                 fill={`url(#${clipId}-cliff-right)`}
@@ -147,8 +147,8 @@ export function GapScene({ scene, isMobile, reduced }) {
             </g>
           )}
 
-          {/* Bridge Arch Paths (Connecting 220,390 to 780,390) - values restored from 9bc196f */}
-          <g className="gap-bridge-group">
+          {/* Bridge Arch Paths (Connecting 220,390 to 780,390) - amber on left, teal on right */}
+          <g className="gap-bridge-group" opacity={reduced ? 1 : 0}>
             {/* Primary Arch Span */}
             <path
               d="M 220 390 Q 500 270 780 390"
@@ -158,7 +158,7 @@ export function GapScene({ scene, isMobile, reduced }) {
               strokeWidth="5"
               strokeLinecap="round"
               pathLength="1000"
-              strokeDasharray="1000"
+              strokeDasharray="1000 1100"
               strokeDashoffset={reduced ? '0' : '1000'}
             />
 
@@ -171,9 +171,9 @@ export function GapScene({ scene, isMobile, reduced }) {
               strokeWidth="3.5"
               strokeLinecap="round"
               pathLength="1000"
-              strokeDasharray="1000"
+              strokeDasharray="1000 1100"
               strokeDashoffset={reduced ? '0' : '1000'}
-              opacity={reduced ? '0.9' : '0.9'}
+              opacity="0.9"
             />
 
             {/* Vertical Planks / Suspension Cables */}
@@ -200,10 +200,10 @@ export function GapScene({ scene, isMobile, reduced }) {
           </g>
         </svg>
 
-        {/* Bank Markers with Labels - values and structure restored from 9bc196f */}
-        {/* Left Marker: Asha */}
+        {/* Bank Markers with Labels - Campus club on left bank, Asha on right bank */}
+        {/* Right Marker: Asha (Matches Story Line 1: 'Asha has skills') */}
         <div
-          style={{ left: 'var(--bank-left-x)', top: 'var(--bank-left-y)' }}
+          style={{ left: 'var(--bank-right-x)', top: 'var(--bank-right-y)' }}
           className="gap-marker gap-marker-asha absolute -translate-x-1/2 -translate-y-full pb-3 text-center"
         >
           <div className="flex flex-col items-center">
@@ -218,9 +218,9 @@ export function GapScene({ scene, isMobile, reduced }) {
           </div>
         </div>
 
-        {/* Right Marker: Campus Club */}
+        {/* Left Marker: Campus Club (Matches Story Line 2: 'A campus club has tasks') */}
         <div
-          style={{ left: 'var(--bank-right-x)', top: 'var(--bank-right-y)' }}
+          style={{ left: 'var(--bank-left-x)', top: 'var(--bank-left-y)' }}
           className="gap-marker gap-marker-club absolute -translate-x-1/2 -translate-y-full pb-3 text-center"
         >
           <div className="flex flex-col items-center">
@@ -313,12 +313,14 @@ export function build(ctx) {
   const line3 = q('.gap-line-3');
   const line4 = q('.gap-line-4');
   const markers = q('.gap-marker');
+  const bridgeGroup = q('.gap-bridge-group');
   const bridgePaths = q('.gap-bridge-path');
   const bridgePlanks = q('.gap-bridge-plank');
 
   // Set initial states
   ctx.gsap.set([line1, line2, line3, line4], { opacity: 0, y: 24 });
   ctx.gsap.set(markers, { opacity: 0, scale: 0 });
+  ctx.gsap.set(bridgeGroup, { opacity: 0 });
   ctx.gsap.set(bridgePaths, { strokeDashoffset: 1000 });
   ctx.gsap.set(bridgePlanks, { opacity: 0 });
 
@@ -388,6 +390,11 @@ export function build(ctx) {
 
   // 4. Bridge draws and Final line appears: 0.68 to 0.95
   timeline.to(
+    bridgeGroup,
+    { opacity: 1, duration: 0.04, ease: 'power1.out' },
+    0.68
+  );
+  timeline.to(
     bridgePaths,
     { strokeDashoffset: 0, ease: 'none', duration: 0.22 },
     0.68
@@ -418,6 +425,7 @@ export function buildStatic(ctx) {
 
   const lines = q('.gap-line');
   const markers = q('.gap-marker');
+  const bridgeGroup = q('.gap-bridge-group');
   const bridgePaths = q('.gap-bridge-path');
   const bridgePlanks = q('.gap-bridge-plank');
 
@@ -431,6 +439,11 @@ export function buildStatic(ctx) {
     markers.forEach((el) => {
       el.style.opacity = '1';
       el.style.transform = 'none';
+    });
+  }
+  if (bridgeGroup) {
+    bridgeGroup.forEach((el) => {
+      el.style.opacity = '1';
     });
   }
   if (bridgePaths) {

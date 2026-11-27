@@ -57,6 +57,12 @@ describe('GapScene (S1: The Gap)', () => {
     expect(screen.getByText('Asha')).toBeInTheDocument();
     expect(screen.getByText('Campus club')).toBeInTheDocument();
 
+    const ashaMarker = screen.getByText('Asha').closest('.gap-marker');
+    expect(ashaMarker).toHaveStyle({ left: 'var(--bank-right-x)', top: 'var(--bank-right-y)' });
+
+    const clubMarker = screen.getByText('Campus club').closest('.gap-marker');
+    expect(clubMarker).toHaveStyle({ left: 'var(--bank-left-x)', top: 'var(--bank-left-y)' });
+
     const root = container.querySelector('.gap-scene');
     expect(root).toHaveStyle({
       '--bank-left-x': '22%',
