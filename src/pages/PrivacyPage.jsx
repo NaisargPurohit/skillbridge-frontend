@@ -20,7 +20,7 @@ export function PrivacyPage() {
     queryKey: queryKeys.privacy.retention,
     queryFn: async () => {
       try {
-        const response = await apiClient.get('/privacy/retention');
+        const response = await apiClient.get('/api/privacy/retention');
         return response?.data || STATIC_RETENTION;
       } catch {
         return STATIC_RETENTION;

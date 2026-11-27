@@ -238,11 +238,11 @@ export function OrganisationManager() {
         </div>
       )}
 
-      {/* DEV status switcher */}
-      {import.meta.env.DEV && (
+      {/* DEV/Mock verification status switcher (hidden in live builds) */}
+      {(import.meta.env.VITE_DEMO_MODE === 'true' || (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MSW !== 'false')) && (
         <div className="rounded-card border border-teal/20 bg-teal-soft/40 p-3 text-xs flex flex-wrap items-center justify-between gap-2">
           <span className="font-semibold text-teal flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5" /> Mock Verification Switcher (DEV only):
+            <ShieldCheck className="h-3.5 w-3.5" /> Mock Verification Switcher (DEV/Demo only):
           </span>
           <div className="flex items-center gap-2">
             <Button

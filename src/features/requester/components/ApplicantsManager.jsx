@@ -46,7 +46,8 @@ export function ApplicantsManager() {
   });
 
   const assignMutation = useMutation({
-    mutationFn: ({ studentId }) => requesterApi.assignApplicant(taskId, studentId),
+    mutationFn: ({ studentId, applicationId }) =>
+      requesterApi.assignApplicant(applicationId || studentId, studentId, taskId),
     onSuccess: (res) => {
       setActionSuccessMessage(res.data?.message || 'Task assigned successfully.');
       setConflictError('');
@@ -69,7 +70,8 @@ export function ApplicantsManager() {
   });
 
   const rejectMutation = useMutation({
-    mutationFn: ({ studentId }) => requesterApi.rejectApplicant(taskId, studentId),
+    mutationFn: ({ studentId, applicationId }) =>
+      requesterApi.rejectApplicant(applicationId || studentId, studentId, taskId),
     onSuccess: () => {
       setActionSuccessMessage('Application declined.');
       setRejectConfirmApplicant(null);
@@ -302,7 +304,10 @@ export function ApplicantsManager() {
               variant="primary"
               isLoading={assignMutation.isPending}
               onClick={() =>
-                assignMutation.mutate({ studentId: selectConfirmApplicant.studentId })
+                assignMutation.mutate({
+                  studentId: selectConfirmApplicant.studentId,
+                  applicationId: selectConfirmApplicant.id,
+                })
               }
             >
               Confirm &amp; Assign
@@ -332,7 +337,10 @@ export function ApplicantsManager() {
               variant="danger"
               isLoading={rejectMutation.isPending}
               onClick={() =>
-                rejectMutation.mutate({ studentId: rejectConfirmApplicant.studentId })
+                rejectMutation.mutate({
+                  studentId: rejectConfirmApplicant.studentId,
+                  applicationId: rejectConfirmApplicant.id,
+                })
               }
             >
               Decline Application

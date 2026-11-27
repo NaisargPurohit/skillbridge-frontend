@@ -60,8 +60,25 @@ export function WorkPage() {
   } = useQuery({
     queryKey: queryKeys.work.project(projectId),
     queryFn: async () => {
-      const res = await apiClient.get(`/api/projects/${projectId}/work`);
-      return res?.data ?? res;
+      try {
+        const res = await apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/work`);
+        if (res?.project || res?.data?.project) return res?.data ?? res;
+      } catch {
+        // live backend split routes
+      }
+      const [projectRes, submissionsRes, feedbackRes] = await Promise.all([
+        apiClient.get(`/api/projects/${encodeURIComponent(projectId)}`),
+        apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/submissions`).catch(() => ({ data: [] })),
+        apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/feedback`).catch(() => ({ data: null })),
+      ]);
+      const project = projectRes?.data ?? projectRes;
+      const submissions = submissionsRes?.data ?? (Array.isArray(submissionsRes) ? submissionsRes : []);
+      const feedback = feedbackRes?.data ?? feedbackRes ?? { status: 'not_started' };
+      return {
+        project,
+        submissions: Array.isArray(submissions) ? submissions : [],
+        feedback,
+      };
     },
     staleTime: 1000 * 30,
   });

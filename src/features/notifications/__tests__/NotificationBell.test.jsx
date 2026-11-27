@@ -95,6 +95,10 @@ describe('NotificationBell Component (Prompt F20)', () => {
   it('calls mark read API when clicking mark as read button', async () => {
     let markReadId = null;
     server.use(
+      http.patch('*/api/notifications/:id/read', ({ params }) => {
+        markReadId = params.id;
+        return HttpResponse.json({ success: true, id: params.id, isRead: true });
+      }),
       http.post('*/api/notifications/:id/read', ({ params }) => {
         markReadId = params.id;
         return HttpResponse.json({ success: true, id: params.id, isRead: true });
@@ -120,6 +124,10 @@ describe('NotificationBell Component (Prompt F20)', () => {
   it('calls mark all read API when clicking Mark all as read', async () => {
     let markAllReadCalled = false;
     server.use(
+      http.post('*/api/notifications/read-all', () => {
+        markAllReadCalled = true;
+        return HttpResponse.json({ success: true, count: 3 });
+      }),
       http.post('*/api/notifications/mark-all-read', () => {
         markAllReadCalled = true;
         return HttpResponse.json({ success: true, count: 3 });

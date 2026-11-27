@@ -179,7 +179,7 @@ export function PremiumPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {import.meta.env.DEV && (
+            {(import.meta.env.VITE_DEMO_MODE === 'true' || (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MSW !== 'false')) && (
               <Button
                 variant="outline"
                 size="sm"

@@ -49,7 +49,7 @@ export function NotificationsPage() {
 
   const markReadMutation = useMutation({
     mutationFn: async (id) => {
-      const res = await apiClient.post(`/api/notifications/${id}/read`);
+      const res = await apiClient.patch(`/api/notifications/${id}/read`);
       return res?.data ?? res;
     },
     onSuccess: () => {
@@ -60,7 +60,7 @@ export function NotificationsPage() {
 
   const markAllReadMutation = useMutation({
     mutationFn: async () => {
-      const res = await apiClient.post('/api/notifications/mark-all-read');
+      const res = await apiClient.post('/api/notifications/read-all');
       return res?.data ?? res;
     },
     onSuccess: () => {

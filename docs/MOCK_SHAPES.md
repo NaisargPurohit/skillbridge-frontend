@@ -2,6 +2,18 @@
 
 This document defines the mock API request and response data contracts implemented in MSW (`src/mocks/handlers.js`) for Prompt F2. Backend engineers can reference these shapes to ensure alignment across frontend and backend services.
 
+## Backend Contract Alignment (Round 1)
+
+All endpoints and MSW mock handlers mirror the canonical backend contract in `docs/backend-contract/openapi.yaml`:
+- **Organisations**: `/api/orgs` and `/api/orgs/me` (legacy `/api/organisations/*` supported as mock aliases).
+- **Admin**: `GET /api/admin/orgs?status=`, `PATCH /api/admin/orgs/:id/verify` (`{ decision, reason }`), `PATCH /api/admin/reports/:id` (`{ action, note }`), `GET /api/admin/audit`.
+- **Applications**: `GET /api/projects/:id/applications`, `PATCH /api/applications/:id` (`{ action: 'select' | 'reject' }`).
+- **Submissions**: `GET /api/projects/:id/submissions`, `PATCH /api/submissions/:id` (`{ action: 'accept' | 'request_revision', comment }`).
+- **Insights & AI**: `GET /api/insights/profile-views/summary`, `GET /api/insights/profile-views`, `GET /api/insights/analytics?months=6`, `POST /api/ai/proposal`, `POST /api/ai/resume`, `POST /api/ai/roadmap`.
+- **Saved Searches**: `/api/saved-searches` (GET, POST, PATCH, DELETE).
+- **Visibility & Privacy**: `PATCH /api/students/me/visibility` (`{ hidden, passportVisible }`), `GET /api/privacy/retention`.
+- **Notifications**: `PATCH /api/notifications/:id/read`, `POST /api/notifications/read-all`.
+
 ## Common Envelope Convention
 
 All API endpoints strictly follow the envelope pattern specified in `docs/FRONTEND_CONTEXT.md`.
