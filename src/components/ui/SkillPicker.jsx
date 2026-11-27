@@ -150,9 +150,12 @@ export function SkillPicker({
             value={query}
             disabled={disabled}
             onChange={(e) => {
-              setQuery(e.target.value);
+              const val = e.target.value;
+              setQuery(val);
+              setSelectedSkill(val);
               setIsOpen(true);
               setHighlightedIndex(-1);
+              onChange?.({ skill: val, level });
             }}
             onFocus={() => setIsOpen(true)}
             onKeyDown={handleKeyDown}

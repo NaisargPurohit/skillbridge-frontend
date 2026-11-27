@@ -5167,6 +5167,91 @@ export const handlers = [
     });
   }),
 
+  // GET /api/premium/status
+  http.get('*/api/premium/status', () => {
+    if (!currentMockUser) {
+      return HttpResponse.json(
+        { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required' } },
+        { status: 401 }
+      );
+    }
+    const isPrem = Boolean(currentMockUser.isPremium);
+    return HttpResponse.json({
+      success: true,
+      data: {
+        isPremium: isPrem,
+        premiumUntil: isPrem ? new Date(Date.now() + 7 * 86400000).toISOString() : null,
+        daysRemaining: isPrem ? 7 : 0,
+        balance: currentMockUser.coins || 120,
+        features: isPrem
+          ? ['full_match', 'profile_views', 'analytics', 'ai_proposal', 'roadmap', 'streak_freeze']
+          : [],
+      },
+    });
+  }),
+
+  // GET /api/ai/chat/:sessionId
+  http.get('*/api/ai/chat/:sessionId', ({ params }) => {
+    const { sessionId } = params;
+    return HttpResponse.json({
+      success: true,
+      data: {
+        id: sessionId,
+        userId: currentMockUser?.id || 'usr_std_01',
+        messages: [
+          {
+            role: 'user',
+            content: 'How do I earn SkillCoins?',
+            createdAt: new Date(Date.now() - 3600000).toISOString(),
+          },
+          {
+            role: 'assistant',
+            content:
+              'Students earn SkillCoins through platform milestones: +100 signup bonus upon registration, +10 for completing their profile, and bounties on completed tasks.',
+            createdAt: new Date(Date.now() - 3590000).toISOString(),
+          },
+        ],
+      },
+    });
+  }),
+
+  // POST /api/skills/normalize
+  http.post('*/api/skills/normalize', async ({ request }) => {
+    const body = await request.json().catch(() => ({}));
+    const rawSkill = (body.skill || '').trim().toLowerCase();
+    if (!rawSkill) {
+      return HttpResponse.json(
+        { success: false, error: { code: 'VALIDATION_ERROR', message: 'Skill string is required' } },
+        { status: 400 }
+      );
+    }
+
+    const ALIAS_MAP = {
+      'react development': 'React',
+      'react.js': 'React',
+      'reactjs': 'React',
+      'python programming': 'Python',
+      'python3': 'Python',
+      'ui design': 'Figma',
+      'ux design': 'Figma',
+      'graphic design': 'Graphic Design',
+      'data analysis': 'Data Visualization',
+      'spreadsheets': 'Excel',
+      'writing': 'Writing',
+    };
+
+    const normalized =
+      ALIAS_MAP[rawSkill] || rawSkill.charAt(0).toUpperCase() + rawSkill.slice(1);
+    return HttpResponse.json({
+      success: true,
+      data: {
+        normalized,
+        strategy: ALIAS_MAP[rawSkill] ? 'alias' : 'fuzzy',
+        confidence: ALIAS_MAP[rawSkill] ? 0.95 : 0.75,
+      },
+    });
+  }),
+
   // POST /api/premium/purchase
   http.post('*/api/premium/purchase', async ({ request }) => {
     const idempotencyKey =

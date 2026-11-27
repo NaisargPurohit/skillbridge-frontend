@@ -4353,3 +4353,74 @@ Registered strictly through the Mock Service Worker (MSW) in mock development an
   }
 }
 ```
+
+
+## Premium Status, Chat History & Skill Normalization (Round 3)
+
+### `GET /api/premium/status`
+- **Auth**: Required (`authenticate`)
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "isPremium": true,
+    "premiumUntil": "2026-11-20T12:00:00.000Z",
+    "daysRemaining": 7,
+    "balance": 120,
+    "features": [
+      "full_match",
+      "profile_views",
+      "analytics",
+      "ai_proposal",
+      "roadmap",
+      "streak_freeze"
+    ]
+  }
+}
+```
+
+### `GET /api/ai/chat/:sessionId`
+- **Auth**: Required (`authenticate`)
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "64f1a2b3c4d5e6f7a8b9c0d1",
+    "userId": "usr_std_01",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do I earn SkillCoins?",
+        "createdAt": "2026-11-23T10:00:00.000Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Students earn SkillCoins through platform milestones...",
+        "createdAt": "2026-11-23T10:00:02.000Z"
+      }
+    ]
+  }
+}
+```
+
+### `POST /api/skills/normalize`
+- **Auth**: Required (`authenticate`)
+- **Request Body**:
+```json
+{
+  "skill": "react development"
+}
+```
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "normalized": "React",
+    "strategy": "alias",
+    "confidence": 0.95
+  }
+}
+```

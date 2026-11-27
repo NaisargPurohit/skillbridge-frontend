@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { ChatMessage } from './ChatMessage.jsx';
-import { sendChatMessage, clearChatSession } from '../api/chatApi.js';
+import { sendChatMessage, clearChatSession, getChatSession } from '../api/chatApi.js';
 import { getChatSessionId, resetChatSessionId } from '../utils/session.js';
 import { MessageSquare, X, Send, RotateCcw, Sparkles, Bot } from 'lucide-react';
 
@@ -49,6 +49,34 @@ export function ChatWidget() {
   const inputRef = useRef(null);
   const messageEndRef = useRef(null);
   const prevOpenRef = useRef(isOpen);
+
+  // 0. Hydrate chat history from active session
+  useEffect(() => {
+    let cancelled = false;
+    const hydrateHistory = async () => {
+      try {
+        const sid = getChatSessionId();
+        if (sid) {
+          const res = await getChatSession(sid);
+          if (!cancelled && res?.messages && res.messages.length > 0) {
+            const formatted = res.messages.map((m, idx) => ({
+              id: m.id || `hist_${idx}`,
+              role: m.role,
+              text: m.content || m.text || '',
+              timestamp: m.createdAt ? new Date(m.createdAt).getTime() : Date.now(),
+            }));
+            setMessages(formatted);
+          }
+        }
+      } catch {
+        // Fallback to default initial message on 404 or network issue
+      }
+    };
+    hydrateHistory();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // 1. Landing Hero Visibility Detection
   useEffect(() => {

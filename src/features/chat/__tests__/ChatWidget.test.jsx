@@ -344,4 +344,23 @@ describe('Help Chatbot Widget (Prompt F26)', () => {
     // Check safe link detected
     expect(screen.getByRole('link', { name: '/faq' })).toBeInTheDocument();
   });
+
+  it('rehydrates chat history from existing session on mount', async () => {
+    const user = userEvent.setup();
+    sessionStorage.setItem('sb_chat_session_id', 'sess_existing_123');
+
+    const router = createMemoryRouter(routes, {
+      initialEntries: ['/about'],
+    });
+
+    render(<RouterProvider router={router} />);
+
+    const openBtn = await screen.findByRole('button', { name: /Open SkillBridge Help Chat/i });
+    await user.click(openBtn);
+
+    // Rehydrated message from GET /api/ai/chat/:sessionId
+    await waitFor(() => {
+      expect(screen.getByText('How do I earn SkillCoins?')).toBeInTheDocument();
+    });
+  });
 });

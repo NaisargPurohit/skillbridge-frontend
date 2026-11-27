@@ -17,6 +17,14 @@ export const premiumApi = {
   },
 
   /**
+   * Fetch active premium pass status, expiration date, and remaining days.
+   * Backend route: GET /api/premium/status
+   */
+  getStatus: async () => {
+    return apiClient.get('/api/premium/status');
+  },
+
+  /**
    * Purchase a premium pass using virtual SkillCoins.
    * Requires an Idempotency-Key header (fresh UUID per attempt, reused on retry).
    * Backend route: POST /api/premium/purchase

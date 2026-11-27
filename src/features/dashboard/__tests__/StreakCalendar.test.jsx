@@ -76,6 +76,14 @@ describe('StreakCalendar Component (F11 & F20 reusable component)', () => {
     });
   });
 
+  it('renders next milestone badge when nextMilestone prop is provided', () => {
+    render(<StreakCalendar days={14} streakLabel="Day 5" activeCount={5} nextMilestone={7} />);
+
+    const milestoneBadge = screen.getByTestId('streak-next-milestone');
+    expect(milestoneBadge).toBeInTheDocument();
+    expect(milestoneBadge).toHaveTextContent('Next: Day 7');
+  });
+
   it('passes accessibility validation with axe', async () => {
     const { container } = render(<StreakCalendar days={14} activeCount={14} />);
     const results = await axe(container);

@@ -95,9 +95,13 @@ export const queryKeys = {
   },
   premium: {
     pricing: ['premium', 'pricing'],
+    status: ['premium', 'status'],
     profileViews: ['premium', 'profile-views'],
     analytics: ['premium', 'analytics'],
     roadmap: (roleId) => ['premium', 'roadmap', roleId || 'default'],
     savedSearches: ['premium', 'saved-searches'],
+  },
+  ai: {
+    chatSession: (sessionId) => ['ai', 'chat', sessionId],
   },
 };

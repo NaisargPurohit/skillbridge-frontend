@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../features/auth/useAuth.js';
 import { usePremiumPricing } from '../features/premium/hooks/usePremiumPricing.js';
 import { UpgradeDialog } from '../features/premium/components/UpgradeDialog.jsx';
@@ -25,7 +26,15 @@ import {
 
 export function PremiumPage() {
   const { user } = useAuth();
-  const isPremium = Boolean(user?.isPremium);
+  const { data: premiumStatus } = useQuery({
+    queryKey: queryKeys.premium.status,
+    queryFn: () => premiumApi.getStatus(),
+    enabled: Boolean(user),
+  });
+
+  const isPremium = Boolean(premiumStatus?.isPremium || user?.isPremium);
+  const expiresAt = premiumStatus?.premiumUntil || premiumStatus?.expiresAt;
+  const daysRemaining = premiumStatus?.daysRemaining;
   const currentCoins = user?.coins ?? 0;
   const { plans } = usePremiumPricing();
   const toast = useToast();
@@ -167,7 +176,7 @@ export function PremiumPage() {
               </div>
               <p className="font-display text-lg font-bold text-ink">
                 {isPremium
-                  ? 'All Premium Features Unlocked'
+                  ? `All Premium Features Unlocked${expiresAt ? ` • Valid until ${new Date(expiresAt).toLocaleDateString()}` : ''}${daysRemaining !== undefined ? ` (${daysRemaining}d left)` : ''}`
                   : 'Upgrade with your earned SkillCoins'}
               </p>
               <p className="text-xs text-surface-muted">

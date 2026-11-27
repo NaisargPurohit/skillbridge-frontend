@@ -27,6 +27,8 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
   const [currentSelection, setCurrentSelection] = useState({ skill: '', level: 3 });
   const [pickerKey, setPickerKey] = useState(0);
   const [localError, setLocalError] = useState('');
+  const [isNormalizing, setIsNormalizing] = useState(false);
+  const [suggestion, setSuggestion] = useState(null);
 
   // Fetch approved skills list
   const { data: controlledSkills = [], isLoading: isLoadingSkills } = useQuery({
@@ -40,8 +42,9 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
 
   const isMaxReached = skills.length >= 15;
 
-  const handleAddSkill = () => {
+  const handleAddSkill = async () => {
     setLocalError('');
+    setSuggestion(null);
     const candidateSkill = (currentSelection.skill || '').trim();
 
     if (!candidateSkill) {
@@ -55,9 +58,31 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
     }
 
     // Check if skill is in controlled vocabulary
-    const matchedControlled = controlledSkills.find(
+    let matchedControlled = controlledSkills.find(
       (s) => s.toLowerCase() === candidateSkill.toLowerCase()
     );
+
+    if (!matchedControlled) {
+      try {
+        setIsNormalizing(true);
+        const normRes = await apiClient.post('/api/skills/normalize', { skill: candidateSkill });
+        const normalized = normRes?.data?.normalized || normRes?.normalized;
+        if (normalized) {
+          const directMatch = controlledSkills.find(
+            (s) => s.toLowerCase() === normalized.toLowerCase()
+          );
+          if (directMatch) {
+            matchedControlled = directMatch;
+          } else {
+            setSuggestion(normalized);
+          }
+        }
+      } catch {
+        // Normalization failed or timed out
+      } finally {
+        setIsNormalizing(false);
+      }
+    }
 
     if (!matchedControlled) {
       setLocalError(`"${candidateSkill}" is not in the approved skills list. Please select an approved skill.`);
@@ -172,7 +197,8 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
               variant="primary"
               size="sm"
               onClick={handleAddSkill}
-              disabled={!currentSelection.skill || isMaxReached}
+              isLoading={isNormalizing}
+              disabled={!currentSelection.skill || isMaxReached || isNormalizing}
               className="w-full sm:w-auto"
             >
               <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
@@ -188,6 +214,26 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
       ) : (
         <div className="rounded-md border border-amber/35 bg-amber/10 p-3 text-xs text-amber-900 font-medium">
           You have reached the maximum limit of 15 skills. Remove an existing skill to add another.
+        </div>
+      )}
+
+      {/* Normalized Skill Suggestion */}
+      {suggestion && (
+        <div className="flex items-center justify-between rounded-md border border-teal/30 bg-teal/10 p-2.5 text-xs text-ink">
+          <span>
+            Did you mean <strong className="text-teal font-semibold">{suggestion}</strong>?
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setCurrentSelection((prev) => ({ ...prev, skill: suggestion }));
+              setSuggestion(null);
+              setLocalError('');
+            }}
+            className="rounded bg-teal px-2.5 py-1 text-xs font-semibold text-sand hover:bg-teal/90 transition-colors"
+          >
+            Select {suggestion}
+          </button>
         </div>
       )}
 
