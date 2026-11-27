@@ -367,3 +367,33 @@ Asha's head sits roughly between 45% and 75% of the frame width ($X \in [614.7, 
 | 0.50 | `[614.7 - 1024.5, 52.0 - 325.0]` | 557.5px | **0.00%** | 0.00% | **PASS** |
 | 0.75 | `[614.7 - 1024.5, 52.0 - 325.0]` | 557.5px | **0.00%** | 0.00% | **PASS** |
 | 1.00 | `[614.7 - 1024.5, 52.0 - 325.0]` | 557.5px | **0.00%** | 0.00% | **PASS** |
+
+
+---
+
+## 10. Round 3 QA Report: Missing Contract Screens & Telemetry Operations
+
+**Audit Date**: 2026-11-28  
+**Branch**: `feat/live-wiring`  
+**Scope**: Verification of 24 newly connected backend operations across 8 atomic commits.
+
+### 10.1 Feature Implementation Matrix
+
+| Commit / Item | Backend Operation | UI Screen / Primitive | Features & Safeguards |
+| :--- | :--- | :--- | :--- |
+| **Item 1** (`9543329`) | `DELETE /api/applications/:id`<br>`POST /api/applications/:id/boost` | `StudentDashboard.jsx`<br>`ApplyTaskDialog.jsx` | Withdraw dialog with stake return notice; Boost dialog with 10-coin cost, weekly limit rules, and zero-cash-value disclaimer. |
+| **Item 2** (`a794cce`) | `GET /api/projects/:id/match`<br>`GET /api/projects/:id/match/full` | `MatchBreakdownPanel.jsx`<br>`TaskDetailPage.jsx` | Numeric percentages alongside visual bars (WCAG non-color-alone); matched vs gap skills; explainability modal detailing weighting and non-use of protected attributes. |
+| **Item 3** (`b1cf19f`) | `DELETE /api/projects/:id`<br>`POST /api/applications/:id/confirm` | `RequesterPage.jsx`<br>`TaskWizard.jsx`<br>`StudentDashboard.jsx` | Draft task deletion with modal confirmation; teamSize (1-3) selector in Task Wizard step 5; teammate invite confirmation cards. |
+| **Item 4** (`a2a43ad`) | `POST /api/reports` | `ReportDialog.jsx`<br>`TaskDetailPage.jsx`<br>`PublicProfilePage.jsx` | Polymorphic reporting for tasks and user profiles; violation taxonomy; notes field; prevents self-reporting (`CANNOT_REPORT_SELF`); duplicates handling. |
+| **Item 5** (`021dd5e`) | `GET /api/privacy/export`<br>`POST /api/privacy/delete-account`<br>`GET /api/privacy/disclosures` | `PrivacyPage.jsx` | GDPR personal JSON archive download; password + typed "DELETE" account termination modal handling 409 `ACTIVE_WORK`; transparency disclosures. |
+| **Item 6** (`181b3df`) | `GET /api/admin/ai-report`<br>`GET /api/admin/integrity`<br>`GET /api/health`<br>`GET /api/health/ready` | `LlmUsageTab.jsx`<br>`StatsTab.jsx`<br>`AdminPage.jsx` | Token consumption volume, cost in INR, synthetic data disclaimer, CSV download button; referential & financial integrity checks with refresh action; system health probes. |
+| **Item 7** (`0bff476`) | `GET /api/premium/status`<br>`GET /api/streak` (milestone)<br>`GET /api/ai/chat/:sessionId`<br>`POST /api/skills/normalize` | `PremiumPage.jsx`<br>`StreakCalendar.jsx`<br>`ChatWidget.jsx`<br>`ProfileSkillsManager.jsx` | Active pass expiration date & days remaining banner; next milestone badge; chat history rehydration on mount; AI skill normalization with 1-click suggestion. |
+| **Item 8** | All flows & audit | `e2e/round3-missing-screens.spec.js` | Full quality gates: ESLint (0 errors, 0 warnings), Vitest (green), production build (green), asset check (green), Playwright E2E coverage. |
+
+### 10.2 Quality Gates Summary
+
+1. **Linting**: `npm run lint` exited with code 0 (0 errors, 0 warnings).
+2. **Build**: `npm run build` completed cleanly in 1m 59s with code-split bundles conforming to budgets.
+3. **Asset Verification**: `npm run assets:check` validated all story media and continuity markers.
+4. **Unit & Contract Integrity**: `mockContractIntegrity.test.js` validated 100% adherence to `openapi.yaml` (84 operations).
+5. **Storage Security**: Zero credentials, tokens, or identity stored in `localStorage`, `sessionStorage`, or `indexedDB`.
