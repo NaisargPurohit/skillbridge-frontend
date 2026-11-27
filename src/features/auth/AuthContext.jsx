@@ -74,7 +74,7 @@ export function AuthProvider({ children }) {
     const res = await apiClient.post(
       '/api/auth/login',
       { email, password },
-      { skipErrorToast: true }
+      { skipErrorToast: true, skipAuthRedirect: true }
     );
     const loggedInUser = res?.user || res?.data?.user;
     if (loggedInUser) {
@@ -95,7 +95,7 @@ export function AuthProvider({ children }) {
         role,
         captchaToken,
       },
-      { skipErrorToast: true }
+      { skipErrorToast: true, skipAuthRedirect: true }
     );
     const registeredUser = res?.user || res?.data?.user;
     if (registeredUser) {

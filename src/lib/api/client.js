@@ -75,11 +75,15 @@ export function redirectToLogin(returnTo) {
  * @param {boolean} [options.skipAuthRedirect=false]
  * @param {boolean} [options.skipErrorToast=false]
  */
-export function handleApiError(error, options = {}) {
+export function handleApiError(error, options = {}, endpoint = '') {
   if (typeof window === 'undefined') return;
 
-  // React to UNAUTHORIZED or 401 status
-  if (error.code === 'UNAUTHORIZED' || error.status === 401) {
+  const isLoginAttempt =
+    error.code === 'INVALID_CREDENTIALS' ||
+    (typeof endpoint === 'string' && (endpoint.includes('/auth/login') || endpoint.includes('/auth/register')));
+
+  // React to UNAUTHORIZED or 401 status (redirect only when previously authenticated, not on failed login attempts)
+  if ((error.code === 'UNAUTHORIZED' || error.status === 401 || error.code === 'TOKEN_EXPIRED') && !isLoginAttempt) {
     window.dispatchEvent(new CustomEvent(API_EVENTS.UNAUTHORIZED, { detail: error }));
     if (!options.skipAuthRedirect) {
       redirectToLogin();
@@ -191,7 +195,7 @@ export async function apiClient(endpoint, options = {}) {
       null,
       0
     );
-    handleApiError(error, options);
+    handleApiError(error, options, endpoint);
     throw error;
   }
 
@@ -206,7 +210,7 @@ export async function apiClient(endpoint, options = {}) {
         // Not JSON
       }
       const error = new ApiError('SERVER_ERROR', errorMessage, null, response.status);
-      handleApiError(error, options);
+      handleApiError(error, options, endpoint);
       throw error;
     }
     return await response.blob();
@@ -236,7 +240,7 @@ export async function apiClient(endpoint, options = {}) {
         payload.error?.details || null,
         response.status
       );
-      handleApiError(error, options);
+      handleApiError(error, options, endpoint);
       throw error;
     }
     return payload !== null ? payload : response;
@@ -248,7 +252,7 @@ export async function apiClient(endpoint, options = {}) {
   const errorDetails = payload?.error?.details || null;
 
   const error = new ApiError(errorCode, errorMessage, errorDetails, response.status);
-  handleApiError(error, options);
+  handleApiError(error, options, endpoint);
   throw error;
 }
 
@@ -265,8 +269,6 @@ function mapStatusToCode(status) {
       return 'VALIDATION_ERROR';
     case 401:
       return 'UNAUTHORIZED';
-    case 402:
-      return 'PREMIUM_REQUIRED';
     case 403:
       return 'FORBIDDEN';
     case 404:
