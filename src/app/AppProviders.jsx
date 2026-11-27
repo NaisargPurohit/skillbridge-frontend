@@ -4,11 +4,12 @@ import { queryClient } from '../lib/api/query.js';
 import { AuthProvider } from '../features/auth/AuthContext.jsx';
 import { ToastProvider } from '../components/ui/Toast.jsx';
 import { GlobalApiToast } from '../components/ui/GlobalApiToast.jsx';
+import { CookieNotice } from '../components/ui/CookieNotice.jsx';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary.jsx';
 
 /**
  * AppProviders composes global state, network queries, authentication,
- * toast notifications, and error boundary wrappers.
+ * toast notifications, cookie notice, and error boundary wrappers.
  */
 export function AppProviders({ children }) {
   return (
@@ -17,6 +18,7 @@ export function AppProviders({ children }) {
         <AuthProvider>
           <ToastProvider>
             <GlobalApiToast />
+            <CookieNotice />
             {children}
           </ToastProvider>
         </AuthProvider>
