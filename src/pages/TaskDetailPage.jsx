@@ -53,6 +53,23 @@ export function TaskDetailPage() {
     queryFn: () => tasksApi.getTask(id),
   });
 
+  const isStudent = !user?.role || user?.role === 'student';
+  const isPremium = Boolean(user?.isPremium);
+
+  const { data: matchLite } = useQuery({
+    queryKey: ['projects', id, 'match'],
+    queryFn: () => tasksApi.getProjectMatch(id),
+    enabled: Boolean(id && isStudent),
+    retry: false,
+  });
+
+  const { data: matchFull } = useQuery({
+    queryKey: ['projects', id, 'match-full'],
+    queryFn: () => tasksApi.getProjectMatchFull(id),
+    enabled: Boolean(id && isStudent && isPremium),
+    retry: false,
+  });
+
   // Entrance motion: GSAP Flip with plain fade fallback
   useEffect(() => {
     if (isLoading || !task) return;
@@ -142,7 +159,8 @@ export function TaskDetailPage() {
   );
   const hasApplied = Boolean(task.applied);
   const isEarlyLocked = Boolean(task.earlyAccess && task.lockedForStudent);
-  const matchPercentage = task.matchPercentage ?? task.matchScore ?? 85;
+  const matchPercentage = matchFull?.total ?? matchLite?.total ?? task.matchPercentage ?? task.matchScore ?? 85;
+  const effectiveMatchReason = matchLite?.reason ?? task.matchReason ?? null;
   const isPaid = task.compensation === 'Paid';
 
   return (
@@ -215,12 +233,12 @@ export function TaskDetailPage() {
               </div>
             </div>
 
-            {task.matchReason && (
+            {effectiveMatchReason && (
               <p
                 data-testid="detail-match-reason"
                 className="rounded-card border border-teal/15 bg-sand/80 p-3 font-body text-xs text-ink/80 italic leading-relaxed"
               >
-                &ldquo;{task.matchReason}&rdquo;
+                &ldquo;{effectiveMatchReason}&rdquo;
               </p>
             )}
 
@@ -231,7 +249,9 @@ export function TaskDetailPage() {
             {/* Premium Full Match Breakdown */}
             <MatchBreakdownPanel
               task={task}
-              isPremium={Boolean(user?.isPremium)}
+              isPremium={isPremium}
+              matchData={matchLite}
+              matchFullData={matchFull}
             />
           </div>
 

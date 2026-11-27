@@ -2563,6 +2563,110 @@ export const handlers = [
     });
   }),
 
+  // GET /api/projects/:id/match/full
+  http.get('*/api/projects/:id/match/full', ({ params, request }) => {
+    const isMockPremium = Boolean(currentMockUser?.isPremium);
+    const forceForbidden = request.headers.get('x-mock-forbidden') === 'true';
+
+    if (!isMockPremium || forceForbidden) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PREMIUM_REQUIRED',
+            message: 'Full explainable match breakdown requires an active Premium Pass.',
+            details: { feature: 'explainable_match' },
+          },
+        },
+        { status: 403 }
+      );
+    }
+
+    const project = MOCK_PROJECTS.find((p) => p.id === params.id) || MOCK_PROJECTS[0];
+    const total = project?.matchScore || 88;
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        total,
+        components: {
+          skill: {
+            score: 92,
+            weight: 0.5,
+            details: {
+              matched: [
+                { name: 'figma', studentLevel: 4, requiredLevel: 2, weight: 2 },
+                { name: 'excel', studentLevel: 3, requiredLevel: 2, weight: 1 },
+              ],
+              missing: [
+                { name: 'accessibility', studentLevel: 1, requiredLevel: 2, weight: 1 },
+              ],
+            },
+          },
+          availability: {
+            score: 85,
+            weight: 0.15,
+            details: {
+              weeklyHours: 10,
+              effortHours: 15,
+              weeksRemaining: 2,
+              requiredWeeklyHours: 8,
+              pastDue: false,
+            },
+          },
+          reliability: {
+            score: 90,
+            weight: 0.15,
+            details: {
+              ratingAvg: 4.8,
+              ratingCount: 6,
+              onTimeRate: 100,
+              isNewStudent: false,
+            },
+          },
+          interest: {
+            score: 100,
+            weight: 0.1,
+            details: {
+              matchedSdgs: [project?.sdg || 13],
+              matchedSkills: ['figma'],
+              studentHasInterests: true,
+            },
+          },
+          activity: {
+            score: 80,
+            weight: 0.1,
+            details: {
+              activeDaysLast30: 20,
+            },
+          },
+        },
+        reasons: [
+          `Strong overlap with required skills (${project?.skills?.slice(0, 2)?.join(', ') || 'Figma, Excel'}).`,
+          'Availability of 10 hrs/week easily satisfies the 8 hrs/week estimate.',
+          'Direct alignment with your SDG interest areas.',
+        ],
+        improvements: [
+          { action: 'add_skill', tip: 'Verify Accessibility (WCAG) to raise your match score to 95%+', points: 8 },
+          { action: 'streak', tip: 'Maintain a 5-day active streak to gain priority review status from verified requesters.', points: 5 },
+        ],
+      },
+    });
+  }),
+
+  // GET /api/projects/:id/match
+  http.get('*/api/projects/:id/match', ({ params }) => {
+    const project = MOCK_PROJECTS.find((p) => p.id === params.id) || MOCK_PROJECTS[0];
+    const total = project?.matchScore || 85;
+    return HttpResponse.json({
+      success: true,
+      data: {
+        total,
+        reason: project?.matchReason || `Matched skills for ${project?.title || 'task'}; high compatibility with student profile.`,
+      },
+    });
+  }),
+
   // GET /api/projects/:id
   http.get('*/api/projects/:id', ({ params, request }) => {
     const baseProject = MOCK_PROJECTS.find((p) => p.id === params.id);

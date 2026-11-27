@@ -178,6 +178,49 @@ describe('Premium Flow & Screens (Prompt F25)', () => {
       expect(screen.getByText(/Identified Gap Skills/i)).toBeInTheDocument();
       expect(screen.getByText(/How to Reach 95%\+ Alignment/i)).toBeInTheDocument();
     });
+
+    it('renders explainable matching weights and fairness disclosure on toggle', async () => {
+      const user = userEvent.setup();
+      renderWithProviders(
+        <MatchBreakdownPanel task={mockTask} isPremium={true} />,
+        { user: { ...MOCK_STUDENT, isPremium: true } }
+      );
+
+      const explainerBtn = screen.getByRole('button', { name: /How matching works/i });
+      expect(explainerBtn).toBeInTheDocument();
+      await user.click(explainerBtn);
+
+      const explainerBox = await screen.findByTestId('matching-explainer-box');
+      expect(explainerBox).toBeInTheDocument();
+      expect(explainerBox).toHaveTextContent(/Skills \(50%\)/i);
+      expect(explainerBox).toHaveTextContent(/Availability \(15%\)/i);
+      expect(explainerBox).toHaveTextContent(/Reliability \(15%\)/i);
+      expect(explainerBox).toHaveTextContent(/strictly excludes protected attributes/i);
+    });
+
+    it('renders component breakdown bars with numeric percentages and progressbar accessibility', async () => {
+      const customMatchFull = {
+        total: 91,
+        components: {
+          skill: { score: 95, weight: 0.5, details: { matched: ['Figma', 'UI'], missing: ['Typescript'] } },
+          availability: { score: 80, weight: 0.15 },
+          reliability: { score: 90, weight: 0.15 },
+          interest: { score: 100, weight: 0.1 },
+          activity: { score: 85, weight: 0.1 },
+        },
+        improvements: [{ tip: 'Verify TypeScript to boost match' }],
+      };
+
+      renderWithProviders(
+        <MatchBreakdownPanel task={mockTask} isPremium={true} matchFullData={customMatchFull} />,
+        { user: { ...MOCK_STUDENT, isPremium: true } }
+      );
+
+      const progressBars = screen.getAllByRole('progressbar');
+      expect(progressBars.length).toBe(5);
+      expect(progressBars[0]).toHaveAttribute('aria-valuenow', '95');
+      expect(screen.getByText(/Verify TypeScript to boost match/i)).toBeInTheDocument();
+    });
   });
 
   // ---------------------------------------------------------------------------

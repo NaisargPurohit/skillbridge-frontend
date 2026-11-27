@@ -188,6 +188,16 @@ export const tasksApi = {
     const res = await apiClient.post(`/api/applications/${encodeURIComponent(applicationId)}/boost`);
     return res?.data ?? res;
   },
+
+  async getProjectMatch(projectId) {
+    const res = await apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/match`);
+    return res?.data ?? res;
+  },
+
+  async getProjectMatchFull(projectId) {
+    const res = await apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/match/full`);
+    return res?.data ?? res;
+  },
 };
 
 export default tasksApi;
