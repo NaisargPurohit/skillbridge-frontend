@@ -73,19 +73,19 @@ When deploying the frontend and backend to separate domains:
 > The backend `CLIENT_ORIGIN` environment variable must **exactly** match your frontend deployment URL (for example, `https://skillbridge.vercel.app` without a trailing slash). Any mismatch will cause browser pre-flight (`OPTIONS`) requests to fail.
 
 > [!NOTE]
-> **Development Ports**:
-> During local development, the backend runs on port **5001** (`http://localhost:5001`), and the frontend runs on port **5173** (`http://localhost:5173`).
+> **Trust Proxy Setting**:
+> Because the Express backend runs behind reverse proxies (Render, Railway, Fly.io, AWS ALB, Nginx), `app.set('trust proxy', 1);` must be set in Express so that `req.secure` and `req.ip` are correctly resolved for HTTPS and rate limiters.
 
 ### Cookie Security & SameSite Configuration
 
 SkillBridge stores authentication sessions exclusively in a single `httpOnly` cookie named `token`:
 
-- **HTTPS Required**: Browsers will reject cross-domain credentials over plain HTTP.
+- **HTTPS Required**: Browsers reject cross-domain credentials over plain HTTP.
 - **Cross-Domain Setup**: If the frontend is at `https://frontend.vercel.app` and backend is at `https://backend.railway.app`, the backend cookie must be issued with:
   ```
   Set-Cookie: token=<jwt>; HttpOnly; Secure; SameSite=None; Path=/
   ```
-- **Same-Domain / Custom Domain Setup**: If using subdomains (e.g. `app.skillbridge.edu` and `api.skillbridge.edu`), `SameSite=Lax; Secure` can be utilized.
+- **Same-Origin Rewrite Setup**: If routing through Vercel `/api` rewrites, `SameSite=Lax; Secure` can be utilized.
 - **Client Configuration**: The frontend API client automatically passes `credentials: 'include'` on all fetch requests.
 
 ---
@@ -93,14 +93,19 @@ SkillBridge stores authentication sessions exclusively in a single `httpOnly` co
 ## 5. Single-Page Application (SPA) Routing & Vercel Config
 
 The included `vercel.json` provides:
-1. **SPA Rewrites**: All non-asset routes (such as `/tasks`, `/dashboard`, `/passport/me`) rewrite to `/index.html` so client-side React Router handles navigation on direct page loads and refreshes.
-2. **Static Asset Integrity**: Static files (including story media in `/story/*` and `mockServiceWorker.js`) are served directly from the root output directory.
-3. **Cache Optimization**: Immutable, long-term caching (`Cache-Control: public, max-age=31536000, immutable`) for hashed bundles and stylesheets in `/assets/*`.
+1. **API Rewrites (Optional for Single Origin)**: Route `/api/:path*` directly to the backend destination to eliminate cross-origin cookies.
+2. **SPA Rewrites**: All non-asset routes (such as `/tasks`, `/dashboard`, `/passport/me`) rewrite to `/index.html` so client-side React Router handles navigation on direct page loads and refreshes.
+3. **Static Asset Integrity**: Static files (including story media in `/story/*` and `mockServiceWorker.js`) are served directly from the root output directory.
+4. **Cache Optimization**: Immutable, long-term caching (`Cache-Control: public, max-age=31536000, immutable`) for hashed bundles and stylesheets in `/assets/*`.
 
 ```json
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://your-backend-api.com/api/:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
