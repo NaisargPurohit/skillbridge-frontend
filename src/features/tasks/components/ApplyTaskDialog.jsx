@@ -82,8 +82,9 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
   const applyMutation = useMutation({
     mutationFn: async () => {
       setApiError(null);
+      const noteToSend = note.trim() || 'Applying for this verified campus project.';
       return apiClient.post(`/api/projects/${task.id}/apply`, {
-        note: note.trim(),
+        note: noteToSend,
       });
     },
     onSuccess: (data) => {

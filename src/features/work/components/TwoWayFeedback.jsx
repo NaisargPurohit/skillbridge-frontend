@@ -87,7 +87,8 @@ export function TwoWayFeedback({
     feedbackMutation.mutate({
       ratings: {
         clarity: clarityRating,
-        communication: communicationRating,
+        responsiveness: communicationRating,
+        communication: communicationRating, // legacy alias
         fairness: fairnessRating,
       },
       tags: selectedTags,

@@ -2627,6 +2627,19 @@ export const handlers = [
       );
     }
 
+    if (!_body.note || typeof _body.note !== 'string' || !_body.note.trim()) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Application note is required (max 2000 characters).',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
     // Error simulation 1: ALREADY_APPLIED
     if (id === 'proj_already_applied' || appliedTaskIds.has(id) || project.applied) {
       return HttpResponse.json(
@@ -3429,6 +3442,26 @@ export const handlers = [
       body = {};
     }
 
+    if (
+      !body.links ||
+      !Array.isArray(body.links) ||
+      body.links.length === 0 ||
+      !body.note ||
+      typeof body.note !== 'string' ||
+      !body.note.trim()
+    ) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Both submission note and deliverable links are required.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
     const newSub = {
       id: `sub_${Date.now()}`,
       submittedAt: new Date().toISOString(),
@@ -3492,8 +3525,57 @@ export const handlers = [
       body = {};
     }
 
+    if (!body.ratings || typeof body.ratings !== 'object') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Ratings object is required.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
     const isRequesterReview =
       body.ratings?.quality !== undefined || body.ratings?.timeliness !== undefined;
+
+    if (isRequesterReview) {
+      if (
+        body.ratings.quality === undefined ||
+        body.ratings.communication === undefined ||
+        body.ratings.timeliness === undefined
+      ) {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Requester review requires quality, communication, and timeliness ratings.',
+            },
+          },
+          { status: 400 }
+        );
+      }
+    } else {
+      if (
+        body.ratings.clarity === undefined ||
+        (body.ratings.responsiveness === undefined && body.ratings.communication === undefined) ||
+        body.ratings.fairness === undefined
+      ) {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Student review requires clarity, responsiveness, and fairness ratings.',
+            },
+          },
+          { status: 400 }
+        );
+      }
+    }
 
     if (isRequesterReview) {
       const studentReview = work.feedback?.studentReview || {
@@ -3636,6 +3718,19 @@ export const handlers = [
     const decision = body.decision; // 'approve' | 'reject'
     const reason = (body.reason || '').trim();
 
+    if (!decision || (decision !== 'approve' && decision !== 'reject')) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Invalid decision. Must be "approve" or "reject".',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
     const org = adminOrganisations.find((o) => o.id === id);
     if (!org) {
       return HttpResponse.json(
@@ -3681,7 +3776,8 @@ export const handlers = [
         timestamp: new Date().toISOString(),
       });
     } else {
-      org.status = 'approved';
+      org.status = 'verified';
+      org.isApproved = true;
       org.rejectionReason = null;
 
       adminAuditLogs.unshift({
@@ -3810,6 +3906,81 @@ export const handlers = [
     });
   }),
 
+  // POST /api/reports (Contract route)
+  http.post('*/api/reports', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const { targetType, targetId, reason, details, note } = body;
+    const validTargetTypes = ['project', 'user', 'feedback', 'organisation'];
+    const validReasons = ['spam', 'unsafe', 'misleading', 'harassment', 'other'];
+
+    if (!targetType || !validTargetTypes.includes(targetType)) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: `targetType must be one of: ${validTargetTypes.join(', ')}`,
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!targetId || typeof targetId !== 'string') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'targetId is required.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!reason || !validReasons.includes(reason)) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: `reason must be one of: ${validReasons.join(', ')}`,
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const newReport = {
+      id: `rep_${Date.now()}`,
+      reporterId: currentMockUser?.id || 'usr_std_01',
+      targetType,
+      targetId,
+      reason,
+      details: details || note || '',
+      status: 'open',
+      actionBy: null,
+      actionNote: null,
+      actionAt: null,
+      createdAt: new Date().toISOString(),
+    };
+
+    return HttpResponse.json(
+      {
+        success: true,
+        data: newReport,
+      },
+      { status: 201 }
+    );
+  }),
+
   // GET /api/admin/reports?status=...
   http.get('*/api/admin/reports', ({ request }) => {
     const url = new URL(request.url);
@@ -3841,6 +4012,19 @@ export const handlers = [
 
     const action = body.action || '';
     const note = (body.note || '').trim();
+
+    if (!['dismiss', 'remove_content', 'suspend_user', 'warn'].includes(action)) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Action must be one of: dismiss, remove_content, suspend_user, warn.',
+          },
+        },
+        { status: 400 }
+      );
+    }
 
     if (!note) {
       return HttpResponse.json(
@@ -4472,12 +4656,24 @@ export const handlers = [
       body = {};
     }
 
-    const _promptText = (body.prompt || '').toLowerCase();
+    const promptText = (body.text || body.prompt || '').trim();
+    if (!promptText) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Unstructured text is required to generate a scope card.',
+          },
+        },
+        { status: 400 }
+      );
+    }
     
     // Provide intelligent contextual Scope Card based on prompt
     const generated = {
-      title: body.prompt && body.prompt.length > 10
-        ? body.prompt.slice(0, 45).replace(/^[a-z]/, (c) => c.toUpperCase()).trim()
+      title: promptText.length > 10
+        ? promptText.slice(0, 45).replace(/^[a-z]/, (c) => c.toUpperCase()).trim()
         : 'Digitize Campus Herbarium Botanical Specimens',
       category: 'Research Initiative',
       deliverable: 'High-resolution 600 DPI scans and accompanying standardized metadata CSV spreadsheet.',
@@ -4507,7 +4703,12 @@ export const handlers = [
 
     return HttpResponse.json({
       success: true,
-      data: generated,
+      data: {
+        card: generated,
+        ...generated,
+        needsInput: ['dueDate', 'criteria', 'effort'],
+        droppedSkills: [],
+      },
     });
   }),
 
@@ -4569,6 +4770,32 @@ export const handlers = [
     }
 
     const action = body.action; // 'select' | 'reject'
+    if (!action || (action !== 'select' && action !== 'reject')) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Invalid action. Must be "select" or "reject".',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (id === 'proj_already_assigned' || body.taskId === 'proj_already_assigned') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'TASK_ALREADY_ASSIGNED',
+            message: 'This task has already been assigned to another student.',
+          },
+        },
+        { status: 409 }
+      );
+    }
+
     if (action === 'reject') {
       return HttpResponse.json({
         success: true,
@@ -4734,6 +4961,19 @@ export const handlers = [
 
     const action = body.action; // 'accept' | 'request_revision'
     const comment = (body.comment || '').trim();
+
+    if (!action || (action !== 'accept' && action !== 'request_revision')) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Invalid action. Must be "accept" or "request_revision".',
+          },
+        },
+        { status: 400 }
+      );
+    }
 
     // Update mock reviews and work state for the target project
     const taskKey = id.startsWith('sub_') ? 'proj_03' : id;

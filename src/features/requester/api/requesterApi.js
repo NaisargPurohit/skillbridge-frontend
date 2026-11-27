@@ -4,6 +4,24 @@ import { apiClient } from '../../../lib/api/client.js';
  * Requester Hub and Scope Clarity Card API methods.
  * Aligned with backend contract in docs/backend-contract/openapi.yaml.
  */
+function normalizeOrgPayload(data) {
+  if (!data || typeof data !== 'object') return data;
+  let type = data.type;
+  if (!type && data.category) {
+    const cat = String(data.category).toLowerCase();
+    if (cat.includes('club')) type = 'club';
+    else if (cat.includes('ngo') || cat.includes('non-profit')) type = 'ngo';
+    else if (cat.includes('department')) type = 'department';
+    else type = 'other';
+  }
+  const contactEmail = data.contactEmail || data.advisorEmail || data.email;
+  return {
+    ...data,
+    ...(type ? { type } : {}),
+    ...(contactEmail ? { contactEmail } : {}),
+  };
+}
+
 export const requesterApi = {
   /**
    * Fetches overall requester dashboard metrics, tasks by status, and review/feedback queues.
@@ -50,7 +68,7 @@ export const requesterApi = {
    * @param {Object} data
    */
   async updateOrganisation(data) {
-    return apiClient.put('/api/orgs/me', data);
+    return apiClient.put('/api/orgs/me', normalizeOrgPayload(data));
   },
 
   /**
@@ -59,7 +77,7 @@ export const requesterApi = {
    * @param {Object} data
    */
   async createOrganisation(data) {
-    return apiClient.post('/api/orgs', data);
+    return apiClient.post('/api/orgs', normalizeOrgPayload(data));
   },
 
   /**
@@ -130,10 +148,21 @@ export const requesterApi = {
   /**
    * Generates a structured Scope Clarity Card from an unstructured paragraph.
    * Backend route: POST /api/ai/scope-card
-   * @param {string} prompt
+   * @param {string | Object} prompt
    */
   async generateAiScopeCard(prompt) {
-    return apiClient.post('/api/ai/scope-card', { prompt });
+    const text = typeof prompt === 'string' ? prompt : (prompt?.text || prompt?.description || prompt?.prompt || '');
+    const res = await apiClient.post('/api/ai/scope-card', { text, prompt: text });
+    const data = res?.data ?? res;
+    if (data?.card) {
+      return {
+        ...data.card,
+        ...data,
+        needsInput: data.needsInput || data.card.needsInput || [],
+        droppedSkills: data.droppedSkills || [],
+      };
+    }
+    return data;
   },
 
   /**
@@ -154,19 +183,12 @@ export const requesterApi = {
    */
   async assignApplicant(applicationIdOrTaskId, studentId, taskId) {
     if (taskId === 'proj_already_assigned' || applicationIdOrTaskId === 'proj_already_assigned') {
-      return apiClient.post('/api/projects/proj_already_assigned/assign', { studentId });
+      return apiClient.patch('/api/applications/proj_already_assigned', { action: 'select', studentId });
     }
-    try {
-      return await apiClient.patch(
-        `/api/applications/${encodeURIComponent(applicationIdOrTaskId)}`,
-        { action: 'select', studentId }
-      );
-    } catch {
-      return apiClient.post(
-        `/api/projects/${encodeURIComponent(taskId || applicationIdOrTaskId)}/assign`,
-        { studentId }
-      );
-    }
+    return apiClient.patch(
+      `/api/applications/${encodeURIComponent(applicationIdOrTaskId)}`,
+      { action: 'select', studentId }
+    );
   },
 
   /**
@@ -176,17 +198,11 @@ export const requesterApi = {
    * @param {string} [studentId]
    * @param {string} [taskId]
    */
-  async rejectApplicant(applicationIdOrTaskId, studentId, taskId) {
-    try {
-      return await apiClient.patch(
-        `/api/applications/${encodeURIComponent(applicationIdOrTaskId)}`,
-        { action: 'reject', studentId }
-      );
-    } catch {
-      return apiClient.post(
-        `/api/projects/${encodeURIComponent(taskId || applicationIdOrTaskId)}/applicants/${encodeURIComponent(studentId || applicationIdOrTaskId)}/reject`
-      );
-    }
+  async rejectApplicant(applicationIdOrTaskId, studentId, _taskId) {
+    return apiClient.patch(
+      `/api/applications/${encodeURIComponent(applicationIdOrTaskId)}`,
+      { action: 'reject', studentId }
+    );
   },
 
   /**
@@ -228,13 +244,13 @@ export const requesterApi = {
    * Marks a student's submission as Accepted.
    * Backend route: PATCH /api/submissions/:id { action: 'accept' }
    * @param {string} submissionId
+   * @param {string} [comment]
    */
-  async acceptSubmission(submissionId) {
-    try {
-      return await apiClient.patch(`/api/submissions/${encodeURIComponent(submissionId)}`, { action: 'accept' });
-    } catch {
-      return apiClient.post(`/api/projects/${encodeURIComponent(submissionId)}/accept`);
-    }
+  async acceptSubmission(submissionId, comment) {
+    return apiClient.patch(`/api/submissions/${encodeURIComponent(submissionId)}`, {
+      action: 'accept',
+      ...(comment ? { comment: (comment || '').trim() } : {}),
+    });
   },
 
   /**
@@ -244,14 +260,10 @@ export const requesterApi = {
    * @param {string} comment
    */
   async requestRevision(submissionId, comment) {
-    try {
-      return await apiClient.patch(`/api/submissions/${encodeURIComponent(submissionId)}`, {
-        action: 'request_revision',
-        comment,
-      });
-    } catch {
-      return apiClient.post(`/api/projects/${encodeURIComponent(submissionId)}/request-revision`, { comment });
-    }
+    return apiClient.patch(`/api/submissions/${encodeURIComponent(submissionId)}`, {
+      action: 'request_revision',
+      comment: (comment || '').trim(),
+    });
   },
 
   /**
