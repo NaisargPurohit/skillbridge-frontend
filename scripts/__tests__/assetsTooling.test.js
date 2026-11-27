@@ -315,7 +315,7 @@ describe('Raw file mapping and ffmpeg detector', () => {
     expect(RAW_FILE_MAPPINGS.gap.sceneId).toBe('s1');
     expect(RAW_FILE_MAPPINGS.work.sceneId).toBe('s5');
     expect(RAW_FILE_MAPPINGS.impact.sceneId).toBe('s9');
-    expect(RAW_FILE_MAPPINGS['hero-loop'].sceneId).toBe('s2');
+    expect(RAW_FILE_MAPPINGS['hero-loop'].sceneId).toBe('s0');
   });
 
   it('checks hasFfmpeg function safely without throwing', () => {

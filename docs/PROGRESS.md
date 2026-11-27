@@ -588,6 +588,15 @@
     - Preserved all animations and contracts: TimelineStepper reaching Accepted at progress 1.0, 14 active heatmap days with screen-reader text alternative, coin chip ticking 100 to 120 with '+20 SkillCoins' pop, and `buildStatic` reduced-motion final state using the real poster.
     - Achieved real-pixel contrast $\ge 7.63:1$ across all text and UI elements ($\ge 11.25:1$ on text, $\ge 14.34:1$ on stepper labels, $\ge 8.59:1$ on coin chip, $\ge 7.96:1$ on coin pop), and proved frame luminance outside the plates matches raw footage within 0.00% difference (< 2% budget) across all progress points on desktop, mobile, and prefers-reduced-motion.
 
+48. **Hero Loop (S0) Real Footage Integration and Frosted Caption Plates**:
+    - Configured real 16s forward-then-reverse hero loop media (`public/story/s0/loop.mp4`, `loop.webm`, `poster.webp`) into `public/story/manifest.json` as a loop scene.
+    - Updated `useSceneMedia` and `placeholders.js` to expose `mp4` and `webm` fields and wired `HeroScene` to read `s0` loop entry through `useSceneMedia` and explicit source fallbacks so the video plays.
+    - Fortified `LoopVideo` against empty sources (`!hasSources`) and missing files (`posterError` fallback), ensuring poster-only presentation under reduced motion or save-data, clean gradient fallback when files are absent, and zero accidental hiding of the poster.
+    - Removed the full-frame `bg-ink/60` wash from `HeroScene`, preserving footage at full strength. Placed headline, sub-line, and CTA buttons on dark frosted caption plates (`CaptionPlate`, `.hero-caption-plate`, `SceneScrim variant="hero"`), ensuring WCAG 2.2 AA text contrast while keeping the footage visible.
+    - Extended real-pixel Playwright test suite (`e2e/scene-contrast.spec.js`) to assert S0 contrast across start, middle, and end frames at 1366x768 and 1440x900 desktop viewports and under `prefers-reduced-motion: reduce`. Measured real contrast $\ge 5.12:1$ on buttons and navbar, $\ge 10.27:1$ on headline (required $\ge 3:1$), $\ge 11.66:1$ on sub-line, and $\ge 13.50:1$ on eyebrow.
+    - Remediated Hero "Scroll to explore" hint contrast: enclosed the hint in a frosted dark caption plate (`CaptionPlate`, `.hero-caption-plate`), with `text-sand story-text-legible` and `text-teal-soft` chevron, keeping it decorative (`aria-hidden="true"`) and cleanly separated below the CTAs (`mt-12`). Extended `e2e/scene-contrast.spec.js` S0 audit to sample real background pixels under the hint across all frames and reduced motion: measured 6.11:1 (start, middle, end at 1366x768), 6.85:1 (start, middle, end at 1440x900), and 5.94:1 - 6.80:1 under reduced motion (all exceeding the 4.5:1 minimum).
+    - Updated `scripts/processAssets.mjs` and `scripts/__tests__/assetsTooling.test.js` mapping `hero-loop` to `s0`. Confirmed `npm run assets:check` passes with 4 passed scenes, 6 placeholders, and 0 failures.
+
 ## Before Submission
 
 List of remaining placeholders and pre-launch checkpoints:

@@ -56,7 +56,7 @@ export function getPlaceholderScene(sceneId = 's0', type = 'sequence') {
   const isLight = ['s1', 's3', 's9'].includes(sceneId);
   const bg = isLight ? BRAND_COLORS.sand : BRAND_COLORS.ink;
 
-  if (type === 'loop' || sceneId === 's2') {
+  if (type === 'loop' || sceneId === 's2' || sceneId === 's0') {
     return {
       type: 'loop',
       mp4: `/story/${sceneId}/loop.mp4`,

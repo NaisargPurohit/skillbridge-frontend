@@ -1602,3 +1602,470 @@ test.describe('Scene S5 Asha Face Region Overlap Audit', () => {
   });
 });
 
+const S0_VIEWPORTS = [
+  { name: '1366x768 (Desktop)', width: 1366, height: 768 },
+  { name: '1440x900 (Desktop)', width: 1440, height: 900 },
+];
+
+const S0_FRAMES = [
+  { name: 'start', time: 0.5 },
+  { name: 'middle', time: 8.0 },
+  { name: 'end', time: 15.5 },
+];
+
+test.describe('Scene S0 Real-Pixel Contrast Audit', () => {
+  test.setTimeout(90000);
+
+  for (const vp of S0_VIEWPORTS) {
+    test(`samples real pixels across video loop frames and verifies contrast >= 4.5:1 / 3:1 at ${vp.name}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.addInitScript(() => {
+        window.__SB_TEST__ = true;
+      });
+      await page.goto('/');
+
+      const main = page.locator('#main-content');
+      await expect(main).toBeVisible({ timeout: 20000 });
+      const heroHeading = page.locator('[data-testid="hero-heading"]');
+      await expect(heroHeading).toBeVisible({ timeout: 15000 });
+
+      // Wait for hero video to attach and start loading
+      await page.waitForTimeout(1500);
+
+      const auditResults = [];
+
+      for (const frame of S0_FRAMES) {
+        // Seek video to specific frame (start, middle, end)
+        await page.evaluate(async (targetTime) => {
+          const video = document.querySelector('.hero-bg video');
+          if (video) {
+            video.pause();
+            video.currentTime = targetTime;
+            await new Promise((resolve) => {
+              if (video.seeking) {
+                video.addEventListener('seeked', resolve, { once: true });
+              } else {
+                resolve();
+              }
+            });
+          }
+        }, frame.time);
+
+        await page.waitForTimeout(500);
+
+        const fs = await import('fs');
+        if (!fs.existsSync('test-results/screenshots')) {
+          fs.mkdirSync('test-results/screenshots', { recursive: true });
+        }
+        await page.screenshot({
+          path: `test-results/screenshots/s0-${vp.width}x${vp.height}-${frame.name}.png`,
+        });
+
+        const elementConfigs = [
+          {
+            name: 'Eyebrow Chip ("Campus Micro-Work Platform")',
+            selector: '[data-testid="hero-eyebrow"] span',
+            minRatio: 4.5,
+          },
+          {
+            name: 'Headline ("Skills meet real work.")',
+            selector: '[data-testid="hero-heading"]',
+            minRatio: 3.0, // Large display heading >= 36px
+          },
+          {
+            name: 'Sub-line ("Complete fixed-scope campus micro-tasks...")',
+            selector: '[data-testid="hero-subline"]',
+            minRatio: 4.5,
+          },
+          {
+            name: 'Button "Get started"',
+            selector: '[data-testid="hero-btn-get-started"] span',
+            minRatio: 4.5,
+          },
+          {
+            name: 'Button "See how it works"',
+            selector: '[data-testid="hero-btn-see-how"] span',
+            minRatio: 4.5,
+          },
+          {
+            name: 'Scroll Hint ("Scroll to explore")',
+            selector: '[data-testid="hero-scroll-hint"] span',
+            minRatio: 4.5,
+          },
+          {
+            name: 'Navbar Logo ("SkillBridge")',
+            selector: '.hero-navbar a span.font-display',
+            minRatio: 4.5,
+          },
+          {
+            name: 'Navbar Login Button',
+            selector: '.hero-navbar a button:has-text("Login")',
+            minRatio: 4.5,
+          },
+          {
+            name: 'Navbar Sign up Button',
+            selector: '.hero-navbar a button:has-text("Sign up")',
+            minRatio: 4.5,
+          },
+        ];
+
+        const elementsToAudit = [];
+        for (const cfg of elementConfigs) {
+          const loc = page.locator(cfg.selector).first();
+          const count = await loc.count();
+          if (count === 0) continue;
+
+          const elInfo = await loc.evaluate((el) => {
+            const rect = el.getBoundingClientRect();
+            const cs = window.getComputedStyle(el);
+            const isVis =
+              rect.width > 0 &&
+              rect.height > 0 &&
+              parseFloat(cs.opacity || '1') > 0.05 &&
+              cs.visibility !== 'hidden';
+
+            return {
+              isVisible: isVis,
+              box: {
+                x: rect.x,
+                y: rect.y,
+                width: rect.width,
+                height: rect.height,
+              },
+              color: cs.color,
+              fontSize: parseFloat(cs.fontSize),
+            };
+          });
+
+          if (!elInfo.isVisible || elInfo.box.width === 0 || elInfo.box.height === 0) {
+            continue;
+          }
+
+          elementsToAudit.push({
+            name: cfg.name,
+            minRatio: cfg.minRatio,
+            color: elInfo.color,
+            fontSize: elInfo.fontSize,
+            box: elInfo.box,
+          });
+        }
+
+        // Hide text elements so screenshot captures strictly the background pixels
+        await page.evaluate(async () => {
+          document
+            .querySelectorAll(
+              '[data-testid="hero-heading"], [data-testid="hero-subline"], [data-testid="hero-eyebrow"] span, [data-testid="hero-eyebrow"] svg, [data-testid="hero-btn-get-started"] span, [data-testid="hero-btn-get-started"] svg, [data-testid="hero-btn-see-how"] span, .hero-navbar span, .hero-navbar button, .hero-navbar svg, .hero-scroll-hint span, .hero-scroll-hint svg'
+            )
+            .forEach((el) => {
+              el.style.visibility = 'hidden';
+            });
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        });
+
+        const screenshotBuffer = await page.screenshot();
+        const base64Data = screenshotBuffer.toString('base64');
+
+        // Restore text visibility
+        await page.evaluate(() => {
+          document
+            .querySelectorAll(
+              '[data-testid="hero-heading"], [data-testid="hero-subline"], [data-testid="hero-eyebrow"] span, [data-testid="hero-eyebrow"] svg, [data-testid="hero-btn-get-started"] span, [data-testid="hero-btn-get-started"] svg, [data-testid="hero-btn-see-how"] span, .hero-navbar span, .hero-navbar button, .hero-navbar svg, .hero-scroll-hint span, .hero-scroll-hint svg'
+            )
+            .forEach((el) => {
+              el.style.visibility = '';
+            });
+        });
+
+        // Sample background pixels inside bounding box for all elements
+        const sampledResults = await page.evaluate(
+          async ({ base64, items }) => {
+            const img = new Image();
+            await new Promise((res, rej) => {
+              img.onload = res;
+              img.onerror = rej;
+              img.src = 'data:image/png;base64,' + base64;
+            });
+
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+
+            const scaleX = img.width / window.innerWidth;
+            const scaleY = img.height / window.innerHeight;
+
+            return items.map((item) => {
+              const sx = Math.max(0, Math.floor(item.box.x * scaleX));
+              const sy = Math.max(0, Math.floor(item.box.y * scaleY));
+              const sw = Math.min(img.width - sx, Math.ceil(item.box.width * scaleX));
+              const sh = Math.min(img.height - sy, Math.ceil(item.box.height * scaleY));
+
+              if (sw <= 0 || sh <= 0) {
+                return {
+                  name: item.name,
+                  minRatio: item.minRatio,
+                  color: item.color,
+                  fontSize: item.fontSize,
+                  maxLuminance: 0.02,
+                  sampleCount: 0,
+                };
+              }
+
+              const imgData = ctx.getImageData(sx, sy, sw, sh).data;
+              let maxL = 0;
+              let count = 0;
+
+              for (let y = 0; y < sh; y += 2) {
+                for (let x = 0; x < sw; x += 2) {
+                  const idx = (y * sw + x) * 4;
+                  const r = imgData[idx];
+                  const g = imgData[idx + 1];
+                  const b = imgData[idx + 2];
+
+                  const rs = r / 255;
+                  const gs = g / 255;
+                  const bs = b / 255;
+                  const rlin = rs <= 0.04045 ? rs / 12.92 : Math.pow((rs + 0.055) / 1.055, 2.4);
+                  const glin = gs <= 0.04045 ? gs / 12.92 : Math.pow((gs + 0.055) / 1.055, 2.4);
+                  const blin = bs <= 0.04045 ? bs / 12.92 : Math.pow((bs + 0.055) / 1.055, 2.4);
+                  const lum = 0.2126 * rlin + 0.7152 * glin + 0.0722 * blin;
+
+                  if (lum > maxL) {
+                    maxL = lum;
+                  }
+                  count++;
+                }
+              }
+
+              return {
+                name: item.name,
+                minRatio: item.minRatio,
+                color: item.color,
+                fontSize: item.fontSize,
+                maxLuminance: maxL,
+                sampleCount: count,
+                box: item.box,
+              };
+            });
+          },
+          { base64: base64Data, items: elementsToAudit }
+        );
+
+        for (const res of sampledResults) {
+          const [tr, tg, tb] = parseRgb(res.color);
+          const textLum = getLuminance(tr, tg, tb);
+          const worstCaseRatio = getContrastRatio(textLum, res.maxLuminance);
+
+          auditResults.push({
+            frame: frame.name,
+            viewport: vp.name,
+            element: res.name,
+            fontSize: `${res.fontSize}px`,
+            required: `${res.minRatio}:1`,
+            measured: `${worstCaseRatio.toFixed(2)}:1`,
+            passed: worstCaseRatio >= res.minRatio,
+          });
+
+          expect(
+            worstCaseRatio,
+            `Contrast for ${res.name} at frame ${frame.name} (${vp.name}) should meet ${res.minRatio}:1 (was ${worstCaseRatio.toFixed(2)}:1)`
+          ).toBeGreaterThanOrEqual(res.minRatio);
+        }
+      }
+
+      console.log(`\n--- Scene S0 Real-Pixel Contrast Table [${vp.name}] ---`);
+      console.table(auditResults);
+    });
+  }
+
+  test('samples S0 real pixels with prefers-reduced-motion: reduce at 1366x768 and 1440x900', async ({
+    browser,
+  }) => {
+    for (const vp of S0_VIEWPORTS) {
+      const context = await browser.newContext({
+        reducedMotion: 'reduce',
+        viewport: { width: vp.width, height: vp.height },
+      });
+      const page = await context.newPage();
+      await page.addInitScript(() => {
+        window.__SB_TEST__ = true;
+      });
+      await page.goto('/');
+
+      const main = page.locator('#main-content');
+      await expect(main).toBeVisible({ timeout: 20000 });
+      const heroHeading = page.locator('[data-testid="hero-heading"]');
+      await expect(heroHeading).toBeVisible({ timeout: 15000 });
+      await page.waitForTimeout(1000);
+
+      const reducedResults = [];
+
+      const elementsToAudit = [
+        {
+          name: 'Eyebrow Chip ("Campus Micro-Work Platform")',
+          selector: '[data-testid="hero-eyebrow"] span',
+          minRatio: 4.5,
+        },
+        {
+          name: 'Headline ("Skills meet real work.")',
+          selector: '[data-testid="hero-heading"]',
+          minRatio: 3.0,
+        },
+        {
+          name: 'Sub-line ("Complete fixed-scope campus micro-tasks...")',
+          selector: '[data-testid="hero-subline"]',
+          minRatio: 4.5,
+        },
+        {
+          name: 'Button "Get started"',
+          selector: '[data-testid="hero-btn-get-started"] span',
+          minRatio: 4.5,
+        },
+        {
+          name: 'Button "See how it works"',
+          selector: '[data-testid="hero-btn-see-how"] span',
+          minRatio: 4.5,
+        },
+        {
+          name: 'Scroll Hint ("Scroll to explore")',
+          selector: '[data-testid="hero-scroll-hint"] span',
+          minRatio: 4.5,
+        },
+        {
+          name: 'Navbar Logo ("SkillBridge")',
+          selector: '.hero-navbar a span.font-display',
+          minRatio: 4.5,
+        },
+        {
+          name: 'Navbar Login Button',
+          selector: '.hero-navbar a button:has-text("Login")',
+          minRatio: 4.5,
+        },
+        {
+          name: 'Navbar Sign up Button',
+          selector: '.hero-navbar a button:has-text("Sign up")',
+          minRatio: 4.5,
+        },
+      ];
+
+      const auditedElements = [];
+      for (const cfg of elementsToAudit) {
+        const loc = page.locator(cfg.selector).first();
+        const count = await loc.count();
+        if (count === 0) continue;
+
+        const elInfo = await loc.evaluate((el) => {
+          const rect = el.getBoundingClientRect();
+          const cs = window.getComputedStyle(el);
+          return {
+            box: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+            color: cs.color,
+            fontSize: parseFloat(cs.fontSize),
+          };
+        });
+        auditedElements.push({ ...cfg, ...elInfo });
+      }
+
+      await page.evaluate(async () => {
+        document
+          .querySelectorAll(
+            '[data-testid="hero-heading"], [data-testid="hero-subline"], [data-testid="hero-eyebrow"] span, [data-testid="hero-eyebrow"] svg, [data-testid="hero-btn-get-started"] span, [data-testid="hero-btn-get-started"] svg, [data-testid="hero-btn-see-how"] span, .hero-navbar span, .hero-navbar button, .hero-navbar svg, .hero-scroll-hint span, .hero-scroll-hint svg'
+          )
+          .forEach((el) => {
+            el.style.visibility = 'hidden';
+          });
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
+
+      const screenshot = (await page.screenshot()).toString('base64');
+
+      await page.evaluate(() => {
+        document
+          .querySelectorAll(
+            '[data-testid="hero-heading"], [data-testid="hero-subline"], [data-testid="hero-eyebrow"] span, [data-testid="hero-eyebrow"] svg, [data-testid="hero-btn-get-started"] span, [data-testid="hero-btn-get-started"] svg, [data-testid="hero-btn-see-how"] span, .hero-navbar span, .hero-navbar button, .hero-navbar svg, .hero-scroll-hint span, .hero-scroll-hint svg'
+          )
+          .forEach((el) => {
+            el.style.visibility = '';
+          });
+      });
+
+      const sampledResults = await page.evaluate(
+        async ({ base64, items }) => {
+          const img = new Image();
+          await new Promise((res, rej) => {
+            img.onload = res;
+            img.onerror = rej;
+            img.src = 'data:image/png;base64,' + base64;
+          });
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+
+          const scaleX = img.width / window.innerWidth;
+          const scaleY = img.height / window.innerHeight;
+
+          return items.map((item) => {
+            const sx = Math.max(0, Math.floor(item.box.x * scaleX));
+            const sy = Math.max(0, Math.floor(item.box.y * scaleY));
+            const sw = Math.min(img.width - sx, Math.ceil(item.box.width * scaleX));
+            const sh = Math.min(img.height - sy, Math.ceil(item.box.height * scaleY));
+
+            if (sw <= 0 || sh <= 0) return { maxLuminance: 0.02 };
+
+            const data = ctx.getImageData(sx, sy, sw, sh).data;
+            let maxL = 0;
+            for (let y = 0; y < sh; y += 2) {
+              for (let x = 0; x < sw; x += 2) {
+                const idx = (y * sw + x) * 4;
+                const rs = data[idx] / 255;
+                const gs = data[idx + 1] / 255;
+                const bs = data[idx + 2] / 255;
+                const rlin = rs <= 0.04045 ? rs / 12.92 : Math.pow((rs + 0.055) / 1.055, 2.4);
+                const glin = gs <= 0.04045 ? gs / 12.92 : Math.pow((gs + 0.055) / 1.055, 2.4);
+                const blin = bs <= 0.04045 ? bs / 12.92 : Math.pow((bs + 0.055) / 1.055, 2.4);
+                const lum = 0.2126 * rlin + 0.7152 * glin + 0.0722 * blin;
+                if (lum > maxL) maxL = lum;
+              }
+            }
+            return { maxLuminance: maxL };
+          });
+        },
+        { base64: screenshot, items: auditedElements }
+      );
+
+      for (let i = 0; i < auditedElements.length; i++) {
+        const item = auditedElements[i];
+        const sampled = sampledResults[i];
+        const [tr, tg, tb] = parseRgb(item.color);
+        const textLum = getLuminance(tr, tg, tb);
+        const ratio = getContrastRatio(textLum, sampled.maxLuminance);
+
+        reducedResults.push({
+          condition: `Reduced Motion (${vp.name})`,
+          element: item.name,
+          fontSize: `${item.fontSize}px`,
+          required: `${item.minRatio}:1`,
+          measured: `${ratio.toFixed(2)}:1`,
+          passed: ratio >= item.minRatio,
+        });
+
+        expect(
+          ratio,
+          `Reduced motion contrast for ${item.name} (${vp.name}) should meet ${item.minRatio}:1 (was ${ratio.toFixed(2)}:1)`
+        ).toBeGreaterThanOrEqual(item.minRatio);
+      }
+
+      console.log(`\n--- S0 Reduced Motion Contrast Table [${vp.name}] ---`);
+      console.table(reducedResults);
+
+      await context.close();
+    }
+  });
+});
+
+

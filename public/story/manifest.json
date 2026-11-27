@@ -3,28 +3,15 @@
   "totalScenes": 10,
   "scenes": {
     "s0": {
-      "type": "sequence",
-      "dir": "/story/s0",
-      "frames": 90,
-      "start": 0,
-      "digits": 4,
-      "ext": "webp",
-      "desktop": {
-        "folder": "desktop",
-        "width": 1920,
-        "height": 1080
-      },
-      "mobile": {
-        "folder": "mobile",
-        "width": 768,
-        "height": 1024
-      },
+      "type": "loop",
+      "mp4": "/story/s0/loop.mp4",
+      "webm": "/story/s0/loop.webm",
       "poster": "/story/s0/poster.webp",
       "focal": [
         0.5,
         0.5
       ],
-      "alt": "SkillBridge suspension bridge emerging in twilight, connecting academic learning to verified campus micro-work.",
+      "alt": "Sunlight drifting through a campus corridor",
       "bg": "#0B1F1D"
     },
     "s1": {
