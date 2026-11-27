@@ -726,6 +726,11 @@ export function getMockStreakCalendar(monthStr = '2026-11') {
 }
 
 export const MOCK_STREAK = {
+  current: 5,
+  longest: 14,
+  activeToday: true,
+  freezeAvailable: true,
+  nextMilestone: 7,
   currentStreak: 5,
   longestStreak: 14,
   lastActiveDate: '2026-10-27',
@@ -2874,7 +2879,7 @@ export const handlers = [
   }),
 
   // POST /api/streak/freeze
-  http.post('*/api/streak/freeze', () => {
+  http.post('*/api/streak/freeze', async ({ request }) => {
     if (!currentMockUser?.isPremium) {
       return HttpResponse.json(
         {
@@ -2891,10 +2896,20 @@ export const handlers = [
         { status: 403 }
       );
     }
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      // optional body
+    }
     mockStreakFreezeActive = true;
     return HttpResponse.json({
       success: true,
       data: {
+        frozenDate: body?.date || '2026-11-26',
+        freezeUsed: true,
+        currentStreak: 5,
+        longestStreak: 14,
         frozen: true,
         freezesRemaining: 0,
         message: 'Streak freeze successfully applied for today.',

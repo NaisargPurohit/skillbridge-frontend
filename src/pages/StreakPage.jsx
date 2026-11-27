@@ -30,11 +30,26 @@ export function StreakPage() {
   const monthParam = `${currentYear}-${String(currentMonth).padStart(2, '0')}`;
 
   const {
+    data: streakData,
+    isLoading: isStreakLoading,
+    isError: isStreakError,
+    error: streakError,
+    refetch: refetchStreak,
+  } = useQuery({
+    queryKey: queryKeys.streak.root,
+    queryFn: async () => {
+      const res = await apiClient.get('/api/streak');
+      return res?.data ?? res;
+    },
+    staleTime: 1000 * 60 * 2,
+  });
+
+  const {
     data: calendarData,
-    isLoading,
-    isError,
-    error,
-    refetch,
+    isLoading: isCalendarLoading,
+    isError: isCalendarError,
+    error: calendarError,
+    refetch: refetchCalendar,
   } = useQuery({
     queryKey: queryKeys.streak.calendar(monthParam),
     queryFn: async () => {
@@ -45,8 +60,14 @@ export function StreakPage() {
   });
 
   const freezeMutation = useMutation({
-    mutationFn: async () => {
-      const res = await apiClient.post('/api/streak/freeze');
+    mutationFn: async (datePayload) => {
+      const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+      const body = typeof datePayload === 'string'
+        ? { date: datePayload }
+        : datePayload?.date
+        ? datePayload
+        : { date: yesterday };
+      const res = await apiClient.post('/api/streak/freeze', body);
       return res?.data ?? res;
     },
     onSuccess: (data) => {
@@ -54,11 +75,21 @@ export function StreakPage() {
         data?.message || 'Streak freeze successfully applied for today.',
         'Streak Protected'
       );
-      queryClient.invalidateQueries(queryKeys.streak.root);
-      queryClient.invalidateQueries(queryKeys.streak.calendar(monthParam));
-      queryClient.invalidateQueries(queryKeys.dashboard.student);
+      queryClient.invalidateQueries({ queryKey: queryKeys.streak.root });
+      queryClient.invalidateQueries({ queryKey: queryKeys.streak.calendar(monthParam) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.student });
     },
     onError: (err) => {
+      if (err?.code === 'PREMIUM_REQUIRED' || err?.status === 403) {
+        window.dispatchEvent(
+          new CustomEvent('skillbridge:premium-required', {
+            detail: {
+              feature: 'streak_freeze',
+              message: 'Unlock Premium with SkillCoins to use Streak Freeze.',
+            },
+          })
+        );
+      }
       toast.error(
         err?.message || 'Failed to activate streak freeze. Please try again.',
         'Streak Freeze Failed'
@@ -84,8 +115,20 @@ export function StreakPage() {
     }
   };
 
-  const isFrozen = Boolean(calendarData?.isFrozen);
-  const freezesRemaining = calendarData?.freezesRemaining ?? 0;
+  const currentStreak = streakData?.current ?? streakData?.currentStreak;
+  const longestStreak = streakData?.longest ?? streakData?.longestStreak;
+  const nextMilestone = streakData?.nextMilestone ?? null;
+  const freezeAvailable = streakData?.freezeAvailable ?? (!calendarData?.freezeUsedThisMonth && !calendarData?.isFrozen);
+  const isFrozen = Boolean(calendarData?.isFrozen || streakData?.freezeUsed);
+  const freezesRemaining = freezeAvailable ? 1 : 0;
+
+  const isAnyError = isStreakError || isCalendarError;
+  const errorObj = streakError || calendarError;
+
+  const refetchAll = () => {
+    refetchStreak();
+    refetchCalendar();
+  };
 
   return (
     <div className="mx-auto max-w-4xl space-y-8" data-testid="streak-page">
@@ -104,16 +147,16 @@ export function StreakPage() {
         </p>
       </div>
 
-      {isError && (
+      {isAnyError && (
         <div
           role="alert"
           className="rounded-card border border-danger/30 bg-danger/10 p-4 text-sm text-danger flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-2">
             <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span>{error?.message || 'Failed to load streak calendar.'}</span>
+            <span>{errorObj?.message || 'Failed to load streak statistics.'}</span>
           </div>
-          <Button variant="outline" size="sm" onClick={() => refetch()} leftIcon={<RotateCcw className="h-3.5 w-3.5" />}>
+          <Button variant="outline" size="sm" onClick={refetchAll} leftIcon={<RotateCcw className="h-3.5 w-3.5" />}>
             Retry
           </Button>
         </div>
@@ -121,22 +164,35 @@ export function StreakPage() {
 
       {/* Streak Stats Overview */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+        <div data-testid="current-streak-card" className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563]">
               Current Streak
             </span>
             <Flame className="h-5 w-5 text-amber" aria-hidden="true" />
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
-              {calendarData?.currentStreak || 5}
-            </span>
-            <span className="text-xs text-[#4B5563]">days active</span>
+          <div className="mt-3 flex flex-col gap-1">
+            <div className="flex items-baseline gap-2">
+              {isStreakLoading ? (
+                <Skeleton className="h-9 w-16" />
+              ) : isStreakError ? (
+                <span className="font-display text-2xl font-bold text-danger">-</span>
+              ) : (
+                <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+                  {currentStreak ?? 0}
+                </span>
+              )}
+              <span className="text-xs text-[#4B5563]">days active</span>
+            </div>
+            {nextMilestone && (
+              <span className="mt-1 inline-flex items-center gap-1 rounded-chip border border-teal/30 bg-teal/10 px-2 py-0.5 text-[11px] font-semibold text-teal w-fit">
+                Next milestone: {nextMilestone} days
+              </span>
+            )}
           </div>
         </div>
 
-        <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+        <div data-testid="longest-streak-card" className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563]">
               Longest Streak
@@ -144,9 +200,15 @@ export function StreakPage() {
             <Sparkles className="h-5 w-5 text-teal" aria-hidden="true" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
-              {calendarData?.longestStreak || 14}
-            </span>
+            {isStreakLoading ? (
+              <Skeleton className="h-9 w-16" />
+            ) : isStreakError ? (
+              <span className="font-display text-2xl font-bold text-danger">-</span>
+            ) : (
+              <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+                {longestStreak ?? 0}
+              </span>
+            )}
             <span className="text-xs text-[#4B5563]">record consecutive days</span>
           </div>
         </div>
@@ -159,11 +221,15 @@ export function StreakPage() {
             <Snowflake className="h-5 w-5 text-teal" aria-hidden="true" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
-              {freezesRemaining}
-            </span>
+            {isStreakLoading || isCalendarLoading ? (
+              <Skeleton className="h-9 w-12" />
+            ) : (
+              <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+                {freezesRemaining}
+              </span>
+            )}
             <span className="text-xs text-[#4B5563]">
-              {isFrozen ? 'Protected today' : 'available this month'}
+              {isFrozen ? 'Protected today' : (freezeAvailable ? 'available this month' : 'used this month')}
             </span>
           </div>
         </div>
@@ -198,7 +264,7 @@ export function StreakPage() {
         </div>
 
         {/* Heatmap Grid */}
-        {isLoading ? (
+        {isCalendarLoading ? (
           <div className="space-y-3 py-4" data-testid="calendar-loading">
             <Skeleton className="h-8 w-full rounded-md" />
             <Skeleton className="h-48 w-full rounded-card" />
@@ -208,8 +274,8 @@ export function StreakPage() {
             variant="light"
             showWeekdays
             customDays={calendarData?.days}
-            streakCount={calendarData?.currentStreak || 5}
-            streakLabel={`${calendarData?.currentStreak || 5} Days`}
+            streakCount={currentStreak ?? 0}
+            streakLabel={`${currentStreak ?? 0} Days`}
             ariaLabel={`Activity calendar for ${calendarData?.monthName || 'selected month'}`}
           />
         )}
