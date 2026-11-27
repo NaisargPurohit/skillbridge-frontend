@@ -77,9 +77,9 @@ export function FinishScene({ scene, isMobile: _isMobile = false, reduced = fals
               >
                 <defs>
                   <linearGradient id="finish-bridge-grad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor={BRAND_COLORS.teal} />
+                    <stop offset="0%" stopColor={BRAND_COLORS.amber} />
                     <stop offset="50%" stopColor={BRAND_COLORS.leaf} />
-                    <stop offset="100%" stopColor={BRAND_COLORS.amber} />
+                    <stop offset="100%" stopColor={BRAND_COLORS.teal} />
                   </linearGradient>
                 </defs>
 
