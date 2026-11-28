@@ -9,6 +9,7 @@ import { Badge } from '../../../components/ui/Badge.jsx';
 import { StarRating } from '../../../components/ui/StarRating.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton.jsx';
 import { Dialog } from '../../../components/ui/Dialog.jsx';
+import { toCanonicalFeedbackTag } from '../../../config/feedbackTags.js';
 import {
   CheckCircle2,
   RotateCcw,
@@ -131,7 +132,7 @@ export function SubmissionReviewManager() {
     e.preventDefault();
     feedbackMutation.mutate({
       ratings: feedbackRatings,
-      tags: feedbackTags,
+      tags: feedbackTags.map(toCanonicalFeedbackTag).filter(Boolean),
       comment: feedbackComment,
     });
   };

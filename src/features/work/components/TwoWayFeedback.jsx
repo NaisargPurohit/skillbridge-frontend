@@ -8,6 +8,7 @@ import { Textarea } from '../../../components/ui/Textarea.jsx';
 import { Button } from '../../../components/ui/Button.jsx';
 import { Badge } from '../../../components/ui/Badge.jsx';
 import { useToast } from '../../../components/ui/Toast.jsx';
+import { toCanonicalFeedbackTag, getFeedbackTagLabel } from '../../../config/feedbackTags.js';
 import {
   EyeOff,
   Clock,
@@ -105,7 +106,7 @@ export function TwoWayFeedback({
         communication: communicationRating, // legacy alias
         fairness: fairnessRating,
       },
-      tags: selectedTags,
+      tags: selectedTags.map(toCanonicalFeedbackTag).filter(Boolean),
       comment: comment.trim(),
     });
   };
@@ -193,7 +194,7 @@ export function TwoWayFeedback({
                     key={t}
                     className="rounded-chip border border-teal/20 bg-white px-2 py-0.5 text-[10px] font-semibold text-teal"
                   >
-                    {t}
+                    {getFeedbackTagLabel(t)}
                   </span>
                 ))}
               </div>
@@ -237,7 +238,7 @@ export function TwoWayFeedback({
                     key={t}
                     className="rounded-chip border border-teal/20 bg-white px-2 py-0.5 text-[10px] font-semibold text-teal"
                   >
-                    {t}
+                    {getFeedbackTagLabel(t)}
                   </span>
                 ))}
               </div>

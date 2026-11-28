@@ -12,6 +12,7 @@
 
 import { http, HttpResponse } from 'msw';
 import { ECONOMY, PRICING_COPY } from '../config/economy.js';
+import { FEEDBACK_TAGS } from '../config/feedbackTags.js';
 
 export const CONTROLLED_SKILLS = [
   'Excel',
@@ -3774,6 +3775,22 @@ export const handlers = [
         },
         { status: 400 }
       );
+    }
+
+    if (body.tags && Array.isArray(body.tags)) {
+      const hasInvalidTag = body.tags.some((t) => !FEEDBACK_TAGS.includes(t));
+      if (hasInvalidTag) {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Invalid feedback tag',
+            },
+          },
+          { status: 400 }
+        );
+      }
     }
 
     const isRequesterReview =
