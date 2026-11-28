@@ -50,6 +50,7 @@ export function TaskDetailPage() {
   const user = authContext?.user || null;
   const [isApplyDialogOpen, setIsApplyDialogOpen] = useState(false);
   const [isReportDialogOpen, setIsReportDialogOpen] = useState(false);
+  const [localApplied, setLocalApplied] = useState(false);
   const containerRef = useRef(null);
   const scopeCardRef = useRef(null);
 
@@ -60,6 +61,16 @@ export function TaskDetailPage() {
 
   const isStudent = !user?.role || user?.role === 'student';
   const isPremium = Boolean(user?.isPremium);
+
+  const { data: studentDash } = useQuery({
+    queryKey: queryKeys.dashboard.student,
+    queryFn: async () => {
+      const res = await apiClient.get('/api/dashboard/student');
+      return res?.data ?? res;
+    },
+    enabled: Boolean(isStudent && user),
+    staleTime: 10000,
+  });
 
   const { data: matchLite } = useQuery({
     queryKey: ['projects', id, 'match'],
@@ -163,7 +174,17 @@ export function TaskDetailPage() {
     task.isAssignedToMe ||
     (isAssigned && Boolean(user?.id) && (task.assignedStudentId === user.id || task.assigneeId === user.id))
   );
-  const hasApplied = Boolean(task.applied);
+  const isAppliedInDash = Boolean(
+    studentDash?.applications?.some(
+      (a) =>
+        a.taskId === id ||
+        a.projectId === id ||
+        a.task?._id === id ||
+        a.task?.id === id ||
+        a.task === id
+    )
+  );
+  const hasApplied = Boolean(task.applied || localApplied || isAppliedInDash);
   const isEarlyLocked = Boolean(task.earlyAccess && task.lockedForStudent);
   const matchPercentage = matchFull?.total ?? matchLite?.total ?? task.matchPercentage ?? task.matchScore ?? 85;
   const effectiveMatchReason = matchLite?.reason ?? task.matchReason ?? null;
@@ -385,6 +406,10 @@ export function TaskDetailPage() {
         isOpen={isApplyDialogOpen}
         onClose={() => setIsApplyDialogOpen(false)}
         task={task}
+        onSuccess={() => {
+          setLocalApplied(true);
+          setIsApplyDialogOpen(false);
+        }}
       />
 
       {/* Report Task Dialog */}
