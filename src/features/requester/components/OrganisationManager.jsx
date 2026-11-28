@@ -40,8 +40,19 @@ export function OrganisationManager() {
   } = useQuery({
     queryKey: ['requester-organisation'],
     queryFn: async () => {
-      const res = await requesterApi.getOrganisation();
-      return res?.organisation || res || null;
+      try {
+        const res = await requesterApi.getOrganisation();
+        return res?.organisation || res?.data || res || null;
+      } catch (err) {
+        if (err?.status === 404 || err?.code === 'ORG_NOT_FOUND' || err?.code === 'NOT_FOUND') {
+          return null;
+        }
+        throw err;
+      }
+    },
+    retry: (failureCount, err) => {
+      if (err?.status === 404 || err?.code === 'ORG_NOT_FOUND' || err?.code === 'NOT_FOUND') return false;
+      return failureCount < 2;
     },
   });
 
@@ -83,10 +94,28 @@ export function OrganisationManager() {
       setTimeout(() => setSuccessMessage(''), 5000);
     },
     onError: (err) => {
-      if (err.details && typeof err.details === 'object') {
+      if (err?.details && typeof err?.details === 'object') {
         setFieldErrors(err.details);
       } else {
-        setFieldErrors({ general: err.message || 'Failed to save organisation.' });
+        setFieldErrors({ general: err?.message || 'Failed to save organisation.' });
+      }
+    },
+  });
+
+  const createMutation = useMutation({
+    mutationFn: (payload) => requesterApi.createOrganisation(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['requester-organisation'] });
+      queryClient.invalidateQueries({ queryKey: ['requester-dashboard'] });
+      setSuccessMessage('Organisation profile created successfully and submitted for verification.');
+      setFieldErrors({});
+      setTimeout(() => setSuccessMessage(''), 5000);
+    },
+    onError: (err) => {
+      if (err?.details && typeof err?.details === 'object') {
+        setFieldErrors(err.details);
+      } else {
+        setFieldErrors({ general: err?.message || 'Failed to create organisation.' });
       }
     },
   });
@@ -117,8 +146,14 @@ export function OrganisationManager() {
       return;
     }
 
-    updateMutation.mutate(formData);
+    if (!orgData) {
+      createMutation.mutate(formData);
+    } else {
+      updateMutation.mutate(formData);
+    }
   };
+
+  const isNotFound = error?.status === 404 || error?.code === 'ORG_NOT_FOUND' || error?.code === 'NOT_FOUND';
 
   if (isLoading) {
     return (
@@ -129,7 +164,7 @@ export function OrganisationManager() {
     );
   }
 
-  if (isError) {
+  if (isError && !isNotFound) {
     return (
       <div
         role="alert"
@@ -151,7 +186,27 @@ export function OrganisationManager() {
   return (
     <div className="space-y-6" data-testid="organisation-manager">
       {/* 1. Status Banner */}
-      {status === 'verified' && (
+      {!orgData && (
+        <div
+          data-testid="org-create-banner"
+          className="flex items-start gap-3.5 rounded-card border border-teal/30 bg-teal-soft/40 p-5 text-ink shadow-soft"
+          role="status"
+        >
+          <div className="rounded-chip bg-teal/20 p-2 text-teal shrink-0">
+            <Building2 className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <div className="space-y-1">
+            <h2 className="font-display text-base font-bold text-ink">
+              Create Your Campus Organisation Profile
+            </h2>
+            <p className="font-body text-sm text-[#4B5563]">
+              Before creating and publishing micro-tasks, register your campus department, club, or research group.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {status === 'verified' && Boolean(orgData) && (
         <div
           data-testid="org-verified-banner"
           className="flex items-start gap-3.5 rounded-card border border-leaf/30 bg-leaf/10 p-5 text-ink shadow-soft"
@@ -177,7 +232,7 @@ export function OrganisationManager() {
         </div>
       )}
 
-      {status === 'pending' && (
+      {status === 'pending' && Boolean(orgData) && (
         <div
           data-testid="org-pending-banner"
           className="flex items-start gap-3.5 rounded-card border border-amber/35 bg-amber/10 p-5 text-ink shadow-soft"
@@ -203,7 +258,7 @@ export function OrganisationManager() {
         </div>
       )}
 
-      {status === 'rejected' && (
+      {status === 'rejected' && Boolean(orgData) && (
         <div
           data-testid="org-rejected-banner"
           className="flex items-start gap-3.5 rounded-card border border-danger/30 bg-danger/10 p-5 text-ink shadow-soft"
@@ -401,9 +456,13 @@ export function OrganisationManager() {
             <Button
               type="submit"
               variant="primary"
-              isLoading={updateMutation.isPending}
+              isLoading={createMutation.isPending || updateMutation.isPending}
             >
-              {status === 'rejected' ? 'Save & Resubmit Application' : 'Save Organisation'}
+              {!orgData
+                ? 'Create Organisation'
+                : status === 'rejected'
+                ? 'Save & Resubmit Application'
+                : 'Save Organisation'}
             </Button>
           </div>
         </form>

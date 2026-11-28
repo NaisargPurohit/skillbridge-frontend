@@ -175,6 +175,39 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
       expect(document.activeElement).toBe(nameInput);
     });
 
+    it('renders creation form when requester has no organisation (404), and creates organisation', async () => {
+      server.use(
+        http.get('*/api/orgs/me', () => {
+          return HttpResponse.json(
+            {
+              success: false,
+              error: {
+                code: 'ORG_NOT_FOUND',
+                message: 'Requester has not created an organisation yet.',
+              },
+            },
+            { status: 404 }
+          );
+        })
+      );
+
+      const { user } = renderWithProviders(<OrganisationManager />);
+
+      expect(await screen.findByTestId('org-create-banner')).toBeInTheDocument();
+      expect(screen.getByText(/create your campus organisation profile/i)).toBeInTheDocument();
+
+      const nameInput = screen.getByLabelText(/organisation name/i);
+      const deptInput = screen.getByLabelText(/campus department/i);
+      await user.type(nameInput, 'Robotics Initiative');
+      await user.type(deptInput, 'Robotics Lab');
+
+      const createBtn = screen.getByRole('button', { name: /create organisation/i });
+      expect(createBtn).toBeInTheDocument();
+      await user.click(createBtn);
+
+      expect(await screen.findByText(/created successfully/i)).toBeInTheDocument();
+    });
+
     it('passes jest-axe accessibility audit on organisation screen', async () => {
       const { container } = renderWithProviders(<OrganisationManager />);
       await screen.findByLabelText(/organisation name/i);

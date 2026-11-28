@@ -4378,12 +4378,15 @@ export const handlers = [
       rejectionReason: null,
     };
 
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisation: mockRequesterOrganisation,
+    return HttpResponse.json(
+      {
+        success: true,
+        data: {
+          organisation: mockRequesterOrganisation,
+        },
       },
-    });
+      { status: 201 }
+    );
   }),
 
   // PUT /api/orgs/me (contract)
