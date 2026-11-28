@@ -144,7 +144,7 @@ export const MOCK_PROJECTS = [
     effort: '3 hours',
     dueDate: '2026-11-20',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_01',
       name: 'Campus Sustainability Office',
@@ -196,7 +196,7 @@ export const MOCK_PROJECTS = [
     effort: '2 hours',
     dueDate: '2026-11-15',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_02',
       name: 'Student Wellbeing Center',
@@ -243,7 +243,7 @@ export const MOCK_PROJECTS = [
     dueDate: '2026-11-25',
     compensation: 'Paid',
     paidAmount: '$60',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_03',
       name: 'Department of Biological Sciences',
@@ -291,7 +291,7 @@ export const MOCK_PROJECTS = [
     dueDate: '2026-12-01',
     compensation: 'Paid',
     paidAmount: '$90',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_04',
       name: 'Campus Facilities Office',
@@ -338,7 +338,7 @@ export const MOCK_PROJECTS = [
     effort: '5 hours',
     dueDate: '2026-11-18',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_05',
       name: 'Active Commute Coalition',
@@ -384,7 +384,7 @@ export const MOCK_PROJECTS = [
     effort: '4 hours',
     dueDate: '2026-11-22',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_06',
       name: 'Student Government Association',
@@ -505,7 +505,7 @@ export const MOCK_PROJECTS = [
     effort: '5 hours',
     dueDate: '2026-12-05',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_03',
       name: 'Department of Biological Sciences',
@@ -540,7 +540,7 @@ export const MOCK_PROJECTS = [
     effort: '2 hours',
     dueDate: '2026-11-30',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     applied: true,
     requester: {
       id: 'req_02',
@@ -2629,7 +2629,7 @@ export const handlers = [
   // GET /api/projects/matches
   http.get('*/api/projects/matches', () => {
     const matches = MOCK_PROJECTS
-      .filter((p) => p.status === 'open')
+      .filter((p) => p.status === 'Published' || p.status === 'open')
       .sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0))
       .slice(0, 3)
       .map((p) => ({
@@ -2785,7 +2785,7 @@ export const handlers = [
     const url = new URL(request.url);
     const isReviewContext = url.searchParams.get('context') === 'review';
 
-    let chosenStatus = baseProject?.status || 'open';
+    let chosenStatus = baseProject?.status || 'Published';
     let chosenRevisionsUsed = workEntry?.revisionsUsed ?? baseProject?.revisionsUsed ?? 0;
     let chosenRevisionLimit = workEntry?.revisionLimit ?? baseProject?.revisionLimit ?? 2;
 
@@ -3006,7 +3006,7 @@ export const handlers = [
     const unreadCount = mockNotifications.filter((n) => !n.read).length;
     return HttpResponse.json({
       success: true,
-      data: { unreadCount },
+      data: { count: unreadCount, unreadCount },
     });
   }),
 
@@ -3024,10 +3024,12 @@ export const handlers = [
     return HttpResponse.json({
       success: true,
       data: {
+        items: paginated,
         notifications: paginated,
         unreadCount,
         page,
         limit,
+        total: totalCount,
         totalPages,
         totalCount,
       },
@@ -3052,7 +3054,10 @@ export const handlers = [
     });
     return HttpResponse.json({
       success: true,
-      data: { message: 'All notifications marked as read.' },
+      data: {
+        message: 'All notifications marked as read.',
+        updatedCount: mockNotifications.length,
+      },
     });
   }),
 
@@ -3940,8 +3945,11 @@ export const handlers = [
     return HttpResponse.json({
       success: true,
       data: {
+        items: filtered,
         organisations: filtered,
         total: filtered.length,
+        page: 1,
+        limit: 20,
       },
     });
   }),
@@ -4130,8 +4138,11 @@ export const handlers = [
     return HttpResponse.json({
       success: true,
       data: {
+        items: filtered,
         reports: filtered,
         total: filtered.length,
+        page: 1,
+        limit: 20,
       },
     });
   }),
@@ -4235,7 +4246,11 @@ export const handlers = [
     return HttpResponse.json({
       success: true,
       data: {
+        items: pagedLogs,
         logs: pagedLogs,
+        total: adminAuditLogs.length,
+        page,
+        limit,
         pagination: {
           page,
           limit,
