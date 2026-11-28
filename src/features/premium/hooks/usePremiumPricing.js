@@ -73,7 +73,7 @@ export function usePremiumPricing() {
         };
       }
     },
-    staleTime: 1000 * 60 * 10,
+    staleTime: 1000 * 60 * 5,
   });
 
   const rawPlans = data?.data?.plans || data?.plans || DEFAULT_PLANS;

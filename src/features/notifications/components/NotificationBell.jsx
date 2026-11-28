@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../../../lib/api/client.js';
 import { queryKeys } from '../../../lib/api/query.js';
+import { AuthContext } from '../../auth/AuthContext.jsx';
 import {
   Bell,
   Check,
@@ -15,6 +16,8 @@ import {
 } from 'lucide-react';
 
 export function NotificationBell() {
+  const auth = useContext(AuthContext);
+  const isAuthenticated = auth ? auth.status === 'authenticated' : true;
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef(null);
   const dropdownRef = useRef(null);
@@ -34,15 +37,17 @@ export function NotificationBell() {
     return () => document.removeEventListener('visibilitychange', handleVisibility);
   }, []);
 
-  // Poll unread count every 30 seconds while tab is visible
+  // Poll unread count every 60 seconds while tab is visible and user is logged in
   const { data: unreadData } = useQuery({
     queryKey: queryKeys.notifications.unreadCount,
     queryFn: async () => {
       const res = await apiClient.get('/api/notifications/unread-count');
       return res?.data ?? res;
     },
-    refetchInterval: isTabVisible ? 30000 : false,
-    staleTime: 1000 * 10,
+    enabled: isAuthenticated,
+    refetchInterval: isTabVisible && isAuthenticated ? 60000 : false,
+    refetchOnWindowFocus: true,
+    staleTime: 1000 * 60,
   });
 
   const unreadCount = Number(

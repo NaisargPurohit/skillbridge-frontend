@@ -42,7 +42,7 @@ export function AuthProvider({ children }) {
         throw err;
       }
     },
-    staleTime: 1000 * 60 * 5, // 5 minutes fresh
+    staleTime: 1000 * 60, // 60 seconds fresh
     retry: false,
   });
 
