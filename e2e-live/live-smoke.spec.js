@@ -28,6 +28,27 @@ const state = {
   },
 };
 
+async function resetSession(context, page = null) {
+  if (page) {
+    try {
+      await page.goto('about:blank');
+    } catch {}
+  }
+  await context.clearCookies();
+  await context.addCookies([
+    { name: 'sb_cookie_consent', value: 'dismissed', domain: 'localhost', path: '/' },
+  ]);
+}
+
+async function dismissCookieBanner(page) {
+  try {
+    const btn = page.getByRole('button', { name: /got it|dismiss/i }).first();
+    if (await btn.isVisible({ timeout: 500 }).catch(() => false)) {
+      await btn.click();
+    }
+  } catch {}
+}
+
 test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
 
   test('Flow 1: Visitor landing, robots.txt, sitemap.xml', async ({ page, request }) => {
@@ -85,7 +106,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 3: Requester signup & org creation (pending), publish blocked when unverified', async ({ page, context, request }) => {
-    await context.clearCookies();
+    await resetSession(context, page);
 
     // Register requester
     await page.goto('/register?role=requester');
@@ -151,7 +172,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 4: Moderator login, org approval, audit trail appearance', async ({ page, context }) => {
-    await context.clearCookies();
+    await resetSession(context, page);
 
     // Login as moderator
     await page.goto('/login?returnTo=/admin');
@@ -196,7 +217,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 5: Requester task posting with Scope Clarity Card', async ({ page, context, request }) => {
-    await context.clearCookies();
+    await resetSession(context, page);
 
     // Verify requester organisation is now verified
     const orgRes = await request.get('http://localhost:5001/api/orgs/me', {
@@ -256,7 +277,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 6: Student task discovery, detail view, application with note, duplicate check', async ({ page, context, request }) => {
-    await context.clearCookies();
+    await resetSession(context, page);
 
     // Student visits tasks discovery (using valid contract sort parameter ?sort=newest)
     await page.goto('/login?returnTo=' + encodeURIComponent('/tasks?sort=newest'));
@@ -328,7 +349,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 8: Requester selects applicant', async ({ page, context }) => {
-    await context.clearCookies();
+    await resetSession(context, page);
 
     await page.goto('/login?returnTo=' + encodeURIComponent(`/requester/tasks/${state.task.id}/applicants`));
     await page.fill('input[name="email"]', state.requester.email);
@@ -364,7 +385,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 9: Student work submission, revision request & resubmit, acceptance, coin reward, streak', async ({ page, context }) => {
-    await context.clearCookies();
+    await resetSession(context, page);
 
     // Student logs in and navigates to work workspace
     await page.goto(`/login?returnTo=/work/${state.task.id}`);
@@ -384,6 +405,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     await page.fill('#link-url-0', 'https://github.com/live/solar-telemetry');
     await page.fill('#submission-note', 'Cleaned solar generation CSV dataset and interactive variance graphs.');
 
+    await dismissCookieBanner(page);
     const [submitRes] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/submit') && r.status() === 201),
       page.locator('[data-testid="submit-work-button"]').click(),
@@ -393,7 +415,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     state.task.submissionId = submitJson.data.id || submitJson.data._id;
 
     // Requester reviews at /requester/tasks/:id/review
-    await context.clearCookies();
+    await resetSession(context, page);
     await page.goto(`/login?returnTo=/requester/tasks/${state.task.id}/review`);
     await page.fill('input[name="email"]', state.requester.email);
     await page.fill('input[name="password"]', state.requester.password);
@@ -419,7 +441,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     expect(revRes.ok()).toBe(true);
 
     // Student resubmits deliverable via UI
-    await context.clearCookies();
+    await resetSession(context, page);
     await page.goto(`/login?returnTo=/work/${state.task.id}`);
     await page.fill('input[name="email"]', state.student.email);
     await page.fill('input[name="password"]', state.student.password);
@@ -433,6 +455,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     await page.fill('#link-url-0', 'https://github.com/live/solar-telemetry-v2');
     await page.fill('#submission-note', 'Updated deliverable with requested inverter efficiency chart.');
 
+    await dismissCookieBanner(page);
     const [resubmitRes] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/submit') && r.status() === 201),
       page.locator('[data-testid="submit-work-button"]').click(),
@@ -442,7 +465,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     state.task.submission2Id = resubmitJson.data.id || resubmitJson.data._id;
 
     // Requester accepts work via UI
-    await context.clearCookies();
+    await resetSession(context, page);
     await page.goto(`/login?returnTo=/requester/tasks/${state.task.id}/review`);
     await page.fill('input[name="email"]', state.requester.email);
     await page.fill('input[name="password"]', state.requester.password);
@@ -463,7 +486,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     expect(acceptRes.ok()).toBe(true);
 
     // Student verifies +20 coins in wallet
-    await context.clearCookies();
+    await resetSession(context, page);
     await page.goto('/login?returnTo=/wallet');
     await page.fill('input[name="email"]', state.student.email);
     await page.fill('input[name="password"]', state.student.password);
@@ -482,7 +505,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 10: Double-blind feedback mutual reveal', async ({ page, context }) => {
-    await context.clearCookies();
+    await resetSession(context, page);
 
     // 1. Student submits feedback via UI
     await page.goto(`/login?returnTo=/work/${state.task.id}`);
@@ -495,6 +518,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     ]);
 
     await page.fill('textarea', 'Very supportive supervisor throughout the sprint.');
+    await dismissCookieBanner(page);
     const [studentFeedbackRes] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/feedback') && r.status() === 201),
       page.getByRole('button', { name: /submit sealed review/i }).first().click(),
@@ -505,7 +529,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     await expect(page.getByText(/waiting for requester review|sealed/i).first()).toBeVisible({ timeout: 10000 });
 
     // 2. Requester submits feedback via UI
-    await context.clearCookies();
+    await resetSession(context, page);
     await page.goto(`/login?returnTo=/requester/tasks/${state.task.id}/review`);
     await page.fill('input[name="email"]', state.requester.email);
     await page.fill('input[name="password"]', state.requester.password);
@@ -516,6 +540,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     ]);
 
     await page.fill('textarea', 'Outstanding delivery and clean architecture.');
+    await dismissCookieBanner(page);
     const [reqFeedbackRes] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/feedback') && r.status() === 201),
       page.getByRole('button', { name: /submit sealed feedback/i }).first().click(),
@@ -528,6 +553,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 11: Notification bell and mark-read flow', async ({ page, context }) => {
+    await resetSession(context, page);
     const studentToken = state.cookies.student.replace('token=', '');
     await context.addCookies([{ name: 'token', value: studentToken, url: 'http://localhost:4173' }]);
 
@@ -550,6 +576,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 12: Premium pass pricing and purchase check', async ({ page, context }) => {
+    await resetSession(context, page);
     const studentToken = state.cookies.student.replace('token=', '');
     await context.addCookies([{ name: 'token', value: studentToken, url: 'http://localhost:4173' }]);
 
@@ -569,6 +596,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 13: Chatbot inquiry & history rehydration', async ({ page, context }) => {
+    await resetSession(context, page);
     const studentToken = state.cookies.student.replace('token=', '');
     await context.addCookies([{ name: 'token', value: studentToken, url: 'http://localhost:4173' }]);
 
@@ -590,6 +618,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 14: Privacy export JSON, task reporting, account deletion', async ({ page, context }) => {
+    await resetSession(context, page);
     const studentToken = state.cookies.student.replace('token=', '');
     await context.addCookies([{ name: 'token', value: studentToken, url: 'http://localhost:4173' }]);
 
@@ -616,7 +645,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     }
 
     // 3. Delete account
-    await context.clearCookies();
+    await resetSession(context, page);
     const throwawayEmail = `del_${Date.now()}@live.edu`;
     await page.goto('/register');
     await page.fill('input[name="name"]', 'Delete User');
@@ -645,7 +674,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
   });
 
   test('Flow 15: Role guards and failed login credentials check', async ({ page, context }) => {
-    await context.clearCookies();
+    await resetSession(context, page);
 
     await page.goto('/login?returnTo=/dashboard');
     await page.fill('input[name="email"]', state.student.email);
@@ -663,7 +692,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     await expect(page.getByText(/Access Restricted|reserved for admin accounts/i).first()).toBeVisible({ timeout: 5000 });
 
     // Failed login check
-    await context.clearCookies();
+    await resetSession(context, page);
     await page.goto('/login');
     await page.fill('input[name="email"]', 'nonexistent@live.edu');
     await page.fill('input[name="password"]', 'WrongPassword123!');
