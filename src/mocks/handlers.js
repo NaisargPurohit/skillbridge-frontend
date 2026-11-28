@@ -2565,14 +2565,29 @@ export const handlers = [
       list = list.filter((p) => p.sdg?.number === sdg);
     }
 
-    // Sort order
-    if (sort === 'match') {
+    // Sort order validation against backend contract enum: newest | due | effort | relevance
+    const validSorts = ['newest', 'due', 'effort', 'relevance'];
+    if (sort && !validSorts.includes(sort)) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: `Invalid sort option '${sort}'. Allowed: ${validSorts.join(', ')}`,
+            details: [{ field: 'sort', message: 'Invalid sort parameter' }],
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (sort === 'relevance') {
       list.sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0));
     } else if (sort === 'due') {
       list.sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
     } else if (sort === 'effort') {
       list.sort((a, b) => (a.estimatedHours || 0) - (b.estimatedHours || 0));
-    } else if (sort === 'recent') {
+    } else if (sort === 'newest') {
       list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
     }
 

@@ -38,8 +38,8 @@ const SDG_OPTIONS = [
 ];
 
 const SORT_OPTIONS = [
-  { label: 'Most Recent', value: 'recent' },
-  { label: 'Highest Match', value: 'match' },
+  { label: 'Most Recent', value: 'newest' },
+  { label: 'Highest Match', value: 'relevance' },
   { label: 'Due Soonest', value: 'due' },
   { label: 'Least Effort', value: 'effort' },
 ];
@@ -63,7 +63,7 @@ export function TaskFilterBar() {
   const compParam = searchParams.get('comp') || '';
   const greenParam = searchParams.get('green') || '';
   const sdgParam = searchParams.get('sdg') || '';
-  const sortParam = searchParams.get('sort') || 'recent';
+  const sortParam = searchParams.get('sort') || 'newest';
 
   // Local state for debounced search
   const [searchTerm, setSearchTerm] = useState(qParam);

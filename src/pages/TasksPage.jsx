@@ -32,7 +32,7 @@ export function TasksPage() {
   const comp = searchParams.get('comp') || '';
   const green = searchParams.get('green') || '';
   const sdg = searchParams.get('sdg') || '';
-  const sort = searchParams.get('sort') || 'recent';
+  const sort = searchParams.get('sort') || 'newest';
   const page = Math.max(1, parseInt(searchParams.get('page'), 10) || 1);
   const limit = Math.max(1, parseInt(searchParams.get('limit'), 10) || 6);
 
