@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useContext } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { ChatMessage } from './ChatMessage.jsx';
 import { sendChatMessage, clearChatSession, getChatSession } from '../api/chatApi.js';
-import { getChatSessionId, resetChatSessionId } from '../utils/session.js';
+import { getChatSessionId, setChatSessionId, resetChatSessionId } from '../utils/session.js';
+import { AuthContext } from '../../auth/AuthContext.jsx';
 import { MessageSquare, X, Send, RotateCcw, Sparkles, Bot } from 'lucide-react';
 
 const SUGGESTED_QUESTIONS = [
@@ -39,6 +40,8 @@ function resolveFriendlyErrorMessage(err) {
 
 export function ChatWidget() {
   const location = useLocation();
+  const auth = useContext(AuthContext);
+  const isAuthenticated = auth?.status === 'authenticated';
   const [isOpen, setIsOpen] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
@@ -50,33 +53,35 @@ export function ChatWidget() {
   const messageEndRef = useRef(null);
   const prevOpenRef = useRef(isOpen);
 
-  // 0. Hydrate chat history from active session
+  // 0. Hydrate chat history from active session (only when authenticated and a backend sessionId exists)
   useEffect(() => {
+    if (!isAuthenticated) return;
+    const sid = getChatSessionId();
+    if (!sid) return;
+
     let cancelled = false;
     const hydrateHistory = async () => {
       try {
-        const sid = getChatSessionId();
-        if (sid) {
-          const res = await getChatSession(sid);
-          if (!cancelled && res?.messages && res.messages.length > 0) {
-            const formatted = res.messages.map((m, idx) => ({
-              id: m.id || `hist_${idx}`,
-              role: m.role,
-              text: m.content || m.text || '',
-              timestamp: m.createdAt ? new Date(m.createdAt).getTime() : Date.now(),
-            }));
-            setMessages(formatted);
-          }
+        const res = await getChatSession(sid);
+        if (!cancelled && res?.messages && res.messages.length > 0) {
+          const formatted = res.messages.map((m, idx) => ({
+            id: m.id || `hist_${idx}`,
+            role: m.role,
+            text: m.content || m.text || '',
+            timestamp: m.createdAt ? new Date(m.createdAt).getTime() : Date.now(),
+          }));
+          setMessages(formatted);
         }
       } catch {
-        // Fallback to default initial message on 404 or network issue
+        // On 404/400 or invalid session, start a fresh session without an error banner
+        resetChatSessionId();
       }
     };
     hydrateHistory();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isAuthenticated]);
 
   // 1. Landing Hero Visibility Detection
   useEffect(() => {
@@ -159,6 +164,9 @@ export function ChatWidget() {
 
     try {
       const data = await sendChatMessage(text, sessionId);
+      if (data?.sessionId) {
+        setChatSessionId(data.sessionId);
+      }
       const assistantMsg = {
         id: `ast_${Date.now()}`,
         role: 'assistant',
@@ -198,6 +206,9 @@ export function ChatWidget() {
 
     try {
       const data = await sendChatMessage(textToSend, sessionId);
+      if (data?.sessionId) {
+        setChatSessionId(data.sessionId);
+      }
       const assistantMsg = {
         id: `ast_${Date.now()}`,
         role: 'assistant',
@@ -225,10 +236,12 @@ export function ChatWidget() {
 
   const handleClearChat = async () => {
     const sessionId = getChatSessionId();
-    try {
-      await clearChatSession(sessionId);
-    } catch {
-      // Clear locally even if API call fails
+    if (sessionId) {
+      try {
+        await clearChatSession(sessionId);
+      } catch {
+        // Clear locally even if API call fails
+      }
     }
     resetChatSessionId();
     setMessages([INITIAL_MESSAGE]);

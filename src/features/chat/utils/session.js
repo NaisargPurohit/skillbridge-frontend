@@ -1,7 +1,8 @@
 /**
  * Chat Session Management
  *
- * Keeps the session ID in memory or sessionStorage only.
+ * Keeps the backend-issued session ID in memory or sessionStorage only.
+ * Never generates synthetic client session IDs (backend expects Mongo ObjectId).
  * Never uses localStorage or cookies.
  */
 
@@ -11,33 +12,37 @@ let inMemorySessionId = null;
 export function getChatSessionId() {
   try {
     if (typeof window !== 'undefined' && window.sessionStorage) {
-      let id = window.sessionStorage.getItem(SESSION_KEY);
-      if (!id) {
-        id = `sess_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
-        window.sessionStorage.setItem(SESSION_KEY, id);
-      }
-      return id;
+      return window.sessionStorage.getItem(SESSION_KEY) || null;
     }
   } catch {
     // sessionStorage not available (restricted environments)
   }
 
-  if (!inMemorySessionId) {
-    inMemorySessionId = `sess_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
-  }
-  return inMemorySessionId;
+  return inMemorySessionId || null;
 }
 
-export function resetChatSessionId() {
-  const newId = `sess_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+export function setChatSessionId(id) {
+  if (!id || typeof id !== 'string') return null;
   try {
     if (typeof window !== 'undefined' && window.sessionStorage) {
-      window.sessionStorage.setItem(SESSION_KEY, newId);
+      window.sessionStorage.setItem(SESSION_KEY, id);
+      return id;
     }
   } catch {
     // sessionStorage not available
   }
-  inMemorySessionId = newId;
-  return newId;
+  inMemorySessionId = id;
+  return id;
 }
 
+export function resetChatSessionId() {
+  try {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      window.sessionStorage.removeItem(SESSION_KEY);
+    }
+  } catch {
+    // sessionStorage not available
+  }
+  inMemorySessionId = null;
+  return null;
+}

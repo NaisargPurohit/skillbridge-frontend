@@ -8,9 +8,10 @@ import { apiClient } from '../../../lib/api/client.js';
  * @returns {Promise<{ reply: string, source?: string, sessionId: string }>}
  */
 export async function sendChatMessage(message, sessionId) {
+  const payload = sessionId ? { message, sessionId } : { message };
   const response = await apiClient.post(
     '/ai/chat',
-    { message, sessionId },
+    payload,
     { skipErrorToast: true }
   );
   return response?.data || response;
