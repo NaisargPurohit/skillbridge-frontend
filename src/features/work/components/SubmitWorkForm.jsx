@@ -139,7 +139,8 @@ export function SubmitWorkForm({
   });
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+    if (e?.preventDefault) e.preventDefault();
+    if (submitMutation.isPending) return;
     setServerError(null);
 
     if (isRevisionLimitReached) {
@@ -327,6 +328,7 @@ export function SubmitWorkForm({
         <div className="pt-2">
           <Button
             type="submit"
+            onClick={handleSubmit}
             variant="primary"
             size="lg"
             className="w-full justify-center sm:w-auto"

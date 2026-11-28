@@ -11,6 +11,7 @@ import { Skeleton } from '../../../components/ui/Skeleton.jsx';
 import { Dialog } from '../../../components/ui/Dialog.jsx';
 import { toCanonicalFeedbackTag } from '../../../config/feedbackTags.js';
 import { getTaskTitle } from '../../../lib/taskHelpers.js';
+import { isCompleted } from '../../../lib/projectStatus.js';
 import {
   CheckCircle2,
   RotateCcw,
@@ -130,7 +131,8 @@ export function SubmissionReviewManager() {
   };
 
   const handleFeedbackSubmit = (e) => {
-    e.preventDefault();
+    if (e?.preventDefault) e.preventDefault();
+    if (feedbackMutation.isPending) return;
     feedbackMutation.mutate({
       ratings: feedbackRatings,
       tags: feedbackTags.map(toCanonicalFeedbackTag).filter(Boolean),
@@ -171,7 +173,10 @@ export function SubmissionReviewManager() {
   const revisionLimit = task?.revisionLimit || 2;
   const revisionsLeft = Math.max(0, revisionLimit - revisionsUsed);
   const isRevisionLimitReached = revisionsUsed >= revisionLimit;
-  const isAccepted = task?.status === 'accepted';
+  const isAccepted =
+    isCompleted(task?.status) ||
+    task?.status?.toLowerCase() === 'accepted' ||
+    submission?.status === 'accepted';
 
   return (
     <div className="space-y-6" data-testid="submission-review-manager">
@@ -446,6 +451,7 @@ export function SubmissionReviewManager() {
                   <div className="flex items-center justify-end">
                     <Button
                       type="submit"
+                      onClick={handleFeedbackSubmit}
                       variant="primary"
                       isLoading={feedbackMutation.isPending}
                       rightIcon={<Send className="h-4 w-4" />}

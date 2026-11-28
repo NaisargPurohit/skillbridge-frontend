@@ -103,7 +103,6 @@ export function TwoWayFeedback({
       ratings: {
         clarity: clarityRating,
         responsiveness: communicationRating,
-        communication: communicationRating, // legacy alias
         fairness: fairnessRating,
       },
       tags: selectedTags.map(toCanonicalFeedbackTag).filter(Boolean),
@@ -408,6 +407,7 @@ export function TwoWayFeedback({
         <div className="pt-2">
           <Button
             type="submit"
+            onClick={handleSubmit}
             variant="primary"
             size="lg"
             className="w-full justify-center sm:w-auto"

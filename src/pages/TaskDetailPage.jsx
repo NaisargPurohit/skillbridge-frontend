@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useContext } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '../lib/api/query.js';
+import { apiClient } from '../lib/api/client.js';
 import {
   ScopeCardPreview,
   ApplyTaskDialog,
