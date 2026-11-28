@@ -22,6 +22,78 @@ function normalizeOrgPayload(data) {
   };
 }
 
+function normalizeProjectPayload(taskData) {
+  if (!taskData || typeof taskData !== 'object') return taskData;
+  const rawCriteria = taskData.acceptanceCriteria || taskData.criteria || [];
+  const acceptanceCriteria = rawCriteria
+    .map((c) => (typeof c === 'string' ? c : c?.text))
+    .map((s) => (typeof s === 'string' ? s.trim() : ''))
+    .filter(Boolean);
+
+  const SKILL_SLUG_ALIASES = {
+    excel: 'excel-spreadsheets',
+    writing: 'writing-editing',
+    editing: 'writing-editing',
+    figma: 'figma-ui',
+    'ui/ux': 'figma-ui',
+  };
+
+  const skills = (taskData.skills || []).map((s) => {
+    const rawSlug = String(s?.name || '').toLowerCase().trim().replace(/\s+/g, '-');
+    return {
+      name: SKILL_SLUG_ALIASES[rawSlug] || rawSlug,
+      level:
+        typeof s?.level === 'number'
+          ? s.level
+          : parseInt(String(s?.level || '2').replace(/\D/g, ''), 10) || 2,
+      weight:
+        typeof s?.weight === 'number'
+          ? s.weight
+          : s?.weight === 'primary'
+          ? 2
+          : 1,
+    };
+  });
+
+  const effortHours =
+    typeof taskData.effortHours === 'number'
+      ? taskData.effortHours
+      : parseInt(String(taskData.effort || '4').replace(/\D/g, ''), 10) || 4;
+
+  const isPaid = String(taskData.compensation || '').toLowerCase().includes('paid') ||
+    String(taskData.compensation || '').includes('$');
+  const compensation = isPaid ? 'paid' : 'volunteer';
+
+  const sdgTags = Array.isArray(taskData.sdgTags)
+    ? taskData.sdgTags
+    : taskData.sdg?.number
+    ? [Number(taskData.sdg.number)]
+    : [12];
+
+  const revisionLimit =
+    typeof taskData.revisionLimit === 'number'
+      ? taskData.revisionLimit
+      : parseInt(String(taskData.revisionLimit || '2'), 10) || 2;
+
+  const dueDate = taskData.dueDate && taskData.dueDate !== 'TBD' ? taskData.dueDate : undefined;
+
+  return {
+    title: taskData.title,
+    summary: (taskData.summary || taskData.deliverable || taskData.title || '').slice(0, 400),
+    deliverable: taskData.deliverable,
+    acceptanceCriteria,
+    skills,
+    effortHours,
+    ...(dueDate ? { dueDate } : {}),
+    compensation,
+    ...(isPaid && taskData.paidAmount ? { amountInr: Number(taskData.paidAmount) } : {}),
+    revisionLimit,
+    teamSize: Number(taskData.teamSize) || 1,
+    sdgTags,
+    isGreen: Boolean(taskData.isGreen),
+  };
+}
+
 export const requesterApi = {
   /**
    * Fetches overall requester dashboard metrics, tasks by status, and review/feedback queues.
@@ -96,10 +168,11 @@ export const requesterApi = {
    * @param {Object} taskData
    */
   async saveDraft(taskData) {
+    const payload = normalizeProjectPayload(taskData);
     if (taskData?.id) {
-      return apiClient.put(`/api/projects/${encodeURIComponent(taskData.id)}`, taskData);
+      return apiClient.put(`/api/projects/${encodeURIComponent(taskData.id)}`, payload);
     }
-    return apiClient.post('/api/projects', taskData);
+    return apiClient.post('/api/projects', payload);
   },
 
   /**
@@ -108,7 +181,7 @@ export const requesterApi = {
    * @param {Object} taskData
    */
   async createDraft(taskData) {
-    return apiClient.post('/api/projects', taskData);
+    return apiClient.post('/api/projects', normalizeProjectPayload(taskData));
   },
 
   /**
@@ -118,7 +191,7 @@ export const requesterApi = {
    * @param {Object} taskData
    */
   async updateTask(taskId, taskData) {
-    return apiClient.put(`/api/projects/${encodeURIComponent(taskId)}`, taskData);
+    return apiClient.put(`/api/projects/${encodeURIComponent(taskId)}`, normalizeProjectPayload(taskData));
   },
 
   /**
@@ -141,13 +214,14 @@ export const requesterApi = {
       return apiClient.post(`/api/projects/${encodeURIComponent(taskOrId)}/publish`);
     }
 
+    const payload = normalizeProjectPayload(taskOrId);
     if (taskOrId?.id) {
-      await apiClient.put(`/api/projects/${encodeURIComponent(taskOrId.id)}`, taskOrId);
+      await apiClient.put(`/api/projects/${encodeURIComponent(taskOrId.id)}`, payload);
       return apiClient.post(`/api/projects/${encodeURIComponent(taskOrId.id)}/publish`);
     }
 
     // New task without an id: first create draft, then publish
-    const created = await apiClient.post('/api/projects', taskOrId);
+    const created = await apiClient.post('/api/projects', payload);
     const createdId = created?.data?.id || created?.id;
     if (createdId) {
       return apiClient.post(`/api/projects/${encodeURIComponent(createdId)}/publish`);

@@ -294,6 +294,8 @@ export function TaskWizard({ initialTask = null }) {
       : [{ id: 'sample', text: 'Specific verifiable deliverable criteria' }],
     skills: formData.skills,
     effort: `${formData.effortHours} hours`,
+    effortHours: Number(formData.effortHours) || 4,
+    paidAmount: formData.paidAmount,
     dueDate: formData.dueDate || 'TBD',
     compensation:
       formData.compensationType === 'Paid'
