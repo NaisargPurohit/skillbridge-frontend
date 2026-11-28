@@ -21,8 +21,8 @@ export function useAdminReports(status = 'all') {
 
   return {
     ...query,
-    reports: query.data?.reports || [],
-    total: query.data?.total || 0,
+    reports: query.data?.items || query.data?.reports || (Array.isArray(query.data) ? query.data : []),
+    total: query.data?.total ?? (Array.isArray(query.data) ? query.data.length : (query.data?.items?.length || 0)),
     takeReportAction: actionMutation.mutateAsync,
     isTakingAction: actionMutation.isPending,
   };

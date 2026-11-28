@@ -30,8 +30,8 @@ export function useAdminOrganisations(status = 'pending') {
 
   return {
     ...query,
-    organisations: query.data?.organisations || [],
-    total: query.data?.total || 0,
+    organisations: query.data?.items || query.data?.organisations || (Array.isArray(query.data) ? query.data : []),
+    total: query.data?.total ?? (Array.isArray(query.data) ? query.data.length : (query.data?.items?.length || 0)),
     approveOrganisation: approveMutation.mutateAsync,
     isApproving: approveMutation.isPending,
     rejectOrganisation: rejectMutation.mutateAsync,

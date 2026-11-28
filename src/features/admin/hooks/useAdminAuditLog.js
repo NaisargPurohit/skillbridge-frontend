@@ -10,8 +10,13 @@ export function useAdminAuditLog(page = 1, limit = 10) {
 
   return {
     ...query,
-    logs: query.data?.logs || [],
-    pagination: query.data?.pagination || { page, limit, total: 0, totalPages: 1 },
+    logs: query.data?.items || query.data?.logs || (Array.isArray(query.data) ? query.data : []),
+    pagination: query.data?.pagination || {
+      page: query.data?.page ?? page,
+      limit: query.data?.limit ?? limit,
+      total: query.data?.total ?? (query.data?.items?.length || 0),
+      totalPages: query.data?.totalPages ?? 1,
+    },
   };
 }
 
