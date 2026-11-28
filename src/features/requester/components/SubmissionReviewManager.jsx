@@ -70,8 +70,15 @@ export function SubmissionReviewManager() {
     enabled: Boolean(taskId),
   });
 
+  const targetSubmissionId =
+    reviewData?.latestSubmission?._id ||
+    reviewData?.latestSubmission?.id ||
+    reviewData?.submissions?.[0]?._id ||
+    reviewData?.submissions?.[0]?.id ||
+    taskId;
+
   const acceptMutation = useMutation({
-    mutationFn: () => requesterApi.acceptSubmission(taskId),
+    mutationFn: () => requesterApi.acceptSubmission(targetSubmissionId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['task-review', taskId] });
       queryClient.invalidateQueries({ queryKey: ['requester-dashboard'] });
@@ -80,7 +87,7 @@ export function SubmissionReviewManager() {
   });
 
   const revisionMutation = useMutation({
-    mutationFn: (comment) => requesterApi.requestRevision(taskId, comment),
+    mutationFn: (comment) => requesterApi.requestRevision(targetSubmissionId, comment),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['task-review', taskId] });
       queryClient.invalidateQueries({ queryKey: ['requester-dashboard'] });

@@ -594,6 +594,36 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
         await screen.findByText(/your feedback has been sealed and saved/i)
       ).toBeInTheDocument();
     });
+
+    it('sends PATCH to submission ID rather than task ID when accepting', async () => {
+      let patchedId = null;
+      server.use(
+        http.patch('*/api/submissions/:id', ({ params }) => {
+          patchedId = params.id;
+          return HttpResponse.json({
+            success: true,
+            data: { id: params.id, status: 'accepted' },
+          });
+        })
+      );
+
+      const { user } = renderWithProviders(<SubmissionReviewManager />, {
+        route: '/requester/tasks/proj_03/review',
+        path: '/requester/tasks/:id/review',
+      });
+
+      const acceptButton = await screen.findByRole('button', { name: /accept work/i });
+      await user.click(acceptButton);
+
+      const confirmAcceptButton = await screen.findByRole('button', {
+        name: /confirm acceptance/i,
+      });
+      await user.click(confirmAcceptButton);
+
+      await waitFor(() => {
+        expect(patchedId).toBe('sub_review_01');
+      });
+    });
   });
 });
 
