@@ -5,6 +5,7 @@ import { queryKeys } from '../lib/api/query.js';
 import { CoinChip } from '../components/ui/CoinChip.jsx';
 import { Coin } from '../components/story/Coin.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
+import { ECONOMY } from '../config/economy.js';
 import { ArrowDownLeft, ArrowUpRight, Gift, Coins } from 'lucide-react';
 
 export function WalletPage() {
@@ -19,7 +20,35 @@ export function WalletPage() {
   });
 
   const isLoading = isWalletLoading || isHistoryLoading;
-  const transactions = historyData?.transactions || wallet?.transactions || [];
+  const rawList = historyData?.items || historyData?.transactions || wallet?.entries || wallet?.transactions || [];
+  const transactions = rawList.map((tx) => {
+    const delta = tx.delta ?? tx.amount ?? 0;
+    const isEarned = tx.type === 'earned' || tx.type === 'earn' || delta > 0;
+    const isBonus = tx.type === 'bonus' || tx.reason === 'signup_bonus';
+    const description = tx.description || tx.meta?.note || (tx.reason ? tx.reason.replace(/_/g, ' ') : (delta > 0 ? 'Verified task reward' : 'Coin stake/spend'));
+    const formattedDesc = description.charAt(0).toUpperCase() + description.slice(1);
+    const date = tx.createdAt || tx.date || new Date().toISOString();
+    return {
+      ...tx,
+      id: tx.id || tx._id || `${date}-${delta}`,
+      amount: delta,
+      isEarned,
+      isBonus,
+      description: formattedDesc,
+      date,
+    };
+  });
+
+  const lifetimeEarned = transactions.length > 0
+    ? transactions.filter((tx) => tx.amount > 0).reduce((acc, tx) => acc + tx.amount, 0)
+    : (wallet?.lifetimeEarned ?? wallet?.balance ?? 0);
+
+  const hasPending = wallet?.pendingBalance != null;
+
+  const displayBalance =
+    (wallet?.balance === 0 || wallet?.balance == null) && rawList[0]?.balanceAfter != null
+      ? rawList[0].balanceAfter
+      : (wallet?.balance ?? 0);
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -42,13 +71,13 @@ export function WalletPage() {
             SkillCoins have no cash value and cannot be bought
           </p>
           <p className="text-[#92400E]">
-            New accounts receive <strong>100 SkillCoins</strong> upon sign up. SkillCoins are virtual campus micro-work recognition points with <strong>no cash value</strong> that cannot be bought or exchanged for money. They are spent only on premium features and a 30-coin paid-task stake that is returned if you are not selected.
+            New accounts receive <strong>{ECONOMY.INITIAL_WELCOME_COINS} SkillCoins</strong> upon sign up. SkillCoins are virtual campus micro-work recognition points with <strong>no cash value</strong> that cannot be bought or exchanged for money. They are spent only on premium features and a {ECONOMY.PAID_WORK_CLAIM_STAKE}-coin paid-task stake that is returned if you are not selected.
           </p>
         </div>
       </div>
 
       {/* Balance Metric Cards */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className={`grid gap-4 ${hasPending ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
         <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
             Current Balance
@@ -57,25 +86,27 @@ export function WalletPage() {
             {isLoading ? (
               <Skeleton className="h-8 w-24" />
             ) : (
-              <CoinChip amount={wallet?.balance ?? 0} size="lg" animateBounce animateOnChange />
+              <CoinChip amount={displayBalance} size="lg" animateBounce animateOnChange />
             )}
           </div>
         </div>
 
-        <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
-            Pending Verification
-          </span>
-          <div className="mt-3 flex items-center gap-2">
-            {isLoading ? (
-              <Skeleton className="h-8 w-20" />
-            ) : (
-              <span className="font-display text-2xl font-bold text-[#4B5563] tabular-nums">
-                +{wallet?.pendingBalance ?? 0}
-              </span>
-            )}
+        {hasPending && (
+          <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+              Pending Verification
+            </span>
+            <div className="mt-3 flex items-center gap-2">
+              {isLoading ? (
+                <Skeleton className="h-8 w-20" />
+              ) : (
+                <span className="font-display text-2xl font-bold text-[#4B5563] tabular-nums">
+                  +{wallet?.pendingBalance ?? 0}
+                </span>
+              )}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
@@ -86,7 +117,7 @@ export function WalletPage() {
               <Skeleton className="h-8 w-20" />
             ) : (
               <span className="font-display text-2xl font-bold text-ink tabular-nums">
-                {wallet?.lifetimeEarned ?? 0}
+                {lifetimeEarned}
               </span>
             )}
           </div>
@@ -118,14 +149,14 @@ export function WalletPage() {
             <Coins className="mx-auto h-8 w-8 text-[#4B5563]" aria-hidden="true" />
             <p className="mt-2 text-sm font-medium text-ink">No transactions recorded yet</p>
             <p className="mt-1 text-xs text-[#4B5563]">
-              Complete your first verified micro-task to earn +20 SkillCoins!
+              Complete your first verified micro-task to earn +{ECONOMY.TASK_COMPLETED_REWARD} SkillCoins!
             </p>
           </div>
         ) : (
           <div className="mt-4 divide-y divide-teal/10">
             {transactions.map((tx) => {
-              const isEarned = tx.type === 'earned';
-              const isBonus = tx.type === 'bonus';
+              const isEarned = tx.isEarned;
+              const isBonus = tx.isBonus;
 
               return (
                 <div key={tx.id} className="flex items-center justify-between py-3.5">

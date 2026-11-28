@@ -9,21 +9,32 @@ import { CaptchaField } from '../features/auth/components/CaptchaField.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Input } from '../components/ui/Input.jsx';
 import { Coin } from '../components/story/Coin.jsx';
+import { ECONOMY } from '../config/economy.js';
 import { Sparkles, UserPlus, Info } from 'lucide-react';
 
 const registerSchema = z.object({
-  name: z.string().min(2, 'Full name must be at least 2 characters long'),
-  email: z.string().email('Please enter a valid campus email address'),
+  name: z
+    .string()
+    .min(2, 'Full name must be at least 2 characters long')
+    .max(100, 'Full name must be at most 100 characters'),
+  email: z
+    .string()
+    .email('Please enter a valid campus email address')
+    .max(255, 'Email address must be at most 255 characters'),
   password: z
     .string()
     .min(8, 'Password must be at least 8 characters long')
+    .max(128, 'Password must be at most 128 characters')
     .regex(/[a-zA-Z]/, 'Password must contain at least one letter')
     .regex(/[0-9]/, 'Password must contain at least one number'),
-  college: z.string().min(1, 'Please enter your college or institution'),
+  college: z
+    .string()
+    .min(1, 'Please enter your college or institution')
+    .max(200, 'College name must be at most 200 characters'),
   role: z.enum(['student', 'requester'], {
     errorMap: () => ({ message: 'Please select a valid role' }),
   }),
-  captchaToken: z.string().optional(),
+  captchaToken: z.string().max(2048).optional(),
 });
 
 export function RegisterPage() {
@@ -108,7 +119,7 @@ export function RegisterPage() {
           </div>
           <div className="space-y-1">
             <p className="font-semibold text-ink">
-              New accounts receive 100 SkillCoins on sign up!
+              New accounts receive {ECONOMY.INITIAL_WELCOME_COINS} SkillCoins on sign up!
             </p>
             <p className="text-[#92400E]">
               SkillCoins are campus micro-work recognition points with <strong>no cash value</strong> that cannot be bought or redeemed for money.
@@ -235,7 +246,7 @@ export function RegisterPage() {
             disabled={isSubmitting}
             rightIcon={<UserPlus className="h-4 w-4" />}
           >
-            Create Account &amp; Receive 100 Coins
+            Create Account &amp; Receive {ECONOMY.INITIAL_WELCOME_COINS} Coins
           </Button>
         </form>
 

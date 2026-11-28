@@ -1,12 +1,12 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { apiClient } from '../lib/api/client.js';
 import { queryKeys } from '../lib/api/query.js';
 import {
   SuggestedTasksRow,
   TaskFilterBar,
   TaskCard,
+  tasksApi,
 } from '../features/tasks/index.js';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
@@ -32,7 +32,7 @@ export function TasksPage() {
   const comp = searchParams.get('comp') || '';
   const green = searchParams.get('green') || '';
   const sdg = searchParams.get('sdg') || '';
-  const sort = searchParams.get('sort') || 'recent';
+  const sort = searchParams.get('sort') || 'newest';
   const page = Math.max(1, parseInt(searchParams.get('page'), 10) || 1);
   const limit = Math.max(1, parseInt(searchParams.get('limit'), 10) || 6);
 
@@ -66,10 +66,10 @@ export function TasksPage() {
 
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: queryKeys.projects.list(filterState),
-    queryFn: () => apiClient.get(`/api/projects?${apiParams.toString()}`),
+    queryFn: () => tasksApi.getTasks(apiParams),
   });
 
-  const projects = data?.projects || [];
+  const projects = data?.items || data?.projects || [];
   const total = data?.total || 0;
   const totalPages = data?.totalPages || Math.max(1, Math.ceil(total / limit));
 

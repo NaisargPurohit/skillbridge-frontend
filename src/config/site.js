@@ -4,7 +4,9 @@
  */
 export const siteConfig = {
   name: import.meta.env.VITE_SITE_NAME || 'SkillBridge',
-  apiUrl: import.meta.env.VITE_API_URL || 'http://localhost:3000/api',
+  apiUrl:
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env?.DEV ? 'http://localhost:5001/api' : '/api'),
   useMocks: import.meta.env.VITE_USE_MOCKS === 'true',
   isDemoMode: import.meta.env.VITE_DEMO_MODE === 'true',
   effectiveDate: 'October 2026',

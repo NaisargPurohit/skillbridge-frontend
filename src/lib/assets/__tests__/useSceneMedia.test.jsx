@@ -27,18 +27,24 @@ describe('useSceneMedia hook', () => {
 
     const { result } = renderHook(() => useSceneMedia('s0'));
 
-    // Immediate initial placeholder state (doesn't throw)
-    expect(result.current.type).toBe('sequence');
+    // Immediate initial placeholder state for s0 loop
+    expect(result.current.type).toBe('loop');
     expect(result.current.isPlaceholder).toBe(true);
-    expect(typeof result.current.getFrameUrl).toBe('function');
 
     await waitFor(() => {
       expect(result.current.ready).toBe(true);
     });
 
     expect(result.current.isPlaceholder).toBe(true);
-    expect(result.current.frameCount).toBe(60);
-    expect(result.current.getFrameUrl(0)).toContain('/story/s0/desktop/0000.webp');
+    expect(result.current.mp4).toContain('/story/s0/loop.mp4');
+
+    // S1 sequence placeholder check
+    const { result: s1Result } = renderHook(() => useSceneMedia('s1'));
+    expect(s1Result.current.type).toBe('sequence');
+    expect(s1Result.current.isPlaceholder).toBe(true);
+    expect(s1Result.current.frameCount).toBe(60);
+    expect(typeof s1Result.current.getFrameUrl).toBe('function');
+    expect(s1Result.current.getFrameUrl(0)).toContain('/story/s1/desktop/0000.webp');
   });
 
   it('loads valid sequence scene from manifest successfully', async () => {

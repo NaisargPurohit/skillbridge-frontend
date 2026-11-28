@@ -10,7 +10,10 @@ import { Input } from '../components/ui/Input.jsx';
 import { KeyRound, ArrowLeft, MailCheck, AlertCircle } from 'lucide-react';
 
 const forgotPasswordSchema = z.object({
-  email: z.string().email('Please enter a valid campus email address'),
+  email: z
+    .string()
+    .email('Please enter a valid campus email address')
+    .max(255, 'Email address must be at most 255 characters'),
 });
 
 export function ForgotPasswordPage() {

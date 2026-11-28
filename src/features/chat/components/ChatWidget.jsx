@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useContext } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { ChatMessage } from './ChatMessage.jsx';
-import { sendChatMessage, clearChatSession } from '../api/chatApi.js';
-import { getChatSessionId, resetChatSessionId } from '../utils/session.js';
+import { sendChatMessage, clearChatSession, getChatSession } from '../api/chatApi.js';
+import { getChatSessionId, setChatSessionId, resetChatSessionId } from '../utils/session.js';
+import { AuthContext } from '../../auth/AuthContext.jsx';
 import { MessageSquare, X, Send, RotateCcw, Sparkles, Bot } from 'lucide-react';
 
 const SUGGESTED_QUESTIONS = [
@@ -39,6 +40,8 @@ function resolveFriendlyErrorMessage(err) {
 
 export function ChatWidget() {
   const location = useLocation();
+  const auth = useContext(AuthContext);
+  const isAuthenticated = auth?.status === 'authenticated';
   const [isOpen, setIsOpen] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
@@ -49,6 +52,36 @@ export function ChatWidget() {
   const inputRef = useRef(null);
   const messageEndRef = useRef(null);
   const prevOpenRef = useRef(isOpen);
+
+  // 0. Hydrate chat history from active session (only when authenticated and a backend sessionId exists)
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const sid = getChatSessionId();
+    if (!sid) return;
+
+    let cancelled = false;
+    const hydrateHistory = async () => {
+      try {
+        const res = await getChatSession(sid);
+        if (!cancelled && res?.messages && res.messages.length > 0) {
+          const formatted = res.messages.map((m, idx) => ({
+            id: m.id || `hist_${idx}`,
+            role: m.role,
+            text: m.content || m.text || '',
+            timestamp: m.createdAt ? new Date(m.createdAt).getTime() : Date.now(),
+          }));
+          setMessages(formatted);
+        }
+      } catch {
+        // On 404/400 or invalid session, start a fresh session without an error banner
+        resetChatSessionId();
+      }
+    };
+    hydrateHistory();
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated]);
 
   // 1. Landing Hero Visibility Detection
   useEffect(() => {
@@ -131,6 +164,9 @@ export function ChatWidget() {
 
     try {
       const data = await sendChatMessage(text, sessionId);
+      if (data?.sessionId) {
+        setChatSessionId(data.sessionId);
+      }
       const assistantMsg = {
         id: `ast_${Date.now()}`,
         role: 'assistant',
@@ -170,6 +206,9 @@ export function ChatWidget() {
 
     try {
       const data = await sendChatMessage(textToSend, sessionId);
+      if (data?.sessionId) {
+        setChatSessionId(data.sessionId);
+      }
       const assistantMsg = {
         id: `ast_${Date.now()}`,
         role: 'assistant',
@@ -197,10 +236,12 @@ export function ChatWidget() {
 
   const handleClearChat = async () => {
     const sessionId = getChatSessionId();
-    try {
-      await clearChatSession(sessionId);
-    } catch {
-      // Clear locally even if API call fails
+    if (sessionId) {
+      try {
+        await clearChatSession(sessionId);
+      } catch {
+        // Clear locally even if API call fails
+      }
     }
     resetChatSessionId();
     setMessages([INITIAL_MESSAGE]);
@@ -298,7 +339,10 @@ export function ChatWidget() {
             role="log"
             aria-live="polite"
             aria-relevant="additions text"
-            className="flex-1 space-y-3 overflow-y-auto p-4"
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+            tabIndex={0}
+            aria-label="Chat messages log"
+            className="flex-1 space-y-3 overflow-y-auto p-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal/30"
           >
             {messages.map((msg) => (
               <ChatMessage key={msg.id} message={msg} onRetry={handleRetry} isSending={isSending} />

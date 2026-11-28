@@ -12,6 +12,16 @@ import { queryClient } from '../lib/api/query.js';
 
 expect.extend(toHaveNoViolations);
 
+// Polyfill requestAnimationFrame / cancelAnimationFrame for GSAP in Node / JSDOM
+if (typeof globalThis.requestAnimationFrame === 'undefined') {
+  globalThis.requestAnimationFrame = (cb) => setTimeout(cb, 16);
+  globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
+}
+if (typeof window !== 'undefined') {
+  window.requestAnimationFrame = globalThis.requestAnimationFrame;
+  window.cancelAnimationFrame = globalThis.cancelAnimationFrame;
+}
+
 // Polyfill window.matchMedia for JSDOM / GSAP ScrollTrigger
 if (typeof window !== 'undefined' && !window.matchMedia) {
   Object.defineProperty(window, 'matchMedia', {

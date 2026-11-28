@@ -19,7 +19,7 @@ export function NavbarCoinChip() {
     staleTime: 1000 * 30, // 30 seconds
   });
 
-  const balance = wallet?.balance ?? user?.coins ?? 0;
+  const balance = wallet?.balance ?? user?.coinBalance ?? user?.coins ?? 0;
 
   return (
     <Link

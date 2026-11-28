@@ -31,7 +31,7 @@ export function UpgradeDialog({
   featureNotice,
 }) {
   const { user } = useAuth();
-  const currentCoins = user?.coins ?? 0;
+  const currentCoins = user?.coinBalance ?? user?.coins ?? 0;
 
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const [eventFeatureNotice, setEventFeatureNotice] = useState(null);

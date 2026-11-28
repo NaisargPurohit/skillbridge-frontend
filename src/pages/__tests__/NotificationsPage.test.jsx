@@ -59,9 +59,52 @@ describe('NotificationsPage Component (Prompt F20)', () => {
     expect(screen.getByRole('button', { name: /Previous/i })).toBeDisabled();
   });
 
+  it('reads paginated items key and queries unread count endpoint', async () => {
+    server.use(
+      http.get('*/api/notifications', () => {
+        return HttpResponse.json({
+          success: true,
+          data: {
+            items: [
+              {
+                id: 'notif_paginated_01',
+                _id: 'notif_paginated_01',
+                type: 'system',
+                title: 'Paginated Items Title',
+                message: 'Notification body message from items array.',
+                read: false,
+                createdAt: new Date().toISOString(),
+              },
+            ],
+            total: 1,
+            page: 1,
+            limit: 5,
+            totalPages: 1,
+          },
+        });
+      }),
+      http.get('*/api/notifications/unread-count', () => {
+        return HttpResponse.json({
+          success: true,
+          data: { count: 3, unreadCount: 3 },
+        });
+      })
+    );
+
+    renderNotificationsPage();
+
+    expect(await screen.findByText('Paginated Items Title')).toBeInTheDocument();
+    expect(screen.getByText('Notification body message from items array.')).toBeInTheDocument();
+    expect(screen.getByText(/3 unread/i)).toBeInTheDocument();
+  });
+
   it('marks single notification as read when clicking read button', async () => {
     let markReadId = null;
     server.use(
+      http.patch('*/api/notifications/:id/read', ({ params }) => {
+        markReadId = params.id;
+        return HttpResponse.json({ success: true, id: params.id, isRead: true });
+      }),
       http.post('*/api/notifications/:id/read', ({ params }) => {
         markReadId = params.id;
         return HttpResponse.json({ success: true, id: params.id, isRead: true });
@@ -84,6 +127,10 @@ describe('NotificationsPage Component (Prompt F20)', () => {
   it('marks all notifications as read when clicking Mark all as read', async () => {
     let markAllReadCalled = false;
     server.use(
+      http.post('*/api/notifications/read-all', () => {
+        markAllReadCalled = true;
+        return HttpResponse.json({ success: true, count: 3 });
+      }),
       http.post('*/api/notifications/mark-all-read', () => {
         markAllReadCalled = true;
         return HttpResponse.json({ success: true, count: 3 });

@@ -1,5 +1,4 @@
 import React from 'react';
-import { SkipLink } from '../components/ui/SkipLink.jsx';
 import { Preloader } from '../components/story/Preloader.jsx';
 import { ProgressRail } from '../components/story/ProgressRail.jsx';
 import { Scene } from '../components/story/Scene.jsx';
@@ -28,8 +27,6 @@ function LandingContent() {
 
   return (
     <div className="landing-story relative min-h-screen bg-ink text-sand selection:bg-teal-soft selection:text-teal">
-      <SkipLink targetId="main-content" />
-
       {/* Preloader overlay (skipped under prefers-reduced-motion) */}
       <Preloader />
 

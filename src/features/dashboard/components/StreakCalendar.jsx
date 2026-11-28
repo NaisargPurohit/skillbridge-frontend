@@ -26,6 +26,7 @@ export function StreakCalendar({
   activeCount,
   streakCount = 14,
   streakLabel = 'Day 14',
+  nextMilestone,
   customDays,
   reduced = false,
   variant = 'dark',
@@ -90,6 +91,15 @@ export function StreakCalendar({
             >
               Active Streak
             </span>
+            {nextMilestone && (
+              <span
+                data-testid="streak-next-milestone"
+                className="ml-2 inline-flex items-center gap-1 rounded-chip border border-teal/30 bg-teal/10 px-2 py-0.5 text-[11px] font-semibold text-teal"
+              >
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                Next: Day {nextMilestone}
+              </span>
+            )}
           </div>
         </div>
 

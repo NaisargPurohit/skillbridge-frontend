@@ -12,6 +12,7 @@
 
 import { http, HttpResponse } from 'msw';
 import { ECONOMY, PRICING_COPY } from '../config/economy.js';
+import { FEEDBACK_TAGS } from '../config/feedbackTags.js';
 
 export const CONTROLLED_SKILLS = [
   'Excel',
@@ -143,7 +144,7 @@ export const MOCK_PROJECTS = [
     effort: '3 hours',
     dueDate: '2026-11-20',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_01',
       name: 'Campus Sustainability Office',
@@ -195,7 +196,7 @@ export const MOCK_PROJECTS = [
     effort: '2 hours',
     dueDate: '2026-11-15',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_02',
       name: 'Student Wellbeing Center',
@@ -242,7 +243,7 @@ export const MOCK_PROJECTS = [
     dueDate: '2026-11-25',
     compensation: 'Paid',
     paidAmount: '$60',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_03',
       name: 'Department of Biological Sciences',
@@ -290,7 +291,7 @@ export const MOCK_PROJECTS = [
     dueDate: '2026-12-01',
     compensation: 'Paid',
     paidAmount: '$90',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_04',
       name: 'Campus Facilities Office',
@@ -337,7 +338,7 @@ export const MOCK_PROJECTS = [
     effort: '5 hours',
     dueDate: '2026-11-18',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_05',
       name: 'Active Commute Coalition',
@@ -383,7 +384,7 @@ export const MOCK_PROJECTS = [
     effort: '4 hours',
     dueDate: '2026-11-22',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_06',
       name: 'Student Government Association',
@@ -504,7 +505,7 @@ export const MOCK_PROJECTS = [
     effort: '5 hours',
     dueDate: '2026-12-05',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     requester: {
       id: 'req_03',
       name: 'Department of Biological Sciences',
@@ -539,7 +540,7 @@ export const MOCK_PROJECTS = [
     effort: '2 hours',
     dueDate: '2026-11-30',
     compensation: 'Volunteer',
-    status: 'open',
+    status: 'Published',
     applied: true,
     requester: {
       id: 'req_02',
@@ -726,6 +727,11 @@ export function getMockStreakCalendar(monthStr = '2026-11') {
 }
 
 export const MOCK_STREAK = {
+  current: 5,
+  longest: 14,
+  activeToday: true,
+  freezeAvailable: true,
+  nextMilestone: 7,
   currentStreak: 5,
   longestStreak: 14,
   lastActiveDate: '2026-10-27',
@@ -1671,6 +1677,85 @@ export const MOCK_ADMIN_STATS = {
   ],
 };
 
+export const MOCK_ADMIN_AI_REPORT = {
+  period: { from: 'all-time', to: 'latest' },
+  totals: {
+    calls: 120,
+    promptTokens: 15000,
+    completionTokens: 5000,
+    totalTokens: 20000,
+    costINR: 0.05,
+    cacheHitRate: 0.15,
+    failureRate: 0.0,
+    refusalRate: 0.0,
+  },
+  latency: { p50: 35, p95: 110 },
+  byFeature: {
+    task_matching: { calls: 80, tokens: 12000, costINR: 0.03 },
+    support_chat: { calls: 40, tokens: 8000, costINR: 0.02 },
+  },
+  byModel: {
+    'gemini-1.5-flash': { calls: 100, tokens: 16000, costINR: 0.04 },
+    'gemini-1.5-pro': { calls: 20, tokens: 4000, costINR: 0.01 },
+  },
+  costProjections: {
+    users_100: 0.4,
+    users_500: 1.98,
+    users_1000: 3.96,
+    budget_limit_inr: 5000,
+  },
+  isSynthetic: true,
+};
+
+export const MOCK_ADMIN_INTEGRITY = {
+  timestamp: '2026-11-23T12:00:00.000Z',
+  clean: true,
+  errorCount: 0,
+  warningCount: 0,
+  checks: [
+    {
+      name: 'referential_integrity',
+      severity: 'error',
+      count: 0,
+      violations: [],
+    },
+    {
+      name: 'financial_ledger_integrity',
+      severity: 'error',
+      count: 0,
+      violations: [],
+    },
+    {
+      name: 'task_lifecycle_integrity',
+      severity: 'warning',
+      count: 0,
+      violations: [],
+    },
+  ],
+};
+
+export const MOCK_HEALTH = {
+  status: 'ok',
+  uptime: 12.45,
+  db: 'connected',
+};
+
+export const MOCK_HEALTH_READY = {
+  status: 'ready',
+  uptime: 14.82,
+  database: {
+    status: 'connected',
+    pingMs: 5,
+  },
+  jobs: {
+    status: 'not configured',
+  },
+  llm: {
+    provider: 'mock',
+    mode: 'mock',
+  },
+};
+
 export const MOCK_ADMIN_LLM_USAGE = {
   summary: {
     callsPerDay: 342,
@@ -2143,21 +2228,6 @@ export function resetAllMocks(options = {}) {
 }
 
 export const handlers = [
-  // POST /api/mock/reset
-  http.post('*/api/mock/reset', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-    resetAllMocks(body);
-    return HttpResponse.json({
-      success: true,
-      data: { user: currentMockUser },
-    });
-  }),
-
   // POST /api/auth/login
   http.post('*/api/auth/login', async ({ request }) => {
     let body = {};
@@ -2496,14 +2566,29 @@ export const handlers = [
       list = list.filter((p) => p.sdg?.number === sdg);
     }
 
-    // Sort order
-    if (sort === 'match') {
+    // Sort order validation against backend contract enum: newest | due | effort | relevance
+    const validSorts = ['newest', 'due', 'effort', 'relevance'];
+    if (sort && !validSorts.includes(sort)) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: `Invalid sort option '${sort}'. Allowed: ${validSorts.join(', ')}`,
+            details: [{ field: 'sort', message: 'Invalid sort parameter' }],
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (sort === 'relevance') {
       list.sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0));
     } else if (sort === 'due') {
       list.sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
     } else if (sort === 'effort') {
       list.sort((a, b) => (a.estimatedHours || 0) - (b.estimatedHours || 0));
-    } else if (sort === 'recent') {
+    } else if (sort === 'newest') {
       list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
     }
 
@@ -2531,6 +2616,7 @@ export const handlers = [
     return HttpResponse.json({
       success: true,
       data: {
+        items: paginated,
         projects: paginated,
         total,
         page,
@@ -2543,7 +2629,7 @@ export const handlers = [
   // GET /api/projects/matches
   http.get('*/api/projects/matches', () => {
     const matches = MOCK_PROJECTS
-      .filter((p) => p.status === 'open')
+      .filter((p) => p.status === 'Published' || p.status === 'open')
       .sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0))
       .slice(0, 3)
       .map((p) => ({
@@ -2572,10 +2658,118 @@ export const handlers = [
     });
   }),
 
+  // GET /api/projects/:id/match/full
+  http.get('*/api/projects/:id/match/full', ({ params, request }) => {
+    const isMockPremium = Boolean(currentMockUser?.isPremium);
+    const forceForbidden = request.headers.get('x-mock-forbidden') === 'true';
+
+    if (!isMockPremium || forceForbidden) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'PREMIUM_REQUIRED',
+            message: 'Full explainable match breakdown requires an active Premium Pass.',
+            details: { feature: 'explainable_match' },
+          },
+        },
+        { status: 403 }
+      );
+    }
+
+    const project = MOCK_PROJECTS.find((p) => p.id === params.id) || MOCK_PROJECTS[0];
+    const total = project?.matchScore || 88;
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        total,
+        components: {
+          skill: {
+            score: 92,
+            weight: 0.5,
+            details: {
+              matched: [
+                { name: 'figma', studentLevel: 4, requiredLevel: 2, weight: 2 },
+                { name: 'excel', studentLevel: 3, requiredLevel: 2, weight: 1 },
+              ],
+              missing: [
+                { name: 'accessibility', studentLevel: 1, requiredLevel: 2, weight: 1 },
+              ],
+            },
+          },
+          availability: {
+            score: 85,
+            weight: 0.15,
+            details: {
+              weeklyHours: 10,
+              effortHours: 15,
+              weeksRemaining: 2,
+              requiredWeeklyHours: 8,
+              pastDue: false,
+            },
+          },
+          reliability: {
+            score: 90,
+            weight: 0.15,
+            details: {
+              ratingAvg: 4.8,
+              ratingCount: 6,
+              onTimeRate: 100,
+              isNewStudent: false,
+            },
+          },
+          interest: {
+            score: 100,
+            weight: 0.1,
+            details: {
+              matchedSdgs: [project?.sdg || 13],
+              matchedSkills: ['figma'],
+              studentHasInterests: true,
+            },
+          },
+          activity: {
+            score: 80,
+            weight: 0.1,
+            details: {
+              activeDaysLast30: 20,
+            },
+          },
+        },
+        reasons: [
+          `Strong overlap with required skills (${project?.skills?.slice(0, 2)?.join(', ') || 'Figma, Excel'}).`,
+          'Availability of 10 hrs/week easily satisfies the 8 hrs/week estimate.',
+          'Direct alignment with your SDG interest areas.',
+        ],
+        improvements: [
+          { action: 'add_skill', tip: 'Verify Accessibility (WCAG) to raise your match score to 95%+', points: 8 },
+          { action: 'streak', tip: 'Maintain a 5-day active streak to gain priority review status from verified requesters.', points: 5 },
+        ],
+      },
+    });
+  }),
+
+  // GET /api/projects/:id/match
+  http.get('*/api/projects/:id/match', ({ params }) => {
+    const project = MOCK_PROJECTS.find((p) => p.id === params.id) || MOCK_PROJECTS[0];
+    const total = project?.matchScore || 85;
+    return HttpResponse.json({
+      success: true,
+      data: {
+        total,
+        reason: project?.matchReason || `Matched skills for ${project?.title || 'task'}; high compatibility with student profile.`,
+      },
+    });
+  }),
+
   // GET /api/projects/:id
-  http.get('*/api/projects/:id', ({ params }) => {
-    const project = MOCK_PROJECTS.find((p) => p.id === params.id);
-    if (!project) {
+  http.get('*/api/projects/:id', ({ params, request }) => {
+    const normId = params.id?.startsWith('task_') ? params.id.replace('task_', 'proj_') : params.id;
+    const baseProject = MOCK_PROJECTS.find((p) => p.id === params.id || p.id === normId);
+    const workEntry = mockWorkProjects[params.id]?.project || mockWorkProjects[normId]?.project;
+    const reviewState = mockRequesterTaskReviews[params.id] || mockRequesterTaskReviews[normId];
+
+    if (!baseProject && !workEntry) {
       return HttpResponse.json(
         {
           success: false,
@@ -2588,12 +2782,33 @@ export const handlers = [
       );
     }
 
+    const url = new URL(request.url);
+    const isReviewContext = url.searchParams.get('context') === 'review';
+
+    let chosenStatus = baseProject?.status || 'Published';
+    let chosenRevisionsUsed = workEntry?.revisionsUsed ?? baseProject?.revisionsUsed ?? 0;
+    let chosenRevisionLimit = workEntry?.revisionLimit ?? baseProject?.revisionLimit ?? 2;
+
+    if (isReviewContext && reviewState) {
+      chosenStatus = reviewState.status;
+      chosenRevisionsUsed = reviewState.revisionsUsed ?? 1;
+      chosenRevisionLimit = reviewState.revisionLimit ?? 2;
+    } else if (workEntry && !baseProject) {
+      chosenStatus = workEntry.status;
+    }
+
+    const project = {
+      ...(workEntry || {}),
+      ...(baseProject || {}),
+      status: chosenStatus,
+      revisionsUsed: chosenRevisionsUsed,
+      revisionLimit: chosenRevisionLimit,
+      applied: appliedTaskIds.has(params.id) || Boolean(baseProject?.applied),
+    };
+
     return HttpResponse.json({
       success: true,
-      data: {
-        ...project,
-        applied: appliedTaskIds.has(project.id) || Boolean(project.applied),
-      },
+      data: project,
     });
   }),
 
@@ -2618,6 +2833,19 @@ export const handlers = [
           },
         },
         { status: 404 }
+      );
+    }
+
+    if (!_body.note || typeof _body.note !== 'string' || !_body.note.trim()) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Application note is required (max 2000 characters).',
+          },
+        },
+        { status: 400 }
       );
     }
 
@@ -2711,10 +2939,25 @@ export const handlers = [
     const coins = mockWalletBalance !== null
       ? mockWalletBalance
       : (currentMockUser ? currentMockUser.coins : 120);
+    const entries = MOCK_TRANSACTIONS.map((tx) => ({
+      ...tx,
+      id: tx.id,
+      userId: 'mock-user-1',
+      delta: tx.amount,
+      type: tx.amount > 0 ? 'earn' : 'spend',
+      reason: tx.type === 'bonus' ? 'signup_bonus' : (tx.amount > 0 ? 'task_completed' : 'task_stake'),
+      balanceAfter: coins,
+      createdAt: tx.date,
+      description: tx.description,
+      meta: {
+        note: tx.description,
+      },
+    }));
     return HttpResponse.json({
       success: true,
       data: {
         balance: coins,
+        entries,
         pendingBalance: 20,
         lifetimeEarned: coins + 120,
         transactions: MOCK_TRANSACTIONS,
@@ -2724,9 +2967,27 @@ export const handlers = [
 
   // GET /api/wallet/history
   http.get('*/api/wallet/history', () => {
+    const items = MOCK_TRANSACTIONS.map((tx) => ({
+      ...tx,
+      id: tx.id,
+      userId: 'mock-user-1',
+      delta: tx.amount,
+      type: tx.amount > 0 ? 'earn' : 'spend',
+      reason: tx.type === 'bonus' ? 'signup_bonus' : (tx.amount > 0 ? 'task_completed' : 'task_stake'),
+      balanceAfter: 120,
+      createdAt: tx.date,
+      description: tx.description,
+      meta: {
+        note: tx.description,
+      },
+    }));
     return HttpResponse.json({
       success: true,
       data: {
+        items,
+        total: items.length,
+        page: 1,
+        limit: 20,
         transactions: MOCK_TRANSACTIONS,
       },
     });
@@ -2745,7 +3006,7 @@ export const handlers = [
     const unreadCount = mockNotifications.filter((n) => !n.read).length;
     return HttpResponse.json({
       success: true,
-      data: { unreadCount },
+      data: { count: unreadCount, unreadCount },
     });
   }),
 
@@ -2763,25 +3024,18 @@ export const handlers = [
     return HttpResponse.json({
       success: true,
       data: {
+        items: paginated,
         notifications: paginated,
         unreadCount,
         page,
         limit,
+        total: totalCount,
         totalPages,
         totalCount,
       },
     });
   }),
 
-  // POST /api/notifications/:id/read
-  http.post('*/api/notifications/:id/read', ({ params }) => {
-    const notif = mockNotifications.find((n) => n.id === params.id);
-    if (notif) notif.read = true;
-    return HttpResponse.json({
-      success: true,
-      data: { id: params.id, read: true },
-    });
-  }),
 
   // PATCH /api/notifications/:id/read
   http.patch('*/api/notifications/:id/read', ({ params }) => {
@@ -2793,16 +3047,20 @@ export const handlers = [
     });
   }),
 
-  // POST /api/notifications/mark-all-read
-  http.post('*/api/notifications/mark-all-read', () => {
+  // POST /api/notifications/mark-all-read (legacy) & POST /api/notifications/read-all (contract)
+  http.post('*/api/notifications/read-all', () => {
     mockNotifications.forEach((n) => {
       n.read = true;
     });
     return HttpResponse.json({
       success: true,
-      data: { message: 'All notifications marked as read.' },
+      data: {
+        message: 'All notifications marked as read.',
+        updatedCount: mockNotifications.length,
+      },
     });
   }),
+
 
   // GET /api/streak
   http.get('*/api/streak', () => {
@@ -2830,7 +3088,7 @@ export const handlers = [
   }),
 
   // POST /api/streak/freeze
-  http.post('*/api/streak/freeze', () => {
+  http.post('*/api/streak/freeze', async ({ request }) => {
     if (!currentMockUser?.isPremium) {
       return HttpResponse.json(
         {
@@ -2847,10 +3105,20 @@ export const handlers = [
         { status: 403 }
       );
     }
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      // optional body
+    }
     mockStreakFreezeActive = true;
     return HttpResponse.json({
       success: true,
       data: {
+        frozenDate: body?.date || '2026-11-26',
+        freezeUsed: true,
+        currentStreak: 5,
+        longestStreak: 14,
         frozen: true,
         freezesRemaining: 0,
         message: 'Streak freeze successfully applied for today.',
@@ -3003,27 +3271,41 @@ export const handlers = [
     });
   }),
 
-  // PATCH /api/profile/privacy (Mock shortcut for privacy settings)
-  http.patch('*/api/profile/privacy', async ({ request }) => {
+  // PATCH /api/students/me/visibility (Contract route for student privacy)
+  http.patch('*/api/students/me/visibility', async ({ request }) => {
     let body = {};
     try {
       body = await request.json();
     } catch {
       body = {};
     }
+    const hidden = body.hidden !== undefined ? body.hidden : body.hideFromSearch;
+    const passportVisible = body.passportVisible !== undefined ? body.passportVisible : body.passportPublic;
+
     if (currentMockUser) {
-      currentMockUser = { ...currentMockUser, ...body };
-      if (body.passportPublic !== undefined && currentMockUser.id && mockPassports[currentMockUser.id]) {
-        mockPassports[currentMockUser.id].isPublic = body.passportPublic;
+      if (hidden !== undefined) {
+        currentMockUser.hidden = hidden;
+        currentMockUser.hideFromSearch = hidden;
       }
-    }
-    if (body.passportPublic !== undefined) {
-      setMockCookie('sb_passport_privacy_usr_std_01', String(body.passportPublic));
-      setMockCookie('sb_passport_privacy_pass_maya_01', String(body.passportPublic));
+      if (passportVisible !== undefined) {
+        currentMockUser.passportVisible = passportVisible;
+        currentMockUser.passportPublic = passportVisible;
+        const targetId = currentMockUser.id || 'usr_std_01';
+        if (mockPassports[targetId]) {
+          mockPassports[targetId].isPublic = passportVisible;
+        }
+        setMockCookie("sb_passport_privacy_" + targetId, String(passportVisible));
+        setMockCookie("sb_passport_privacy_" + targetId, String(passportVisible));
+      }
     }
     return HttpResponse.json({
       success: true,
-      data: currentMockUser,
+      data: {
+        hidden: currentMockUser?.hidden ?? false,
+        passportVisible: currentMockUser?.passportVisible ?? true,
+        hideFromSearch: currentMockUser?.hidden ?? false,
+        passportPublic: currentMockUser?.passportVisible ?? true,
+      },
     });
   }),
 
@@ -3092,16 +3374,147 @@ export const handlers = [
     });
   }),
 
-  // GET /api/privacy/retention (Prompt F27)
+  // GET /api/privacy/disclosures (Contract route)
+  http.get('*/api/privacy/disclosures', () => {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        disclosure:
+          'When you view a student profile on SkillBridge as a verified requester, your verified organisation name is visible to that student in their profile view insights. Individual accounts and personal names are never revealed. Profile view records are retained for 30 days before automatic deletion.',
+        text:
+          'When you view a student profile on SkillBridge as a verified requester, your verified organisation name is visible to that student in their profile view insights. Individual accounts and personal names are never revealed. Profile view records are retained for 30 days before automatic deletion.',
+        profileViews: {
+          retentionDays: 30,
+          organisationVisible: true,
+          individualNamesVisible: false,
+        },
+        protectedAttributesExcluded: [
+          'gender',
+          'caste',
+          'religion',
+          'collegeYear',
+          'gpa',
+          'grades',
+        ],
+      },
+    });
+  }),
+
+  // GET /api/privacy/export (Contract route)
+  http.get('*/api/privacy/export', () => {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        user: {
+          id: currentMockUser?.id || 'usr_std_01',
+          name: currentMockUser?.name || 'Maya Lin',
+          email: currentMockUser?.email || 'maya.lin@campus.edu',
+          role: currentMockUser?.role || 'student',
+        },
+        profile: {
+          bio: 'Environmental science student passionate about campus sustainability.',
+          skills: ['Excel', 'Data Visualization', 'Research', 'Figma'],
+          sdgs: [12, 13],
+          weeklyHours: 10,
+        },
+        applications: [
+          {
+            id: 'app_01',
+            projectId: 'proj_02',
+            taskTitle: 'Design Flyer for Mental Health Peer Support',
+            status: 'applied',
+            createdAt: '2026-11-04T10:00:00Z',
+          },
+        ],
+        submissions: [],
+        feedback: [],
+        ledger: [
+          {
+            id: 'tx_01',
+            amount: 50,
+            type: 'onboarding_grant',
+            description: 'Campus onboarding bonus',
+            createdAt: '2026-11-01T00:00:00Z',
+          },
+        ],
+        notifications: [],
+        exportTimestamp: new Date().toISOString(),
+      },
+    });
+  }),
+
+  // POST /api/privacy/delete-account (Contract route)
+  http.post('*/api/privacy/delete-account', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const confirmVal = body.confirm || body.confirmation;
+    if (confirmVal !== 'DELETE') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Must provide confirmation: "DELETE"',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (body.hasActiveWork || request.headers.get('x-mock-active-work') === 'true') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'ACTIVE_WORK',
+            message: 'Cannot delete account while you have active tasks or reviews in progress. Complete or withdraw them first.',
+          },
+        },
+        { status: 409 }
+      );
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        message: 'Account deleted and personal data anonymised successfully',
+        userId: currentMockUser?.id || 'usr_std_01',
+      },
+    });
+  }),
+
+  // GET /api/privacy/retention (Prompt F27 & Round 1 contract alignment)
   http.get('*/api/privacy/retention', () => {
     return HttpResponse.json({
       success: true,
       data: {
+        profileViews: '30 days before automatic deletion',
+        chatSessions: '90 days for temporary support sessions',
+        notifications: '60 days in user notification inbox',
         activeAccounts: 'Retained while account is active plus 365 days after last login',
         passportRecords: '5 years after graduation or last activity for verification',
         taskApplications: 'Deleted 30 days after task assignment concludes',
         auditLogs: '90 days for security review and anomaly detection',
-        messages: '180 days after project signoff',
+        messages: '90 days after project signoff',
+        retention: {
+          profileViews: 30,
+          chatSessions: 90,
+          notifications: 60,
+          account: 365,
+          audit: 90,
+        },
+        days: {
+          profileViews: 30,
+          chatSessions: 90,
+          notifications: 60,
+          account: 365,
+          audit: 90,
+        },
       },
     });
   }),
@@ -3114,7 +3527,7 @@ export const handlers = [
       // empty
     }
 
-    const { message = '', sessionId = 'sess_default' } = body;
+    const { message = '', sessionId = '507f1f77bcf86cd799439011' } = body;
     const lower = message.toLowerCase();
 
     // Simulated error triggers
@@ -3225,47 +3638,6 @@ export const handlers = [
     });
   }),
 
-  // GET /api/projects/:id/work (Prompt F21)
-  http.get('*/api/projects/:id/work', ({ params }) => {
-    const { id } = params;
-    const work = mockWorkProjects[id];
-    if (!work) {
-      const p = MOCK_PROJECTS.find((proj) => proj.id === id);
-      if (!p) {
-        return HttpResponse.json(
-          {
-            success: false,
-            error: {
-              code: 'NOT_FOUND',
-              message: `Project #${id} was not found.`,
-            },
-          },
-          { status: 404 }
-        );
-      }
-      return HttpResponse.json({
-        success: true,
-        data: {
-          project: {
-            ...p,
-            currentStep: 1,
-            revisionLimit: 2,
-            revisionsUsed: 0,
-            status: 'assigned',
-          },
-          submissions: [],
-          feedback: { status: 'not_started', studentReview: null, requesterReview: null, isRevealed: false },
-          stake: p.compensation === 'Paid' ? { status: 'held', amount: 30, required: true } : null,
-        },
-      });
-    }
-
-    return HttpResponse.json({
-      success: true,
-      data: work,
-    });
-  }),
-
   // POST /api/projects/:id/submit (Prompt F21)
   http.post('*/api/projects/:id/submit', async ({ params, request }) => {
     const { id } = params;
@@ -3316,6 +3688,26 @@ export const handlers = [
       body = await request.json();
     } catch {
       body = {};
+    }
+
+    if (
+      !body.links ||
+      !Array.isArray(body.links) ||
+      body.links.length === 0 ||
+      !body.note ||
+      typeof body.note !== 'string' ||
+      !body.note.trim()
+    ) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Both submission note and deliverable links are required.',
+          },
+        },
+        { status: 400 }
+      );
     }
 
     const newSub = {
@@ -3381,8 +3773,73 @@ export const handlers = [
       body = {};
     }
 
+    if (!body.ratings || typeof body.ratings !== 'object') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Ratings object is required.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (body.tags && Array.isArray(body.tags)) {
+      const hasInvalidTag = body.tags.some((t) => !FEEDBACK_TAGS.includes(t));
+      if (hasInvalidTag) {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Invalid feedback tag',
+            },
+          },
+          { status: 400 }
+        );
+      }
+    }
+
     const isRequesterReview =
       body.ratings?.quality !== undefined || body.ratings?.timeliness !== undefined;
+
+    if (isRequesterReview) {
+      if (
+        body.ratings.quality === undefined ||
+        body.ratings.communication === undefined ||
+        body.ratings.timeliness === undefined
+      ) {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Requester review requires quality, communication, and timeliness ratings.',
+            },
+          },
+          { status: 400 }
+        );
+      }
+    } else {
+      if (
+        body.ratings.clarity === undefined ||
+        (body.ratings.responsiveness === undefined && body.ratings.communication === undefined) ||
+        body.ratings.fairness === undefined
+      ) {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Student review requires clarity, responsiveness, and fairness ratings.',
+            },
+          },
+          { status: 400 }
+        );
+      }
+    }
 
     if (isRequesterReview) {
       const studentReview = work.feedback?.studentReview || {
@@ -3472,70 +3929,33 @@ export const handlers = [
   }),
 
   // ==========================================
-  // ADMIN & MODERATION CONSOLE (Prompt F23)
+  // ADMIN & MODERATION CONSOLE (Prompt F23 & Live Contract)
   // ==========================================
 
-  // GET /api/admin/organisations?status=pending
-  http.get('*/api/admin/organisations', ({ request }) => {
+  // GET /api/admin/orgs (contract) & GET /api/admin/organisations (legacy)
+  http.get('*/api/admin/orgs', ({ request }) => {
     const url = new URL(request.url);
     const status = url.searchParams.get('status') || 'pending';
 
     let filtered = adminOrganisations;
     if (status && status !== 'all') {
-      filtered = adminOrganisations.filter((o) => o.status === status);
+      filtered = adminOrganisations.filter((o) => o.status === status || (status === 'verified' && o.status === 'approved'));
     }
 
     return HttpResponse.json({
       success: true,
       data: {
+        items: filtered,
         organisations: filtered,
         total: filtered.length,
+        page: 1,
+        limit: 20,
       },
     });
   }),
 
-  // POST /api/admin/organisations/:id/approve
-  http.post('*/api/admin/organisations/:id/approve', ({ params }) => {
-    const { id } = params;
-    const org = adminOrganisations.find((o) => o.id === id);
-
-    if (!org) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'NOT_FOUND',
-            message: 'Organisation verification request not found.',
-          },
-        },
-        { status: 404 }
-      );
-    }
-
-    org.status = 'approved';
-
-    adminAuditLogs.unshift({
-      id: `aud_${Date.now()}`,
-      action: 'APPROVED_ORGANIZATION',
-      targetType: 'organisation',
-      targetId: org.id,
-      targetName: org.name,
-      actorName: currentMockUser?.name || 'Admin Sarah',
-      actorEmail: currentMockUser?.email || 'admin@skillbridge.edu',
-      details: `Approved verification request for ${org.name}.`,
-      timestamp: new Date().toISOString(),
-    });
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisation: org,
-      },
-    });
-  }),
-
-  // POST /api/admin/organisations/:id/reject
-  http.post('*/api/admin/organisations/:id/reject', async ({ params, request }) => {
+  // PATCH /api/admin/orgs/:id/verify (Contract route)
+  http.patch('*/api/admin/orgs/:id/verify', async ({ params, request }) => {
     const { id } = params;
     let body = {};
     try {
@@ -3544,18 +3964,16 @@ export const handlers = [
       body = {};
     }
 
+    const decision = body.decision; // 'approve' | 'reject'
     const reason = (body.reason || '').trim();
 
-    if (!reason) {
+    if (!decision || (decision !== 'approve' && decision !== 'reject')) {
       return HttpResponse.json(
         {
           success: false,
           error: {
             code: 'VALIDATION_ERROR',
-            message: 'Rejection reason is required.',
-            details: {
-              reason: 'Please provide a valid reason for rejecting this organisation.',
-            },
+            message: 'Invalid decision. Must be "approve" or "reject".',
           },
         },
         { status: 400 }
@@ -3576,20 +3994,53 @@ export const handlers = [
       );
     }
 
-    org.status = 'rejected';
-    org.rejectionReason = reason;
+    if (decision === 'reject') {
+      if (!reason) {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Rejection reason is required.',
+              details: {
+                reason: 'Please provide a valid reason for rejecting this organisation.',
+              },
+            },
+          },
+          { status: 400 }
+        );
+      }
+      org.status = 'rejected';
+      org.rejectionReason = reason;
 
-    adminAuditLogs.unshift({
-      id: `aud_${Date.now()}`,
-      action: 'REJECTED_ORGANIZATION',
-      targetType: 'organisation',
-      targetId: org.id,
-      targetName: org.name,
-      actorName: currentMockUser?.name || 'Admin Sarah',
-      actorEmail: currentMockUser?.email || 'admin@skillbridge.edu',
-      details: `Rejected organisation: ${reason}`,
-      timestamp: new Date().toISOString(),
-    });
+      adminAuditLogs.unshift({
+        id: `aud_${Date.now()}`,
+        action: 'REJECTED_ORGANIZATION',
+        targetType: 'organisation',
+        targetId: org.id,
+        targetName: org.name,
+        actorName: currentMockUser?.name || 'Admin Sarah',
+        actorEmail: currentMockUser?.email || 'admin@skillbridge.edu',
+        details: `Rejected verification request: ${reason}`,
+        timestamp: new Date().toISOString(),
+      });
+    } else {
+      org.status = 'verified';
+      org.isApproved = true;
+      org.rejectionReason = null;
+
+      adminAuditLogs.unshift({
+        id: `aud_${Date.now()}`,
+        action: 'APPROVED_ORGANIZATION',
+        targetType: 'organisation',
+        targetId: org.id,
+        targetName: org.name,
+        actorName: currentMockUser?.name || 'Admin Sarah',
+        actorEmail: currentMockUser?.email || 'admin@skillbridge.edu',
+        details: `Approved verification request for ${org.name}.`,
+        timestamp: new Date().toISOString(),
+      });
+    }
 
     return HttpResponse.json({
       success: true,
@@ -3597,6 +4048,81 @@ export const handlers = [
         organisation: org,
       },
     });
+  }),
+
+  // POST /api/reports (Contract route)
+  http.post('*/api/reports', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const { targetType, targetId, reason, details, note } = body;
+    const validTargetTypes = ['project', 'user', 'feedback', 'organisation'];
+    const validReasons = ['spam', 'unsafe', 'misleading', 'harassment', 'other'];
+
+    if (!targetType || !validTargetTypes.includes(targetType)) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: `targetType must be one of: ${validTargetTypes.join(', ')}`,
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!targetId || typeof targetId !== 'string') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'targetId is required.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!reason || !validReasons.includes(reason)) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: `reason must be one of: ${validReasons.join(', ')}`,
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const newReport = {
+      id: `rep_${Date.now()}`,
+      reporterId: currentMockUser?.id || 'usr_std_01',
+      targetType,
+      targetId,
+      reason,
+      details: details || note || '',
+      status: 'open',
+      actionBy: null,
+      actionNote: null,
+      actionAt: null,
+      createdAt: new Date().toISOString(),
+    };
+
+    return HttpResponse.json(
+      {
+        success: true,
+        data: newReport,
+      },
+      { status: 201 }
+    );
   }),
 
   // GET /api/admin/reports?status=...
@@ -3612,14 +4138,17 @@ export const handlers = [
     return HttpResponse.json({
       success: true,
       data: {
+        items: filtered,
         reports: filtered,
         total: filtered.length,
+        page: 1,
+        limit: 20,
       },
     });
   }),
 
-  // POST /api/admin/reports/:id/action
-  http.post('*/api/admin/reports/:id/action', async ({ params, request }) => {
+  // PATCH /api/admin/reports/:id (Contract route)
+  http.patch('*/api/admin/reports/:id', async ({ params, request }) => {
     const { id } = params;
     let body = {};
     try {
@@ -3630,6 +4159,19 @@ export const handlers = [
 
     const action = body.action || '';
     const note = (body.note || '').trim();
+
+    if (!['dismiss', 'remove_content', 'suspend_user', 'warn'].includes(action)) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Action must be one of: dismiss, remove_content, suspend_user, warn.',
+          },
+        },
+        { status: 400 }
+      );
+    }
 
     if (!note) {
       return HttpResponse.json(
@@ -3692,8 +4234,8 @@ export const handlers = [
     });
   }),
 
-  // GET /api/admin/audit-log?page=1&limit=10
-  http.get('*/api/admin/audit-log', ({ request }) => {
+  // GET /api/admin/audit (contract)
+  http.get('*/api/admin/audit', ({ request }) => {
     const url = new URL(request.url);
     const page = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10));
     const limit = Math.max(1, parseInt(url.searchParams.get('limit') || '10', 10));
@@ -3704,7 +4246,11 @@ export const handlers = [
     return HttpResponse.json({
       success: true,
       data: {
+        items: pagedLogs,
         logs: pagedLogs,
+        total: adminAuditLogs.length,
+        page,
+        limit,
         pagination: {
           page,
           limit,
@@ -3727,6 +4273,78 @@ export const handlers = [
         },
         tasksByStatus: MOCK_ADMIN_STATS.tasksByStatus,
       },
+    });
+  }),
+
+  // GET /api/admin/ai-report
+  http.get('*/api/admin/ai-report', ({ request }) => {
+    if (!currentMockUser || (currentMockUser.role !== 'admin' && currentMockUser.role !== 'moderator')) {
+      return HttpResponse.json(
+        { success: false, error: { code: 'FORBIDDEN', message: 'Moderator role required' } },
+        { status: 403 }
+      );
+    }
+    const url = new URL(request.url);
+    if (url.searchParams.get('format') === 'csv') {
+      const csvData = [
+        'section,metric,value',
+        'totals,calls,120',
+        'totals,promptTokens,15000',
+        'totals,completionTokens,5000',
+        'totals,totalTokens,20000',
+        'totals,costINR,0.05',
+        'totals,cacheHitRate,0.15',
+        'totals,failureRate,0.0',
+        'latency,p50,35',
+        'latency,p95,110',
+        'costProjections,users_100,0.40',
+        'costProjections,users_500,1.98',
+        'costProjections,users_1000,3.96',
+        'costProjections,budget_limit_inr,5000',
+      ].join('\n');
+      return new HttpResponse(csvData, {
+        headers: {
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="ai-telemetry-report.csv"',
+        },
+      });
+    }
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_ADMIN_AI_REPORT,
+    });
+  }),
+
+  // GET /api/admin/integrity
+  http.get('*/api/admin/integrity', () => {
+    if (!currentMockUser || (currentMockUser.role !== 'admin' && currentMockUser.role !== 'moderator')) {
+      return HttpResponse.json(
+        { success: false, error: { code: 'FORBIDDEN', message: 'Moderator role required' } },
+        { status: 403 }
+      );
+    }
+    return HttpResponse.json({
+      success: true,
+      data: {
+        ...MOCK_ADMIN_INTEGRITY,
+        timestamp: new Date().toISOString(),
+      },
+    });
+  }),
+
+  // GET /api/health
+  http.get('*/api/health', () => {
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_HEALTH,
+    });
+  }),
+
+  // GET /api/health/ready
+  http.get('*/api/health/ready', () => {
+    return HttpResponse.json({
+      success: true,
+      data: MOCK_HEALTH_READY,
     });
   }),
 
@@ -3753,8 +4371,8 @@ export const handlers = [
     });
   }),
 
-  // GET /api/organisations/me
-  http.get('*/api/organisations/me', () => {
+  // GET /api/orgs/me (contract)
+  http.get('*/api/orgs/me', () => {
     return HttpResponse.json({
       success: true,
       data: {
@@ -3763,8 +4381,52 @@ export const handlers = [
     });
   }),
 
-  // POST /api/organisations
-  http.post('*/api/organisations', async ({ request }) => {
+  // POST /api/orgs (contract)
+  http.post('*/api/orgs', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    if (!body.name || !body.department) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Organisation name and department are required.',
+            details: {
+              name: !body.name ? 'Organisation name is required.' : null,
+              department: !body.department ? 'Department is required.' : null,
+            },
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    mockRequesterOrganisation = {
+      ...mockRequesterOrganisation,
+      ...body,
+      status: 'pending',
+      rejectionReason: null,
+    };
+
+    return HttpResponse.json(
+      {
+        success: true,
+        data: {
+          organisation: mockRequesterOrganisation,
+        },
+      },
+      { status: 201 }
+    );
+  }),
+
+  // PUT /api/orgs/me (contract)
+  http.put('*/api/orgs/me', async ({ request }) => {
     let body = {};
     try {
       body = await request.json();
@@ -3804,75 +4466,8 @@ export const handlers = [
     });
   }),
 
-  // PUT /api/organisations/me
-  http.put('*/api/organisations/me', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    if (!body.name || !body.department) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'VALIDATION_ERROR',
-            message: 'Organisation name and department are required.',
-            details: {
-              name: !body.name ? 'Organisation name is required.' : null,
-              department: !body.department ? 'Department is required.' : null,
-            },
-          },
-        },
-        { status: 400 }
-      );
-    }
-
-    mockRequesterOrganisation = {
-      ...mockRequesterOrganisation,
-      ...body,
-      status: 'pending',
-      rejectionReason: null,
-    };
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisation: mockRequesterOrganisation,
-      },
-    });
-  }),
-
-  // POST /api/organisations/status-toggle (DEV helper for verifying Pending, Verified, Rejected)
-  http.post('*/api/organisations/status-toggle', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-
-    const nextStatus = body.status || 'verified';
-    mockRequesterOrganisation.status = nextStatus;
-    if (nextStatus === 'rejected') {
-      mockRequesterOrganisation.rejectionReason =
-        body.reason || 'Missing required departmental faculty endorsement letter.';
-    } else {
-      mockRequesterOrganisation.rejectionReason = null;
-    }
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        organisation: mockRequesterOrganisation,
-      },
-    });
-  }),
-
-  // POST /api/projects/draft
-  http.post('*/api/projects/draft', async ({ request }) => {
+  // POST /api/projects (Contract: create draft project)
+  http.post('*/api/projects', async ({ request }) => {
     let body = {};
     try {
       body = await request.json();
@@ -3891,12 +4486,14 @@ export const handlers = [
       success: true,
       data: {
         task: draftTask,
+        id: draftTask.id,
       },
     });
   }),
 
-  // POST /api/projects/publish
-  http.post('*/api/projects/publish', async ({ request }) => {
+  // PUT /api/projects/:id (Contract: update draft or project)
+  http.put('*/api/projects/:id', async ({ params, request }) => {
+    const { id } = params;
     let body = {};
     try {
       body = await request.json();
@@ -3904,42 +4501,74 @@ export const handlers = [
       body = {};
     }
 
-    const errors = {};
-    if (!body.title || body.title.trim().length < 5) {
-      errors.title = 'Title is required and must be at least 5 characters.';
-    }
-    if (!body.deliverable || body.deliverable.trim().length < 10) {
-      errors.deliverable = 'Deliverable description is required (at least 10 characters).';
-    }
-    if (!body.criteria || !Array.isArray(body.criteria) || body.criteria.filter((c) => c && c.text && c.text.trim()).length === 0) {
-      errors.criteria = 'At least one verifiable acceptance criterion is required.';
-    }
-    if (!body.skills || !Array.isArray(body.skills) || body.skills.length === 0) {
-      errors.skills = 'At least one skill must be assigned to this task.';
-    }
-    if (!body.effort) {
-      errors.effort = 'Estimated effort in hours is required.';
-    }
-    if (!body.dueDate) {
-      errors.dueDate = 'Due date is required.';
-    }
+    const updatedTask = {
+      id,
+      ...body,
+      updatedAt: new Date().toISOString(),
+    };
 
-    if (Object.keys(errors).length > 0) {
+    return HttpResponse.json({
+      success: true,
+      data: {
+        task: updatedTask,
+        id,
+      },
+    });
+  }),
+
+    // DELETE /api/projects/:id (Contract: delete draft project)
+  http.delete('*/api/projects/:id', ({ params }) => {
+    const { id } = params;
+    if (id === 'proj_non_draft') {
       return HttpResponse.json(
         {
           success: false,
           error: {
-            code: 'VALIDATION_ERROR',
-            message: 'Scope Clarity Card validation failed.',
-            details: errors,
+            code: 'CANNOT_DELETE_NON_DRAFT',
+            message: 'Attempting to delete a Published or active project.',
           },
         },
         { status: 400 }
       );
     }
 
+    const idx = MOCK_PROJECTS.findIndex((p) => p.id === id);
+    if (idx !== -1) {
+      if (MOCK_PROJECTS[idx].status && MOCK_PROJECTS[idx].status !== 'draft') {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'CANNOT_DELETE_NON_DRAFT',
+              message: 'Attempting to delete a Published or active project.',
+            },
+          },
+          { status: 400 }
+        );
+      }
+      MOCK_PROJECTS.splice(idx, 1);
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        message: 'Project deleted successfully',
+      },
+    });
+  }),
+
+// POST /api/projects/:id/publish (Contract: publish project)
+  http.post('*/api/projects/:id/publish', async ({ params, request }) => {
+    const { id } = params;
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
     const publishedTask = {
-      id: body.id || `proj_${Date.now()}`,
+      id,
       ...body,
       status: 'open',
       publishedAt: new Date().toISOString(),
@@ -3948,7 +4577,7 @@ export const handlers = [
     mockPublishedTasks.push(publishedTask);
     mockRequesterDashboard.activeTasks.unshift({
       id: publishedTask.id,
-      title: publishedTask.title,
+      title: publishedTask.title || 'Untitled Task',
       status: 'open',
       assignedStudent: null,
       applicantsCount: 0,
@@ -3968,7 +4597,7 @@ export const handlers = [
           message: 'Task published successfully to campus discovery board.',
         },
       },
-      { status: 201 }
+      { status: 200 }
     );
   }),
 
@@ -3981,12 +4610,24 @@ export const handlers = [
       body = {};
     }
 
-    const _promptText = (body.prompt || '').toLowerCase();
+    const promptText = (body.text || body.prompt || '').trim();
+    if (!promptText) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Unstructured text is required to generate a scope card.',
+          },
+        },
+        { status: 400 }
+      );
+    }
     
     // Provide intelligent contextual Scope Card based on prompt
     const generated = {
-      title: body.prompt && body.prompt.length > 10
-        ? body.prompt.slice(0, 45).replace(/^[a-z]/, (c) => c.toUpperCase()).trim()
+      title: promptText.length > 10
+        ? promptText.slice(0, 45).replace(/^[a-z]/, (c) => c.toUpperCase()).trim()
         : 'Digitize Campus Herbarium Botanical Specimens',
       category: 'Research Initiative',
       deliverable: 'High-resolution 600 DPI scans and accompanying standardized metadata CSV spreadsheet.',
@@ -4016,12 +4657,17 @@ export const handlers = [
 
     return HttpResponse.json({
       success: true,
-      data: generated,
+      data: {
+        card: generated,
+        ...generated,
+        needsInput: ['dueDate', 'criteria', 'effort'],
+        droppedSkills: [],
+      },
     });
   }),
 
-  // GET /api/projects/:id/applicants
-  http.get('*/api/projects/:id/applicants', ({ params }) => {
+  // GET /api/projects/:id/applications (Contract) & GET /api/projects/:id/applicants (legacy)
+  http.get('*/api/projects/:id/applications', ({ params }) => {
     const { id } = params;
     const applicants = mockApplicantsMap[id] || [
       {
@@ -4054,7 +4700,6 @@ export const handlers = [
       },
     ];
 
-    // Ensure boosted applicants appear first
     const sorted = [...applicants].sort((a, b) => (b.isBoosted ? 1 : 0) - (a.isBoosted ? 1 : 0));
 
     return HttpResponse.json({
@@ -4068,8 +4713,8 @@ export const handlers = [
     });
   }),
 
-  // POST /api/projects/:id/assign
-  http.post('*/api/projects/:id/assign', async ({ params, request }) => {
+  // PATCH /api/applications/:id (Contract route for select/reject)
+  http.patch('*/api/applications/:id', async ({ params, request }) => {
     const { id } = params;
     let body = {};
     try {
@@ -4078,7 +4723,21 @@ export const handlers = [
       body = {};
     }
 
-    if (id === 'proj_already_assigned') {
+    const action = body.action; // 'select' | 'reject'
+    if (!action || (action !== 'select' && action !== 'reject')) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Invalid action. Must be "select" or "reject".',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (id === 'proj_already_assigned' || body.taskId === 'proj_already_assigned') {
       return HttpResponse.json(
         {
           success: false,
@@ -4091,104 +4750,207 @@ export const handlers = [
       );
     }
 
-    // Assign student
-    const studentId = body.studentId;
+    if (action === 'reject') {
+      return HttpResponse.json({
+        success: true,
+        data: {
+          id,
+          status: 'rejected',
+          message: 'Applicant declined.',
+        },
+      });
+    }
+
     return HttpResponse.json({
       success: true,
       data: {
-        taskId: id,
-        assignedStudentId: studentId,
-        status: 'assigned',
+        id,
+        status: 'selected',
         message: 'Task successfully assigned to student.',
       },
     });
   }),
 
-  // POST /api/projects/:id/applicants/:studentId/reject
-  http.post('*/api/projects/:id/applicants/:studentId/reject', ({ params }) => {
-    const { id, studentId } = params;
-    if (mockApplicantsMap[id]) {
-      mockApplicantsMap[id] = mockApplicantsMap[id].filter((a) => a.studentId !== studentId);
+  // DELETE /api/applications/:id (Withdraw application)
+  http.delete('*/api/applications/:id', ({ params }) => {
+    const { id } = params;
+    if (id === 'app_cannot_withdraw') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'CANNOT_WITHDRAW',
+            message: 'Application is not in applied status.',
+          },
+        },
+        { status: 400 }
+      );
     }
-
+    if (id === 'app_withdraw_blocked') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'WITHDRAW_BLOCKED',
+            message: 'Cannot withdraw after selection. Please contact the requester.',
+          },
+        },
+        { status: 409 }
+      );
+    }
     return HttpResponse.json({
       success: true,
       data: {
-        studentId,
-        status: 'rejected',
-        message: 'Applicant declined.',
+        id,
+        status: 'withdrawn',
+        message: 'Application withdrawn and stake released.',
       },
     });
   }),
 
-  // GET /api/projects/:id/review
-  http.get('*/api/projects/:id/review', ({ params }) => {
+    // POST /api/applications/:id/confirm (Contract: teammate confirmation)
+  http.post('*/api/applications/:id/confirm', async ({ params, request }) => {
     const { id } = params;
-    const work = mockWorkProjects[id];
-    const reviewState = mockRequesterTaskReviews[id];
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      // body optional
+    }
 
+    if (id === 'app_expired_invite') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'INVITE_EXPIRED',
+            message: 'The 48-hour confirmation window has expired.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    if (id === 'app_already_confirmed') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'CANNOT_CONFIRM',
+            message: 'Application is not in applied status.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const isAccepted = body?.accept !== false;
     return HttpResponse.json({
       success: true,
       data: {
-        task: {
+        confirmed: isAccepted,
+        application: {
           id,
-          title: work?.project?.title || 'Campus Solar Energy Output Dashboard Visuals',
-          status: reviewState?.status || (work?.project?.status === 'accepted' ? 'under_review' : work?.project?.status) || 'under_review',
-          revisionLimit: reviewState?.revisionLimit ?? work?.project?.revisionLimit ?? 2,
-          revisionsUsed: reviewState?.revisionsUsed ?? work?.project?.revisionsUsed ?? 1,
-          deliverable:
-            work?.project?.deliverable ||
-            'Interactive dashboard component showing daily kWh output and discrepancy summaries.',
-          compensation: work?.project?.compensation || 'Paid',
-          paidAmount: 60,
-          rewardCoins: 40,
+          status: isAccepted ? 'applied' : 'declined',
+          teamConfirmations: [
+            {
+              userId: 'usr_std_01',
+              status: isAccepted ? 'confirmed' : 'declined',
+              confirmedAt: new Date().toISOString(),
+            },
+          ],
         },
-        student: {
-          id: 'usr_std_02',
-          name: 'Elena Rostova',
-          email: 'elena.rostova@skillbridge.edu',
-          avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
+      },
+    });
+  }),
+
+// POST /api/applications/:id/boost (Boost application)
+  http.post('*/api/applications/:id/boost', ({ params }) => {
+    const { id } = params;
+    if (id === 'app_boost_limit') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'BOOST_LIMIT',
+            message: 'You have already boosted an application this week.',
+          },
         },
-        latestSubmission: {
+        { status: 409 }
+      );
+    }
+    if (id === 'app_insufficient_coins') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'INSUFFICIENT_COINS',
+            message: 'Insufficient coins to boost application.',
+          },
+        },
+        { status: 409 }
+      );
+    }
+    if (id === 'app_already_boosted') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'ALREADY_BOOSTED',
+            message: 'This application is already boosted.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+    return HttpResponse.json({
+      success: true,
+      data: {
+        id,
+        status: 'applied',
+        boosted: true,
+        message: 'Application boosted successfully.',
+      },
+    });
+  }),
+
+  // GET /api/projects/:id/submissions (Contract route)
+  http.get('*/api/projects/:id/submissions', ({ params }) => {
+    const { id } = params;
+    const work = mockWorkProjects[id];
+
+    if (work && Array.isArray(work.submissions)) {
+      return HttpResponse.json({
+        success: true,
+        data: work.submissions,
+      });
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: [
+        {
           id: 'sub_review_01',
+          projectId: id,
+          studentId: 'usr_std_02',
+          studentName: 'Elena Rostova',
+          revisionNo: 1,
           submittedAt: '2026-11-05T14:30:00Z',
+          createdAt: '2026-11-05T14:30:00Z',
           note: 'Updated graph axes with kWh labels and adjusted color contrast according to feedback.',
           links: [
             { label: 'Interactive Dashboard Preview', url: 'https://dataviz.campus.edu/solar-v2' },
             { label: 'Cleaned Dataset CSV', url: 'https://drive.google.com/file/d/solar-data' },
           ],
+          isLate: false,
+          status: 'submitted',
         },
-        feedback: reviewState?.feedback || work?.feedback || {
-          status: 'not_started',
-          isRevealed: false,
-        },
-      },
+      ],
     });
   }),
 
-  // POST /api/projects/:id/accept
-  http.post('*/api/projects/:id/accept', ({ params }) => {
-    const { id } = params;
-    if (mockRequesterTaskReviews[id]) {
-      mockRequesterTaskReviews[id].status = 'accepted';
-    }
-    if (mockWorkProjects[id]) {
-      mockWorkProjects[id].project.status = 'accepted';
-      mockWorkProjects[id].project.currentStep = 4;
-    }
-
-    return HttpResponse.json({
-      success: true,
-      data: {
-        taskId: id,
-        status: 'accepted',
-        message: 'Deliverable accepted. Please leave two-way feedback.',
-      },
-    });
-  }),
-
-  // POST /api/projects/:id/request-revision
-  http.post('*/api/projects/:id/request-revision', async ({ params, request }) => {
+  // PATCH /api/submissions/:id (Contract route for accept & revision)
+  http.patch('*/api/submissions/:id', async ({ params, request }) => {
     const { id } = params;
     let body = {};
     try {
@@ -4197,53 +4959,99 @@ export const handlers = [
       body = {};
     }
 
+    const action = body.action; // 'accept' | 'request_revision'
     const comment = (body.comment || '').trim();
-    if (!comment) {
+
+    if (!action || (action !== 'accept' && action !== 'request_revision')) {
       return HttpResponse.json(
         {
           success: false,
           error: {
             code: 'VALIDATION_ERROR',
-            message: 'A feedback comment is required when requesting a revision.',
+            message: 'Invalid action. Must be "accept" or "request_revision".',
           },
         },
         { status: 400 }
       );
     }
 
-    const work = mockWorkProjects[id] || { project: { revisionLimit: 2, revisionsUsed: 1 } };
-    if (work.project.revisionsUsed >= work.project.revisionLimit) {
-      return HttpResponse.json(
-        {
-          success: false,
-          error: {
-            code: 'REVISION_LIMIT_REACHED',
-            message: 'Maximum revision limit reached for this task.',
-          },
-        },
-        { status: 400 }
-      );
+    // Update mock reviews and work state for the target project
+    const taskKey = id.startsWith('sub_') ? 'proj_03' : id;
+    if (mockRequesterTaskReviews[taskKey]) {
+      mockRequesterTaskReviews[taskKey].status = action === 'accept' ? 'accepted' : 'revision_requested';
+      if (action === 'request_revision') {
+        mockRequesterTaskReviews[taskKey].revisionsUsed =
+          (mockRequesterTaskReviews[taskKey].revisionsUsed || 0) + 1;
+      }
+    }
+    if (mockWorkProjects[taskKey]) {
+      mockWorkProjects[taskKey].project.status = action === 'accept' ? 'accepted' : 'revision_requested';
+      if (action === 'accept') {
+        mockWorkProjects[taskKey].project.currentStep = 4;
+      }
     }
 
-    work.project.revisionsUsed += 1;
-    work.project.status = 'revision_requested';
-    if (mockRequesterTaskReviews[id]) {
-      mockRequesterTaskReviews[id].revisionsUsed += 1;
-      mockRequesterTaskReviews[id].status = 'revision_requested';
+    if (action === 'request_revision') {
+      if (!comment) {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'A feedback comment is required when requesting a revision.',
+            },
+          },
+          { status: 400 }
+        );
+      }
+
+      return HttpResponse.json({
+        success: true,
+        data: {
+          id,
+          status: 'revision_requested',
+          requesterComment: comment,
+          message: 'Revision requested from student.',
+        },
+      });
     }
 
     return HttpResponse.json({
       success: true,
       data: {
-        taskId: id,
-        status: 'revision_requested',
-        revisionsUsed: work.project.revisionsUsed,
-        revisionsLeft: work.project.revisionLimit - work.project.revisionsUsed,
-        message: 'Revision requested from student.',
+        id,
+        status: 'accepted',
+        decidedAt: new Date().toISOString(),
+        message: 'Deliverable accepted.',
       },
     });
   }),
 
+  // GET /api/projects/:id/feedback (Contract route)
+  http.get('*/api/projects/:id/feedback', ({ params }) => {
+    const { id } = params;
+    const work = mockWorkProjects[id];
+    const reviewState = mockRequesterTaskReviews[id];
+    const currentPath = typeof window !== 'undefined' ? (window.location?.pathname || '') : '';
+    const fb = (currentPath.includes('/review') && reviewState) ? (reviewState.feedback || work?.feedback) : (work?.feedback || reviewState?.feedback);
+    const isRevealed = Boolean(fb?.isRevealed || fb?.revealed || fb?.status === 'revealed');
+    const studentReview = fb?.studentReview || (fb?.fromRole === 'student' ? fb : null);
+    const requesterReview = fb?.requesterReview || (fb?.fromRole === 'requester' ? fb : null);
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        revealed: isRevealed,
+        isRevealed,
+        status: isRevealed ? 'revealed' : (studentReview ? 'waiting_for_other' : 'not_started'),
+        myFeedback: studentReview || fb || null,
+        studentReview,
+        counterpartSubmitted: Boolean(requesterReview || fb?.counterpartSubmitted),
+        counterpartFeedback: isRevealed ? requesterReview : null,
+        requesterReview: isRevealed ? requesterReview : null,
+      },
+    });
+  }),
 
   // GET /api/passport/:userId/pdf (Prompt F24)
   http.get('*/api/passport/:userId/pdf', ({ params }) => {
@@ -4373,27 +5181,127 @@ export const handlers = [
       data: {
         plans: [
           {
+            plan: '7d',
+            days: 7,
+            coins: ECONOMY.PREMIUM_7_DAYS_COST,
+            description: '7-day premium access',
             id: '7_days',
             name: '7-Day Sprint Pass',
             duration: '7 days',
-            days: 7,
             cost: ECONOMY.PREMIUM_7_DAYS_COST,
             badge: 'Popular',
-            description: 'Unlock all premium features, roadmaps, and analytics for 1 week.',
           },
           {
+            plan: '30d',
+            days: 30,
+            coins: ECONOMY.PREMIUM_30_DAYS_COST,
+            description: '30-day premium access',
             id: '30_days',
             name: '30-Day Semester Pass',
             duration: '30 days',
-            days: 30,
             cost: ECONOMY.PREMIUM_30_DAYS_COST,
             badge: 'Best Value',
-            description:
-              'Extended pass for active contributors. Save coins while building your verified Impact Passport.',
           },
+        ],
+        features: [
+          { key: 'explainable_match', name: 'Explainable Match', description: 'AI and breakdown for task matches' },
+          { key: 'profile_views', name: 'Profile Views', description: 'See who viewed your student profile' },
+          { key: 'proposal_helper', name: 'Proposal Helper', description: 'AI assistant for drafting task proposals' },
+          { key: 'analytics', name: 'Analytics', description: 'In-depth performance and activity analytics' },
+          { key: 'roadmap', name: 'Roadmap', description: 'Personalised skill and learning roadmap' },
+          { key: 'resume', name: 'Resume Generator', description: 'Export verified skill and experience resume' },
+          { key: 'saved_searches', name: 'Saved Searches', description: 'Save search filters and get alerts' },
+          { key: 'team_tasks', name: 'Team Tasks', description: 'Collaborate with peers on team tasks' },
+          { key: 'streak_freeze', name: 'Streak Freeze', description: 'Protect your active streak during missed days' },
+          { key: 'early_access', name: 'Early Access', description: '6-hour early access window to newly published tasks' },
         ],
         balance: coins,
         disclaimer: PRICING_COPY.NO_CASH_VALUE,
+      },
+    });
+  }),
+
+  // GET /api/premium/status
+  http.get('*/api/premium/status', () => {
+    if (!currentMockUser) {
+      return HttpResponse.json(
+        { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required' } },
+        { status: 401 }
+      );
+    }
+    const isPrem = Boolean(currentMockUser.isPremium);
+    return HttpResponse.json({
+      success: true,
+      data: {
+        isPremium: isPrem,
+        premiumUntil: isPrem ? new Date(Date.now() + 7 * 86400000).toISOString() : null,
+        daysRemaining: isPrem ? 7 : 0,
+        balance: currentMockUser.coins || 120,
+        features: isPrem
+          ? ['full_match', 'profile_views', 'analytics', 'ai_proposal', 'roadmap', 'streak_freeze']
+          : [],
+      },
+    });
+  }),
+
+  // GET /api/ai/chat/:sessionId
+  http.get('*/api/ai/chat/:sessionId', ({ params }) => {
+    const { sessionId } = params;
+    return HttpResponse.json({
+      success: true,
+      data: {
+        id: sessionId,
+        userId: currentMockUser?.id || 'usr_std_01',
+        messages: [
+          {
+            role: 'user',
+            content: 'How do I earn SkillCoins?',
+            createdAt: new Date(Date.now() - 3600000).toISOString(),
+          },
+          {
+            role: 'assistant',
+            content:
+              'Students earn SkillCoins through platform milestones: +100 signup bonus upon registration, +10 for completing their profile, and bounties on completed tasks.',
+            createdAt: new Date(Date.now() - 3590000).toISOString(),
+          },
+        ],
+      },
+    });
+  }),
+
+  // POST /api/skills/normalize
+  http.post('*/api/skills/normalize', async ({ request }) => {
+    const body = await request.json().catch(() => ({}));
+    const rawSkill = (body.skill || '').trim().toLowerCase();
+    if (!rawSkill) {
+      return HttpResponse.json(
+        { success: false, error: { code: 'VALIDATION_ERROR', message: 'Skill string is required' } },
+        { status: 400 }
+      );
+    }
+
+    const ALIAS_MAP = {
+      'react development': 'React',
+      'react.js': 'React',
+      'reactjs': 'React',
+      'python programming': 'Python',
+      'python3': 'Python',
+      'ui design': 'Figma',
+      'ux design': 'Figma',
+      'graphic design': 'Graphic Design',
+      'data analysis': 'Data Visualization',
+      'spreadsheets': 'Excel',
+      'writing': 'Writing',
+    };
+
+    const normalized =
+      ALIAS_MAP[rawSkill] || rawSkill.charAt(0).toUpperCase() + rawSkill.slice(1);
+    return HttpResponse.json({
+      success: true,
+      data: {
+        normalized,
+        strategy: ALIAS_MAP[rawSkill] ? 'alias' : 'fuzzy',
+        confidence: ALIAS_MAP[rawSkill] ? 0.95 : 0.75,
       },
     });
   }),
@@ -4412,10 +5320,11 @@ export const handlers = [
     }
 
     const body = await request.json().catch(() => ({}));
-    const planId = body?.planId || '7_days';
-    const cost =
-      planId === '30_days' ? ECONOMY.PREMIUM_30_DAYS_COST : ECONOMY.PREMIUM_7_DAYS_COST;
-    const days = planId === '30_days' ? 30 : 7;
+    const rawPlan = body?.plan || body?.planId || '7d';
+    const is30 = rawPlan === '30d' || rawPlan === '30_days';
+    const planId = is30 ? '30_days' : '7_days';
+    const cost = is30 ? ECONOMY.PREMIUM_30_DAYS_COST : ECONOMY.PREMIUM_7_DAYS_COST;
+    const days = is30 ? 30 : 7;
 
     const currentCoins =
       mockWalletBalance !== null ? mockWalletBalance : currentMockUser?.coins ?? 120;
@@ -4435,7 +5344,7 @@ export const handlers = [
             },
           },
         },
-        { status: 400 }
+        { status: 409 }
       );
     }
 
@@ -4445,13 +5354,15 @@ export const handlers = [
     if (currentMockUser) {
       currentMockUser.coins = remaining;
       currentMockUser.isPremium = true;
-      currentMockUser.premiumExpiresAt = new Date(Date.now() + days * 86400000).toISOString();
+      currentMockUser.premiumUntil = new Date(Date.now() + days * 86400000).toISOString();
+      currentMockUser.premiumExpiresAt = currentMockUser.premiumUntil;
       setMockCookie('sb_mock_user', JSON.stringify(currentMockUser));
     }
 
     const responseData = {
       success: true,
       isPremium: true,
+      premiumUntil: currentMockUser?.premiumUntil,
       premiumExpiresAt: currentMockUser?.premiumExpiresAt,
       coinsDeducted: cost,
       remainingBalance: remaining,
@@ -4468,45 +5379,50 @@ export const handlers = [
     });
   }),
 
-  // POST /api/premium/mock-toggle
-  http.post('*/api/premium/mock-toggle', () => {
-    if (currentMockUser) {
-      currentMockUser.isPremium = !currentMockUser.isPremium;
-    }
+  // GET /api/insights/profile-views/summary (Contract route)
+  http.get('*/api/insights/profile-views/summary', () => {
     return HttpResponse.json({
       success: true,
       data: {
-        isPremium: Boolean(currentMockUser?.isPremium),
+        count7d: 14,
+        count30d: 52,
+        isLocked: false,
+        locked: false,
       },
     });
   }),
 
-  // GET /api/profile/views
-  http.get('*/api/profile/views', () => {
+  // GET /api/insights/profile-views (Contract route)
+  http.get('*/api/insights/profile-views', () => {
     return HttpResponse.json({
       success: true,
-      data: MOCK_PROFILE_VIEWS,
+      data: {
+        items: MOCK_PROFILE_VIEWS.views || [],
+        total: MOCK_PROFILE_VIEWS.views?.length || 0,
+        page: 1,
+        limit: 20,
+      },
     });
   }),
 
-  // GET /api/analytics
-  http.get('*/api/analytics', () => {
+  // GET /api/insights/analytics (Contract route)
+  http.get('*/api/insights/analytics', () => {
     return HttpResponse.json({
       success: true,
       data: MOCK_ANALYTICS,
     });
   }),
 
-  // GET /api/skills/roadmap
-  http.get('*/api/skills/roadmap', () => {
+  // POST /api/ai/roadmap (Contract route)
+  http.post('*/api/ai/roadmap', () => {
     return HttpResponse.json({
       success: true,
       data: MOCK_ROADMAP,
     });
   }),
 
-  // POST /api/ai/proposal-helper
-  http.post('*/api/ai/proposal-helper', async () => {
+  // POST /api/ai/proposal (Contract route)
+  http.post('*/api/ai/proposal', async () => {
     if (!currentMockUser?.isPremium) {
       return HttpResponse.json(
         {
@@ -4529,12 +5445,13 @@ export const handlers = [
       data: {
         draft:
           "Hi! I am eager to contribute to this micro-task. Having completed related coursework in data management and verified tasks on my Impact Passport, I am confident in delivering clean, accessible work well before the deadline. Looking forward to collaborating!",
+        source: 'ai',
       },
     });
   }),
 
-  // POST /api/ai/resume-generator
-  http.post('*/api/ai/resume-generator', async () => {
+  // POST /api/ai/resume (Contract route)
+  http.post('*/api/ai/resume', async () => {
     if (!currentMockUser?.isPremium) {
       return HttpResponse.json(
         {
@@ -4559,20 +5476,21 @@ export const handlers = [
           "• Engineered accessible campus audit visualization for BMS Sustainability Council using React and Tailwind CSS, reducing reporting turnaround by 40% (SDG 12).\n• Collaborated with campus faculty lead to deliver fixed-scope micro-deliverable within 6 estimated hours, earning verified 5-star rating on Impact Passport.\n• Implemented responsive UI components adhering strictly to WCAG 2.2 AA accessibility standards across 10+ campus testing devices.",
         linkedinSummary:
           "Active student contributor on SkillBridge building verified campus software and sustainability tools. Experienced in React, accessible frontend architecture, and UN SDG community alignment. Impact Passport verified across multiple campus organisations.",
+        source: 'ai',
       },
     });
   }),
 
-  // GET /api/tasks/saved-searches
-  http.get('*/api/tasks/saved-searches', () => {
+  // GET /api/saved-searches (Contract route)
+  http.get('*/api/saved-searches', () => {
     return HttpResponse.json({
       success: true,
       data: mockSavedSearches,
     });
   }),
 
-  // POST /api/tasks/saved-searches
-  http.post('*/api/tasks/saved-searches', async ({ request }) => {
+  // POST /api/saved-searches (Contract route)
+  http.post('*/api/saved-searches', async ({ request }) => {
     if (!currentMockUser?.isPremium && mockSavedSearches.length >= 1) {
       return HttpResponse.json(
         {
@@ -4610,8 +5528,32 @@ export const handlers = [
     );
   }),
 
-  // DELETE /api/tasks/saved-searches/:id
-  http.delete('*/api/tasks/saved-searches/:id', ({ params }) => {
+  // PATCH /api/saved-searches/:id (Contract route)
+  http.patch('*/api/saved-searches/:id', async ({ params, request }) => {
+    const { id } = params;
+    const body = await request.json().catch(() => ({}));
+    const search = mockSavedSearches.find((s) => s.id === id);
+    if (!search) {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'Saved search not found.',
+          },
+        },
+        { status: 404 }
+      );
+    }
+    Object.assign(search, body);
+    return HttpResponse.json({
+      success: true,
+      data: search,
+    });
+  }),
+
+  // DELETE /api/saved-searches/:id (Contract route)
+  http.delete('*/api/saved-searches/:id', ({ params }) => {
     const { id } = params;
     mockSavedSearches = mockSavedSearches.filter((s) => s.id !== id);
     return HttpResponse.json({
@@ -4619,5 +5561,70 @@ export const handlers = [
       data: { id },
     });
   }),
-];
 
+  // =========================================================================
+  // DEV & TEST HELPERS (Allowlisted non-contract testing utilities)
+  // =========================================================================
+
+  // POST /api/mock/reset
+  http.post('*/api/mock/reset', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+    resetAllMocks(body);
+    return HttpResponse.json({
+      success: true,
+      data: { user: currentMockUser },
+    });
+  }),
+
+  // POST /api/organisations/status-toggle (DEV helper for verifying Pending, Verified, Rejected)
+  http.post('*/api/organisations/status-toggle', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const nextStatus = body.status || 'verified';
+    mockRequesterOrganisation.status = nextStatus;
+    if (nextStatus === 'rejected') {
+      mockRequesterOrganisation.rejectionReason =
+        body.reason || 'Missing required departmental faculty endorsement letter.';
+    } else {
+      mockRequesterOrganisation.rejectionReason = null;
+    }
+
+    return HttpResponse.json({
+      success: true,
+      data: {
+        organisation: mockRequesterOrganisation,
+      },
+    });
+  }),
+
+  // POST /api/premium/mock-toggle
+  http.post('*/api/premium/mock-toggle', () => {
+    if (currentMockUser) {
+      currentMockUser.isPremium = !currentMockUser.isPremium;
+      if (currentMockUser.isPremium) {
+        currentMockUser.premiumUntil = new Date(Date.now() + 30 * 86400000).toISOString();
+        currentMockUser.premiumExpiresAt = currentMockUser.premiumUntil;
+      } else {
+        currentMockUser.premiumUntil = null;
+        currentMockUser.premiumExpiresAt = null;
+      }
+    }
+    return HttpResponse.json({
+      success: true,
+      data: {
+        isPremium: Boolean(currentMockUser?.isPremium),
+        premiumUntil: currentMockUser?.premiumUntil,
+      },
+    });
+  }),
+];

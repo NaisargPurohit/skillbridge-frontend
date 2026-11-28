@@ -8,6 +8,7 @@ import { Textarea } from '../../../components/ui/Textarea.jsx';
 import { Button } from '../../../components/ui/Button.jsx';
 import { Badge } from '../../../components/ui/Badge.jsx';
 import { useToast } from '../../../components/ui/Toast.jsx';
+import { toCanonicalFeedbackTag, getFeedbackTagLabel } from '../../../config/feedbackTags.js';
 import {
   EyeOff,
   Clock,
@@ -40,12 +41,26 @@ export function TwoWayFeedback({
   const [comment, setComment] = useState('');
   const [commentError, setCommentError] = useState(null);
 
-  const {
-    status = 'not_started',
-    studentReview = null,
-    requesterReview = null,
-    isRevealed = false,
-  } = feedback;
+  const isRevealed = Boolean(feedback.isRevealed ?? feedback.revealed ?? false);
+  const studentReview =
+    feedback.studentReview ||
+    (feedback.myFeedback?.fromRole === 'student' ? feedback.myFeedback : null) ||
+    (feedback.counterpartFeedback?.fromRole === 'student' ? feedback.counterpartFeedback : null) ||
+    (feedback.myFeedback?.ratings?.clarity ? feedback.myFeedback : null) ||
+    (feedback.counterpartFeedback?.ratings?.clarity ? feedback.counterpartFeedback : null);
+
+  const requesterReview =
+    feedback.requesterReview ||
+    (feedback.myFeedback?.fromRole === 'requester' ? feedback.myFeedback : null) ||
+    (feedback.counterpartFeedback?.fromRole === 'requester' ? feedback.counterpartFeedback : null) ||
+    (feedback.myFeedback?.ratings?.quality ? feedback.myFeedback : null) ||
+    (feedback.counterpartFeedback?.ratings?.quality ? feedback.counterpartFeedback : null);
+
+  const status =
+    feedback.status ||
+    (isRevealed
+      ? 'revealed'
+      : (studentReview || feedback.myFeedback ? 'waiting_for_other' : 'not_started'));
 
   const isWaiting = status === 'waiting_for_other' || (Boolean(studentReview) && !isRevealed);
 
@@ -87,10 +102,10 @@ export function TwoWayFeedback({
     feedbackMutation.mutate({
       ratings: {
         clarity: clarityRating,
-        communication: communicationRating,
+        responsiveness: communicationRating,
         fairness: fairnessRating,
       },
-      tags: selectedTags,
+      tags: selectedTags.map(toCanonicalFeedbackTag).filter(Boolean),
       comment: comment.trim(),
     });
   };
@@ -178,7 +193,7 @@ export function TwoWayFeedback({
                     key={t}
                     className="rounded-chip border border-teal/20 bg-white px-2 py-0.5 text-[10px] font-semibold text-teal"
                   >
-                    {t}
+                    {getFeedbackTagLabel(t)}
                   </span>
                 ))}
               </div>
@@ -222,7 +237,7 @@ export function TwoWayFeedback({
                     key={t}
                     className="rounded-chip border border-teal/20 bg-white px-2 py-0.5 text-[10px] font-semibold text-teal"
                   >
-                    {t}
+                    {getFeedbackTagLabel(t)}
                   </span>
                 ))}
               </div>
@@ -392,6 +407,7 @@ export function TwoWayFeedback({
         <div className="pt-2">
           <Button
             type="submit"
+            onClick={handleSubmit}
             variant="primary"
             size="lg"
             className="w-full justify-center sm:w-auto"

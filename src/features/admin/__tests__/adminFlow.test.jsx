@@ -9,6 +9,8 @@ import { AuthContext } from '../../auth/AuthContext.jsx';
 import { ProtectedRoute } from '../../auth/ProtectedRoute.jsx';
 import { AdminPage } from '../../../pages/AdminPage.jsx';
 import { MOCK_ADMIN, MOCK_STUDENT, resetMockUser, setMockUser } from '../../../mocks/handlers.js';
+import { http, HttpResponse } from 'msw';
+import { server } from '../../../mocks/server.js';
 
 function renderAdminApp(initialPath = '/admin', authUser = MOCK_ADMIN) {
   const queryClient = new QueryClient({
@@ -211,6 +213,40 @@ describe('Admin / Moderator Console Flow (Prompt F23)', () => {
           screen.queryByRole('dialog', { name: /reject robotics & ai club\?/i })
         ).not.toBeInTheDocument();
       });
+    });
+
+    it('handles backend pageResult shape with items array for organisations', async () => {
+      server.use(
+        http.get('*/api/admin/orgs', () => {
+          return HttpResponse.json({
+            success: true,
+            data: {
+              items: [
+                {
+                  id: 'org_page_result_01',
+                  _id: 'org_page_result_01',
+                  name: 'PageResult Robotics Lab',
+                  type: 'club',
+                  category: 'Student Club',
+                  department: 'Engineering',
+                  status: 'pending',
+                  createdAt: '2026-11-01T10:00:00Z',
+                },
+              ],
+              total: 1,
+              page: 1,
+              limit: 10,
+              totalPages: 1,
+            },
+          });
+        })
+      );
+
+      const user = userEvent.setup();
+      renderAdminApp();
+
+      await user.click(screen.getByRole('tab', { name: /organisations/i }));
+      expect(await screen.findByText('PageResult Robotics Lab')).toBeInTheDocument();
     });
   });
 
@@ -444,6 +480,49 @@ describe('Admin / Moderator Console Flow (Prompt F23)', () => {
       expect(screen.getByText('91.2%')).toBeInTheDocument();
       expect(screen.getByText('rule-based-fallback')).toBeInTheDocument();
       expect(screen.getByText('gemini-1.5-pro')).toBeInTheDocument();
+    });
+
+    it('renders AI telemetry metrics, INR contract costs, synthetic disclaimer, and handles CSV export', async () => {
+      const user = userEvent.setup();
+      renderAdminApp();
+
+      await user.click(screen.getByRole('tab', { name: /ai usage/i }));
+      expect(await screen.findByText('Campus AI Cost & Token Volume (Contract Telemetry)')).toBeInTheDocument();
+
+      // Incurred cost in INR and total tokens
+      expect(screen.getByText('₹0.05')).toBeInTheDocument();
+      expect(screen.getByText('20,000')).toBeInTheDocument();
+
+      // Synthetic disclaimer
+      expect(screen.getByRole('note', { name: /synthetic evaluation disclaimer/i })).toBeInTheDocument();
+      expect(screen.getByText(/staging metrics and token volume contain simulated benchmarks/i)).toBeInTheDocument();
+
+      // CSV export button
+      const csvBtn = screen.getByRole('button', { name: /download ai telemetry csv report/i });
+      expect(csvBtn).toBeInTheDocument();
+      await user.click(csvBtn);
+    });
+
+    it('renders system health and platform integrity cards on stats tab with refresh action', async () => {
+      const user = userEvent.setup();
+      renderAdminApp();
+
+      await user.click(screen.getByRole('tab', { name: /stats/i }));
+      expect(await screen.findByText('System Health & Platform Integrity')).toBeInTheDocument();
+
+      // System Health Card
+      expect(screen.getByText('System Health & Liveness')).toBeInTheDocument();
+      expect(screen.getByText(/database connectivity/i)).toBeInTheDocument();
+      expect(screen.getByText(/connected/i)).toBeInTheDocument();
+
+      // Platform Integrity Card
+      expect(screen.getByText('Database & Ledger Integrity')).toBeInTheDocument();
+      expect(screen.getByText(/clean \(0 violations\)/i)).toBeInTheDocument();
+
+      // Refresh action
+      const refreshBtn = screen.getByRole('button', { name: /run database and platform integrity verification/i });
+      expect(refreshBtn).toBeInTheDocument();
+      await user.click(refreshBtn);
     });
   });
 

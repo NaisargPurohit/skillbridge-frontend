@@ -9,6 +9,8 @@ import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { ScopeCardPreview } from '../features/tasks/index.js';
+import { normalizeProjectStatus, isCompleted, PROJECT_STATUS } from '../lib/projectStatus.js';
+import { getTaskTitle } from '../lib/taskHelpers.js';
 import {
   SubmissionHistory,
   SubmitWorkForm,
@@ -32,16 +34,18 @@ const WORKFLOW_STEPS = [
 
 function mapStatusToStep(status, currentStep) {
   if (typeof currentStep === 'number') return currentStep;
-  switch (status) {
-    case 'applied':
+  const s = normalizeProjectStatus(status);
+  switch (s) {
+    case PROJECT_STATUS.PUBLISHED:
       return 0;
-    case 'assigned':
+    case PROJECT_STATUS.ASSIGNED:
       return 1;
-    case 'submitted':
+    case PROJECT_STATUS.SUBMITTED:
       return 2;
-    case 'revision_requested':
+    case PROJECT_STATUS.REVISION:
       return 3;
-    case 'accepted':
+    case PROJECT_STATUS.ACCEPTED:
+    case PROJECT_STATUS.CLOSED:
       return 4;
     default:
       return 1;
@@ -60,8 +64,23 @@ export function WorkPage() {
   } = useQuery({
     queryKey: queryKeys.work.project(projectId),
     queryFn: async () => {
-      const res = await apiClient.get(`/api/projects/${projectId}/work`);
-      return res?.data ?? res;
+      const [projectRes, submissionsRes, feedbackRes, stakesRes] = await Promise.all([
+        apiClient.get(`/api/projects/${encodeURIComponent(projectId)}`),
+        apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/submissions`).catch(() => ({ data: [] })),
+        apiClient.get(`/api/projects/${encodeURIComponent(projectId)}/feedback`).catch(() => ({ data: null })),
+        apiClient.get('/api/stakes/me').catch(() => ({ data: [] })),
+      ]);
+      const project = projectRes?.data ?? projectRes;
+      const submissions = submissionsRes?.data ?? (Array.isArray(submissionsRes) ? submissionsRes : []);
+      const feedback = feedbackRes?.data ?? feedbackRes ?? { status: 'not_started' };
+      const stakesList = stakesRes?.items || stakesRes?.stakes || (Array.isArray(stakesRes) ? stakesRes : (stakesRes?.data ?? []));
+      const stake = Array.isArray(stakesList) ? stakesList.find((s) => s.projectId === projectId || s.taskId === projectId) : null;
+      return {
+        project,
+        submissions: Array.isArray(submissions) ? submissions : [],
+        feedback,
+        stake: stake || project?.stake || null,
+      };
     },
     staleTime: 1000 * 30,
   });
@@ -158,19 +177,43 @@ export function WorkPage() {
 
   const submissions = workData?.submissions || [];
   const feedback = workData?.feedback || { status: 'not_started' };
-  const currentStep = mapStatusToStep(project.status, project.currentStep);
-  const isAccepted = project.status === 'accepted';
+
+  // Derive workspace status from submissions and feedback if backend project object is open
+  let effectiveStatus = project.status;
+  const normProjectStatus = normalizeProjectStatus(effectiveStatus);
+  if (!effectiveStatus || normProjectStatus === PROJECT_STATUS.PUBLISHED) {
+    if (
+      feedback?.revealed ||
+      feedback?.isRevealed ||
+      feedback?.status === 'revealed' ||
+      feedback?.status === 'waiting_for_other' ||
+      feedback?.studentReview ||
+      submissions.some((s) => s.status === 'accepted')
+    ) {
+      effectiveStatus = PROJECT_STATUS.ACCEPTED;
+    } else if (submissions.some((s) => s.status === 'revision_requested')) {
+      effectiveStatus = PROJECT_STATUS.REVISION;
+    } else if (submissions.some((s) => s.status === 'submitted')) {
+      effectiveStatus = PROJECT_STATUS.SUBMITTED;
+    } else {
+      effectiveStatus = PROJECT_STATUS.ASSIGNED;
+    }
+  }
+
+  const resolvedProjectId = project?.id || project?._id || projectId;
+  const currentStep = mapStatusToStep(effectiveStatus, project.currentStep);
+  const isAccepted = isCompleted(effectiveStatus) || effectiveStatus === 'accepted';
   const isSubmissionActive = !isAccepted;
 
   // Find associated stake
   const matchingStake =
     workData?.stake ||
-    stakesData?.stakes?.find((s) => s.taskId === project.id) ||
+    stakesData?.stakes?.find((s) => s.taskId === resolvedProjectId) ||
     null;
 
   // Normalized task shape for ScopeCardPreview
   const normalizedScopeTask = {
-    title: project.title,
+    title: getTaskTitle(project),
     sdg:
       typeof project.sdg === 'object' && project.sdg !== null
         ? project.sdg
@@ -204,10 +247,10 @@ export function WorkPage() {
 
         <div className="flex items-center gap-2">
           <Badge variant={isAccepted ? 'teal' : 'neutral'} size="sm">
-            {project.status.replace('_', ' ').toUpperCase()}
+            {effectiveStatus.replace('_', ' ').toUpperCase()}
           </Badge>
           <Link
-            to={`/tasks/${project.id}`}
+            to={`/tasks/${resolvedProjectId}`}
             className="text-xs text-[#4B5563] hover:text-teal hover:underline hidden sm:inline"
           >
             View Public Listing
@@ -223,7 +266,7 @@ export function WorkPage() {
               Student Workspace
             </span>
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              Work Workspace: {project.title}
+              Work Workspace: {getTaskTitle(project)}
             </h1>
             <p className="mt-1 text-sm text-[#4B5563]">
               Organised by <strong className="text-ink">{project.organization}</strong>
@@ -273,11 +316,11 @@ export function WorkPage() {
           {/* Submit Work Form (Active when task is assigned or revision requested) */}
           {isSubmissionActive && (
             <SubmitWorkForm
-              projectId={project.id}
+              projectId={resolvedProjectId}
               dueDate={project.dueDate}
               revisionsUsed={project.revisionsUsed}
               revisionLimit={project.revisionLimit}
-              status={project.status}
+              status={effectiveStatus}
               onSuccess={() => refetch()}
             />
           )}
@@ -285,7 +328,7 @@ export function WorkPage() {
           {/* Two-Way Feedback Form (Active when task is accepted) */}
           {isAccepted && (
             <TwoWayFeedback
-              projectId={project.id}
+              projectId={resolvedProjectId}
               feedback={feedback}
               taskAccepted={isAccepted}
               onSuccess={() => refetch()}

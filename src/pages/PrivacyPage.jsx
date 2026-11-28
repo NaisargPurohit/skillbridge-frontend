@@ -1,35 +1,153 @@
-import React from 'react';
-import { useQuery } from '@tanstack/react-query';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import { apiClient } from '../lib/api/client.js';
 import { queryKeys } from '../lib/api/query.js';
+import { useAuth } from '../features/auth/useAuth.js';
 import { siteConfig, EFFECTIVE_DATE } from '../config/site.js';
 import { Badge } from '../components/ui/Badge.jsx';
 import { Card } from '../components/ui/Card.jsx';
-import { Clock, Lock, UserCheck, Trash2, Download } from 'lucide-react';
+import { Button } from '../components/ui/Button.jsx';
+import { Dialog } from '../components/ui/Dialog.jsx';
+import { Input } from '../components/ui/Input.jsx';
+import { useToast } from '../components/ui/Toast.jsx';
+import {
+  Clock,
+  Lock,
+  UserCheck,
+  Trash2,
+  Download,
+  AlertCircle,
+  Eye,
+  ShieldCheck,
+} from 'lucide-react';
 
 const STATIC_RETENTION = {
+  profileViews: '30 days before automatic deletion',
+  chatSessions: '90 days for temporary support sessions',
+  notifications: '60 days in user notification inbox',
   activeAccounts: 'Retained while account is active plus 365 days after last login',
   passportRecords: '5 years after graduation or last activity for verification',
   taskApplications: 'Deleted 30 days after task assignment concludes',
   auditLogs: '90 days for security review and anomaly detection',
-  messages: '180 days after project signoff',
+  messages: '90 days after project signoff',
 };
 
 export function PrivacyPage() {
+  const { user, isAuthenticated, logout } = useAuth();
+  const toast = useToast();
+  const navigate = useNavigate();
+
+  // Export & Delete Modal States
+  const [isExporting, setIsExporting] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteConfirmation, setDeleteConfirmation] = useState('');
+  const [deleteError, setDeleteError] = useState('');
+
+  // 1. Data Retention Query
   const { data: retentionData } = useQuery({
     queryKey: queryKeys.privacy.retention,
     queryFn: async () => {
       try {
-        const response = await apiClient.get('/privacy/retention');
+        const response = await apiClient.get('/api/privacy/retention');
         return response?.data || STATIC_RETENTION;
       } catch {
         return STATIC_RETENTION;
       }
     },
-    staleTime: 1000 * 60 * 60, // 1 hour
+    staleTime: 1000 * 60 * 60,
+  });
+
+  // 2. Disclosures Query
+  const { data: disclosuresData } = useQuery({
+    queryKey: queryKeys.privacy.disclosures,
+    queryFn: async () => {
+      try {
+        const response = await apiClient.get('/api/privacy/disclosures');
+        return response?.data || null;
+      } catch {
+        return null;
+      }
+    },
+    staleTime: 1000 * 60 * 60,
   });
 
   const retention = retentionData || STATIC_RETENTION;
+  const disclosureText =
+    disclosuresData?.disclosure ||
+    disclosuresData?.text ||
+    'When you view a student profile on SkillBridge as a verified requester, your verified organisation name is visible to that student in their profile view insights. Individual accounts and personal names are never revealed. Profile view records are retained for 30 days before automatic deletion.';
+
+  // 3. Export Data Handler
+  const handleExportData = async () => {
+    try {
+      setIsExporting(true);
+      const res = await apiClient.get('/api/privacy/export');
+      const exportData = res?.data ?? res;
+
+      // Trigger client file download
+      const jsonStr = JSON.stringify(exportData, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `skillbridge-data-export-${user?.id || 'me'}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      toast.success('Your complete personal data archive has been downloaded.', 'Data Exported');
+    } catch (err) {
+      toast.error(err?.message || 'Failed to generate data export. Please try again.');
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  // 4. Delete Account Mutation
+  const deleteAccountMutation = useMutation({
+    mutationFn: async () => {
+      setDeleteError('');
+      return apiClient.post('/api/privacy/delete-account', {
+        password: deletePassword,
+        confirm: deleteConfirmation.trim(),
+        confirmation: deleteConfirmation.trim(),
+      });
+    },
+    onSuccess: () => {
+      toast.success('Your account has been deleted and personal data anonymised.', 'Account Deleted');
+      setIsDeleteModalOpen(false);
+      setDeletePassword('');
+      setDeleteConfirmation('');
+      setDeleteError('');
+      if (logout) logout();
+      navigate('/');
+    },
+    onError: (err) => {
+      if (err?.code === 'ACTIVE_WORK') {
+        setDeleteError(
+          'Cannot delete account while you have active tasks or reviews in progress. Complete or withdraw them first.'
+        );
+      } else if (err?.code === 'VALIDATION_ERROR') {
+        setDeleteError('Please type "DELETE" and enter your password to confirm account deletion.');
+      } else if (err?.code === 'INVALID_CREDENTIALS') {
+        setDeleteError('Incorrect password. Please re-enter your current account password.');
+      } else {
+        setDeleteError(err?.message || 'Failed to delete account. Please try again.');
+      }
+    },
+  });
+
+  const handleDeleteSubmit = (e) => {
+    e.preventDefault();
+    if (deleteConfirmation.trim() !== 'DELETE') {
+      setDeleteError('You must type "DELETE" in all capitals to confirm.');
+      return;
+    }
+    deleteAccountMutation.mutate();
+  };
 
   return (
     <div className="mx-auto max-w-4xl space-y-12 py-12 px-4 sm:px-6 lg:px-8">
@@ -54,8 +172,7 @@ export function PrivacyPage() {
           </div>
           <h2 className="font-display text-lg font-bold text-ink">Single Secure Session Cookie</h2>
           <p className="text-sm leading-relaxed text-surface-muted">
-            We use a single HTTP-only session cookie for authentication. No tokens are stored in browser
-            local storage. We set zero tracking, analytics, or advertising cookies.
+            We use one essential httpOnly token session cookie for authentication and one preference cookie (sb_cookie_consent) that remembers you dismissed the notice. No tokens are stored in browser local storage. We set zero tracking or advertising cookies.
           </p>
         </Card>
 
@@ -115,40 +232,63 @@ export function PrivacyPage() {
             We retain information only as long as necessary for educational verification and account integrity:
           </p>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-teal">Profile Views</span>
+              <p className="mt-1 font-semibold text-ink">{retention.profileViews || '30 days before automatic deletion'}</p>
+            </div>
+            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-teal">Chat Sessions</span>
+              <p className="mt-1 font-semibold text-ink">{retention.chatSessions || '90 days for temporary support sessions'}</p>
+            </div>
+            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-teal">Notifications</span>
+              <p className="mt-1 font-semibold text-ink">{retention.notifications || '60 days in user notification inbox'}</p>
+            </div>
             <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
               <span className="text-xs font-semibold uppercase text-teal">Active Accounts</span>
               <p className="mt-1 font-semibold text-ink">{retention.activeAccounts}</p>
             </div>
             <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-              <span className="text-xs font-semibold uppercase text-teal">Impact Passport Records</span>
-              <p className="mt-1 font-semibold text-ink">{retention.passportRecords}</p>
-            </div>
-            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-              <span className="text-xs font-semibold uppercase text-teal">Task Applications</span>
-              <p className="mt-1 font-semibold text-ink">{retention.taskApplications}</p>
-            </div>
-            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
               <span className="text-xs font-semibold uppercase text-teal">Security &amp; Audit Logs</span>
               <p className="mt-1 font-semibold text-ink">{retention.auditLogs}</p>
+            </div>
+            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-teal">Impact Passport Records</span>
+              <p className="mt-1 font-semibold text-ink">{retention.passportRecords}</p>
             </div>
           </div>
         </section>
 
-        {/* Section 3: Profile Visibility & Sharing */}
-        <section aria-labelledby="privacy-section-3" className="space-y-3">
-          <h2 id="privacy-section-3" className="font-display text-xl font-bold text-ink">
-            3. Profile-View Behaviour &amp; Visibility Controls
-          </h2>
+        {/* Section 3: Profile Visibility & Organisation Disclosures */}
+        <section aria-labelledby="privacy-section-3" className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Eye className="h-5 w-5 text-teal" aria-hidden="true" />
+            <h2 id="privacy-section-3" className="font-display text-xl font-bold text-ink">
+              3. Profile-View Behaviour &amp; Visibility Controls
+            </h2>
+          </div>
           <p>
             We uphold strict privacy defaults. Your private student dashboard, wallet balance, and draft
             submissions are never visible to other users or search engines.
           </p>
-          <p>
-            Your Impact Passport generates a unique public URL. When you share this URL with prospective employers
-            or graduate admissions officers, they see verified task titles, endorsing organisations, and SDG metrics.
-            They do not see your private account details or financial stakes.
-          </p>
+
+          {/* Plain Language Organisation Disclosure Box */}
+          <div
+            data-testid="privacy-disclosure-box"
+            className="rounded-card border border-teal/20 bg-teal-soft/30 p-4 space-y-2 text-ink"
+          >
+            <div className="flex items-center gap-2 font-display text-sm font-bold text-teal">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <span>Campus Organisation Visibility Transparency</span>
+            </div>
+            <p className="text-xs text-[#4B5563] leading-relaxed">
+              {disclosureText}
+            </p>
+            <div className="pt-1 text-[11px] text-[#4B5563] italic">
+              Matching algorithms strictly exclude protected attributes (gender, caste, religion, college year, grades) by design.
+            </div>
+          </div>
         </section>
 
         {/* Section 4: Export and Deletion */}
@@ -157,40 +297,87 @@ export function PrivacyPage() {
             4. How to Export or Delete Your Data
           </h2>
           <p>
-            Under university privacy standards and applicable regulations, you have full authority over your data:
+            Under university privacy standards and applicable data protection regulations, you have full authority over your data:
           </p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Card className="border-teal/15 bg-white p-5 space-y-2">
-              <div className="flex items-center gap-2 font-display text-base font-bold text-ink">
-                <Download className="h-4 w-4 text-teal" aria-hidden="true" />
-                <span>Data Export</span>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {/* Export Card */}
+            <Card className="border-teal/15 bg-white p-5 space-y-3 shadow-soft flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 font-display text-base font-bold text-ink">
+                  <Download className="h-4 w-4 text-teal" aria-hidden="true" />
+                  <span>Download My Data (JSON)</span>
+                </div>
+                <p className="text-xs text-surface-muted leading-relaxed">
+                  Download a complete, machine-readable JSON archive of your personal profile, registered skills,
+                  task applications, submissions, mutual reviews, and SkillCoins ledger.
+                </p>
               </div>
-              <p className="text-xs text-surface-muted leading-relaxed">
-                You can download an archive of your profile, task history, and Impact Passport records.
-                Visit your account settings or submit a request to our privacy desk.
-              </p>
+
+              <div className="pt-2">
+                {isAuthenticated ? (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleExportData}
+                    isLoading={isExporting}
+                    data-testid="export-data-btn"
+                    leftIcon={<Download className="h-3.5 w-3.5" aria-hidden="true" />}
+                  >
+                    Export My Data
+                  </Button>
+                ) : (
+                  <Link to="/login" className="text-xs font-semibold text-teal hover:underline">
+                    Log in to download your data &rarr;
+                  </Link>
+                )}
+              </div>
             </Card>
 
-            <Card className="border-teal/15 bg-white p-5 space-y-2">
-              <div className="flex items-center gap-2 font-display text-base font-bold text-ink">
-                <Trash2 className="h-4 w-4 text-danger" aria-hidden="true" />
-                <span>Account Deletion</span>
+            {/* Deletion Card */}
+            <Card className="border-danger/20 bg-white p-5 space-y-3 shadow-soft flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 font-display text-base font-bold text-danger">
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  <span>Delete My Account</span>
+                </div>
+                <p className="text-xs text-surface-muted leading-relaxed">
+                  Permanently delete your account and anonymize all personal data. All active profile entries and session cookies
+                  will be removed immediately.
+                </p>
               </div>
-              <p className="text-xs text-surface-muted leading-relaxed">
-                You may request complete account deletion at any time. When deleted, personal profiles,
-                application records, and session cookies are immediately expunged from production systems.
-              </p>
+
+              <div className="pt-2">
+                {isAuthenticated ? (
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    onClick={() => {
+                      setDeleteError('');
+                      setIsDeleteModalOpen(true);
+                    }}
+                    data-testid="delete-account-btn"
+                    leftIcon={<Trash2 className="h-3.5 w-3.5" aria-hidden="true" />}
+                  >
+                    Delete Account
+                  </Button>
+                ) : (
+                  <Link to="/login" className="text-xs font-semibold text-danger hover:underline">
+                    Log in to manage account &rarr;
+                  </Link>
+                )}
+              </div>
             </Card>
           </div>
-          <p className="text-xs text-surface-muted">
-            To submit an export or deletion request, contact our Data Protection Officer at{' '}
+
+          <p className="text-xs text-surface-muted pt-2">
+            Questions regarding data privacy? Contact our Data Protection Officer at{' '}
             <a
               href={`mailto:${siteConfig.contact.privacyEmail}`}
               className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               {siteConfig.contact.privacyEmail}
             </a>{' '}
-            or visit the{' '}
+            or visit our{' '}
             <a
               href="/contact"
               className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
@@ -201,6 +388,90 @@ export function PrivacyPage() {
           </p>
         </section>
       </div>
+
+      {/* Delete Account Confirmation Dialog */}
+      <Dialog
+        isOpen={isDeleteModalOpen}
+        onClose={() => {
+          setIsDeleteModalOpen(false);
+          setDeleteError('');
+        }}
+        title="Permanently Delete Account & Anonymize Data"
+        description="Permanent removal of your SkillBridge profile"
+        size="md"
+      >
+        <form onSubmit={handleDeleteSubmit} className="space-y-4">
+          <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger space-y-1">
+            <p className="font-bold">Warning: This action is permanent and cannot be undone.</p>
+            <p>
+              Your personal profile, contact information, and active application records will be deleted.
+              Verified past task certifications will be detached and anonymized.
+            </p>
+          </div>
+
+          <div className="space-y-1">
+            <Input
+              type="password"
+              id="delete-password-input"
+              label="Account Password"
+              value={deletePassword}
+              onChange={(e) => setDeletePassword(e.target.value)}
+              placeholder="Enter your current password"
+              required
+              disabled={deleteAccountMutation.isPending}
+            />
+          </div>
+
+          <div className="space-y-1">
+            <Input
+              type="text"
+              id="delete-confirm-input"
+              label='Type "DELETE" to confirm'
+              value={deleteConfirmation}
+              onChange={(e) => setDeleteConfirmation(e.target.value)}
+              placeholder="DELETE"
+              required
+              disabled={deleteAccountMutation.isPending}
+            />
+            <p className="text-[11px] text-[#4B5563]">Must be capitalized &quot;DELETE&quot; to proceed.</p>
+          </div>
+
+          {deleteError && (
+            <div
+              role="alert"
+              className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center gap-2"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{deleteError}</span>
+            </div>
+          )}
+
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-teal/10">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setIsDeleteModalOpen(false);
+                setDeleteError('');
+              }}
+              disabled={deleteAccountMutation.isPending}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              variant="danger"
+              size="sm"
+              isLoading={deleteAccountMutation.isPending}
+              disabled={deleteConfirmation.trim() !== 'DELETE' || deleteAccountMutation.isPending}
+              data-testid="confirm-delete-account-btn"
+            >
+              Permanently Delete Account
+            </Button>
+          </div>
+        </form>
+      </Dialog>
     </div>
   );
 }

@@ -43,13 +43,30 @@ export function NotificationsPage() {
     staleTime: 1000 * 30,
   });
 
-  const notifications = responseData?.notifications || [];
+  const { data: unreadData } = useQuery({
+    queryKey: queryKeys.notifications.unreadCount,
+    queryFn: async () => {
+      const res = await apiClient.get('/api/notifications/unread-count');
+      return res?.data ?? res;
+    },
+    staleTime: 1000 * 30,
+  });
+
+  const notifications =
+    responseData?.items ||
+    responseData?.notifications ||
+    (Array.isArray(responseData) ? responseData : []);
   const totalPages = responseData?.totalPages || 1;
-  const unreadCount = Number(responseData?.unreadCount ?? 0);
+  const unreadCount = Number(
+    unreadData?.unreadCount ??
+    unreadData?.count ??
+    responseData?.unreadCount ??
+    0
+  );
 
   const markReadMutation = useMutation({
     mutationFn: async (id) => {
-      const res = await apiClient.post(`/api/notifications/${id}/read`);
+      const res = await apiClient.patch(`/api/notifications/${id}/read`);
       return res?.data ?? res;
     },
     onSuccess: () => {
@@ -60,7 +77,7 @@ export function NotificationsPage() {
 
   const markAllReadMutation = useMutation({
     mutationFn: async () => {
-      const res = await apiClient.post('/api/notifications/mark-all-read');
+      const res = await apiClient.post('/api/notifications/read-all');
       return res?.data ?? res;
     },
     onSuccess: () => {

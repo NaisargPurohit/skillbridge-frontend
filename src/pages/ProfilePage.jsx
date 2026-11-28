@@ -144,16 +144,29 @@ export function ProfilePage() {
     },
   });
 
-  // Privacy toggle mutation (updates toggle state immediately on server)
+  // Privacy toggle mutation (updates toggle state immediately on server via PATCH /api/students/me/visibility)
   const privacyMutation = useMutation({
-    mutationFn: async (patch) => { const res = await apiClient.put('/api/students/me', patch); return res?.data ?? res; },
+    mutationFn: async (patch) => {
+      const payload = {};
+      if (patch.hidden !== undefined) payload.hidden = patch.hidden;
+      if (patch.hideFromSearch !== undefined) payload.hidden = patch.hideFromSearch;
+      if (patch.passportVisible !== undefined) payload.passportVisible = patch.passportVisible;
+      if (patch.passportPublic !== undefined) payload.passportVisible = patch.passportPublic;
+      const res = await apiClient.patch('/api/students/me/visibility', payload);
+      return res?.data ?? res;
+    },
     onSuccess: (updated) => {
       setFormData((prev) => ({
         ...prev,
-        hideFromSearch: updated.hideFromSearch ?? prev.hideFromSearch,
-        passportPublic: updated.passportPublic ?? prev.passportPublic,
+        hideFromSearch: updated?.hidden ?? updated?.hideFromSearch ?? prev.hideFromSearch,
+        passportPublic: updated?.passportVisible ?? updated?.passportPublic ?? prev.passportPublic,
       }));
-      queryClient.setQueryData(queryKeys.students.me, updated);
+      queryClient.setQueryData(queryKeys.students.me, (old) => ({
+        ...old,
+        ...updated,
+        hideFromSearch: updated?.hidden ?? updated?.hideFromSearch ?? old?.hideFromSearch,
+        passportPublic: updated?.passportVisible ?? updated?.passportPublic ?? old?.passportPublic,
+      }));
       queryClient.invalidateQueries(queryKeys.students.all);
       setSaveSuccessMessage('Privacy settings updated.');
     },
@@ -165,11 +178,11 @@ export function ProfilePage() {
   });
 
   const handleToggleHideSearch = (newVal) => {
-    privacyMutation.mutate({ hideFromSearch: newVal });
+    privacyMutation.mutate({ hidden: newVal, hideFromSearch: newVal });
   };
 
   const handleTogglePassportPublic = (newVal) => {
-    privacyMutation.mutate({ passportPublic: newVal });
+    privacyMutation.mutate({ passportVisible: newVal, passportPublic: newVal });
   };
 
   const handleSubmit = (e) => {

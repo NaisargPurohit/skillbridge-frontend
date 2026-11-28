@@ -10,5 +10,6 @@ export { useAdminReports } from './hooks/useAdminReports.js';
 export { useAdminAuditLog } from './hooks/useAdminAuditLog.js';
 export { useAdminStats } from './hooks/useAdminStats.js';
 export { useAdminLlmUsage } from './hooks/useAdminLlmUsage.js';
+export { useAdminHealth } from './hooks/useAdminHealth.js';
 export { adminApi } from './api/adminApi.js';
 

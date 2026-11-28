@@ -75,11 +75,15 @@ export function redirectToLogin(returnTo) {
  * @param {boolean} [options.skipAuthRedirect=false]
  * @param {boolean} [options.skipErrorToast=false]
  */
-export function handleApiError(error, options = {}) {
+export function handleApiError(error, options = {}, endpoint = '') {
   if (typeof window === 'undefined') return;
 
-  // React to UNAUTHORIZED
-  if (error.code === 'UNAUTHORIZED') {
+  const isLoginAttempt =
+    error.code === 'INVALID_CREDENTIALS' ||
+    (typeof endpoint === 'string' && (endpoint.includes('/auth/login') || endpoint.includes('/auth/register')));
+
+  // React to UNAUTHORIZED or 401 status (redirect only when previously authenticated, not on failed login attempts)
+  if ((error.code === 'UNAUTHORIZED' || error.status === 401 || error.code === 'TOKEN_EXPIRED') && !isLoginAttempt) {
     window.dispatchEvent(new CustomEvent(API_EVENTS.UNAUTHORIZED, { detail: error }));
     if (!options.skipAuthRedirect) {
       redirectToLogin();
@@ -119,20 +123,50 @@ export function handleApiError(error, options = {}) {
 }
 
 /**
+ * Normalizes an API endpoint and base URL so that exactly one `/api` prefix
+ * exists across all VITE_API_URL configurations and caller conventions.
+ *
+ * @param {string} endpoint - The requested endpoint path or full URL
+ * @param {string} [customBaseUrl] - Optional base URL override (defaults to VITE_API_URL)
+ * @returns {string} The fully resolved URL
+ */
+export function buildApiUrl(endpoint, customBaseUrl) {
+  if (!endpoint) return '';
+  if (endpoint.startsWith('http://') || endpoint.startsWith('https://')) {
+    return endpoint;
+  }
+
+  const defaultApiUrl =
+    typeof import.meta !== 'undefined' && import.meta.env?.DEV
+      ? 'http://localhost:5001/api'
+      : '/api';
+
+  const rawBase =
+    customBaseUrl !== undefined
+      ? customBaseUrl
+      : (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) || defaultApiUrl;
+
+  const trimmedBase = (rawBase || '/api').trim().replace(/\/+$/, '');
+  const baseHasApi = /(?:^|\/)api$/i.test(trimmedBase);
+  const normalizedBase = baseHasApi ? trimmedBase : `${trimmedBase}/api`;
+
+  let cleanEndpoint = endpoint.trim().replace(/^\/+/, '');
+  if (/^api(?:\/|$)/i.test(cleanEndpoint)) {
+    cleanEndpoint = cleanEndpoint.replace(/^api(?:\/|$)/i, '');
+  }
+
+  return cleanEndpoint ? `${normalizedBase}/${cleanEndpoint}` : normalizedBase;
+}
+
+/**
  * Standard fetch wrapper for SkillBridge backend.
  *
  * @param {string} endpoint - Path relative to base API URL or absolute URL
- * @param {RequestInit & { skipAuthRedirect?: boolean, skipErrorToast?: boolean }} [options={}]
+ * @param {RequestInit & { skipAuthRedirect?: boolean, skipErrorToast?: boolean, responseType?: 'json' | 'blob', asBlob?: boolean }} [options={}]
  * @returns {Promise<any>}
  */
 export async function apiClient(endpoint, options = {}) {
-  const envUrl = import.meta.env?.VITE_API_URL || '/api';
-  const baseUrl = envUrl.replace(/\/+$/, '');
-
-  const url =
-    endpoint.startsWith('http://') || endpoint.startsWith('https://')
-      ? endpoint
-      : `${baseUrl}/${endpoint.replace(/^\/+/, '')}`;
+  const url = buildApiUrl(endpoint);
 
   const headers = new Headers(options.headers || {});
   let body = options.body;
@@ -161,8 +195,25 @@ export async function apiClient(endpoint, options = {}) {
       null,
       0
     );
-    handleApiError(error, options);
+    handleApiError(error, options, endpoint);
     throw error;
+  }
+
+  // Handle binary / blob response
+  if (options.responseType === 'blob' || options.asBlob) {
+    if (!response.ok) {
+      let errorMessage = response.statusText || 'Failed to download file';
+      try {
+        const errorJson = await response.json();
+        errorMessage = errorJson?.error?.message || errorMessage;
+      } catch {
+        // Not JSON
+      }
+      const error = new ApiError('SERVER_ERROR', errorMessage, null, response.status);
+      handleApiError(error, options, endpoint);
+      throw error;
+    }
+    return await response.blob();
   }
 
   // Parse JSON response safely
@@ -189,7 +240,7 @@ export async function apiClient(endpoint, options = {}) {
         payload.error?.details || null,
         response.status
       );
-      handleApiError(error, options);
+      handleApiError(error, options, endpoint);
       throw error;
     }
     return payload !== null ? payload : response;
@@ -201,7 +252,7 @@ export async function apiClient(endpoint, options = {}) {
   const errorDetails = payload?.error?.details || null;
 
   const error = new ApiError(errorCode, errorMessage, errorDetails, response.status);
-  handleApiError(error, options);
+  handleApiError(error, options, endpoint);
   throw error;
 }
 
@@ -214,11 +265,10 @@ export async function apiClient(endpoint, options = {}) {
 function mapStatusToCode(status) {
   switch (status) {
     case 400:
+    case 422:
       return 'VALIDATION_ERROR';
     case 401:
       return 'UNAUTHORIZED';
-    case 402:
-      return 'PREMIUM_REQUIRED';
     case 403:
       return 'FORBIDDEN';
     case 404:

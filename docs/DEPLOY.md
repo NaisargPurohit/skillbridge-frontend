@@ -73,19 +73,19 @@ When deploying the frontend and backend to separate domains:
 > The backend `CLIENT_ORIGIN` environment variable must **exactly** match your frontend deployment URL (for example, `https://skillbridge.vercel.app` without a trailing slash). Any mismatch will cause browser pre-flight (`OPTIONS`) requests to fail.
 
 > [!NOTE]
-> **Development Ports**:
-> During local development, the backend runs on port **5001** (`http://localhost:5001`), and the frontend runs on port **5173** (`http://localhost:5173`).
+> **Trust Proxy Setting**:
+> Because the Express backend runs behind reverse proxies (Render, Railway, Fly.io, AWS ALB, Nginx), `app.set('trust proxy', 1);` must be set in Express so that `req.secure` and `req.ip` are correctly resolved for HTTPS and rate limiters.
 
 ### Cookie Security & SameSite Configuration
 
 SkillBridge stores authentication sessions exclusively in a single `httpOnly` cookie named `token`:
 
-- **HTTPS Required**: Browsers will reject cross-domain credentials over plain HTTP.
+- **HTTPS Required**: Browsers reject cross-domain credentials over plain HTTP.
 - **Cross-Domain Setup**: If the frontend is at `https://frontend.vercel.app` and backend is at `https://backend.railway.app`, the backend cookie must be issued with:
   ```
   Set-Cookie: token=<jwt>; HttpOnly; Secure; SameSite=None; Path=/
   ```
-- **Same-Domain / Custom Domain Setup**: If using subdomains (e.g. `app.skillbridge.edu` and `api.skillbridge.edu`), `SameSite=Lax; Secure` can be utilized.
+- **Same-Origin Rewrite Setup**: If routing through Vercel `/api` rewrites, `SameSite=Lax; Secure` can be utilized.
 - **Client Configuration**: The frontend API client automatically passes `credentials: 'include'` on all fetch requests.
 
 ---
@@ -93,14 +93,19 @@ SkillBridge stores authentication sessions exclusively in a single `httpOnly` co
 ## 5. Single-Page Application (SPA) Routing & Vercel Config
 
 The included `vercel.json` provides:
-1. **SPA Rewrites**: All non-asset routes (such as `/tasks`, `/dashboard`, `/passport/me`) rewrite to `/index.html` so client-side React Router handles navigation on direct page loads and refreshes.
-2. **Static Asset Integrity**: Static files (including story media in `/story/*` and `mockServiceWorker.js`) are served directly from the root output directory.
-3. **Cache Optimization**: Immutable, long-term caching (`Cache-Control: public, max-age=31536000, immutable`) for hashed bundles and stylesheets in `/assets/*`.
+1. **API Rewrites (Optional for Single Origin)**: Route `/api/:path*` directly to the backend destination to eliminate cross-origin cookies.
+2. **SPA Rewrites**: All non-asset routes (such as `/tasks`, `/dashboard`, `/passport/me`) rewrite to `/index.html` so client-side React Router handles navigation on direct page loads and refreshes.
+3. **Static Asset Integrity**: Static files (including story media in `/story/*` and `mockServiceWorker.js`) are served directly from the root output directory.
+4. **Cache Optimization**: Immutable, long-term caching (`Cache-Control: public, max-age=31536000, immutable`) for hashed bundles and stylesheets in `/assets/*`.
 
 ```json
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://your-backend-api.com/api/:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
@@ -158,4 +163,18 @@ npm run preview
 - Open `http://localhost:4173/login`.
 - Verify the **Quick Sign In (Demo Mode)** buttons appear (Student, Requester, Admin).
 - Click **Student** &rarr; verify instant sign-in, redirect to `/dashboard`, and active wallet balance.
+
+### C. Go-Live Smoke Checklist (Real Backend)
+Before declaring a deployment production-ready with the live backend:
+1. **Health & Me Endpoint**: Load the app; observe initial `GET /api/me` returning 401 (guest) or 200 (authenticated) with envelope `{ success: true, data: { ... } }`.
+2. **Cookie Credentials**: In browser DevTools &rarr; Network, confirm requests send `credentials: 'include'` and the `token` cookie is present on authenticated calls. Confirm no JWT or identity keys are stored in `localStorage` or `sessionStorage`.
+3. **CORS Headers**: Ensure response headers from API include `Access-Control-Allow-Origin: <exact frontend origin>` and `Access-Control-Allow-Credentials: true`.
+4. **Login / Register**: Submit credentials; verify 200 response with `user` and `wallet` data, and immediate session transition without full page reload.
+5. **Role Transitions**:
+   - Verify `student` role lands on `/dashboard`.
+   - Verify `requester` role lands on `/requester`.
+   - Verify `moderator` role accesses `/admin` console (`canAccessAdmin`).
+6. **Task Actions & Stakes**: Verify applying for paid tasks passes `Idempotency-Key` header and respects 30-coin stake rules.
+7. **Error Handling**: Test invalid credentials (401), validation errors (422), rate limits (429), or insufficient coins (409) and verify user-friendly toast and field feedback without crashing.
+8. **Static Files**: Confirm `/robots.txt` and `/sitemap.xml` resolve cleanly with 200 OK and valid XML/text content.
 

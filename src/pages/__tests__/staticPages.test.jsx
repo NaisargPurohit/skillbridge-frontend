@@ -149,9 +149,33 @@ describe('Static, Legal, and Trust Pages (Prompt F27)', () => {
       // Export / Delete info
       expect(screen.getByText(/How to Export or Delete Your Data/i)).toBeInTheDocument();
 
+      // Disclosures box from GET /api/privacy/disclosures
+      expect(await screen.findByTestId('privacy-disclosure-box')).toBeInTheDocument();
+      expect(screen.getByText(/Campus Organisation Visibility Transparency/i)).toBeInTheDocument();
+
       // jest-axe check
       const results = await axe(container);
       expect(results).toHaveNoViolations();
+    });
+
+    it('renders data export button and delete account dialog when authenticated', async () => {
+      const user = userEvent.setup();
+      const router = createMemoryRouter(routes, {
+        initialEntries: ['/privacy'],
+      });
+
+      render(<RouterProvider router={router} />);
+
+      const exportBtn = await screen.findByTestId('export-data-btn');
+      expect(exportBtn).toBeInTheDocument();
+
+      const deleteBtn = screen.getByTestId('delete-account-btn');
+      expect(deleteBtn).toBeInTheDocument();
+      await user.click(deleteBtn);
+
+      expect(screen.getByRole('heading', { name: /Delete Account & Anonymize Data/i })).toBeInTheDocument();
+      expect(screen.getByLabelText(/Account Password/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/Type "DELETE" to confirm/i)).toBeInTheDocument();
     });
   });
 

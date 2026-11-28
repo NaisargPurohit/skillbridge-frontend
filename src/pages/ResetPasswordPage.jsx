@@ -14,9 +14,13 @@ const resetPasswordSchema = z
     password: z
       .string()
       .min(8, 'Password must be at least 8 characters long')
+      .max(128, 'Password must be at most 128 characters')
       .regex(/[a-zA-Z]/, 'Password must contain at least one letter')
       .regex(/[0-9]/, 'Password must contain at least one number'),
-    confirmPassword: z.string().min(1, 'Please confirm your password'),
+    confirmPassword: z
+      .string()
+      .min(1, 'Please confirm your password')
+      .max(128, 'Password confirmation must be at most 128 characters'),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'Passwords do not match',

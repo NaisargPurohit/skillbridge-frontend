@@ -9,6 +9,9 @@ import { Badge } from '../../../components/ui/Badge.jsx';
 import { StarRating } from '../../../components/ui/StarRating.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton.jsx';
 import { Dialog } from '../../../components/ui/Dialog.jsx';
+import { toCanonicalFeedbackTag } from '../../../config/feedbackTags.js';
+import { getTaskTitle } from '../../../lib/taskHelpers.js';
+import { isCompleted } from '../../../lib/projectStatus.js';
 import {
   CheckCircle2,
   RotateCcw,
@@ -70,8 +73,15 @@ export function SubmissionReviewManager() {
     enabled: Boolean(taskId),
   });
 
+  const targetSubmissionId =
+    reviewData?.latestSubmission?._id ||
+    reviewData?.latestSubmission?.id ||
+    reviewData?.submissions?.[0]?._id ||
+    reviewData?.submissions?.[0]?.id ||
+    taskId;
+
   const acceptMutation = useMutation({
-    mutationFn: () => requesterApi.acceptSubmission(taskId),
+    mutationFn: () => requesterApi.acceptSubmission(targetSubmissionId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['task-review', taskId] });
       queryClient.invalidateQueries({ queryKey: ['requester-dashboard'] });
@@ -80,7 +90,7 @@ export function SubmissionReviewManager() {
   });
 
   const revisionMutation = useMutation({
-    mutationFn: (comment) => requesterApi.requestRevision(taskId, comment),
+    mutationFn: (comment) => requesterApi.requestRevision(targetSubmissionId, comment),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['task-review', taskId] });
       queryClient.invalidateQueries({ queryKey: ['requester-dashboard'] });
@@ -121,10 +131,11 @@ export function SubmissionReviewManager() {
   };
 
   const handleFeedbackSubmit = (e) => {
-    e.preventDefault();
+    if (e?.preventDefault) e.preventDefault();
+    if (feedbackMutation.isPending) return;
     feedbackMutation.mutate({
       ratings: feedbackRatings,
-      tags: feedbackTags,
+      tags: feedbackTags.map(toCanonicalFeedbackTag).filter(Boolean),
       comment: feedbackComment,
     });
   };
@@ -162,7 +173,10 @@ export function SubmissionReviewManager() {
   const revisionLimit = task?.revisionLimit || 2;
   const revisionsLeft = Math.max(0, revisionLimit - revisionsUsed);
   const isRevisionLimitReached = revisionsUsed >= revisionLimit;
-  const isAccepted = task?.status === 'accepted';
+  const isAccepted =
+    isCompleted(task?.status) ||
+    task?.status?.toLowerCase() === 'accepted' ||
+    submission?.status === 'accepted';
 
   return (
     <div className="space-y-6" data-testid="submission-review-manager">
@@ -176,7 +190,7 @@ export function SubmissionReviewManager() {
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Requester Hub
           </Link>
           <h1 className="font-display text-2xl font-bold text-ink">
-            Review Submission: {task?.title}
+            Review Submission: {getTaskTitle(task)}
           </h1>
           <p className="font-body text-xs text-surface-muted mt-0.5">
             Deliverable submitted by {student?.name || 'Student'}.
@@ -437,6 +451,7 @@ export function SubmissionReviewManager() {
                   <div className="flex items-center justify-end">
                     <Button
                       type="submit"
+                      onClick={handleFeedbackSubmit}
                       variant="primary"
                       isLoading={feedbackMutation.isPending}
                       rightIcon={<Send className="h-4 w-4" />}

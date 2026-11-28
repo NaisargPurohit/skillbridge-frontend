@@ -95,6 +95,10 @@ describe('NotificationBell Component (Prompt F20)', () => {
   it('calls mark read API when clicking mark as read button', async () => {
     let markReadId = null;
     server.use(
+      http.patch('*/api/notifications/:id/read', ({ params }) => {
+        markReadId = params.id;
+        return HttpResponse.json({ success: true, id: params.id, isRead: true });
+      }),
       http.post('*/api/notifications/:id/read', ({ params }) => {
         markReadId = params.id;
         return HttpResponse.json({ success: true, id: params.id, isRead: true });
@@ -120,6 +124,10 @@ describe('NotificationBell Component (Prompt F20)', () => {
   it('calls mark all read API when clicking Mark all as read', async () => {
     let markAllReadCalled = false;
     server.use(
+      http.post('*/api/notifications/read-all', () => {
+        markAllReadCalled = true;
+        return HttpResponse.json({ success: true, count: 3 });
+      }),
       http.post('*/api/notifications/mark-all-read', () => {
         markAllReadCalled = true;
         return HttpResponse.json({ success: true, count: 3 });
@@ -160,5 +168,38 @@ describe('NotificationBell Component (Prompt F20)', () => {
     fireEvent(document, new Event('visibilitychange'));
 
     expect(await screen.findByTestId('notification-bell-button')).toBeInTheDocument();
+  });
+
+  it('renders notification items when backend returns { items, total, page, limit } without legacy notifications key', async () => {
+    server.use(
+      http.get('*/api/notifications', () => {
+        return HttpResponse.json({
+          success: true,
+          data: {
+            items: [
+              {
+                id: 'notif_live_1',
+                type: 'task',
+                title: 'Live Backend Notification',
+                message: 'Your submission was accepted.',
+                readAt: null,
+                createdAt: new Date().toISOString(),
+              },
+            ],
+            total: 1,
+            page: 1,
+            limit: 5,
+          },
+        });
+      })
+    );
+
+    const user = userEvent.setup();
+    renderBell();
+
+    const bellBtn = await screen.findByTestId('notification-bell-button');
+    await user.click(bellBtn);
+
+    expect(await screen.findByText('Live Backend Notification')).toBeInTheDocument();
   });
 });

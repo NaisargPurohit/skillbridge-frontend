@@ -1,15 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../../../lib/api/client.js';
 import { queryKeys } from '../../../lib/api/query.js';
 import { useAuth } from '../../auth/useAuth.js';
 import { CoinChip } from '../../../components/ui/CoinChip.jsx';
 import { Badge } from '../../../components/ui/Badge.jsx';
 import { Button } from '../../../components/ui/Button.jsx';
+import { Dialog } from '../../../components/ui/Dialog.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton.jsx';
 import { EmptyState } from '../../../components/ui/EmptyState.jsx';
 import { StarRating } from '../../../components/ui/StarRating.jsx';
+import { useToast } from '../../../components/ui/Toast.jsx';
+import { ECONOMY } from '../../../config/economy.js';
+import { getTaskTitle } from '../../../lib/taskHelpers.js';
 import {
   Flame,
   Wallet,
@@ -18,10 +22,85 @@ import {
   ArrowRight,
   AlertCircle,
   RotateCcw,
+  Rocket,
+  Trash2,
 } from 'lucide-react';
 
 export function StudentDashboard() {
-  const { user } = useAuth();
+  const { user, isPremium } = useAuth();
+  const toast = useToast();
+  const queryClient = useQueryClient();
+
+  const [withdrawTarget, setWithdrawTarget] = useState(null);
+  const [boostTarget, setBoostTarget] = useState(null);
+  const [actionError, setActionError] = useState('');
+
+  const withdrawMutation = useMutation({
+    mutationFn: async (applicationId) => {
+      return apiClient.delete(`/api/applications/${encodeURIComponent(applicationId)}`);
+    },
+    onSuccess: () => {
+      toast.success('Application withdrawn successfully. Your stake has been released.');
+      setWithdrawTarget(null);
+      setActionError('');
+      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.student });
+      queryClient.invalidateQueries({ queryKey: queryKeys.wallet.root });
+    },
+    onError: (err) => {
+      if (err.code === 'WITHDRAW_BLOCKED') {
+        setActionError('Cannot withdraw after being selected for a paid task. Please contact the requester.');
+      } else if (err.code === 'CANNOT_WITHDRAW') {
+        setActionError('Application is no longer in applied status and cannot be withdrawn.');
+      } else {
+        setActionError(err.message || 'Failed to withdraw application.');
+      }
+    },
+  });
+
+  const boostMutation = useMutation({
+    mutationFn: async (applicationId) => {
+      return apiClient.post(`/api/applications/${encodeURIComponent(applicationId)}/boost`);
+    },
+    onSuccess: () => {
+      toast.success('Application boosted! Your profile is now highlighted at the top of the applicant list.');
+      setBoostTarget(null);
+      setActionError('');
+      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.student });
+      queryClient.invalidateQueries({ queryKey: queryKeys.wallet.root });
+    },
+    onError: (err) => {
+      if (err.code === 'BOOST_LIMIT') {
+        setActionError('You have already boosted an application this week. Limit: 1 boost per week.');
+      } else if (err.code === 'INSUFFICIENT_COINS') {
+        setActionError(`You need ${ECONOMY.APPLICATION_BOOST_COST} SkillCoins to boost. Complete more tasks or upgrade to Premium for free weekly boosts.`);
+      } else if (err.code === 'ALREADY_BOOSTED') {
+        setActionError('This application has already been boosted.');
+      } else {
+        setActionError(err.message || 'Failed to boost application.');
+      }
+    },
+  });
+
+  const confirmInviteMutation = useMutation({
+    mutationFn: async ({ id, accept }) => {
+      return apiClient.post(`/api/applications/${encodeURIComponent(id)}/confirm`, { accept });
+    },
+    onSuccess: (_, variables) => {
+      toast.success(
+        variables.accept
+          ? 'Team invitation confirmed! You are now part of the task application.'
+          : 'Team invitation declined.'
+      );
+      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.student });
+    },
+    onError: (err) => {
+      if (err.code === 'INVITE_EXPIRED') {
+        toast.error('This team invitation has expired (48-hour limit).');
+      } else {
+        toast.error(err.message || 'Failed to update team invitation.');
+      }
+    },
+  });
 
   const {
     data: dashboardData,
@@ -33,7 +112,37 @@ export function StudentDashboard() {
     queryKey: queryKeys.dashboard.student,
     queryFn: async () => {
       const res = await apiClient.get('/api/dashboard/student');
-      return res?.data ?? res;
+      const raw = res?.data ?? res;
+      if (!raw) return null;
+      const rawWallet = raw.wallet || {};
+      const balance = rawWallet.balance ?? raw.walletBalance ?? rawWallet.available ?? 0;
+      const rawStreak = raw.streak || {};
+      const currentStreak = rawStreak.current ?? rawStreak.currentStreak ?? 0;
+      const longestStreak = rawStreak.longest ?? rawStreak.longestStreak ?? 0;
+      return {
+        ...raw,
+        wallet: {
+          ...rawWallet,
+          balance,
+          available: balance,
+          lifetimeEarned: rawWallet.lifetimeEarned ?? balance,
+          locked: rawWallet.locked ?? 0,
+        },
+        streak: {
+          ...rawStreak,
+          current: currentStreak,
+          currentStreak,
+          longest: longestStreak,
+          longestStreak,
+          freezesRemaining: rawStreak.freezesRemaining ?? (rawStreak.freezeUsedThisMonth ? 0 : 1),
+        },
+        activeTasks: raw.activeTasks || [],
+        upcomingDeadlines: raw.upcomingDeadlines || [],
+        recentApplications: raw.recentApplications || [],
+        recentFeedback: raw.recentFeedback || raw.recentRevealedFeedback || [],
+        recentRevealedFeedback: raw.recentFeedback || raw.recentRevealedFeedback || [],
+        feedbackToGive: raw.feedbackToGive || [],
+      };
     },
     staleTime: 1000 * 60 * 2,
   });
@@ -241,7 +350,7 @@ export function StudentDashboard() {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-display text-base font-bold text-ink">
-                      {task.title}
+                      {getTaskTitle(task)}
                     </h3>
                     <Badge variant="teal" size="sm">
                       {task.progressStep || 'Assigned'}
@@ -317,28 +426,96 @@ export function StudentDashboard() {
             ) : recentApplications.length > 0 ? (
               <div className="space-y-2.5" data-testid="recent-apps-list">
                 {recentApplications.map((app) => {
-                  const isPending = app.status === 'pending';
-                  const isAccepted = app.status === 'accepted';
+                  const isInvited = Boolean(app.isInvite || app.needsConfirmation || app.status === 'invited');
+                  const isPending = (app.status === 'pending' || app.status === 'applied') && !isInvited;
+                  const isAccepted = app.status === 'accepted' || app.status === 'selected';
+                  const isBoosted = Boolean(app.boosted || app.isBoosted);
                   return (
                     <div
                       key={app.id}
-                      className="flex items-center justify-between gap-3 rounded-md border border-teal/10 bg-sand/30 p-3 text-xs"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-md border border-teal/10 bg-sand/30 p-3 text-xs"
+                      data-testid={`application-row-${app.id}`}
                     >
                       <div className="min-w-0 space-y-0.5">
-                        <Link
-                          to={`/tasks/${app.taskId}`}
-                          className="font-semibold text-ink hover:text-teal hover:underline line-clamp-1"
-                        >
-                          {app.taskTitle}
-                        </Link>
+                        <div className="flex items-center gap-2">
+                          <Link
+                            to={`/tasks/${app.taskId}`}
+                            className="font-semibold text-ink hover:text-teal hover:underline line-clamp-1"
+                          >
+                            {app.taskTitle}
+                          </Link>
+                          {isBoosted && (
+                            <Badge variant="amber" size="sm" className="gap-1 font-bold">
+                              <Rocket className="h-3 w-3" aria-hidden="true" />
+                              <span>Boosted</span>
+                            </Badge>
+                          )}
+                        </div>
                         <p className="text-[#4B5563] truncate">{app.organization}</p>
                       </div>
 
-                      <div className="shrink-0">
+                      <div className="flex items-center gap-2 shrink-0">
+                        {isInvited && (
+                          <div className="flex items-center gap-1.5">
+                            <Badge variant="teal" size="sm">
+                              Team Invite
+                            </Badge>
+                            <Button
+                              variant="primary"
+                              size="sm"
+                              onClick={() => confirmInviteMutation.mutate({ id: app.id, accept: true })}
+                              isLoading={confirmInviteMutation.isPending}
+                              className="py-0.5 px-2 text-[11px] h-7"
+                              data-testid={`confirm-invite-${app.id}`}
+                            >
+                              Confirm
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => confirmInviteMutation.mutate({ id: app.id, accept: false })}
+                              isLoading={confirmInviteMutation.isPending}
+                              className="py-0.5 px-2 text-[11px] h-7 text-danger hover:bg-danger/10"
+                              data-testid={`decline-invite-${app.id}`}
+                            >
+                              Decline
+                            </Button>
+                          </div>
+                        )}
                         {isPending && (
-                          <Badge variant="amber" size="sm">
-                            Under Review
-                          </Badge>
+                          <>
+                            <Badge variant="amber" size="sm">
+                              Under Review
+                            </Badge>
+                            {!isBoosted && (
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  setActionError('');
+                                  setBoostTarget(app);
+                                }}
+                                className="py-0.5 px-2 text-[11px] h-7 gap-1 border-amber/40 text-[#92400E] dark:text-amber hover:bg-amber/10"
+                                aria-label={`Boost application for ${app.taskTitle}`}
+                              >
+                                <Rocket className="h-3 w-3 text-[#92400E] dark:text-amber" aria-hidden="true" />
+                                <span>Boost</span>
+                              </Button>
+                            )}
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => {
+                                setActionError('');
+                                setWithdrawTarget(app);
+                              }}
+                              className="py-0.5 px-2 text-[11px] h-7 text-danger hover:bg-danger/10"
+                              aria-label={`Withdraw application for ${app.taskTitle}`}
+                            >
+                              <Trash2 className="h-3 w-3" aria-hidden="true" />
+                              <span>Withdraw</span>
+                            </Button>
+                          </>
                         )}
                         {isAccepted && (
                           <Badge variant="teal" size="sm">
@@ -347,7 +524,7 @@ export function StudentDashboard() {
                         )}
                         {!isPending && !isAccepted && (
                           <Badge variant="neutral" size="sm">
-                            Not Selected
+                            {app.status === 'withdrawn' ? 'Withdrawn' : 'Not Selected'}
                           </Badge>
                         )}
                       </div>
@@ -531,6 +708,124 @@ export function StudentDashboard() {
           </div>
         </section>
       </div>
+
+      {/* Withdraw Application Confirmation Dialog */}
+      <Dialog
+        isOpen={Boolean(withdrawTarget)}
+        onClose={() => {
+          setWithdrawTarget(null);
+          setActionError('');
+        }}
+        title="Withdraw Application"
+        description="Confirm withdrawing your task application"
+        size="sm"
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-[#4B5563]">
+            Are you sure you want to withdraw your application for{' '}
+            <strong className="text-ink">{withdrawTarget?.taskTitle}</strong>?
+          </p>
+          <p className="text-xs text-[#4B5563]">
+            Any SkillCoins held as a paid-work claim stake will be released back to your available balance immediately.
+          </p>
+
+          {actionError && (
+            <div role="alert" className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center gap-2">
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{actionError}</span>
+            </div>
+          )}
+
+          <div className="flex items-center justify-end gap-3 pt-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setWithdrawTarget(null);
+                setActionError('');
+              }}
+              disabled={withdrawMutation.isPending}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="danger"
+              size="sm"
+              onClick={() => withdrawMutation.mutate(withdrawTarget.id)}
+              isLoading={withdrawMutation.isPending}
+              data-testid="confirm-withdraw-btn"
+            >
+              Withdraw Application
+            </Button>
+          </div>
+        </div>
+      </Dialog>
+
+      {/* Boost Application Dialog */}
+      <Dialog
+        isOpen={Boolean(boostTarget)}
+        onClose={() => {
+          setBoostTarget(null);
+          setActionError('');
+        }}
+        title="Boost Application"
+        description="Highlight your application to campus requesters"
+        size="sm"
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-[#4B5563]">
+            Boost your application for{' '}
+            <strong className="text-ink">{boostTarget?.taskTitle}</strong>.
+          </p>
+          <div className="rounded-card border border-amber/30 bg-amber/10 p-3.5 space-y-1.5 text-xs">
+            <div className="flex items-center justify-between font-bold text-ink">
+              <span>Boost Placement:</span>
+              <span className="text-amber">Top of Applicant List</span>
+            </div>
+            <div className="flex items-center justify-between text-[#4B5563]">
+              <span>Cost:</span>
+              <span className="font-semibold text-ink">
+                {isPremium ? 'Free (Premium Benefit)' : `${ECONOMY.APPLICATION_BOOST_COST} SkillCoins`}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-[#4B5563]">
+              <span>Fairness Rule:</span>
+              <span>1 boost per calendar week</span>
+            </div>
+          </div>
+
+          {actionError && (
+            <div role="alert" className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center gap-2">
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{actionError}</span>
+            </div>
+          )}
+
+          <div className="flex items-center justify-end gap-3 pt-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setBoostTarget(null);
+                setActionError('');
+              }}
+              disabled={boostMutation.isPending}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => boostMutation.mutate(boostTarget.id)}
+              isLoading={boostMutation.isPending}
+              data-testid="confirm-boost-btn"
+              leftIcon={<Rocket className="h-3.5 w-3.5" aria-hidden="true" />}
+            >
+              {isPremium ? 'Boost Free' : `Boost for ${ECONOMY.APPLICATION_BOOST_COST} Coins`}
+            </Button>
+          </div>
+        </div>
+      </Dialog>
     </div>
   );
 }

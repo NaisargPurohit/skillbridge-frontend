@@ -78,6 +78,7 @@ export const queryKeys = {
   },
   privacy: {
     retention: ['privacy', 'retention'],
+    disclosures: ['privacy', 'disclosures'],
   },
   admin: {
     organisations: (status) => ['admin', 'organisations', { status }],
@@ -85,12 +86,22 @@ export const queryKeys = {
     auditLog: (page, limit) => ['admin', 'audit-log', { page, limit }],
     stats: ['admin', 'stats'],
     llmUsage: ['admin', 'llm-usage'],
+    aiReport: (from, to, format) => ['admin', 'ai-report', { from, to, format }],
+    integrity: ['admin', 'integrity'],
+  },
+  system: {
+    health: ['system', 'health'],
+    readiness: ['system', 'health', 'ready'],
   },
   premium: {
     pricing: ['premium', 'pricing'],
+    status: ['premium', 'status'],
     profileViews: ['premium', 'profile-views'],
     analytics: ['premium', 'analytics'],
     roadmap: (roleId) => ['premium', 'roadmap', roleId || 'default'],
     savedSearches: ['premium', 'saved-searches'],
+  },
+  ai: {
+    chatSession: (sessionId) => ['ai', 'chat', sessionId],
   },
 };

@@ -5,6 +5,8 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { axe } from 'jest-axe';
+import { http, HttpResponse } from 'msw';
+import { server } from '../../../mocks/server.js';
 import { AuthContext } from '../../auth/AuthContext.jsx';
 import { ToastProvider } from '../../../components/ui/Toast.jsx';
 import { RequesterDashboard } from '../components/RequesterDashboard.jsx';
@@ -98,6 +100,33 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
       expect(screen.getByText(/leave student feedback/i)).toBeInTheDocument();
     });
 
+    it('opens delete draft confirmation dialog and deletes draft project', async () => {
+      let deletedId = null;
+      server.use(
+        http.delete('*/api/projects/:id', ({ params }) => {
+          deletedId = params.id;
+          return HttpResponse.json({
+            success: true,
+            data: { message: 'Project deleted successfully' },
+          });
+        })
+      );
+
+      const { user } = renderWithProviders(<RequesterDashboard />);
+
+      const deleteDraftBtn = await screen.findByTestId('delete-draft-btn-proj_draft_01');
+      expect(deleteDraftBtn).toBeInTheDocument();
+      await user.click(deleteDraftBtn);
+
+      expect(screen.getByRole('heading', { name: /Delete Draft Task/i })).toBeInTheDocument();
+      const confirmBtn = screen.getByTestId('confirm-delete-draft-btn');
+      await user.click(confirmBtn);
+
+      await waitFor(() => {
+        expect(deletedId).toBe('proj_draft_01');
+      });
+    });
+
     it('passes jest-axe accessibility audit on the requester dashboard', async () => {
       const { container } = renderWithProviders(<RequesterDashboard />);
       await screen.findByText(/requester hub/i);
@@ -144,6 +173,39 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
 
       expect(nameInput).toHaveValue(`University Green Initiative${testString}`);
       expect(document.activeElement).toBe(nameInput);
+    });
+
+    it('renders creation form when requester has no organisation (404), and creates organisation', async () => {
+      server.use(
+        http.get('*/api/orgs/me', () => {
+          return HttpResponse.json(
+            {
+              success: false,
+              error: {
+                code: 'ORG_NOT_FOUND',
+                message: 'Requester has not created an organisation yet.',
+              },
+            },
+            { status: 404 }
+          );
+        })
+      );
+
+      const { user } = renderWithProviders(<OrganisationManager />);
+
+      expect(await screen.findByTestId('org-create-banner')).toBeInTheDocument();
+      expect(screen.getByText(/create your campus organisation profile/i)).toBeInTheDocument();
+
+      const nameInput = screen.getByLabelText(/organisation name/i);
+      const deptInput = screen.getByLabelText(/campus department/i);
+      await user.type(nameInput, 'Robotics Initiative');
+      await user.type(deptInput, 'Robotics Lab');
+
+      const createBtn = screen.getByRole('button', { name: /create organisation/i });
+      expect(createBtn).toBeInTheDocument();
+      await user.click(createBtn);
+
+      expect(await screen.findByText(/created successfully/i)).toBeInTheDocument();
     });
 
     it('passes jest-axe accessibility audit on organisation screen', async () => {
@@ -292,6 +354,17 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
       expect(slider).toHaveAttribute('aria-valuenow', '5');
     });
 
+    it('renders team size select field in step 5 with solo and collaborative options', async () => {
+      const { user } = renderWithProviders(<TaskWizard />);
+
+      const step5Button = await screen.findByRole('button', { name: /step 5/i });
+      await user.click(step5Button);
+
+      const teamSizeSelect = await screen.findByLabelText(/Team Size/i);
+      expect(teamSizeSelect).toBeInTheDocument();
+      expect(screen.getByText(/1 for solo tasks, 2-3 for small collaborative sprints/i)).toBeInTheDocument();
+    });
+
     it('passes jest-axe accessibility audit on the task wizard', async () => {
       const { container } = renderWithProviders(<TaskWizard />);
       await screen.findByLabelText(/task title/i);
@@ -370,6 +443,41 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
       await user.click(confirmDeclineButton);
 
       expect(await screen.findByText(/application declined/i)).toBeInTheDocument();
+    });
+
+    it('handles direct array response with populated student objects from backend', async () => {
+      server.use(
+        http.get('*/api/projects/:id/applications', () => {
+          return HttpResponse.json({
+            success: true,
+            data: [
+              {
+                _id: 'app_direct_01',
+                projectId: 'proj_02',
+                studentId: {
+                  _id: 'usr_direct_std',
+                  name: 'Alex Direct',
+                  avatarUrl: 'https://images.unsplash.com/photo-1534528741775?w=150',
+                },
+                status: 'applied',
+                matchScore: 91,
+                matchReasons: ['React Level 2', 'Accessibility'],
+                note: 'Direct array application test note',
+                createdAt: '2026-11-05T12:00:00Z',
+              },
+            ],
+          });
+        })
+      );
+
+      renderWithProviders(<ApplicantsManager />, {
+        route: '/requester/tasks/proj_02/applicants',
+        path: '/requester/tasks/:id/applicants',
+      });
+
+      expect(await screen.findByText('Alex Direct')).toBeInTheDocument();
+      expect(screen.getByText('91% Match')).toBeInTheDocument();
+      expect(screen.getByText(/Direct array application test note/i)).toBeInTheDocument();
     });
   });
 
@@ -485,6 +593,36 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
       expect(
         await screen.findByText(/your feedback has been sealed and saved/i)
       ).toBeInTheDocument();
+    });
+
+    it('sends PATCH to submission ID rather than task ID when accepting', async () => {
+      let patchedId = null;
+      server.use(
+        http.patch('*/api/submissions/:id', ({ params }) => {
+          patchedId = params.id;
+          return HttpResponse.json({
+            success: true,
+            data: { id: params.id, status: 'accepted' },
+          });
+        })
+      );
+
+      const { user } = renderWithProviders(<SubmissionReviewManager />, {
+        route: '/requester/tasks/proj_03/review',
+        path: '/requester/tasks/:id/review',
+      });
+
+      const acceptButton = await screen.findByRole('button', { name: /accept work/i });
+      await user.click(acceptButton);
+
+      const confirmAcceptButton = await screen.findByRole('button', {
+        name: /confirm acceptance/i,
+      });
+      await user.click(confirmAcceptButton);
+
+      await waitFor(() => {
+        expect(patchedId).toBe('sub_review_01');
+      });
     });
   });
 });

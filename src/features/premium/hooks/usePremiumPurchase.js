@@ -20,8 +20,9 @@ export function usePremiumPurchase({ onSuccess: customOnSuccess } = {}) {
   const [selectedPlanId, setSelectedPlanId] = useState('7_days');
   const [errorInfo, setErrorInfo] = useState(null);
 
-  // Active idempotency key for the current purchase attempt
+  // Active idempotency key and synchronous in-flight guard for the current purchase attempt
   const currentKeyRef = useRef(null);
+  const inFlightRef = useRef(false);
 
   // Function to ensure we have an idempotency key for this attempt
   const getOrCreateAttemptKey = useCallback(() => {
@@ -57,12 +58,14 @@ export function usePremiumPurchase({ onSuccess: customOnSuccess } = {}) {
 
       setErrorInfo(null);
       resetAttemptKey();
+      inFlightRef.current = false;
 
       if (customOnSuccess) {
         customOnSuccess(data);
       }
     },
     onError: (err) => {
+      inFlightRef.current = false;
       // Retain the currentKeyRef so clicking 'Retry' reuses the exact same Idempotency-Key
       setErrorInfo({
         code: err?.code || 'PURCHASE_FAILED',
@@ -84,6 +87,8 @@ export function usePremiumPurchase({ onSuccess: customOnSuccess } = {}) {
 
   const purchase = useCallback(
     (overridePlanId) => {
+      if (inFlightRef.current || purchaseMutation.isPending) return;
+      inFlightRef.current = true;
       setErrorInfo(null);
       purchaseMutation.mutate(overridePlanId || selectedPlanId);
     },
@@ -91,6 +96,8 @@ export function usePremiumPurchase({ onSuccess: customOnSuccess } = {}) {
   );
 
   const retry = useCallback(() => {
+    if (inFlightRef.current || purchaseMutation.isPending) return;
+    inFlightRef.current = true;
     // Reuses the existing idempotency key in currentKeyRef
     setErrorInfo(null);
     purchaseMutation.mutate(selectedPlanId);

@@ -344,4 +344,65 @@ describe('Help Chatbot Widget (Prompt F26)', () => {
     // Check safe link detected
     expect(screen.getByRole('link', { name: '/faq' })).toBeInTheDocument();
   });
+
+  it('rehydrates chat history from existing session on mount', async () => {
+    const user = userEvent.setup();
+    sessionStorage.setItem('sb_chat_session_id', 'sess_existing_123');
+
+    const router = createMemoryRouter(routes, {
+      initialEntries: ['/about'],
+    });
+
+    render(<RouterProvider router={router} />);
+
+    const openBtn = await screen.findByRole('button', { name: /Open SkillBridge Help Chat/i });
+    await user.click(openBtn);
+
+    // Rehydrated message from GET /api/ai/chat/:sessionId
+    await waitFor(() => {
+      expect(screen.getByText('How do I earn SkillCoins?')).toBeInTheDocument();
+    });
+  });
+
+  it('does not call GET /api/ai/chat/:sessionId when logged out and omits client-generated sessionId on first POST', async () => {
+    const user = userEvent.setup();
+    let getCalled = false;
+    let firstPostBody = null;
+
+    server.use(
+      http.get('*/api/me', () => {
+        return HttpResponse.json({ success: false, error: { code: 'UNAUTHORIZED', message: 'Auth required' } }, { status: 401 });
+      }),
+      http.get('*/api/ai/chat/:sessionId', () => {
+        getCalled = true;
+        return HttpResponse.json({ success: true, data: { id: '507f1f77bcf86cd799439011', messages: [] } });
+      }),
+      http.post('*/api/ai/chat', async ({ request }) => {
+        firstPostBody = await request.json();
+        return HttpResponse.json({
+          success: true,
+          data: { reply: 'Backend reply', source: 'ai', sessionId: '507f1f77bcf86cd799439011' },
+        });
+      })
+    );
+
+    const router = createMemoryRouter(routes, {
+      initialEntries: ['/about'],
+    });
+    render(<RouterProvider router={router} />);
+
+    const openBtn = await screen.findByRole('button', { name: /Open SkillBridge Help Chat/i });
+    await user.click(openBtn);
+
+    const input = screen.getByPlaceholderText(/Ask about tasks, SkillCoins/i);
+    await user.type(input, 'Hello');
+    await user.click(screen.getByRole('button', { name: /Send/i }));
+
+    await waitFor(() => {
+      expect(firstPostBody).not.toBeNull();
+    });
+    expect(getCalled).toBe(false);
+    expect(firstPostBody.sessionId).toBeUndefined();
+    expect(sessionStorage.getItem('sb_chat_session_id')).toBe('507f1f77bcf86cd799439011');
+  });
 });

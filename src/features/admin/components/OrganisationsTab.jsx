@@ -27,13 +27,15 @@ export function OrganisationsTab() {
 
   const handleApprove = async () => {
     if (!approvingOrg) return;
-    await approveOrganisation(approvingOrg.id);
+    const targetId = approvingOrg.id || approvingOrg._id;
+    await approveOrganisation(targetId);
     setApprovingOrg(null);
   };
 
   const handleReject = async (reason) => {
     if (!rejectingOrg) return;
-    await rejectOrganisation({ id: rejectingOrg.id, reason });
+    const targetId = rejectingOrg.id || rejectingOrg._id;
+    await rejectOrganisation({ id: targetId, reason });
     setRejectingOrg(null);
   };
 

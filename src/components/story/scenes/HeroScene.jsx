@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../ui/Button.jsx';
+import { SkipLink } from '../../ui/SkipLink.jsx';
 import { LoopVideo } from '../LoopVideo.jsx';
 import { SceneScrim, CaptionPlate } from '../SceneScrim.jsx';
 import { splitText } from '../../../lib/gsap/splitText.js';
@@ -145,6 +146,7 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
       {/* Navbar with logo, Login and Sign up */}
       {renderNavbar && (
         <header className="hero-navbar relative z-20 w-full border-b border-sand/10 bg-ink/85 backdrop-blur-md">
+          <SkipLink targetId="main-content" />
           <HeroNavbar />
         </header>
       )}

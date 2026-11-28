@@ -27,10 +27,11 @@ import { AlertCircle, Coins, ArrowRight, Sparkles, Copy, Check } from 'lucide-re
  * @param {Function} props.onClose - Dialog close handler
  * @param {Object} props.task - Target task
  */
-export function ApplyTaskDialog({ isOpen, onClose, task }) {
+export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuccess }) {
   const auth = useContext(AuthContext);
   const user = auth?.user ?? null;
   const [note, setNote] = useState('');
+  const [teamMembersInput, setTeamMembersInput] = useState('');
   const [apiError, setApiError] = useState(null);
   const [isDrafting, setIsDrafting] = useState(false);
   const [isAiDrafted, setIsAiDrafted] = useState(false);
@@ -39,6 +40,8 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
   const toast = useToast();
 
   const isPaid = task?.compensation === 'Paid';
+  const teamSize = Number(task?.teamSize) || 1;
+  const isTeamTask = teamSize > 1;
 
   const handleAiDraft = async () => {
     if (!user?.isPremium) {
@@ -82,21 +85,32 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
   const applyMutation = useMutation({
     mutationFn: async () => {
       setApiError(null);
-      return apiClient.post(`/api/projects/${task.id}/apply`, {
-        note: note.trim(),
+      const noteToSend = note.trim() || 'Applying for this verified campus project.';
+      const teamMembers = teamMembersInput
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const targetTaskId = task?.id || task?._id;
+      return apiClient.post(`/api/projects/${targetTaskId}/apply`, {
+        note: noteToSend,
+        ...(teamMembers.length > 0 ? { teamMembers } : {}),
       });
     },
     onSuccess: (data) => {
+      onAppliedSuccess?.();
       toast.success(
         data?.message || 'Your application has been submitted successfully.',
         'Application Submitted'
       );
       // Invalidate relevant queries to update server state
-      queryClient.invalidateQueries(queryKeys.projects.detail(task.id));
-      queryClient.invalidateQueries(queryKeys.projects.all);
-      queryClient.invalidateQueries(queryKeys.wallet.root);
+      const targetTaskId = task?.id || task?._id;
+      queryClient.invalidateQueries({ queryKey: queryKeys.projects.detail(targetTaskId) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.projects.all });
+      queryClient.invalidateQueries({ queryKey: queryKeys.wallet.root });
 
       setNote('');
+      setTeamMembersInput('');
       setIsAiDrafted(false);
       setApiError(null);
       onClose();
@@ -231,6 +245,27 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
             </span>
           </div>
         </div>
+
+        {/* Team Application: Teammate invitations */}
+        {isTeamTask && (
+          <div className="rounded-card border border-teal/20 bg-teal-soft/20 p-3 space-y-1.5 text-xs">
+            <label htmlFor="team-members-input" className="font-semibold text-ink flex items-center justify-between">
+              <span>Team Application (Team Size: {teamSize})</span>
+              <span className="text-[#4B5563] font-normal">Max {teamSize - 1} teammate(s)</span>
+            </label>
+            <input
+              id="team-members-input"
+              type="text"
+              placeholder="Teammate student IDs or usernames (comma-separated)"
+              value={teamMembersInput}
+              onChange={(e) => setTeamMembersInput(e.target.value)}
+              className="w-full rounded-md border border-teal/20 bg-white px-3 py-1.5 text-xs text-ink focus:border-teal focus:outline-none"
+            />
+            <p className="text-[11px] text-[#4B5563]">
+              Invited teammates will receive an invitation on their dashboard with 48 hours to confirm participation.
+            </p>
+          </div>
+        )}
 
         {/* Structured error handling display */}
         {apiError && (

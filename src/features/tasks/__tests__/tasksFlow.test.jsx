@@ -273,6 +273,18 @@ describe('Tasks Discovery & Detail Flow (Prompt F18)', () => {
       expect(screen.queryByText(/applied students/i)).not.toBeInTheDocument();
     });
 
+    it('enables apply button when task is Published (backend canonical enum)', async () => {
+      renderWithProviders(<TaskDetailPage />, { initialEntries: ['/tasks/proj_01'] });
+
+      await waitFor(() => {
+        expect(screen.getByTestId('apply-task-button')).toBeInTheDocument();
+      });
+
+      const applyBtn = screen.getByTestId('apply-task-button');
+      expect(applyBtn).not.toBeDisabled();
+      expect(applyBtn).toHaveTextContent(/apply for task/i);
+    });
+
     it('disables apply button when task is already assigned', async () => {
       renderWithProviders(<TaskDetailPage />, { initialEntries: ['/tasks/proj_assigned'] });
 

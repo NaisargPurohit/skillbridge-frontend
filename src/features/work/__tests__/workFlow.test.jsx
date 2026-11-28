@@ -8,6 +8,7 @@ import { ToastProvider } from '../../../components/ui/Toast.jsx';
 import { AuthProvider } from '../../auth/AuthContext.jsx';
 import { WorkPage } from '../../../pages/WorkPage.jsx';
 import { TaskDetailPage } from '../../../pages/TaskDetailPage.jsx';
+import { SubmitWorkForm } from '../components/SubmitWorkForm.jsx';
 import { resetMockProjects, resetMockUser, setMockUser } from '../../../mocks/handlers.js';
 
 function createTestQueryClient() {
@@ -23,17 +24,24 @@ function createTestQueryClient() {
 
 function renderWithProviders(ui, { initialEntries = ['/work/proj_01'] } = {}) {
   const queryClient = createTestQueryClient();
+  const isRoutedComponent = ui?.type === WorkPage || ui?.type === TaskDetailPage;
+  const content = isRoutedComponent || !ui ? (
+    <Routes>
+      <Route path="/work/:projectId" element={<WorkPage />} />
+      <Route path="/tasks/:id" element={<TaskDetailPage />} />
+      <Route path="/dashboard" element={<div data-testid="dashboard-page">Dashboard</div>} />
+    </Routes>
+  ) : (
+    ui
+  );
+
   return {
     ...render(
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <ToastProvider>
             <MemoryRouter initialEntries={initialEntries}>
-              <Routes>
-                <Route path="/work/:projectId" element={<WorkPage />} />
-                <Route path="/tasks/:id" element={<TaskDetailPage />} />
-                <Route path="/dashboard" element={<div data-testid="dashboard-page">Dashboard</div>} />
-              </Routes>
+              {content}
             </MemoryRouter>
           </ToastProvider>
         </AuthProvider>
@@ -198,6 +206,27 @@ describe('Student Work Flow (/work/:projectId) - Prompt F21', () => {
 
       const submitButton = screen.getByTestId('submit-work-button');
       expect(submitButton).toBeDisabled();
+    });
+
+    it('allows submission when status is canonical PascalCase Assigned or Revision', async () => {
+      const user = userEvent.setup();
+      renderWithProviders(
+        <SubmitWorkForm
+          projectId="proj_assigned_test"
+          status="Assigned"
+          revisionsUsed={0}
+          revisionLimit={2}
+        />
+      );
+
+      expect(screen.getByTestId('submit-work-form')).toBeInTheDocument();
+      expect(screen.queryByText(/not in an active submission state/i)).not.toBeInTheDocument();
+
+      const submitButton = screen.getByTestId('submit-work-button');
+      await user.click(submitButton);
+
+      expect(await screen.findByText('Please include a brief note explaining your submission.')).toBeInTheDocument();
+      expect(screen.queryByText(/not in an active submission state/i)).not.toBeInTheDocument();
     });
   });
 

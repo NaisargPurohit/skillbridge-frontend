@@ -120,4 +120,65 @@ describe('StreakPage Component (Prompt F20)', () => {
       expect(freezeCalled).toBe(true);
     });
   });
+
+  it('displays streak stats and milestone from GET /api/streak', async () => {
+    server.use(
+      http.get('*/api/streak', () => {
+        return HttpResponse.json({
+          success: true,
+          data: {
+            current: 9,
+            longest: 18,
+            activeToday: true,
+            freezeAvailable: true,
+            nextMilestone: 30,
+          },
+        });
+      })
+    );
+
+    renderStreakPage({ isPremium: false });
+
+    expect(await screen.findByText(/Next milestone: 30 days/i)).toBeInTheDocument();
+
+    const currentStreakCard = screen.getByTestId('current-streak-card');
+    expect(currentStreakCard).toHaveTextContent('9');
+
+    const longestStreakCard = screen.getByTestId('longest-streak-card');
+    expect(longestStreakCard).toHaveTextContent('18');
+  });
+
+  it('dispatches skillbridge:premium-required event when freeze returns 403 PREMIUM_REQUIRED', async () => {
+    server.use(
+      http.post('*/api/streak/freeze', () => {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'PREMIUM_REQUIRED',
+              message: 'Streak freeze requires premium pass.',
+            },
+          },
+          { status: 403 }
+        );
+      })
+    );
+
+    let eventFired = false;
+    const listener = () => {
+      eventFired = true;
+    };
+    window.addEventListener('skillbridge:premium-required', listener);
+
+    renderStreakPage({ isPremium: true });
+
+    const freezeBtn = await screen.findByRole('button', { name: /Activate Freeze/i });
+    fireEvent.click(freezeBtn);
+
+    await waitFor(() => {
+      expect(eventFired).toBe(true);
+    });
+
+    window.removeEventListener('skillbridge:premium-required', listener);
+  });
 });

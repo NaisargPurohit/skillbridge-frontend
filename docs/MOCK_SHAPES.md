@@ -2,6 +2,18 @@
 
 This document defines the mock API request and response data contracts implemented in MSW (`src/mocks/handlers.js`) for Prompt F2. Backend engineers can reference these shapes to ensure alignment across frontend and backend services.
 
+## Backend Contract Alignment (Round 1)
+
+All endpoints and MSW mock handlers mirror the canonical backend contract in `docs/backend-contract/openapi.yaml`:
+- **Organisations**: `/api/orgs` and `/api/orgs/me` (legacy `/api/organisations/*` supported as mock aliases).
+- **Admin**: `GET /api/admin/orgs?status=`, `PATCH /api/admin/orgs/:id/verify` (`{ decision, reason }`), `PATCH /api/admin/reports/:id` (`{ action, note }`), `GET /api/admin/audit`.
+- **Applications**: `GET /api/projects/:id/applications`, `PATCH /api/applications/:id` (`{ action: 'select' | 'reject' }`).
+- **Submissions**: `GET /api/projects/:id/submissions`, `PATCH /api/submissions/:id` (`{ action: 'accept' | 'request_revision', comment }`).
+- **Insights & AI**: `GET /api/insights/profile-views/summary`, `GET /api/insights/profile-views`, `GET /api/insights/analytics?months=6`, `POST /api/ai/proposal`, `POST /api/ai/resume`, `POST /api/ai/roadmap`.
+- **Saved Searches**: `/api/saved-searches` (GET, POST, PATCH, DELETE).
+- **Visibility & Privacy**: `PATCH /api/students/me/visibility` (`{ hidden, passportVisible }`), `GET /api/privacy/retention`.
+- **Notifications**: `PATCH /api/notifications/:id/read`, `POST /api/notifications/read-all`.
+
 ## Common Envelope Convention
 
 All API endpoints strictly follow the envelope pattern specified in `docs/FRONTEND_CONTEXT.md`.
@@ -4224,3 +4236,204 @@ Registered strictly through the Mock Service Worker (MSW) in mock development an
   }
 }
 ```
+
+
+---
+
+## Admin AI Telemetry & Health Operations (Round 3)
+
+### `GET /api/admin/ai-report`
+- **Auth**: Moderator/Admin only
+- **Query**: `from`, `to`, `format` (`json` | `csv`)
+- **JSON Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "period": { "from": "all-time", "to": "latest" },
+    "totals": {
+      "calls": 120,
+      "promptTokens": 15000,
+      "completionTokens": 5000,
+      "totalTokens": 20000,
+      "costINR": 0.05,
+      "cacheHitRate": 0.15,
+      "failureRate": 0.0,
+      "refusalRate": 0.0
+    },
+    "latency": { "p50": 35, "p95": 110 },
+    "byFeature": {
+      "task_matching": { "calls": 80, "tokens": 12000, "costINR": 0.03 },
+      "support_chat": { "calls": 40, "tokens": 8000, "costINR": 0.02 }
+    },
+    "byModel": {
+      "gemini-1.5-flash": { "calls": 100, "tokens": 16000, "costINR": 0.04 },
+      "gemini-1.5-pro": { "calls": 20, "tokens": 4000, "costINR": 0.01 }
+    },
+    "costProjections": {
+      "users_100": 0.40,
+      "users_500": 1.98,
+      "users_1000": 3.96,
+      "budget_limit_inr": 5000
+    },
+    "isSynthetic": true
+  }
+}
+```
+
+### `GET /api/admin/integrity`
+- **Auth**: Moderator/Admin only
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "timestamp": "2026-11-23T12:00:00.000Z",
+    "clean": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "checks": [
+      {
+        "name": "referential_integrity",
+        "severity": "error",
+        "count": 0,
+        "violations": []
+      },
+      {
+        "name": "financial_ledger_integrity",
+        "severity": "error",
+        "count": 0,
+        "violations": []
+      },
+      {
+        "name": "task_lifecycle_integrity",
+        "severity": "warning",
+        "count": 0,
+        "violations": []
+      }
+    ]
+  }
+}
+```
+
+### `GET /api/health`
+- **Auth**: Public
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "status": "ok",
+    "uptime": 12.45,
+    "db": "connected"
+  }
+}
+```
+
+### `GET /api/health/ready`
+- **Auth**: Public
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "status": "ready",
+    "uptime": 14.82,
+    "database": {
+      "status": "connected",
+      "pingMs": 5
+    },
+    "jobs": {
+      "status": "not configured"
+    },
+    "llm": {
+      "provider": "mock",
+      "mode": "mock"
+    }
+  }
+}
+```
+
+
+## Premium Status, Chat History & Skill Normalization (Round 3)
+
+### `GET /api/premium/status`
+- **Auth**: Required (`authenticate`)
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "isPremium": true,
+    "premiumUntil": "2026-11-20T12:00:00.000Z",
+    "daysRemaining": 7,
+    "balance": 120,
+    "features": [
+      "full_match",
+      "profile_views",
+      "analytics",
+      "ai_proposal",
+      "roadmap",
+      "streak_freeze"
+    ]
+  }
+}
+```
+
+### `GET /api/ai/chat/:sessionId`
+- **Auth**: Required (`authenticate`)
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "64f1a2b3c4d5e6f7a8b9c0d1",
+    "userId": "usr_std_01",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do I earn SkillCoins?",
+        "createdAt": "2026-11-23T10:00:00.000Z"
+      },
+      {
+        "role": "assistant",
+        "content": "Students earn SkillCoins through platform milestones...",
+        "createdAt": "2026-11-23T10:00:02.000Z"
+      }
+    ]
+  }
+}
+```
+
+### `POST /api/skills/normalize`
+- **Auth**: Required (`authenticate`)
+- **Request Body**:
+```json
+{
+  "skill": "react development"
+}
+```
+- **Response (200 OK)**:
+```json
+{
+  "success": true,
+  "data": {
+    "normalized": "React",
+    "strategy": "alias",
+    "confidence": 0.95
+  }
+}
+```
+
+---
+
+## Round 6 Canonical Shape & Enum Alignments
+
+Verified against live backend responses and enforced by `src/mocks/__tests__/mockContractIntegrity.test.js` (top 25 operations):
+
+1. **Paginated Lists**: All list endpoints (`/api/projects`, `/api/notifications`, `/api/admin/orgs`, `/api/admin/reports`, `/api/admin/audit`, `/api/wallet/history`) return `{ items, total, page, limit }` inside `data` (and `handlers.js` sets `items` as the canonical array key).
+2. **Notifications Unread Count**: `GET /api/notifications/unread-count` returns `{ count, unreadCount }`.
+3. **User Coin Balance**: `GET /api/me`, `POST /api/auth/login`, and `POST /api/auth/register` return `coinBalance` on the user object; `GET /api/wallet` returns `{ balance, currency, heldCoins, ... }`.
+4. **Project Statuses**: `mockProjects` uses canonical backend title-case statuses (`Published`, `Draft`, `Assigned`, `InReview`, `Completed`, `Cancelled`).
+5. **AI Chat Session IDs**: `POST /api/ai/chat` and `GET /api/ai/chat/:sessionId` use 24-hex Mongo ObjectId strings (e.g. `507f1f77bcf86cd799439011`).
+6. **Report Reasons**: `POST /api/reports` accepts only `spam`, `unsafe`, `misleading`, `harassment`, `other` with `targetType` in `project`, `user`, `feedback`, `organisation`.

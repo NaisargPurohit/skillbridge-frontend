@@ -29,7 +29,7 @@ export function ReportsTab() {
       },
       warn: {
         action: 'warn',
-        title: `Issue Official Warning to ${report.reportedUser.name}?`,
+        title: `Issue Official Warning to ${report.reportedUser?.name || report.targetType || 'User'}?`,
         description: 'Sends an official campus honor code conduct warning to this user account.',
         confirmLabel: 'Issue Warning',
         isDestructive: false,
@@ -45,7 +45,7 @@ export function ReportsTab() {
       },
       suspend_user: {
         action: 'suspend_user',
-        title: `Suspend Account for ${report.reportedUser.name}?`,
+        title: `Suspend Account for ${report.reportedUser?.name || report.targetType || 'User'}?`,
         description:
           'Revoke platform access and deactivate account pending formal campus conduct review.',
         confirmLabel: 'Suspend User',
@@ -192,17 +192,22 @@ export function ReportsTab() {
                     })
                   : 'Recent';
 
+                const reportKey = report.id || report._id;
+                const displayTitle = report.targetTitle || report.details || `${report.targetType || 'item'} (${String(report.targetId || '').slice(-6)})`;
+                const reportedName = report.reportedUser?.name || report.targetUser?.name || (report.targetType ? `${report.targetType} target` : 'Unknown');
+                const reportedEmail = report.reportedUser?.email || report.targetUser?.email || '';
+
                 return (
-                  <tr key={report.id} className="hover:bg-sand/30 transition-colors">
+                  <tr key={reportKey} className="hover:bg-sand/30 transition-colors">
                     <td className="px-4 py-4 sm:px-6">
-                      <div className="font-semibold text-ink">{report.targetTitle}</div>
+                      <div className="font-semibold text-ink">{displayTitle}</div>
                       <span className="inline-block text-xs uppercase tracking-wider text-surface-muted">
                         Target: {report.targetType}
                       </span>
                     </td>
                     <td className="px-4 py-4">
-                      <div className="font-medium text-ink">{report.reportedUser.name}</div>
-                      <div className="text-xs text-surface-muted">{report.reportedUser.email}</div>
+                      <div className="font-medium text-ink">{reportedName}</div>
+                      {reportedEmail && <div className="text-xs text-surface-muted">{reportedEmail}</div>}
                     </td>
                     <td className="px-4 py-4">
                       <span className="font-medium text-[#4B5563]">{report.reason}</span>
@@ -217,7 +222,7 @@ export function ReportsTab() {
                         size="sm"
                         onClick={() => setActiveReport(report)}
                         leftIcon={<Eye className="h-3.5 w-3.5" />}
-                        aria-label={`Open report for ${report.targetTitle}`}
+                        aria-label={`Open report for ${displayTitle}`}
                       >
                         Review
                       </Button>
@@ -235,7 +240,7 @@ export function ReportsTab() {
         <Dialog
           isOpen={Boolean(activeReport)}
           onClose={() => setActiveReport(null)}
-          title={`Report: ${activeReport.targetTitle}`}
+          title={`Report: ${activeReport.targetTitle || activeReport.targetType || 'Item'}`}
           description={`Filed regarding ${activeReport.targetType} on ${new Date(activeReport.createdAt).toLocaleDateString()}`}
           size="lg"
         >
@@ -245,15 +250,15 @@ export function ReportsTab() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
                   Reported User
                 </span>
-                <p className="mt-0.5 font-medium">{activeReport.reportedUser.name}</p>
-                <p className="text-xs text-surface-muted">{activeReport.reportedUser.email}</p>
+                <p className="mt-0.5 font-medium">{activeReport.reportedUser?.name || activeReport.targetType || 'Unknown'}</p>
+                <p className="text-xs text-surface-muted">{activeReport.reportedUser?.email || ''}</p>
               </div>
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
                   Filing Reporter
                 </span>
-                <p className="mt-0.5 font-medium">{activeReport.reporterUser.name}</p>
-                <p className="text-xs text-surface-muted">{activeReport.reporterUser.email}</p>
+                <p className="mt-0.5 font-medium">{activeReport.reporterUser?.name || activeReport.reporterId?.name || 'Campus User'}</p>
+                <p className="text-xs text-surface-muted">{activeReport.reporterUser?.email || activeReport.reporterId?.email || ''}</p>
               </div>
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">

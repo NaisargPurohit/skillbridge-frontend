@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useContext } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { apiClient } from '../lib/api/client.js';
 import { queryKeys } from '../lib/api/query.js';
+import { apiClient } from '../lib/api/client.js';
 import {
   ScopeCardPreview,
   ApplyTaskDialog,
@@ -10,12 +10,16 @@ import {
   formatDueDate,
   formatCompensationLabel,
   getEarlyAccessCountdown,
+  tasksApi,
 } from '../features/tasks/index.js';
+import { isOpenForApplications, isAssigned as isStatusAssigned } from '../lib/projectStatus.js';
+import { getTaskTitle } from '../lib/taskHelpers.js';
 import { ProgressRing } from '../components/ui/ProgressRing.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { AuthContext } from '../features/auth/AuthContext.jsx';
 import { MatchBreakdownPanel } from '../features/premium/index.js';
+import { ReportDialog } from '../components/ui/ReportDialog.jsx';
 import { getFlip, gsap } from '../lib/gsap/register.js';
 import {
   ArrowLeft,
@@ -28,6 +32,7 @@ import {
   ShieldCheck,
   Send,
   Briefcase,
+  Flag,
 } from 'lucide-react';
 
 /**
@@ -45,12 +50,41 @@ export function TaskDetailPage() {
   const authContext = useContext(AuthContext);
   const user = authContext?.user || null;
   const [isApplyDialogOpen, setIsApplyDialogOpen] = useState(false);
+  const [isReportDialogOpen, setIsReportDialogOpen] = useState(false);
+  const [localApplied, setLocalApplied] = useState(false);
   const containerRef = useRef(null);
   const scopeCardRef = useRef(null);
 
   const { data: task, isLoading, error } = useQuery({
     queryKey: queryKeys.projects.detail(id),
-    queryFn: () => apiClient.get(`/api/projects/${id}`),
+    queryFn: () => tasksApi.getTask(id),
+  });
+
+  const isStudent = !user?.role || user?.role === 'student';
+  const isPremium = Boolean(user?.isPremium);
+
+  const { data: studentDash } = useQuery({
+    queryKey: queryKeys.dashboard.student,
+    queryFn: async () => {
+      const res = await apiClient.get('/api/dashboard/student');
+      return res?.data ?? res;
+    },
+    enabled: Boolean(isStudent && user),
+    staleTime: 10000,
+  });
+
+  const { data: matchLite } = useQuery({
+    queryKey: ['projects', id, 'match'],
+    queryFn: () => tasksApi.getProjectMatch(id),
+    enabled: Boolean(id && isStudent),
+    retry: false,
+  });
+
+  const { data: matchFull } = useQuery({
+    queryKey: ['projects', id, 'match-full'],
+    queryFn: () => tasksApi.getProjectMatchFull(id),
+    enabled: Boolean(id && isStudent && isPremium),
+    retry: false,
   });
 
   // Entrance motion: GSAP Flip with plain fade fallback
@@ -119,7 +153,7 @@ export function TaskDetailPage() {
 
   // Normalize task shape for ScopeCardPreview
   const normalizedScopeTask = {
-    title: task.title,
+    title: getTaskTitle(task),
     sdg: task.sdg || { number: 12, name: 'Responsible Consumption', label: 'SDG 12: Responsible Consumption' },
     deliverable: task.deliverable || (Array.isArray(task.deliverables) ? task.deliverables.join('; ') : task.description),
     criteria: Array.isArray(task.criteria)
@@ -135,14 +169,26 @@ export function TaskDetailPage() {
     isGreen: Boolean(task.isGreenTask || task.isGreen),
   };
 
-  const isAssigned = task.status !== 'open';
+  const isOpen = isOpenForApplications(task.status);
+  const isAssigned = isStatusAssigned(task.status) || !isOpen;
   const isAssignedToMe = Boolean(
     task.isAssignedToMe ||
     (isAssigned && Boolean(user?.id) && (task.assignedStudentId === user.id || task.assigneeId === user.id))
   );
-  const hasApplied = Boolean(task.applied);
+  const isAppliedInDash = Boolean(
+    studentDash?.applications?.some(
+      (a) =>
+        a.taskId === id ||
+        a.projectId === id ||
+        a.task?._id === id ||
+        a.task?.id === id ||
+        a.task === id
+    )
+  );
+  const hasApplied = Boolean(task.applied || localApplied || isAppliedInDash);
   const isEarlyLocked = Boolean(task.earlyAccess && task.lockedForStudent);
-  const matchPercentage = task.matchPercentage ?? task.matchScore ?? 85;
+  const matchPercentage = matchFull?.total ?? matchLite?.total ?? task.matchPercentage ?? task.matchScore ?? 85;
+  const effectiveMatchReason = matchLite?.reason ?? task.matchReason ?? null;
   const isPaid = task.compensation === 'Paid';
 
   return (
@@ -160,12 +206,26 @@ export function TaskDetailPage() {
           <span>Back to tasks</span>
         </Link>
 
-        {task.earlyAccess && (
-          <span className="inline-flex items-center gap-1 rounded-chip border border-amber/40 bg-amber/20 px-2.5 py-0.5 text-xs font-bold text-amber-900">
-            <Sparkles className="h-3.5 w-3.5 text-amber" />
-            <span>Early Access • {getEarlyAccessCountdown(task.earlyAccessUntil)}</span>
-          </span>
-        )}
+        <div className="flex items-center gap-3">
+          {task.earlyAccess && (
+            <span className="inline-flex items-center gap-1 rounded-chip border border-amber/40 bg-amber/20 px-2.5 py-0.5 text-xs font-bold text-amber-900">
+              <Sparkles className="h-3.5 w-3.5 text-amber" />
+              <span>Early Access • {getEarlyAccessCountdown(task.earlyAccessUntil)}</span>
+            </span>
+          )}
+
+          <Button
+            variant="ghost"
+            size="xs"
+            onClick={() => setIsReportDialogOpen(true)}
+            className="text-[#4B5563] hover:text-danger gap-1.5"
+            leftIcon={<Flag className="h-3.5 w-3.5" aria-hidden="true" />}
+            aria-label="Report this task"
+            data-testid="report-task-btn"
+          >
+            Report
+          </Button>
+        </div>
       </div>
 
       {/* Main Grid: Left Scope Clarity Card + Right Match & Apply Sidebar */}
@@ -215,12 +275,12 @@ export function TaskDetailPage() {
               </div>
             </div>
 
-            {task.matchReason && (
+            {effectiveMatchReason && (
               <p
                 data-testid="detail-match-reason"
                 className="rounded-card border border-teal/15 bg-sand/80 p-3 font-body text-xs text-ink/80 italic leading-relaxed"
               >
-                &ldquo;{task.matchReason}&rdquo;
+                &ldquo;{effectiveMatchReason}&rdquo;
               </p>
             )}
 
@@ -231,7 +291,9 @@ export function TaskDetailPage() {
             {/* Premium Full Match Breakdown */}
             <MatchBreakdownPanel
               task={task}
-              isPremium={Boolean(user?.isPremium)}
+              isPremium={isPremium}
+              matchData={matchLite}
+              matchFullData={matchFull}
             />
           </div>
 
@@ -320,7 +382,7 @@ export function TaskDetailPage() {
                 {hasApplied
                   ? 'Applied'
                   : isAssigned
-                  ? 'Task Assigned'
+                  ? (isStatusAssigned(task.status) ? 'Task Assigned' : 'Not Open')
                   : isEarlyLocked
                   ? 'Early Access (Premium)'
                   : 'Apply for Task'}
@@ -333,7 +395,7 @@ export function TaskDetailPage() {
                 : hasApplied
                 ? 'Your application is under review by the organisation.'
                 : isAssigned
-                ? 'This task has already been assigned to another student.'
+                ? (isStatusAssigned(task.status) ? 'This task has already been assigned to another student.' : 'This task is not open for applications.')
                 : 'No resume needed. Just submit a brief note on your experience.'}
             </p>
           </div>
@@ -345,6 +407,19 @@ export function TaskDetailPage() {
         isOpen={isApplyDialogOpen}
         onClose={() => setIsApplyDialogOpen(false)}
         task={task}
+        onSuccess={() => {
+          setLocalApplied(true);
+          setIsApplyDialogOpen(false);
+        }}
+      />
+
+      {/* Report Task Dialog */}
+      <ReportDialog
+        isOpen={isReportDialogOpen}
+        onClose={() => setIsReportDialogOpen(false)}
+        targetType="project"
+        targetId={task.id}
+        targetTitle={getTaskTitle(task)}
       />
     </div>
   );

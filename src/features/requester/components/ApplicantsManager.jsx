@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { requesterApi } from '../api/requesterApi.js';
+import { tasksApi } from '../../tasks/api/tasksApi.js';
 import { Card } from '../../../components/ui/Card.jsx';
 import { Button } from '../../../components/ui/Button.jsx';
 import { Badge } from '../../../components/ui/Badge.jsx';
@@ -45,8 +46,15 @@ export function ApplicantsManager() {
     enabled: Boolean(taskId),
   });
 
+  const { data: projectData } = useQuery({
+    queryKey: ['projects', taskId],
+    queryFn: () => tasksApi.getProject(taskId),
+    enabled: Boolean(taskId),
+  });
+
   const assignMutation = useMutation({
-    mutationFn: ({ studentId }) => requesterApi.assignApplicant(taskId, studentId),
+    mutationFn: ({ studentId, applicationId }) =>
+      requesterApi.assignApplicant(applicationId || studentId, studentId, taskId),
     onSuccess: (res) => {
       setActionSuccessMessage(res.data?.message || 'Task assigned successfully.');
       setConflictError('');
@@ -69,7 +77,8 @@ export function ApplicantsManager() {
   });
 
   const rejectMutation = useMutation({
-    mutationFn: ({ studentId }) => requesterApi.rejectApplicant(taskId, studentId),
+    mutationFn: ({ studentId, applicationId }) =>
+      requesterApi.rejectApplicant(applicationId || studentId, studentId, taskId),
     onSuccess: () => {
       setActionSuccessMessage('Application declined.');
       setRejectConfirmApplicant(null);
@@ -108,8 +117,51 @@ export function ApplicantsManager() {
     );
   }
 
-  const applicants = applicantsData?.applicants || [];
-  const taskTitle = applicantsData?.taskTitle || 'Design Flyer for Mental Health Peer Support';
+  const rawList = Array.isArray(applicantsData)
+    ? applicantsData
+    : Array.isArray(applicantsData?.applicants)
+    ? applicantsData.applicants
+    : Array.isArray(applicantsData?.data)
+    ? applicantsData.data
+    : [];
+
+  const applicants = rawList.map((app) => {
+    const student =
+      app.studentId && typeof app.studentId === 'object'
+        ? app.studentId
+        : app.student || {};
+    const studentId =
+      student._id ||
+      student.id ||
+      (typeof app.studentId === 'string' ? app.studentId : app.id);
+    const name = student.name || app.name || 'Student Applicant';
+    const avatarUrl = student.avatarUrl || app.avatarUrl || null;
+    const matchPercentage =
+      app.match?.percentage ?? app.matchScore ?? app.matchPercentage ?? 85;
+    const matchReasons =
+      app.match?.reasons ?? app.matchReasons ?? [];
+    return {
+      ...app,
+      id: app._id || app.id || studentId,
+      applicationId: app._id || app.id,
+      studentId,
+      name,
+      avatarUrl,
+      match: {
+        percentage: matchPercentage,
+        reasons: matchReasons,
+      },
+      appliedAt: app.appliedAt || app.createdAt || new Date().toISOString(),
+      isBoosted: Boolean(app.isBoosted || app.boosted),
+      note: app.note || app.applicationNote || '',
+    };
+  });
+
+  const taskTitle =
+    projectData?.scopeCard?.title ||
+    projectData?.title ||
+    applicantsData?.taskTitle ||
+    'Design Flyer for Mental Health Peer Support';
 
   return (
     <div className="space-y-6" data-testid="applicants-manager">
@@ -168,7 +220,7 @@ export function ApplicantsManager() {
       ) : (
         <div className="space-y-4" data-testid="applicants-list">
           {applicants.map((applicant) => {
-            const isBoosted = Boolean(applicant.isBoosted);
+            const isBoosted = Boolean(applicant.isBoosted || applicant.boosted);
             return (
               <Card
                 key={applicant.id || applicant.studentId}
@@ -302,7 +354,10 @@ export function ApplicantsManager() {
               variant="primary"
               isLoading={assignMutation.isPending}
               onClick={() =>
-                assignMutation.mutate({ studentId: selectConfirmApplicant.studentId })
+                assignMutation.mutate({
+                  studentId: selectConfirmApplicant.studentId,
+                  applicationId: selectConfirmApplicant.id,
+                })
               }
             >
               Confirm &amp; Assign
@@ -332,7 +387,10 @@ export function ApplicantsManager() {
               variant="danger"
               isLoading={rejectMutation.isPending}
               onClick={() =>
-                rejectMutation.mutate({ studentId: rejectConfirmApplicant.studentId })
+                rejectMutation.mutate({
+                  studentId: rejectConfirmApplicant.studentId,
+                  applicationId: rejectConfirmApplicant.id,
+                })
               }
             >
               Decline Application

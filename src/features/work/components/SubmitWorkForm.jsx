@@ -7,6 +7,7 @@ import { Input } from '../../../components/ui/Input.jsx';
 import { Textarea } from '../../../components/ui/Textarea.jsx';
 import { Button } from '../../../components/ui/Button.jsx';
 import { useToast } from '../../../components/ui/Toast.jsx';
+import { isSubmittable } from '../../../lib/projectStatus.js';
 import {
   Send,
   Plus,
@@ -45,7 +46,7 @@ export function SubmitWorkForm({
   // Late check: gentle notice rather than block
   const isLate = dueDate ? new Date(dueDate).getTime() < Date.now() : false;
   const isRevisionLimitReached = revisionsUsed >= revisionLimit;
-  const isIllegalTransition = status !== 'assigned' && status !== 'revision_requested';
+  const isIllegalTransition = !isSubmittable(status);
 
   const handleLinkChange = (index, field, value) => {
     setLinks((prev) => {
@@ -138,7 +139,8 @@ export function SubmitWorkForm({
   });
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+    if (e?.preventDefault) e.preventDefault();
+    if (submitMutation.isPending) return;
     setServerError(null);
 
     if (isRevisionLimitReached) {
@@ -326,6 +328,7 @@ export function SubmitWorkForm({
         <div className="pt-2">
           <Button
             type="submit"
+            onClick={handleSubmit}
             variant="primary"
             size="lg"
             className="w-full justify-center sm:w-auto"

@@ -42,7 +42,7 @@ export function AuthProvider({ children }) {
         throw err;
       }
     },
-    staleTime: 1000 * 60 * 5, // 5 minutes fresh
+    staleTime: 1000 * 60, // 60 seconds fresh
     retry: false,
   });
 
@@ -63,13 +63,18 @@ export function AuthProvider({ children }) {
     status = 'unauthenticated';
   }
 
-  const activeUser = status === 'authenticated' ? resolvedUser : null;
+  const rawUser = status === 'authenticated' ? resolvedUser : null;
+  const isPremium = Boolean(
+    rawUser?.isPremium ||
+      (rawUser?.premiumUntil && new Date(rawUser.premiumUntil).getTime() > Date.now())
+  );
+  const activeUser = rawUser ? { ...rawUser, isPremium } : null;
 
   const login = useCallback(async ({ email, password }) => {
     const res = await apiClient.post(
       '/api/auth/login',
       { email, password },
-      { skipErrorToast: true }
+      { skipErrorToast: true, skipAuthRedirect: true }
     );
     const loggedInUser = res?.user || res?.data?.user;
     if (loggedInUser) {
@@ -90,12 +95,18 @@ export function AuthProvider({ children }) {
         role,
         captchaToken,
       },
-      { skipErrorToast: true }
+      { skipErrorToast: true, skipAuthRedirect: true }
     );
     const registeredUser = res?.user || res?.data?.user;
     if (registeredUser) {
       queryClient.setQueryData(queryKeys.auth.me, registeredUser);
       setAuthOverride('authenticated');
+      // Backend credits the student signup bonus asynchronously via USER_REGISTERED listener;
+      // refresh /api/me and /api/wallet shortly after registration so coinBalance is up to date.
+      setTimeout(() => {
+        queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
+        queryClient.invalidateQueries({ queryKey: queryKeys.wallet.root });
+      }, 350);
     }
     return res;
   }, [queryClient]);
@@ -132,8 +143,8 @@ export function AuthProvider({ children }) {
     status, // 'loading' | 'authenticated' | 'unauthenticated'
     isAuthenticated: status === 'authenticated',
     role: activeUser?.role || null,
-    isPremium: Boolean(activeUser?.isPremium),
-    coins: activeUser?.coins ?? 0,
+    isPremium,
+    coins: activeUser?.coinBalance ?? activeUser?.coins ?? 0,
     isLoading: status === 'loading',
     error,
     login,
