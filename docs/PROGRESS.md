@@ -610,6 +610,20 @@
     - Diagnosed and fixed the two stray dots (amber arch cap and ink deck cap) visible under the right pin at progress 0.4: caused by SVG `stroke-linecap: round` rendering the next dash period when `stroke-dasharray` and `stroke-dashoffset` were both 1000 with opacity 1. Fixed by setting `opacity: 0` on `gap-bridge-group` until draw begins at 0.68, and extending dash gap to `strokeDasharray="1000 1100"`.
     - Verified all 7 unit tests in `GapScene.test.jsx`, 6 unit tests in `SceneSystem.test.jsx`, full real-pixel Playwright contrast audit across desktop and mobile (`e2e/scene-contrast.spec.js`), ESLint, and production build.
 
+50. **Round 6: Live-Backend Gap Closure, Honest 21-Flow Live Suite & Mock Contract Integrity**:
+    - **Live Contract Bug Fixes**:
+      - `ChatWidget` (`session.js`, `chatApi.js`, `ChatWidget.jsx`): Removed client-generated `sess_*` IDs that caused backend `CastError` 400s, skipped `GET /api/ai/chat/:sessionId` when logged out (eliminating 401 noise), and reset cleanly on 404/400.
+      - Signup Bonus & `coinBalance` (`AuthContext.jsx`, `UpgradeDialog.jsx`, `PremiumPage.jsx`, `NavbarCoinChip.jsx`, `WalletPage.jsx`): Switched coin balance reads from `user.coins` to `user.coinBalance` and invalidated `me`/`wallet` after registration so the asynchronous 100-SkillCoin signup bonus appears immediately.
+      - `NotificationBell` (`NotificationBell.jsx`): Switched list reads to `data.items` and badge count to `GET /api/notifications/unread-count` (`count` / `unreadCount`).
+      - `ReportDialog` (`ReportDialog.jsx`): Aligned reason enum strictly to backend values (`spam`, `unsafe`, `misleading`, `harassment`, `other`), removing the silent `commercial_work` -> `other` mapping.
+      - Query Polling (`AuthContext.jsx`, `usePremiumPricing.js`, `NotificationBell.jsx`): Configured `staleTime` (60s for `/me`, 5m for `/premium/pricing`) and gated `unread-count` polling on `isAuthenticated && isTabVisible` (60s).
+      - Additional Live Fixes: Normalized `TaskWizard` payload (`requesterApi.js`, `TaskWizard.jsx`), guarded double-click on `POST /api/premium/purchase` (`usePremiumPurchase.js`), and guarded optional `reportedUser`/`reporterUser` fields in `ReportsTab.jsx`.
+    - **Honest 21-Flow Live Suite (`e2e-live/`)**:
+      - Added `e2e-live/fixtures.js` (`apiGuard`, `expectError`) failing on any `console.error`, `pageerror`, or unexpected 4xx/5xx and logging every request to `e2e-live/.last-run-api.txt`.
+      - Expanded `e2e-live/live-smoke.spec.js` from 16 to 21 flows covering real UI boost/withdraw, premium purchase, chat, report, privacy export/delete, org rejection + resubmission, all 7 admin tabs, free student early-access lock, and rate-limit handling (`58` unique routes, `416` calls, `0` unexpected errors).
+    - **Mock Contract Integrity (`mockContractIntegrity.test.js`)**:
+      - Upgraded to validate envelope structure (`SuccessEnvelope`), required keys, no extra top-level keys, and legal enum values for the top 25 API operations against MSW handlers.
+
 ## Before Submission
 
 List of remaining placeholders and pre-launch checkpoints:

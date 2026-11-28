@@ -1,6 +1,6 @@
 # SkillBridge Live Backend Integration Testing Guide
 
-This guide describes how to run the end-to-end live backend test suite (`e2e-live/live-smoke.spec.js`) against the real SkillBridge backend repository.
+This guide describes how to run the end-to-end live backend test suite (`e2e-live/live-smoke.spec.js`, 21 flows) against the real SkillBridge backend repository.
 
 ---
 
@@ -10,7 +10,8 @@ The live integration testing suite verifies that the frontend correctly interfac
 
 - **Zero Database Persistence**: The backend runs against an isolated, in-memory MongoDB replica set (`MongoMemoryReplSet` with the wiredTiger engine), initialized from the backend's own `node_modules`.
 - **Zero Mock LLM/External Traffic**: `LLM_PROVIDER=mock`, `CAPTCHA_PROVIDER=mock`, `EMAIL_PROVIDER=mock` ensure deterministic and instant responses without consuming API quota.
-- **Strict UI Driving**: All core flows (registration, organization setup, task discovery, application, review, resubmission, acceptance, mutual feedback, notifications) interact strictly through real form inputs, button clicks, and DOM assertions, waiting for authentic HTTP 2xx response envelopes.
+- **Strict UI Driving & `apiGuard` Fixture**: All core flows (registration, organization setup & rejection/resubmission, task discovery, application, boost, withdraw, review, resubmission, acceptance, mutual feedback, notifications, chat, report, privacy export/delete, rate-limit, and all 7 admin tabs) interact strictly through real form inputs, button clicks, and DOM assertions. Every flow uses the shared `e2e-live/fixtures.js` (`apiGuard`) which fails on any `console.error`, `pageerror`, failed network request, or unexpected 4xx/5xx from `localhost:5001` (unless explicitly expected via `expectError(status, code)`), and writes the deduplicated API call log to `e2e-live/.last-run-api.txt` (git-ignored).
+- **Test-Only Coin Helper (Port 5002)**: The external launcher (`$env:TEMP\sb-live\launch.mjs`) also exposes a local test-only endpoint on `http://127.0.0.1:5002/test/credit-coins` calling the backend's `ledgerService.earn` directly in memory for flows that require specific coin balances (e.g. paid task stakes, boosts, and premium purchases).
 
 ---
 

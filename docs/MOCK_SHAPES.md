@@ -4424,3 +4424,16 @@ Registered strictly through the Mock Service Worker (MSW) in mock development an
   }
 }
 ```
+
+---
+
+## Round 6 Canonical Shape & Enum Alignments
+
+Verified against live backend responses and enforced by `src/mocks/__tests__/mockContractIntegrity.test.js` (top 25 operations):
+
+1. **Paginated Lists**: All list endpoints (`/api/projects`, `/api/notifications`, `/api/admin/orgs`, `/api/admin/reports`, `/api/admin/audit`, `/api/wallet/history`) return `{ items, total, page, limit }` inside `data` (and `handlers.js` sets `items` as the canonical array key).
+2. **Notifications Unread Count**: `GET /api/notifications/unread-count` returns `{ count, unreadCount }`.
+3. **User Coin Balance**: `GET /api/me`, `POST /api/auth/login`, and `POST /api/auth/register` return `coinBalance` on the user object; `GET /api/wallet` returns `{ balance, currency, heldCoins, ... }`.
+4. **Project Statuses**: `mockProjects` uses canonical backend title-case statuses (`Published`, `Draft`, `Assigned`, `InReview`, `Completed`, `Cancelled`).
+5. **AI Chat Session IDs**: `POST /api/ai/chat` and `GET /api/ai/chat/:sessionId` use 24-hex Mongo ObjectId strings (e.g. `507f1f77bcf86cd799439011`).
+6. **Report Reasons**: `POST /api/reports` accepts only `spam`, `unsafe`, `misleading`, `harassment`, `other` with `targetType` in `project`, `user`, `feedback`, `organisation`.

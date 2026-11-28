@@ -405,89 +405,114 @@ Asha's head sits roughly between 45% and 75% of the frame width ($X \in [614.7, 
 
 ### 11.1 All 84 Contract Operations Exercise Coverage
 
-| # | Method | Endpoint Path | Primary Caller / Module | Exercised By |
-|---|---|---|---|---|
-| 1 | GET | /api/health | src/features/** | none |
-| 2 | GET | /api/health/ready | src/features/** | none |
-| 3 | POST | /api/auth/register | src/features/** | live e2e |
-| 4 | POST | /api/auth/login | src/features/** | unit / live e2e |
-| 5 | POST | /api/auth/logout | src/features/** | unit |
-| 6 | POST | /api/auth/forgot-password | src/features/** | none |
-| 7 | POST | /api/auth/reset-password | src/features/** | none |
-| 8 | GET | /api/me | src/features/** | unit / mock e2e / live e2e |
-| 9 | GET | /api/admin/orgs | src/features/** | unit / live e2e |
-| 10 | PATCH | /api/admin/orgs/:/verify | src/features/** | none |
-| 11 | GET | /api/admin/reports | src/features/** | unit |
-| 12 | PATCH | /api/admin/reports/: | src/features/** | unit |
-| 13 | GET | /api/admin/audit | src/features/** | unit |
-| 14 | GET | /api/admin/stats | src/features/** | none |
-| 15 | GET | /api/admin/llm-usage | src/features/** | none |
-| 16 | GET | /api/admin/ai-report | src/features/** | none |
-| 17 | GET | /api/admin/integrity | src/features/** | none |
-| 18 | POST | /api/orgs | src/features/** | unit / live e2e |
-| 19 | GET | /api/orgs/me | src/features/** | unit / live e2e |
-| 20 | PUT | /api/orgs/me | src/features/** | unit / live e2e |
-| 21 | GET | /api/wallet | src/features/** | unit / mock e2e / live e2e |
-| 22 | GET | /api/wallet/history | src/features/** | unit |
-| 23 | GET | /api/skills | src/features/** | unit / mock e2e |
-| 24 | POST | /api/skills/normalize | src/features/** | unit |
-| 25 | GET | /api/students/me | src/features/** | unit / live e2e |
-| 26 | PUT | /api/students/me | src/features/** | unit / live e2e |
-| 27 | PATCH | /api/students/me/visibility | src/features/** | none |
-| 28 | GET | /api/students/: | src/features/** | unit / mock e2e / live e2e |
-| 29 | GET | /api/projects | src/features/** | unit / live e2e |
-| 30 | POST | /api/projects | src/features/** | unit / live e2e |
-| 31 | GET | /api/projects/matches | src/features/** | none |
-| 32 | GET | /api/projects/:/match | src/features/** | none |
-| 33 | GET | /api/projects/:/match/full | src/features/** | none |
-| 34 | GET | /api/projects/: | src/features/** | unit / live e2e |
-| 35 | PUT | /api/projects/: | src/features/** | unit / live e2e |
-| 36 | DELETE | /api/projects/: | src/features/** | unit / live e2e |
-| 37 | POST | /api/projects/:/publish | src/features/** | none |
-| 38 | POST | /api/projects/:/apply | src/features/** | none |
-| 39 | GET | /api/projects/:/applications | src/features/** | none |
-| 40 | POST | /api/projects/:/submit | src/features/** | none |
-| 41 | GET | /api/projects/:/submissions | src/features/** | none |
-| 42 | GET | /api/projects/:/feedback | src/features/** | none |
-| 43 | POST | /api/projects/:/feedback | src/features/** | none |
-| 44 | DELETE | /api/applications/: | src/features/** | unit / live e2e |
-| 45 | PATCH | /api/applications/: | src/features/** | unit / live e2e |
-| 46 | POST | /api/applications/:/confirm | src/features/** | none |
-| 47 | POST | /api/applications/:/boost | src/features/** | none |
-| 48 | PATCH | /api/submissions/: | src/features/** | unit / live e2e |
-| 49 | GET | /api/notifications | src/features/** | unit / mock e2e / live e2e |
-| 50 | GET | /api/notifications/unread-count | src/features/** | unit |
-| 51 | POST | /api/notifications/read-all | src/features/** | unit / live e2e |
-| 52 | PATCH | /api/notifications/:/read | src/features/** | none |
-| 53 | POST | /api/reports | src/features/** | unit / mock e2e |
-| 54 | GET | /api/streak | src/features/** | unit / mock e2e / live e2e |
-| 55 | GET | /api/streak/calendar | src/features/** | none |
-| 56 | POST | /api/streak/freeze | src/features/** | unit |
-| 57 | GET | /api/passport/me | src/features/** | unit / mock e2e |
-| 58 | GET | /api/passport/me/pdf | src/features/** | none |
-| 59 | GET | /api/passport/: | src/features/** | unit / mock e2e |
-| 60 | GET | /api/passport/:/pdf | src/features/** | none |
-| 61 | GET | /api/dashboard/student | src/features/** | unit |
-| 62 | GET | /api/dashboard/requester | src/features/** | unit |
-| 63 | GET | /api/premium/pricing | src/features/** | unit |
-| 64 | GET | /api/premium/status | src/features/** | none |
-| 65 | POST | /api/premium/purchase | src/features/** | none |
-| 66 | GET | /api/stakes/me | src/features/** | none |
-| 67 | POST | /api/ai/chat | src/features/** | unit |
-| 68 | GET | /api/ai/chat/: | src/features/** | unit |
-| 69 | DELETE | /api/ai/chat/: | src/features/** | unit |
-| 70 | POST | /api/ai/proposal | src/features/** | none |
-| 71 | POST | /api/ai/scope-card | src/features/** | unit |
-| 72 | POST | /api/ai/roadmap | src/features/** | unit |
-| 73 | POST | /api/ai/resume | src/features/** | none |
-| 74 | GET | /api/insights/profile-views/summary | src/features/** | none |
-| 75 | GET | /api/insights/profile-views | src/features/** | none |
-| 76 | GET | /api/insights/analytics | src/features/** | none |
-| 77 | GET | /api/privacy/disclosures | src/features/** | unit |
-| 78 | GET | /api/privacy/retention | src/features/** | unit |
-| 79 | GET | /api/privacy/export | src/features/** | none |
-| 80 | POST | /api/privacy/delete-account | src/features/** | none |
-| 81 | GET | /api/saved-searches | src/features/** | unit / mock e2e |
-| 82 | POST | /api/saved-searches | src/features/** | unit / mock e2e |
-| 83 | PATCH | /api/saved-searches/: | src/features/** | none |
-| 84 | DELETE | /api/saved-searches/: | src/features/** | none |
+| # | Method | Endpoint Path | Frontend Caller (`file:line`) | Covered By |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | GET | `/health` | `src/features/admin/api/adminApi.js:158` | live e2e, mock |
+| 2 | GET | `/health/ready` | `src/features/admin/api/adminApi.js:167` | live e2e, mock |
+| 3 | POST | `/auth/register` | `src/features/auth/AuthContext.jsx:89` | live e2e, mock |
+| 4 | POST | `/auth/login` | `src/features/auth/AuthContext.jsx:75` | live e2e, mock |
+| 5 | POST | `/auth/logout` | `src/features/auth/AuthContext.jsx:133` | live e2e, mock |
+| 6 | POST | `/auth/forgot-password` | `src/features/auth/AuthContext.jsx:116` | mock |
+| 7 | POST | `/auth/reset-password` | `src/features/auth/AuthContext.jsx:124` | mock |
+| 8 | GET | `/me` | `src/features/auth/AuthContext.jsx:10` | live e2e, mock |
+| 9 | GET | `/admin/orgs` | `src/features/admin/api/adminApi.js:10` | live e2e, mock |
+| 10 | PATCH | `/admin/orgs/{id}/verify` | `src/features/admin/api/adminApi.js:21` | live e2e, mock |
+| 11 | GET | `/admin/reports` | `src/features/admin/api/adminApi.js:54` | live e2e, mock |
+| 12 | PATCH | `/admin/reports/{id}` | `src/features/admin/api/adminApi.js:65` | mock |
+| 13 | GET | `/admin/audit` | `src/features/admin/api/adminApi.js:77` | live e2e, mock |
+| 14 | GET | `/admin/stats` | `src/features/admin/api/adminApi.js:88` | live e2e, mock |
+| 15 | GET | `/admin/llm-usage` | `src/features/admin/api/adminApi.js:97` | live e2e, mock |
+| 16 | GET | `/admin/ai-report` | `src/features/admin/api/adminApi.js:107` | live e2e, mock |
+| 17 | GET | `/admin/integrity` | `src/features/admin/api/adminApi.js:149` | live e2e, mock |
+| 18 | POST | `/orgs` | `src/features/admin/api/adminApi.js:10` | live e2e, mock |
+| 19 | GET | `/orgs/me` | `src/features/requester/api/requesterApi.js:131` | live e2e, mock |
+| 20 | PUT | `/orgs/me` | `src/features/requester/api/requesterApi.js:131` | live e2e, mock |
+| 21 | GET | `/wallet` | `src/features/auth/AuthContext.jsx:105` | live e2e, mock |
+| 22 | GET | `/wallet/history` | `src/pages/WalletPage.jsx:19` | live e2e, mock |
+| 23 | GET | `/skills` | `src/features/profile/components/ProfileSkillsManager.jsx:19` | mock |
+| 24 | POST | `/skills/normalize` | `src/features/profile/components/ProfileSkillsManager.jsx:68` | mock |
+| 25 | GET | `/students/me` | `src/pages/ProfilePage.jsx:41` | live e2e, mock |
+| 26 | PUT | `/students/me` | `src/pages/ProfilePage.jsx:41` | mock |
+| 27 | PATCH | `/students/me/visibility` | `src/pages/ProfilePage.jsx:147` | mock |
+| 28 | GET | `/students/{id}` | `src/pages/ProfilePage.jsx:41` | mock |
+| 29 | GET | `/projects` | `src/features/requester/api/requesterApi.js:167` | live e2e, mock |
+| 30 | POST | `/projects` | `src/features/requester/api/requesterApi.js:167` | live e2e, mock |
+| 31 | GET | `/projects/matches` | `src/features/tasks/api/tasksApi.js:172` | live e2e, mock |
+| 32 | GET | `/projects/{id}/match` | `src/features/tasks/api/tasksApi.js:193` | live e2e, mock |
+| 33 | GET | `/projects/{id}/match/full` | `src/features/tasks/api/tasksApi.js:198` | live e2e, mock |
+| 34 | GET | `/projects/{id}` | `src/features/requester/api/requesterApi.js:167` | live e2e, mock |
+| 35 | PUT | `/projects/{id}` | `src/features/requester/api/requesterApi.js:167` | mock |
+| 36 | DELETE | `/projects/{id}` | `src/features/requester/api/requesterApi.js:167` | mock |
+| 37 | POST | `/projects/{id}/publish` | `src/features/requester/api/requesterApi.js:209` | live e2e, mock |
+| 38 | POST | `/projects/{id}/apply` | `src/features/tasks/components/ApplyTaskDialog.jsx:95` | live e2e, mock |
+| 39 | GET | `/projects/{id}/applications` | `src/features/requester/api/requesterApi.js:254` | live e2e, mock |
+| 40 | POST | `/projects/{id}/submit` | `src/features/work/components/SubmitWorkForm.jsx:112` | live e2e, mock |
+| 41 | GET | `/projects/{id}/submissions` | `src/features/requester/api/requesterApi.js:294` | live e2e, mock |
+| 42 | GET | `/projects/{id}/feedback` | `src/features/requester/api/requesterApi.js:294` | live e2e, mock |
+| 43 | POST | `/projects/{id}/feedback` | `src/features/requester/api/requesterApi.js:294` | live e2e, mock |
+| 44 | DELETE | `/applications/{id}` | `src/features/dashboard/components/StudentDashboard.jsx:40` | live e2e, mock |
+| 45 | PATCH | `/applications/{id}` | `src/features/dashboard/components/StudentDashboard.jsx:40` | live e2e, mock |
+| 46 | POST | `/applications/{id}/confirm` | `src/features/dashboard/components/StudentDashboard.jsx:86` | mock |
+| 47 | POST | `/applications/{id}/boost` | `src/features/dashboard/components/StudentDashboard.jsx:62` | live e2e, mock |
+| 48 | PATCH | `/submissions/{id}` | `src/features/requester/api/requesterApi.js:360` | live e2e, mock |
+| 49 | GET | `/notifications` | `src/features/notifications/components/NotificationBell.jsx:44` | live e2e, mock |
+| 50 | GET | `/notifications/unread-count` | `src/features/notifications/components/NotificationBell.jsx:44` | live e2e, mock |
+| 51 | POST | `/notifications/read-all` | `src/features/notifications/components/NotificationBell.jsx:89` | live e2e, mock |
+| 52 | PATCH | `/notifications/{id}/read` | `src/features/notifications/components/NotificationBell.jsx:78` | live e2e, mock |
+| 53 | POST | `/reports` | `src/components/ui/ReportDialog.jsx:24` | live e2e, mock |
+| 54 | GET | `/streak` | `src/features/dashboard/components/StudentDashboard.jsx:180` | live e2e, mock |
+| 55 | GET | `/streak/calendar` | `src/pages/StreakPage.jsx:56` | live e2e, mock |
+| 56 | POST | `/streak/freeze` | `src/pages/StreakPage.jsx:70` | mock |
+| 57 | GET | `/passport/me` | `src/features/passport/api/passportApi.js:12` | none |
+| 58 | GET | `/passport/me/pdf` | `src/features/passport/api/passportApi.js:22` | none |
+| 59 | GET | `/passport/{userId}` | `src/components/story/scenes/PassportScene.jsx:4` | mock |
+| 60 | GET | `/passport/{userId}/pdf` | `src/features/passport/api/passportApi.js:22` | mock |
+| 61 | GET | `/dashboard/student` | `src/features/dashboard/components/StudentDashboard.jsx:114` | live e2e, mock |
+| 62 | GET | `/dashboard/requester` | `src/features/requester/api/requesterApi.js:100` | live e2e, mock |
+| 63 | GET | `/premium/pricing` | `src/features/premium/api/premiumApi.js:13` | live e2e, mock |
+| 64 | GET | `/premium/status` | `src/features/premium/api/premiumApi.js:21` | live e2e, mock |
+| 65 | POST | `/premium/purchase` | `src/features/premium/api/premiumApi.js:30` | live e2e, mock |
+| 66 | GET | `/stakes/me` | `src/pages/WorkPage.jsx:71` | live e2e, mock |
+| 67 | POST | `/ai/chat` | `src/features/chat/api/chatApi.js:13` | live e2e, mock |
+| 68 | GET | `/ai/chat/{sessionId}` | `src/features/chat/api/chatApi.js:22` | live e2e, mock |
+| 69 | DELETE | `/ai/chat/{sessionId}` | `src/features/chat/api/chatApi.js:22` | mock |
+| 70 | POST | `/ai/proposal` | `src/features/premium/api/premiumApi.js:108` | mock |
+| 71 | POST | `/ai/scope-card` | `src/features/requester/api/requesterApi.js:234` | mock |
+| 72 | POST | `/ai/roadmap` | `src/features/premium/api/premiumApi.js:98` | live e2e, mock |
+| 73 | POST | `/ai/resume` | `src/features/premium/api/premiumApi.js:120` | mock |
+| 74 | GET | `/insights/profile-views/summary` | `src/features/premium/api/premiumApi.js:51` | mock |
+| 75 | GET | `/insights/profile-views` | `src/features/premium/api/premiumApi.js:51` | mock |
+| 76 | GET | `/insights/analytics` | `src/features/premium/api/premiumApi.js:89` | mock |
+| 77 | GET | `/privacy/disclosures` | `src/pages/PrivacyPage.jsx:67` | live e2e, mock |
+| 78 | GET | `/privacy/retention` | `src/pages/PrivacyPage.jsx:53` | live e2e, mock |
+| 79 | GET | `/privacy/export` | `src/pages/PrivacyPage.jsx:86` | live e2e, mock |
+| 80 | POST | `/privacy/delete-account` | `src/pages/PrivacyPage.jsx:113` | live e2e, mock |
+| 81 | GET | `/saved-searches` | `src/features/premium/api/premiumApi.js:131` | mock |
+| 82 | POST | `/saved-searches` | `src/features/premium/api/premiumApi.js:131` | mock |
+| 83 | PATCH | `/saved-searches/{id}` | `src/features/premium/api/premiumApi.js:153` | mock |
+| 84 | DELETE | `/saved-searches/{id}` | `src/features/premium/api/premiumApi.js:153` | mock |
+
+---
+
+## 12. Round 6: Live-Backend Gap Closure, Honest 21-Flow Live Suite & Mock Contract Integrity
+
+**Audit Date**: 2026-11-28
+**Branch**: `feat/live-wiring`
+
+### 12.1 Live Contract Bugs Fixed
+- **ChatWidget (`session.js`, `chatApi.js`, `ChatWidget.jsx`)**: Removed client-generated `sess_*` IDs (which triggered Mongoose `CastError` 400s), skipped `GET /api/ai/chat/:sessionId` when logged out (eliminating 401 noise), and reset cleanly on 404/400.
+- **Signup Bonus & `coinBalance` (`AuthContext.jsx`, `UpgradeDialog.jsx`, `PremiumPage.jsx`, `NavbarCoinChip.jsx`, `WalletPage.jsx`)**: Fixed `user.coins` -> `user.coinBalance` reads and invalidated `me`/`wallet` queries after registration.
+- **NotificationBell (`NotificationBell.jsx`)**: Read `data.items` and `GET /api/notifications/unread-count` (`count` / `unreadCount`).
+- **ReportDialog (`ReportDialog.jsx`)**: Aligned reason enum strictly to backend values (`spam`, `unsafe`, `misleading`, `harassment`, `other`).
+- **Query Polling (`AuthContext.jsx`, `usePremiumPricing.js`, `NotificationBell.jsx`)**: Set `staleTime` (60s for `/me`, 5m for `/premium/pricing`) and gated `unread-count` polling on `isAuthenticated && isTabVisible` (60s).
+- **Requester & Admin Hardening (`requesterApi.js`, `TaskWizard.jsx`, `usePremiumPurchase.js`, `ReportsTab.jsx`)**: Normalized `TaskWizard` payload, guarded duplicate `POST /api/premium/purchase` clicks, and guarded optional `reportedUser`/`reporterUser` fields.
+
+### 12.2 Honest 21-Flow Live Suite & Mock Contract Integrity
+- **Live Suite (`e2e-live/`)**: 21/21 flows passed against real `skillbridge-backend` (`MongoMemoryReplSet`, `LLM_PROVIDER=mock`) with `apiGuard` asserting zero `console.error`, zero `pageerror`, and zero unexpected 4xx/5xx responses across **58 unique routes** (**416** total HTTP calls logged in `e2e-live/.last-run-api.txt`).
+- **Mock Contract Integrity (`mockContractIntegrity.test.js`)**: Validates `SuccessEnvelope`, required keys, absence of extra top-level keys, and legal enum values across the top 25 API operations against MSW handlers.
+
+### 12.3 KNOWN LIMITATIONS
+1. **`npm audit --omit=dev` Advisories**: 3 moderate/high advisories remain in production dependencies because fixes require semver-major upgrades (`react-router` `GHSA-wrjc-x8rr-h8h6` & `GHSA-337j-9hxr-rhxg` affecting SSR `deserializeErrors`, not used by this CSR SPA; `zod` `GHSA-mrhx-c7xc-m3w5` affecting unbounded collection sizes, while all `src/` schemas are bounded or small form inputs).
+2. **Mock LLM Mode**: Live E2E runs with `LLM_PROVIDER=mock`; AI response text and token metrics are deterministic mock values rather than live Gemini/OpenAI outputs.
+3. **Story Scene Placeholders**: `npm run assets:check` reports 4 production scenes (`S0`, `S1`, `S5`, `S9`) and 6 procedural placeholder scenes (`S2`, `S3`, `S4`, `S6`, `S7`, `S8`).
+4. **Cross-Origin `Idempotency-Key` CORS Header**: Backend `src/middleware/security.js:48` omits `Idempotency-Key` from CORS `allowedHeaders`, so cross-origin `POST /api/premium/purchase` in live Flow 12 forwards the request via Playwright `page.route` (same-origin production deployments are unaffected).

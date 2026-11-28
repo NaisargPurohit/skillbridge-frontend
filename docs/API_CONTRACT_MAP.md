@@ -159,3 +159,15 @@ All backend API routes return standard response envelopes:
 
 ### 3.5 Idempotency Protection
 Monetary and coin-spending transactions include an `Idempotency-Key` header (e.g. `POST /api/premium/purchase`, task application boosts) to guard against duplicate operations during network retries.
+
+---
+
+## 4. Round 6 Contract Verification Notes
+
+- **Live Backend Verification**: Executed 21 end-to-end flows (`e2e-live/live-smoke.spec.js` with `apiGuard` fixture) against the real backend (`skillbridge-backend` with `MongoMemoryReplSet` and `LLM_PROVIDER=mock`), exercising **58 unique routes** across **416 HTTP calls** with zero unexpected 4xx/5xx responses.
+- **Mock Contract Integrity**: `src/mocks/__tests__/mockContractIntegrity.test.js` validates `SuccessEnvelope` structure, required keys, absence of extra top-level keys, and legal enum values across the top 25 operations.
+- **Known Backend Contract Quirks Observed**:
+  1. `src/middleware/security.js:48` omits `Idempotency-Key` from CORS `allowedHeaders`, blocking cross-origin `POST /api/premium/purchase` browser preflights (same-origin deployments are unaffected; Flow 12 forwards the `POST` via Playwright `page.route`).
+  2. `POST /api/auth/register` grants the 100-SkillCoin signup bonus asynchronously via `EVENTS.USER_REGISTERED`, so `user.coinBalance` is `0` in the immediate register response before settling to `100`.
+  3. Early-access tasks return `404 PROJECT_NOT_FOUND` on `GET /api/projects/:id` and `403 NOT_YET_VISIBLE` on `POST /api/projects/:id/apply` for non-premium students; `isUrgent: true` only bypasses early access for `volunteer` tasks.
+  4. `GET /api/admin/reports` does not populate `reportedUser`/`reporterUser` objects, and `PUT /api/orgs/me` does not persist `department` or `advisorName`/`advisorEmail`.
