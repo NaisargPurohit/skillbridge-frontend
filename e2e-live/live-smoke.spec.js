@@ -547,9 +547,19 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     ]);
     expect(reqFeedbackRes.ok()).toBe(true);
 
-    // 3. Mutual reveal verified in UI
-    await page.reload();
+    // 3. Mutual reveal verified in UI (student sees unlocked mutual reviews)
+    await resetSession(context, page);
+    await page.goto(`/login?returnTo=/work/${state.task.id}`);
+    await page.fill('input[name="email"]', state.student.email);
+    await page.fill('input[name="password"]', state.student.password);
+    await Promise.all([
+      page.waitForResponse((r) => r.url().includes('/api/auth/login') && r.status() === 200),
+      page.click('button[type="submit"]'),
+    ]);
+
+    await expect(page.locator('[data-testid="feedback-revealed-state"]')).toBeVisible({ timeout: 10000 });
     await expect(page.getByText(/Very supportive supervisor/i).first()).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText(/Outstanding delivery/i).first()).toBeVisible({ timeout: 10000 });
   });
 
   test('Flow 11: Notification bell and mark-read flow', async ({ page, context }) => {
