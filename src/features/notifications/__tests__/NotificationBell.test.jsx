@@ -169,4 +169,37 @@ describe('NotificationBell Component (Prompt F20)', () => {
 
     expect(await screen.findByTestId('notification-bell-button')).toBeInTheDocument();
   });
+
+  it('renders notification items when backend returns { items, total, page, limit } without legacy notifications key', async () => {
+    server.use(
+      http.get('*/api/notifications', () => {
+        return HttpResponse.json({
+          success: true,
+          data: {
+            items: [
+              {
+                id: 'notif_live_1',
+                type: 'task',
+                title: 'Live Backend Notification',
+                message: 'Your submission was accepted.',
+                readAt: null,
+                createdAt: new Date().toISOString(),
+              },
+            ],
+            total: 1,
+            page: 1,
+            limit: 5,
+          },
+        });
+      })
+    );
+
+    const user = userEvent.setup();
+    renderBell();
+
+    const bellBtn = await screen.findByTestId('notification-bell-button');
+    await user.click(bellBtn);
+
+    expect(await screen.findByText('Live Backend Notification')).toBeInTheDocument();
+  });
 });

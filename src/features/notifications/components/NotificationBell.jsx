@@ -45,7 +45,11 @@ export function NotificationBell() {
     staleTime: 1000 * 10,
   });
 
-  const unreadCount = Number(unreadData?.unreadCount ?? 0);
+  const unreadCount = Number(
+    unreadData?.unreadCount ??
+    unreadData?.count ??
+    0
+  );
 
   // Latest notifications for dropdown
   const { data: listData, isLoading: isLoadingList } = useQuery({
@@ -58,7 +62,10 @@ export function NotificationBell() {
     staleTime: 1000 * 15,
   });
 
-  const notifications = listData?.notifications || [];
+  const notifications =
+    listData?.items ||
+    listData?.notifications ||
+    (Array.isArray(listData) ? listData : []);
 
   // Mutations
   const markReadMutation = useMutation({
