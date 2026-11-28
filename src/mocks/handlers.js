@@ -2764,9 +2764,10 @@ export const handlers = [
 
   // GET /api/projects/:id
   http.get('*/api/projects/:id', ({ params, request }) => {
-    const baseProject = MOCK_PROJECTS.find((p) => p.id === params.id);
-    const workEntry = mockWorkProjects[params.id]?.project;
-    const reviewState = mockRequesterTaskReviews[params.id];
+    const normId = params.id?.startsWith('task_') ? params.id.replace('task_', 'proj_') : params.id;
+    const baseProject = MOCK_PROJECTS.find((p) => p.id === params.id || p.id === normId);
+    const workEntry = mockWorkProjects[params.id]?.project || mockWorkProjects[normId]?.project;
+    const reviewState = mockRequesterTaskReviews[params.id] || mockRequesterTaskReviews[normId];
 
     if (!baseProject && !workEntry) {
       return HttpResponse.json(
@@ -3284,9 +3285,45 @@ export const handlers = [
       if (passportVisible !== undefined) {
         currentMockUser.passportVisible = passportVisible;
         currentMockUser.passportPublic = passportVisible;
-        if (currentMockUser.id && mockPassports[currentMockUser.id]) {
-          mockPassports[currentMockUser.id].isPublic = passportVisible;
+        const targetId = currentMockUser.id || 'usr_std_01';
+        if (mockPassports[targetId]) {
+          mockPassports[targetId].isPublic = passportVisible;
         }
+        setMockCookie("sb_passport_privacy_" + targetId, String(passportVisible));
+        setMockCookie("sb_passport_privacy_" + targetId, String(passportVisible));
+      }
+    }
+    return HttpResponse.json({
+      success: true,
+      data: {
+        hidden: currentMockUser?.hidden ?? false,
+        passportVisible: currentMockUser?.passportVisible ?? true,
+        hideFromSearch: currentMockUser?.hidden ?? false,
+        passportPublic: currentMockUser?.passportVisible ?? true,
+      },
+    });
+  }),
+
+  // PATCH /api/profile/privacy (Legacy / E2E mock route for student privacy)
+  http.patch('*/api/profile/privacy', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+    const passportVisible = body.passportVisible !== undefined ? body.passportVisible : body.passportPublic;
+
+    if (currentMockUser) {
+      if (passportVisible !== undefined) {
+        currentMockUser.passportVisible = passportVisible;
+        currentMockUser.passportPublic = passportVisible;
+        const targetId = currentMockUser.id || 'usr_std_01';
+        if (mockPassports[targetId]) {
+          mockPassports[targetId].isPublic = passportVisible;
+        }
+        setMockCookie("sb_passport_privacy_" + targetId, String(passportVisible));
+        setMockCookie("sb_passport_privacy_" + targetId, String(passportVisible));
       }
     }
     return HttpResponse.json({

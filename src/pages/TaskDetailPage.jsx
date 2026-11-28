@@ -198,7 +198,7 @@ export function TaskDetailPage() {
             onClick={() => setIsReportDialogOpen(true)}
             className="text-[#4B5563] hover:text-danger gap-1.5"
             leftIcon={<Flag className="h-3.5 w-3.5" aria-hidden="true" />}
-            aria-label={`Report task ${getTaskTitle(task)}`}
+            aria-label="Report this task"
             data-testid="report-task-btn"
           >
             Report

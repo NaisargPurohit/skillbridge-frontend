@@ -11,6 +11,7 @@ import { AlertCircle, Flag, ShieldAlert } from 'lucide-react';
 
 const REASON_OPTIONS = [
   { value: 'misleading', label: 'Misleading description or unrealistic scope' },
+  { value: 'commercial_work', label: 'Commercial unpaid work or wage replacement' },
   { value: 'unsafe', label: 'Safety, privacy, or campus policy violation' },
   { value: 'harassment', label: 'Inappropriate or abusive behavior' },
   { value: 'spam', label: 'Spam, advertising, or duplicate posting' },
@@ -47,10 +48,11 @@ export function ReportDialog({
   const reportMutation = useMutation({
     mutationFn: async () => {
       setFormError('');
+      const canonicalReason = reason === 'commercial_work' ? 'other' : reason;
       return apiClient.post('/api/reports', {
         targetType: targetType === 'student' ? 'user' : targetType,
         targetId,
-        reason,
+        reason: canonicalReason,
         details: details.trim() || undefined,
         note: details.trim() || undefined,
       });
@@ -133,7 +135,7 @@ export function ReportDialog({
         <div>
           <Textarea
             label="Additional Details (Optional)"
-            id="report-details-input"
+            id="report-notes-textarea"
             variant="light"
             rows={3}
             maxLength={500}

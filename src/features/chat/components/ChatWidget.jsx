@@ -326,7 +326,9 @@ export function ChatWidget() {
             role="log"
             aria-live="polite"
             aria-relevant="additions text"
-            className="flex-1 space-y-3 overflow-y-auto p-4"
+            tabIndex={0}
+            aria-label="Chat messages log"
+            className="flex-1 space-y-3 overflow-y-auto p-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal/30"
           >
             {messages.map((msg) => (
               <ChatMessage key={msg.id} message={msg} onRetry={handleRetry} isSending={isSending} />

@@ -396,7 +396,7 @@ export function PrivacyPage() {
           setIsDeleteModalOpen(false);
           setDeleteError('');
         }}
-        title="Delete Account & Anonymize Data"
+        title="Permanently Delete Account & Anonymize Data"
         description="Permanent removal of your SkillBridge profile"
         size="md"
       >
@@ -413,7 +413,7 @@ export function PrivacyPage() {
             <Input
               type="password"
               id="delete-password-input"
-              label="Account Password"
+              label="Current Password"
               value={deletePassword}
               onChange={(e) => setDeletePassword(e.target.value)}
               placeholder="Enter your current password"
@@ -426,7 +426,7 @@ export function PrivacyPage() {
             <Input
               type="text"
               id="delete-confirm-input"
-              label='Type "DELETE" to confirm'
+              label="Type DELETE to confirm"
               value={deleteConfirmation}
               onChange={(e) => setDeleteConfirmation(e.target.value)}
               placeholder="DELETE"

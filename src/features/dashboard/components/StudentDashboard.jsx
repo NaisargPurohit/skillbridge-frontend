@@ -495,10 +495,10 @@ export function StudentDashboard() {
                                   setActionError('');
                                   setBoostTarget(app);
                                 }}
-                                className="py-0.5 px-2 text-[11px] h-7 gap-1 border-amber/40 text-amber hover:bg-amber/10"
+                                className="py-0.5 px-2 text-[11px] h-7 gap-1 border-amber/40 text-[#92400E] dark:text-amber hover:bg-amber/10"
                                 aria-label={`Boost application for ${app.taskTitle}`}
                               >
-                                <Rocket className="h-3 w-3" aria-hidden="true" />
+                                <Rocket className="h-3 w-3 text-[#92400E] dark:text-amber" aria-hidden="true" />
                                 <span>Boost</span>
                               </Button>
                             )}
