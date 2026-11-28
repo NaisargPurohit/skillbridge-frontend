@@ -52,7 +52,7 @@ describe('Live Contract Form Payloads and Validation', () => {
     it('accepts student review with clarity, responsiveness, fairness', async () => {
       const res = await apiClient.post('/api/projects/proj_accepted_unreviewed/feedback', {
         ratings: { clarity: 5, responsiveness: 4, fairness: 5 },
-        tags: ['Clear Scope'],
+        tags: ['clear_requirements'],
         comment: 'Great experience working with this supervisor.',
       });
       expect(res?.status).toBeTruthy();
@@ -61,7 +61,7 @@ describe('Live Contract Form Payloads and Validation', () => {
     it('accepts requester review with quality, communication, timeliness', async () => {
       const res = await apiClient.post('/api/projects/proj_accepted_unreviewed/feedback', {
         ratings: { quality: 5, communication: 5, timeliness: 4 },
-        tags: ['Reliable'],
+        tags: ['reliable'],
         comment: 'High quality work delivered on time.',
       });
       expect(res?.status).toBe('revealed');
