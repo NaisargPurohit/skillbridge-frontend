@@ -38,7 +38,7 @@ test.describe('Round 3: Missing Contract Screens & Operations', () => {
     await expect(dialog).toBeVisible();
 
     // Select violation reason
-    await page.selectOption('#report-reason-select', 'commercial_work');
+    await page.selectOption('#report-reason-select', 'other');
 
     // Fill notes
     await page.fill('#report-notes-textarea', 'This task appears to be commercial unpaid work.');
@@ -89,8 +89,8 @@ test.describe('Round 3: Missing Contract Screens & Operations', () => {
     await expect(deleteDialog).toBeVisible();
 
     // Check confirmation fields
-    await expect(deleteDialog.getByLabel(/current password/i)).toBeVisible();
-    await expect(deleteDialog.getByLabel(/type delete to confirm/i)).toBeVisible();
+    await expect(deleteDialog.getByLabel(/account password/i)).toBeVisible();
+    await expect(deleteDialog.getByLabel(/type "delete" to confirm/i)).toBeVisible();
 
     // Cancel deletion
     await deleteDialog.getByRole('button', { name: /cancel/i }).click();

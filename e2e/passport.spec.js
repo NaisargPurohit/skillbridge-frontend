@@ -42,10 +42,10 @@ test.describe('Impact Passport Public and Private States Flow @key-flow', () => 
 
     // In mock, set passport privacy to private for current user
     await page.evaluate(async () => {
-      await fetch('/api/profile/privacy', {
+      await fetch('/api/students/me/visibility', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ passportPublic: false }),
+        body: JSON.stringify({ passportVisible: false }),
       });
     });
 
