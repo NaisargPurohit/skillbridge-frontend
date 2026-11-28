@@ -397,3 +397,97 @@ Asha's head sits roughly between 45% and 75% of the frame width ($X \in [614.7, 
 3. **Asset Verification**: `npm run assets:check` validated all story media and continuity markers.
 4. **Unit & Contract Integrity**: `mockContractIntegrity.test.js` validated 100% adherence to `openapi.yaml` (84 operations).
 5. **Storage Security**: Zero credentials, tokens, or identity stored in `localStorage`, `sessionStorage`, or `indexedDB`.
+
+
+---
+
+## 11. Round 5: Live Contract Bug Remediation & 84-Operation Exercise Inventory
+
+### 11.1 All 84 Contract Operations Exercise Coverage
+
+| # | Method | Endpoint Path | Primary Caller / Module | Exercised By |
+|---|---|---|---|---|
+| 1 | GET | /api/health | src/features/** | none |
+| 2 | GET | /api/health/ready | src/features/** | none |
+| 3 | POST | /api/auth/register | src/features/** | live e2e |
+| 4 | POST | /api/auth/login | src/features/** | unit / live e2e |
+| 5 | POST | /api/auth/logout | src/features/** | unit |
+| 6 | POST | /api/auth/forgot-password | src/features/** | none |
+| 7 | POST | /api/auth/reset-password | src/features/** | none |
+| 8 | GET | /api/me | src/features/** | unit / mock e2e / live e2e |
+| 9 | GET | /api/admin/orgs | src/features/** | unit / live e2e |
+| 10 | PATCH | /api/admin/orgs/:/verify | src/features/** | none |
+| 11 | GET | /api/admin/reports | src/features/** | unit |
+| 12 | PATCH | /api/admin/reports/: | src/features/** | unit |
+| 13 | GET | /api/admin/audit | src/features/** | unit |
+| 14 | GET | /api/admin/stats | src/features/** | none |
+| 15 | GET | /api/admin/llm-usage | src/features/** | none |
+| 16 | GET | /api/admin/ai-report | src/features/** | none |
+| 17 | GET | /api/admin/integrity | src/features/** | none |
+| 18 | POST | /api/orgs | src/features/** | unit / live e2e |
+| 19 | GET | /api/orgs/me | src/features/** | unit / live e2e |
+| 20 | PUT | /api/orgs/me | src/features/** | unit / live e2e |
+| 21 | GET | /api/wallet | src/features/** | unit / mock e2e / live e2e |
+| 22 | GET | /api/wallet/history | src/features/** | unit |
+| 23 | GET | /api/skills | src/features/** | unit / mock e2e |
+| 24 | POST | /api/skills/normalize | src/features/** | unit |
+| 25 | GET | /api/students/me | src/features/** | unit / live e2e |
+| 26 | PUT | /api/students/me | src/features/** | unit / live e2e |
+| 27 | PATCH | /api/students/me/visibility | src/features/** | none |
+| 28 | GET | /api/students/: | src/features/** | unit / mock e2e / live e2e |
+| 29 | GET | /api/projects | src/features/** | unit / live e2e |
+| 30 | POST | /api/projects | src/features/** | unit / live e2e |
+| 31 | GET | /api/projects/matches | src/features/** | none |
+| 32 | GET | /api/projects/:/match | src/features/** | none |
+| 33 | GET | /api/projects/:/match/full | src/features/** | none |
+| 34 | GET | /api/projects/: | src/features/** | unit / live e2e |
+| 35 | PUT | /api/projects/: | src/features/** | unit / live e2e |
+| 36 | DELETE | /api/projects/: | src/features/** | unit / live e2e |
+| 37 | POST | /api/projects/:/publish | src/features/** | none |
+| 38 | POST | /api/projects/:/apply | src/features/** | none |
+| 39 | GET | /api/projects/:/applications | src/features/** | none |
+| 40 | POST | /api/projects/:/submit | src/features/** | none |
+| 41 | GET | /api/projects/:/submissions | src/features/** | none |
+| 42 | GET | /api/projects/:/feedback | src/features/** | none |
+| 43 | POST | /api/projects/:/feedback | src/features/** | none |
+| 44 | DELETE | /api/applications/: | src/features/** | unit / live e2e |
+| 45 | PATCH | /api/applications/: | src/features/** | unit / live e2e |
+| 46 | POST | /api/applications/:/confirm | src/features/** | none |
+| 47 | POST | /api/applications/:/boost | src/features/** | none |
+| 48 | PATCH | /api/submissions/: | src/features/** | unit / live e2e |
+| 49 | GET | /api/notifications | src/features/** | unit / mock e2e / live e2e |
+| 50 | GET | /api/notifications/unread-count | src/features/** | unit |
+| 51 | POST | /api/notifications/read-all | src/features/** | unit / live e2e |
+| 52 | PATCH | /api/notifications/:/read | src/features/** | none |
+| 53 | POST | /api/reports | src/features/** | unit / mock e2e |
+| 54 | GET | /api/streak | src/features/** | unit / mock e2e / live e2e |
+| 55 | GET | /api/streak/calendar | src/features/** | none |
+| 56 | POST | /api/streak/freeze | src/features/** | unit |
+| 57 | GET | /api/passport/me | src/features/** | unit / mock e2e |
+| 58 | GET | /api/passport/me/pdf | src/features/** | none |
+| 59 | GET | /api/passport/: | src/features/** | unit / mock e2e |
+| 60 | GET | /api/passport/:/pdf | src/features/** | none |
+| 61 | GET | /api/dashboard/student | src/features/** | unit |
+| 62 | GET | /api/dashboard/requester | src/features/** | unit |
+| 63 | GET | /api/premium/pricing | src/features/** | unit |
+| 64 | GET | /api/premium/status | src/features/** | none |
+| 65 | POST | /api/premium/purchase | src/features/** | none |
+| 66 | GET | /api/stakes/me | src/features/** | none |
+| 67 | POST | /api/ai/chat | src/features/** | unit |
+| 68 | GET | /api/ai/chat/: | src/features/** | unit |
+| 69 | DELETE | /api/ai/chat/: | src/features/** | unit |
+| 70 | POST | /api/ai/proposal | src/features/** | none |
+| 71 | POST | /api/ai/scope-card | src/features/** | unit |
+| 72 | POST | /api/ai/roadmap | src/features/** | unit |
+| 73 | POST | /api/ai/resume | src/features/** | none |
+| 74 | GET | /api/insights/profile-views/summary | src/features/** | none |
+| 75 | GET | /api/insights/profile-views | src/features/** | none |
+| 76 | GET | /api/insights/analytics | src/features/** | none |
+| 77 | GET | /api/privacy/disclosures | src/features/** | unit |
+| 78 | GET | /api/privacy/retention | src/features/** | unit |
+| 79 | GET | /api/privacy/export | src/features/** | none |
+| 80 | POST | /api/privacy/delete-account | src/features/** | none |
+| 81 | GET | /api/saved-searches | src/features/** | unit / mock e2e |
+| 82 | POST | /api/saved-searches | src/features/** | unit / mock e2e |
+| 83 | PATCH | /api/saved-searches/: | src/features/** | none |
+| 84 | DELETE | /api/saved-searches/: | src/features/** | none |
