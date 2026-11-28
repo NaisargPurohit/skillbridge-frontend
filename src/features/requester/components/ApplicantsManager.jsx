@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { requesterApi } from '../api/requesterApi.js';
+import { tasksApi } from '../../tasks/api/tasksApi.js';
 import { Card } from '../../../components/ui/Card.jsx';
 import { Button } from '../../../components/ui/Button.jsx';
 import { Badge } from '../../../components/ui/Badge.jsx';
@@ -42,6 +43,12 @@ export function ApplicantsManager() {
       const res = await requesterApi.getApplicants(taskId);
       return res || null;
     },
+    enabled: Boolean(taskId),
+  });
+
+  const { data: projectData } = useQuery({
+    queryKey: ['projects', taskId],
+    queryFn: () => tasksApi.getProject(taskId),
     enabled: Boolean(taskId),
   });
 
@@ -110,8 +117,51 @@ export function ApplicantsManager() {
     );
   }
 
-  const applicants = applicantsData?.applicants || [];
-  const taskTitle = applicantsData?.taskTitle || 'Design Flyer for Mental Health Peer Support';
+  const rawList = Array.isArray(applicantsData)
+    ? applicantsData
+    : Array.isArray(applicantsData?.applicants)
+    ? applicantsData.applicants
+    : Array.isArray(applicantsData?.data)
+    ? applicantsData.data
+    : [];
+
+  const applicants = rawList.map((app) => {
+    const student =
+      app.studentId && typeof app.studentId === 'object'
+        ? app.studentId
+        : app.student || {};
+    const studentId =
+      student._id ||
+      student.id ||
+      (typeof app.studentId === 'string' ? app.studentId : app.id);
+    const name = student.name || app.name || 'Student Applicant';
+    const avatarUrl = student.avatarUrl || app.avatarUrl || null;
+    const matchPercentage =
+      app.match?.percentage ?? app.matchScore ?? app.matchPercentage ?? 85;
+    const matchReasons =
+      app.match?.reasons ?? app.matchReasons ?? [];
+    return {
+      ...app,
+      id: app._id || app.id || studentId,
+      applicationId: app._id || app.id,
+      studentId,
+      name,
+      avatarUrl,
+      match: {
+        percentage: matchPercentage,
+        reasons: matchReasons,
+      },
+      appliedAt: app.appliedAt || app.createdAt || new Date().toISOString(),
+      isBoosted: Boolean(app.isBoosted || app.boosted),
+      note: app.note || app.applicationNote || '',
+    };
+  });
+
+  const taskTitle =
+    projectData?.scopeCard?.title ||
+    projectData?.title ||
+    applicantsData?.taskTitle ||
+    'Design Flyer for Mental Health Peer Support';
 
   return (
     <div className="space-y-6" data-testid="applicants-manager">

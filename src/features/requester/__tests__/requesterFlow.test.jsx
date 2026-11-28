@@ -444,6 +444,41 @@ describe('Requester Hub & Work Management Flow (Prompt F22)', () => {
 
       expect(await screen.findByText(/application declined/i)).toBeInTheDocument();
     });
+
+    it('handles direct array response with populated student objects from backend', async () => {
+      server.use(
+        http.get('*/api/projects/:id/applications', () => {
+          return HttpResponse.json({
+            success: true,
+            data: [
+              {
+                _id: 'app_direct_01',
+                projectId: 'proj_02',
+                studentId: {
+                  _id: 'usr_direct_std',
+                  name: 'Alex Direct',
+                  avatarUrl: 'https://images.unsplash.com/photo-1534528741775?w=150',
+                },
+                status: 'applied',
+                matchScore: 91,
+                matchReasons: ['React Level 2', 'Accessibility'],
+                note: 'Direct array application test note',
+                createdAt: '2026-11-05T12:00:00Z',
+              },
+            ],
+          });
+        })
+      );
+
+      renderWithProviders(<ApplicantsManager />, {
+        route: '/requester/tasks/proj_02/applicants',
+        path: '/requester/tasks/:id/applicants',
+      });
+
+      expect(await screen.findByText('Alex Direct')).toBeInTheDocument();
+      expect(screen.getByText('91% Match')).toBeInTheDocument();
+      expect(screen.getByText(/Direct array application test note/i)).toBeInTheDocument();
+    });
   });
 
   // ==========================================
