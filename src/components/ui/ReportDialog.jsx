@@ -10,12 +10,11 @@ import { AuthContext } from '../../features/auth/AuthContext.jsx';
 import { AlertCircle, Flag, ShieldAlert } from 'lucide-react';
 
 const REASON_OPTIONS = [
-  { value: 'misleading', label: 'Misleading description or unrealistic scope' },
-  { value: 'commercial_work', label: 'Commercial unpaid work or wage replacement' },
-  { value: 'unsafe', label: 'Safety, privacy, or campus policy violation' },
-  { value: 'harassment', label: 'Inappropriate or abusive behavior' },
-  { value: 'spam', label: 'Spam, advertising, or duplicate posting' },
-  { value: 'other', label: 'Other concern' },
+  { value: 'misleading', label: 'Misleading — inaccurate description or unrealistic scope' },
+  { value: 'unsafe', label: 'Unsafe — safety, privacy, or campus policy violation' },
+  { value: 'harassment', label: 'Harassment — inappropriate or abusive behavior' },
+  { value: 'spam', label: 'Spam — advertising or duplicate posting' },
+  { value: 'other', label: 'Other — commercial unpaid work or other concern (explain below)' },
 ];
 
 /**
@@ -48,13 +47,11 @@ export function ReportDialog({
   const reportMutation = useMutation({
     mutationFn: async () => {
       setFormError('');
-      const canonicalReason = reason === 'commercial_work' ? 'other' : reason;
       return apiClient.post('/api/reports', {
         targetType: targetType === 'student' ? 'user' : targetType,
         targetId,
-        reason: canonicalReason,
+        reason,
         details: details.trim() || undefined,
-        note: details.trim() || undefined,
       });
     },
     onSuccess: () => {

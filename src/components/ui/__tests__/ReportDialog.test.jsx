@@ -129,4 +129,11 @@ describe('ReportDialog Component', () => {
 
     expect(await screen.findByText(/You have already submitted an active report for this item/i)).toBeInTheDocument();
   });
+
+  it('exposes only the 5 canonical backend report reason enum values', () => {
+    renderReportDialog();
+    const select = screen.getByLabelText(/Reason for Report/i);
+    const optionValues = Array.from(select.querySelectorAll('option')).map((o) => o.value);
+    expect(optionValues).toEqual(['misleading', 'unsafe', 'harassment', 'spam', 'other']);
+  });
 });
