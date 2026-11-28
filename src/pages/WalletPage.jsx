@@ -158,12 +158,7 @@ export function WalletPage() {
               const isEarned = tx.isEarned;
               const isBonus = tx.isBonus;
 
-              const displayBalance =
-    (wallet?.balance === 0 || wallet?.balance == null) && rawList[0]?.balanceAfter != null
-      ? rawList[0].balanceAfter
-      : (wallet?.balance ?? 0);
-
-  return (
+              return (
                 <div key={tx.id} className="flex items-center justify-between py-3.5">
                   <div className="flex items-center gap-3">
                     <div
