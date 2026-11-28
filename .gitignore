@@ -24,6 +24,7 @@ coverage/
 playwright-report/
 test-results/
 .nyc_output/
+e2e-live/.last-run-api.txt
 
 # Editor & OS files
 .DS_Store
