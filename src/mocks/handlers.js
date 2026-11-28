@@ -3304,39 +3304,6 @@ export const handlers = [
     });
   }),
 
-  // PATCH /api/profile/privacy (Legacy / E2E mock route for student privacy)
-  http.patch('*/api/profile/privacy', async ({ request }) => {
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
-    }
-    const passportVisible = body.passportVisible !== undefined ? body.passportVisible : body.passportPublic;
-
-    if (currentMockUser) {
-      if (passportVisible !== undefined) {
-        currentMockUser.passportVisible = passportVisible;
-        currentMockUser.passportPublic = passportVisible;
-        const targetId = currentMockUser.id || 'usr_std_01';
-        if (mockPassports[targetId]) {
-          mockPassports[targetId].isPublic = passportVisible;
-        }
-        setMockCookie("sb_passport_privacy_" + targetId, String(passportVisible));
-        setMockCookie("sb_passport_privacy_" + targetId, String(passportVisible));
-      }
-    }
-    return HttpResponse.json({
-      success: true,
-      data: {
-        hidden: currentMockUser?.hidden ?? false,
-        passportVisible: currentMockUser?.passportVisible ?? true,
-        hideFromSearch: currentMockUser?.hidden ?? false,
-        passportPublic: currentMockUser?.passportVisible ?? true,
-      },
-    });
-  }),
-
   // GET /api/students/:id (Public profile for requesters & students)
   // NEVER returns email!
   http.get('*/api/students/:id', ({ params }) => {
