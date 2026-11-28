@@ -386,7 +386,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
 
     const [submitRes] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/submit') && r.status() === 201),
-      page.locator('button[type="submit"]').first().click(),
+      page.locator('[data-testid="submit-work-button"]').click(),
     ]);
     expect(submitRes.ok()).toBe(true);
     const submitJson = await submitRes.json();
@@ -435,7 +435,7 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
 
     const [resubmitRes] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/submit') && r.status() === 201),
-      page.locator('button[type="submit"]').first().click(),
+      page.locator('[data-testid="submit-work-button"]').click(),
     ]);
     expect(resubmitRes.ok()).toBe(true);
     const resubmitJson = await resubmitRes.json();

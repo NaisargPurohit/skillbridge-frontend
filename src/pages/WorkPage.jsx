@@ -200,6 +200,7 @@ export function WorkPage() {
     }
   }
 
+  const resolvedProjectId = project?.id || project?._id || projectId;
   const currentStep = mapStatusToStep(effectiveStatus, project.currentStep);
   const isAccepted = isCompleted(effectiveStatus) || effectiveStatus === 'accepted';
   const isSubmissionActive = !isAccepted;
@@ -207,7 +208,7 @@ export function WorkPage() {
   // Find associated stake
   const matchingStake =
     workData?.stake ||
-    stakesData?.stakes?.find((s) => s.taskId === project.id) ||
+    stakesData?.stakes?.find((s) => s.taskId === resolvedProjectId) ||
     null;
 
   // Normalized task shape for ScopeCardPreview
@@ -249,7 +250,7 @@ export function WorkPage() {
             {effectiveStatus.replace('_', ' ').toUpperCase()}
           </Badge>
           <Link
-            to={`/tasks/${project.id}`}
+            to={`/tasks/${resolvedProjectId}`}
             className="text-xs text-[#4B5563] hover:text-teal hover:underline hidden sm:inline"
           >
             View Public Listing
@@ -315,7 +316,7 @@ export function WorkPage() {
           {/* Submit Work Form (Active when task is assigned or revision requested) */}
           {isSubmissionActive && (
             <SubmitWorkForm
-              projectId={project.id}
+              projectId={resolvedProjectId}
               dueDate={project.dueDate}
               revisionsUsed={project.revisionsUsed}
               revisionLimit={project.revisionLimit}
@@ -327,7 +328,7 @@ export function WorkPage() {
           {/* Two-Way Feedback Form (Active when task is accepted) */}
           {isAccepted && (
             <TwoWayFeedback
-              projectId={project.id}
+              projectId={resolvedProjectId}
               feedback={feedback}
               taskAccepted={isAccepted}
               onSuccess={() => refetch()}
