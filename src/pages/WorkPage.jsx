@@ -9,6 +9,7 @@ import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { ScopeCardPreview } from '../features/tasks/index.js';
+import { normalizeProjectStatus, isCompleted, PROJECT_STATUS } from '../lib/projectStatus.js';
 import {
   SubmissionHistory,
   SubmitWorkForm,
@@ -32,16 +33,18 @@ const WORKFLOW_STEPS = [
 
 function mapStatusToStep(status, currentStep) {
   if (typeof currentStep === 'number') return currentStep;
-  switch (status) {
-    case 'applied':
+  const s = normalizeProjectStatus(status);
+  switch (s) {
+    case PROJECT_STATUS.PUBLISHED:
       return 0;
-    case 'assigned':
+    case PROJECT_STATUS.ASSIGNED:
       return 1;
-    case 'submitted':
+    case PROJECT_STATUS.SUBMITTED:
       return 2;
-    case 'revision_requested':
+    case PROJECT_STATUS.REVISION:
       return 3;
-    case 'accepted':
+    case PROJECT_STATUS.ACCEPTED:
+    case PROJECT_STATUS.CLOSED:
       return 4;
     default:
       return 1;
@@ -176,7 +179,8 @@ export function WorkPage() {
 
   // Derive workspace status from submissions and feedback if backend project object is open
   let effectiveStatus = project.status;
-  if (!effectiveStatus || effectiveStatus === 'open') {
+  const normProjectStatus = normalizeProjectStatus(effectiveStatus);
+  if (!effectiveStatus || normProjectStatus === PROJECT_STATUS.PUBLISHED) {
     if (
       feedback?.revealed ||
       feedback?.isRevealed ||
@@ -185,18 +189,18 @@ export function WorkPage() {
       feedback?.studentReview ||
       submissions.some((s) => s.status === 'accepted')
     ) {
-      effectiveStatus = 'accepted';
+      effectiveStatus = PROJECT_STATUS.ACCEPTED;
     } else if (submissions.some((s) => s.status === 'revision_requested')) {
-      effectiveStatus = 'revision_requested';
+      effectiveStatus = PROJECT_STATUS.REVISION;
     } else if (submissions.some((s) => s.status === 'submitted')) {
-      effectiveStatus = 'submitted';
+      effectiveStatus = PROJECT_STATUS.SUBMITTED;
     } else {
-      effectiveStatus = 'assigned';
+      effectiveStatus = PROJECT_STATUS.ASSIGNED;
     }
   }
 
   const currentStep = mapStatusToStep(effectiveStatus, project.currentStep);
-  const isAccepted = effectiveStatus === 'accepted';
+  const isAccepted = isCompleted(effectiveStatus) || effectiveStatus === 'accepted';
   const isSubmissionActive = !isAccepted;
 
   // Find associated stake

@@ -11,6 +11,7 @@ import {
   getEarlyAccessCountdown,
   tasksApi,
 } from '../features/tasks/index.js';
+import { isOpenForApplications, isAssigned as isStatusAssigned } from '../lib/projectStatus.js';
 import { ProgressRing } from '../components/ui/ProgressRing.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
@@ -155,7 +156,8 @@ export function TaskDetailPage() {
     isGreen: Boolean(task.isGreenTask || task.isGreen),
   };
 
-  const isAssigned = task.status !== 'open';
+  const isOpen = isOpenForApplications(task.status);
+  const isAssigned = isStatusAssigned(task.status) || !isOpen;
   const isAssignedToMe = Boolean(
     task.isAssignedToMe ||
     (isAssigned && Boolean(user?.id) && (task.assignedStudentId === user.id || task.assigneeId === user.id))
@@ -357,7 +359,7 @@ export function TaskDetailPage() {
                 {hasApplied
                   ? 'Applied'
                   : isAssigned
-                  ? 'Task Assigned'
+                  ? (isStatusAssigned(task.status) ? 'Task Assigned' : 'Not Open')
                   : isEarlyLocked
                   ? 'Early Access (Premium)'
                   : 'Apply for Task'}
@@ -370,7 +372,7 @@ export function TaskDetailPage() {
                 : hasApplied
                 ? 'Your application is under review by the organisation.'
                 : isAssigned
-                ? 'This task has already been assigned to another student.'
+                ? (isStatusAssigned(task.status) ? 'This task has already been assigned to another student.' : 'This task is not open for applications.')
                 : 'No resume needed. Just submit a brief note on your experience.'}
             </p>
           </div>

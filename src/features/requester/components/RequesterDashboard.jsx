@@ -10,6 +10,7 @@ import { Dialog } from '../../../components/ui/Dialog.jsx';
 import { useToast } from '../../../components/ui/Toast.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton.jsx';
 import { EmptyState } from '../../../components/ui/EmptyState.jsx';
+import { normalizeProjectStatus, PROJECT_STATUS } from '../../../lib/projectStatus.js';
 import {
   Briefcase,
   Users,
@@ -327,14 +328,15 @@ export function RequesterDashboard() {
         ) : (
           <div className="space-y-3.5" data-testid="active-tasks-list">
             {activeTasks.map((task) => {
+              const normStatus = normalizeProjectStatus(task.status);
               const statusBadgeVariant =
-                task.status === 'open'
+                normStatus === PROJECT_STATUS.PUBLISHED
                   ? 'teal'
-                  : task.status === 'in_progress'
+                  : normStatus === PROJECT_STATUS.ASSIGNED
                   ? 'teal'
-                  : task.status === 'under_review'
+                  : normStatus === PROJECT_STATUS.SUBMITTED
                   ? 'amber'
-                  : task.status === 'completed'
+                  : normStatus === PROJECT_STATUS.ACCEPTED || normStatus === PROJECT_STATUS.CLOSED
                   ? 'leaf'
                   : 'sand';
 
@@ -348,7 +350,7 @@ export function RequesterDashboard() {
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-display text-sm font-bold text-ink">{task.title}</h3>
                       <Badge variant={statusBadgeVariant} size="sm" className="capitalize">
-                        {task.status.replace('_', ' ')}
+                        {String(normStatus || task.status || '').replace('_', ' ')}
                       </Badge>
                     </div>
 
@@ -378,7 +380,7 @@ export function RequesterDashboard() {
 
                   {/* Task Row Actions */}
                   <div className="flex items-center gap-2">
-                    {task.status === 'open' && (
+                    {normStatus === PROJECT_STATUS.PUBLISHED && (
                       <Link to={`/requester/tasks/${task.id}/applicants`}>
                         <Button variant="primary" size="xs" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
                           Applicants ({task.applicantsCount})
@@ -386,15 +388,15 @@ export function RequesterDashboard() {
                       </Link>
                     )}
 
-                    {(task.status === 'under_review' || task.status === 'in_progress') && (
+                    {(normStatus === PROJECT_STATUS.SUBMITTED || normStatus === PROJECT_STATUS.ASSIGNED || normStatus === PROJECT_STATUS.REVISION) && (
                       <Link to={`/requester/tasks/${task.id}/review`}>
                         <Button variant="outline" size="xs" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
-                          {task.status === 'under_review' ? 'Review Submission' : 'Track Progress'}
+                          {normStatus === PROJECT_STATUS.SUBMITTED ? 'Review Submission' : 'Track Progress'}
                         </Button>
                       </Link>
                     )}
 
-                    {task.status === 'draft' && (
+                    {normStatus === PROJECT_STATUS.DRAFT && (
                       <div className="flex items-center gap-2">
                         <Link to="/requester/tasks/new">
                           <Button variant="outline" size="xs" leftIcon={<FileEdit className="h-3.5 w-3.5" />}>
@@ -416,7 +418,7 @@ export function RequesterDashboard() {
                       </div>
                     )}
 
-                    {task.status === 'completed' && (
+                    {(normStatus === PROJECT_STATUS.ACCEPTED || normStatus === PROJECT_STATUS.CLOSED) && (
                       <Link to={`/requester/tasks/${task.id}/review`}>
                         <Button variant="outline" size="xs">
                           View Work History
