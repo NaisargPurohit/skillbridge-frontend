@@ -35,7 +35,7 @@ export function PremiumPage() {
   const isPremium = Boolean(premiumStatus?.isPremium || user?.isPremium);
   const expiresAt = premiumStatus?.premiumUntil || premiumStatus?.expiresAt;
   const daysRemaining = premiumStatus?.daysRemaining;
-  const currentCoins = user?.coins ?? 0;
+  const currentCoins = user?.coinBalance ?? user?.coins ?? 0;
   const { plans } = usePremiumPricing();
   const toast = useToast();
 

@@ -101,6 +101,12 @@ export function AuthProvider({ children }) {
     if (registeredUser) {
       queryClient.setQueryData(queryKeys.auth.me, registeredUser);
       setAuthOverride('authenticated');
+      // Backend credits the student signup bonus asynchronously via USER_REGISTERED listener;
+      // refresh /api/me and /api/wallet shortly after registration so coinBalance is up to date.
+      setTimeout(() => {
+        queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
+        queryClient.invalidateQueries({ queryKey: queryKeys.wallet.root });
+      }, 350);
     }
     return res;
   }, [queryClient]);
@@ -138,7 +144,7 @@ export function AuthProvider({ children }) {
     isAuthenticated: status === 'authenticated',
     role: activeUser?.role || null,
     isPremium,
-    coins: activeUser?.coins ?? 0,
+    coins: activeUser?.coinBalance ?? activeUser?.coins ?? 0,
     isLoading: status === 'loading',
     error,
     login,

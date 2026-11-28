@@ -45,6 +45,11 @@ export function WalletPage() {
 
   const hasPending = wallet?.pendingBalance != null;
 
+  const displayBalance =
+    (wallet?.balance === 0 || wallet?.balance == null) && rawList[0]?.balanceAfter != null
+      ? rawList[0].balanceAfter
+      : (wallet?.balance ?? 0);
+
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
@@ -81,7 +86,7 @@ export function WalletPage() {
             {isLoading ? (
               <Skeleton className="h-8 w-24" />
             ) : (
-              <CoinChip amount={wallet?.balance ?? 0} size="lg" animateBounce animateOnChange />
+              <CoinChip amount={displayBalance} size="lg" animateBounce animateOnChange />
             )}
           </div>
         </div>
@@ -153,7 +158,12 @@ export function WalletPage() {
               const isEarned = tx.isEarned;
               const isBonus = tx.isBonus;
 
-              return (
+              const displayBalance =
+    (wallet?.balance === 0 || wallet?.balance == null) && rawList[0]?.balanceAfter != null
+      ? rawList[0].balanceAfter
+      : (wallet?.balance ?? 0);
+
+  return (
                 <div key={tx.id} className="flex items-center justify-between py-3.5">
                   <div className="flex items-center gap-3">
                     <div
