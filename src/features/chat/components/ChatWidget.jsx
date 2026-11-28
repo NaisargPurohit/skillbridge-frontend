@@ -326,6 +326,7 @@ export function ChatWidget() {
             role="log"
             aria-live="polite"
             aria-relevant="additions text"
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
             tabIndex={0}
             aria-label="Chat messages log"
             className="flex-1 space-y-3 overflow-y-auto p-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal/30"
