@@ -27,7 +27,7 @@ import { AlertCircle, Coins, ArrowRight, Sparkles, Copy, Check } from 'lucide-re
  * @param {Function} props.onClose - Dialog close handler
  * @param {Object} props.task - Target task
  */
-export function ApplyTaskDialog({ isOpen, onClose, task }) {
+export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuccess }) {
   const auth = useContext(AuthContext);
   const user = auth?.user ?? null;
   const [note, setNote] = useState('');
@@ -91,20 +91,23 @@ export function ApplyTaskDialog({ isOpen, onClose, task }) {
         .map((s) => s.trim())
         .filter(Boolean);
 
-      return apiClient.post(`/api/projects/${task.id}/apply`, {
+      const targetTaskId = task?.id || task?._id;
+      return apiClient.post(`/api/projects/${targetTaskId}/apply`, {
         note: noteToSend,
         ...(teamMembers.length > 0 ? { teamMembers } : {}),
       });
     },
     onSuccess: (data) => {
+      onAppliedSuccess?.();
       toast.success(
         data?.message || 'Your application has been submitted successfully.',
         'Application Submitted'
       );
       // Invalidate relevant queries to update server state
-      queryClient.invalidateQueries(queryKeys.projects.detail(task.id));
-      queryClient.invalidateQueries(queryKeys.projects.all);
-      queryClient.invalidateQueries(queryKeys.wallet.root);
+      const targetTaskId = task?.id || task?._id;
+      queryClient.invalidateQueries({ queryKey: queryKeys.projects.detail(targetTaskId) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.projects.all });
+      queryClient.invalidateQueries({ queryKey: queryKeys.wallet.root });
 
       setNote('');
       setTeamMembersInput('');
