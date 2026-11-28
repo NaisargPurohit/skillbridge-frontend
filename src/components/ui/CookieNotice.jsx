@@ -44,8 +44,7 @@ export function CookieNotice() {
           <div className="flex-1 text-xs leading-relaxed text-sand/90">
             <p className="font-semibold text-sand">Privacy-First Architecture</p>
             <p className="mt-1">
-              SkillBridge uses a single, secure session cookie exclusively for account authentication.
-              We use zero advertising cookies, third-party tracking, or cross-site analytics.
+              SkillBridge sets one essential httpOnly token session cookie for authentication and one preference cookie (sb_cookie_consent) that remembers you dismissed this notice. We use zero tracking or advertising cookies.
             </p>
             <div className="mt-2.5 flex items-center gap-3">
               <Button

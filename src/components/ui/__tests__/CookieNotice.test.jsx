@@ -21,9 +21,9 @@ describe('CookieNotice Component', () => {
 
     expect(screen.getByText(/Privacy-First Architecture/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/SkillBridge uses a single, secure session cookie exclusively for account authentication/i)
+      screen.getByText(/SkillBridge sets one essential httpOnly token session cookie for authentication and one preference cookie \(sb_cookie_consent\) that remembers you dismissed this notice/i)
     ).toBeInTheDocument();
-    expect(screen.getByText(/zero advertising cookies, third-party tracking/i)).toBeInTheDocument();
+    expect(screen.getByText(/zero tracking or advertising cookies/i)).toBeInTheDocument();
 
     const privacyLink = screen.getByRole('link', { name: /privacy policy/i });
     expect(privacyLink).toHaveAttribute('href', '/privacy');

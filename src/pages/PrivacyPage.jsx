@@ -170,10 +170,9 @@ export function PrivacyPage() {
           <div className="flex h-10 w-10 items-center justify-center rounded-chip bg-teal-soft text-teal">
             <Lock className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h2 className="font-display text-lg font-bold text-ink">Single Secure Session Cookie</h2>
+          <h2 className="font-display text-lg font-bold text-ink">Essential Cookies Only</h2>
           <p className="text-sm leading-relaxed text-surface-muted">
-            We use a single HTTP-only session cookie for authentication. No tokens are stored in browser
-            local storage. We set zero tracking, analytics, or advertising cookies.
+            We use one essential httpOnly token session cookie for authentication and one preference cookie (sb_cookie_consent) that remembers you dismissed the notice. No tokens are stored in browser local storage. We set zero tracking or advertising cookies.
           </p>
         </Card>
 

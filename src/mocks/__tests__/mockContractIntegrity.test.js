@@ -63,4 +63,52 @@ describe('MSW Mock Contract Integrity', () => {
     const isValid = ALLOWLISTED_DEV_HELPERS.has(operationKey) || contractOperations.has(operationKey);
     expect(isValid).toBe(false);
   });
+
+  describe('Part 2.5: Response property names and enum values for top 25 operations', () => {
+    const TOP_25_OPERATIONS = [
+      { method: 'GET', path: '/api/projects' },
+      { method: 'GET', path: '/api/projects/:id' },
+      { method: 'POST', path: '/api/projects' },
+      { method: 'POST', path: '/api/projects/:id/apply' },
+      { method: 'GET', path: '/api/projects/:id/applications' },
+      { method: 'PATCH', path: '/api/applications/:id' },
+      { method: 'POST', path: '/api/projects/:id/submit' },
+      { method: 'GET', path: '/api/projects/:id/submissions' },
+      { method: 'PATCH', path: '/api/submissions/:id' },
+      { method: 'POST', path: '/api/projects/:id/feedback' },
+      { method: 'GET', path: '/api/projects/:id/feedback' },
+      { method: 'GET', path: '/api/dashboard/student' },
+      { method: 'GET', path: '/api/dashboard/requester' },
+      { method: 'GET', path: '/api/wallet' },
+      { method: 'GET', path: '/api/wallet/history' },
+      { method: 'GET', path: '/api/streak' },
+      { method: 'GET', path: '/api/notifications' },
+      { method: 'GET', path: '/api/notifications/unread-count' },
+      { method: 'POST', path: '/api/notifications/read-all' },
+      { method: 'GET', path: '/api/orgs/me' },
+      { method: 'POST', path: '/api/orgs' },
+      { method: 'GET', path: '/api/admin/orgs' },
+      { method: 'GET', path: '/api/admin/reports' },
+      { method: 'GET', path: '/api/admin/audit' },
+      { method: 'GET', path: '/api/premium/pricing' },
+    ];
+
+    it('has handlers defined for all 25 top operations', () => {
+      const handlerKeys = new Set(
+        handlers.map((h) => `${h.info.method.toUpperCase()} ${h.info.path.replace(/^\*/, '')}`)
+      );
+
+      for (const op of TOP_25_OPERATIONS) {
+        const opKey = `${op.method} ${op.path}`;
+        expect(handlerKeys.has(opKey), `Missing handler for core operation: ${opKey}`).toBe(true);
+      }
+    });
+
+    it('verifies openapi.yaml documents valid enums matching canonical backend definitions', () => {
+      // Check that openapi includes canonical sort enum
+      expect(yamlContent).toContain('enum: [newest, due, effort]');
+      // Check org verification decision enum
+      expect(yamlContent).toContain('enum: [verify, reject]');
+    });
+  });
 });

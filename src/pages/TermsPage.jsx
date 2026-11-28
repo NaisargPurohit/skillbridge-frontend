@@ -147,6 +147,16 @@ export function TermsPage() {
             may be referred to campus student affairs or academic integrity committees in accordance with university bylaws.
           </p>
         </section>
+
+        {/* Section 9 */}
+        <section aria-labelledby="terms-section-9" className="space-y-2">
+          <h2 id="terms-section-9" className="font-display text-lg font-bold text-ink">
+            9. Cookies &amp; Session Integrity
+          </h2>
+          <p>
+            SkillBridge uses one essential httpOnly token session cookie for account authentication and one preference cookie (sb_cookie_consent) that remembers you dismissed the notice. No tracking or advertising cookies are ever used.
+          </p>
+        </section>
       </div>
     </div>
   );
