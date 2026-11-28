@@ -10,6 +10,7 @@ import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { ScopeCardPreview } from '../features/tasks/index.js';
 import { normalizeProjectStatus, isCompleted, PROJECT_STATUS } from '../lib/projectStatus.js';
+import { getTaskTitle } from '../lib/taskHelpers.js';
 import {
   SubmissionHistory,
   SubmitWorkForm,
@@ -211,7 +212,7 @@ export function WorkPage() {
 
   // Normalized task shape for ScopeCardPreview
   const normalizedScopeTask = {
-    title: project.title,
+    title: getTaskTitle(project),
     sdg:
       typeof project.sdg === 'object' && project.sdg !== null
         ? project.sdg
@@ -264,7 +265,7 @@ export function WorkPage() {
               Student Workspace
             </span>
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              Work Workspace: {project.title}
+              Work Workspace: {getTaskTitle(project)}
             </h1>
             <p className="mt-1 text-sm text-[#4B5563]">
               Organised by <strong className="text-ink">{project.organization}</strong>

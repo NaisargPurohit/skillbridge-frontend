@@ -11,6 +11,7 @@ import { useToast } from '../../../components/ui/Toast.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton.jsx';
 import { EmptyState } from '../../../components/ui/EmptyState.jsx';
 import { normalizeProjectStatus, PROJECT_STATUS } from '../../../lib/projectStatus.js';
+import { getTaskTitle } from '../../../lib/taskHelpers.js';
 import {
   Briefcase,
   Users,
@@ -348,7 +349,7 @@ export function RequesterDashboard() {
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-sm font-bold text-ink">{task.title}</h3>
+                      <h3 className="font-display text-sm font-bold text-ink">{getTaskTitle(task)}</h3>
                       <Badge variant={statusBadgeVariant} size="sm" className="capitalize">
                         {String(normStatus || task.status || '').replace('_', ' ')}
                       </Badge>

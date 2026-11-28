@@ -10,6 +10,7 @@ import { StarRating } from '../../../components/ui/StarRating.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton.jsx';
 import { Dialog } from '../../../components/ui/Dialog.jsx';
 import { toCanonicalFeedbackTag } from '../../../config/feedbackTags.js';
+import { getTaskTitle } from '../../../lib/taskHelpers.js';
 import {
   CheckCircle2,
   RotateCcw,
@@ -184,7 +185,7 @@ export function SubmissionReviewManager() {
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Requester Hub
           </Link>
           <h1 className="font-display text-2xl font-bold text-ink">
-            Review Submission: {task?.title}
+            Review Submission: {getTaskTitle(task)}
           </h1>
           <p className="font-body text-xs text-surface-muted mt-0.5">
             Deliverable submitted by {student?.name || 'Student'}.

@@ -12,6 +12,7 @@ import {
   tasksApi,
 } from '../features/tasks/index.js';
 import { isOpenForApplications, isAssigned as isStatusAssigned } from '../lib/projectStatus.js';
+import { getTaskTitle } from '../lib/taskHelpers.js';
 import { ProgressRing } from '../components/ui/ProgressRing.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
@@ -140,7 +141,7 @@ export function TaskDetailPage() {
 
   // Normalize task shape for ScopeCardPreview
   const normalizedScopeTask = {
-    title: task.title,
+    title: getTaskTitle(task),
     sdg: task.sdg || { number: 12, name: 'Responsible Consumption', label: 'SDG 12: Responsible Consumption' },
     deliverable: task.deliverable || (Array.isArray(task.deliverables) ? task.deliverables.join('; ') : task.description),
     criteria: Array.isArray(task.criteria)
@@ -197,7 +198,7 @@ export function TaskDetailPage() {
             onClick={() => setIsReportDialogOpen(true)}
             className="text-[#4B5563] hover:text-danger gap-1.5"
             leftIcon={<Flag className="h-3.5 w-3.5" aria-hidden="true" />}
-            aria-label={`Report task ${task.title}`}
+            aria-label={`Report task ${getTaskTitle(task)}`}
             data-testid="report-task-btn"
           >
             Report
@@ -392,7 +393,7 @@ export function TaskDetailPage() {
         onClose={() => setIsReportDialogOpen(false)}
         targetType="project"
         targetId={task.id}
-        targetTitle={task.title}
+        targetTitle={getTaskTitle(task)}
       />
     </div>
   );

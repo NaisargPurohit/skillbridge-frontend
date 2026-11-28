@@ -13,6 +13,7 @@ import { EmptyState } from '../../../components/ui/EmptyState.jsx';
 import { StarRating } from '../../../components/ui/StarRating.jsx';
 import { useToast } from '../../../components/ui/Toast.jsx';
 import { ECONOMY } from '../../../config/economy.js';
+import { getTaskTitle } from '../../../lib/taskHelpers.js';
 import {
   Flame,
   Wallet,
@@ -349,7 +350,7 @@ export function StudentDashboard() {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-display text-base font-bold text-ink">
-                      {task.title}
+                      {getTaskTitle(task)}
                     </h3>
                     <Badge variant="teal" size="sm">
                       {task.progressStep || 'Assigned'}
