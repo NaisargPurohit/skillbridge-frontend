@@ -23,7 +23,7 @@ describe('GapScene (S1: The Gap)', () => {
     );
 
     const lineElements = [
-      screen.getByText('Asha has skills.'),
+      screen.getByText('Pragati has skills.'),
       screen.getByText('A campus club has tasks.'),
       screen.getByText('Between them, a gap.'),
       screen.getByText('SkillBridge builds the bridge.'),
@@ -47,17 +47,17 @@ describe('GapScene (S1: The Gap)', () => {
     expect(index3).toBeLessThan(index4);
   });
 
-  it('renders markers for Asha and Campus club with anchor positioning CSS variables', () => {
+  it('renders markers for Pragati and Campus club with anchor positioning CSS variables', () => {
     const { container } = render(
       <ScrollProvider forceReduced={true}>
         <GapScene scene={{ id: 'gap', manifestId: 's1' }} />
       </ScrollProvider>
     );
 
-    expect(screen.getByText('Asha')).toBeInTheDocument();
+    expect(screen.getByText('Pragati')).toBeInTheDocument();
     expect(screen.getByText('Campus club')).toBeInTheDocument();
 
-    const ashaMarker = screen.getByText('Asha').closest('.gap-marker');
+    const ashaMarker = screen.getByText('Pragati').closest('.gap-marker');
     expect(ashaMarker).toHaveStyle({ left: 'var(--bank-right-x)', top: 'var(--bank-right-y)' });
 
     const clubMarker = screen.getByText('Campus club').closest('.gap-marker');
@@ -98,7 +98,7 @@ describe('GapScene (S1: The Gap)', () => {
     // All four lines stacked in container
     const stackedContainer = container.querySelector('.gap-lines-stacked');
     expect(stackedContainer).not.toBeNull();
-    expect(screen.getByText('Asha has skills.')).toBeVisible();
+    expect(screen.getByText('Pragati has skills.')).toBeVisible();
     expect(screen.getByText('A campus club has tasks.')).toBeVisible();
     expect(screen.getByText('Between them, a gap.')).toBeVisible();
     expect(screen.getByText('SkillBridge builds the bridge.')).toBeVisible();

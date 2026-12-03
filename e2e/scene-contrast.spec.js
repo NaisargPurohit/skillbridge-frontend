@@ -106,7 +106,7 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
             minRatio: 4.5,
           },
           {
-            name: 'Line 1 ("Asha has skills.")',
+            name: 'Line 1 ("Pragati has skills.")',
             selector: '.gap-line-1',
             minRatio: 3.5,
             activeAt: (p) => p <= 0.28,
@@ -130,8 +130,8 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
             activeAt: (p) => p >= 0.68,
           },
           {
-            name: 'Marker "Asha"',
-            selector: '.gap-marker-asha span',
+            name: 'Marker "Pragati"',
+            selector: '.gap-marker-pragati span',
             minRatio: 4.5,
             activeAt: (p) => p >= 0.28,
           },
@@ -338,11 +338,11 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
 
       const elementsToAudit = [
         { name: 'Eyebrow Chip', selector: '.gap-text-layer [class*="rounded-chip"] span', minRatio: 4.5 },
-        { name: 'Line 1 ("Asha has skills.")', selector: '.gap-line-1', minRatio: 3.0 },
+        { name: 'Line 1 ("Pragati has skills.")', selector: '.gap-line-1', minRatio: 3.0 },
         { name: 'Line 2 ("A campus club has tasks.")', selector: '.gap-line-2', minRatio: 3.0 },
         { name: 'Line 3 ("Between them, a gap.")', selector: '.gap-line-3', minRatio: 3.0 },
         { name: 'Line 4 ("SkillBridge builds the bridge.")', selector: '.gap-line-4', minRatio: 3.0 },
-        { name: 'Marker "Asha"', selector: '.gap-marker-asha span', minRatio: 4.5 },
+        { name: 'Marker "Pragati"', selector: '.gap-marker-pragati span', minRatio: 4.5 },
         { name: 'Marker "Campus club"', selector: '.gap-marker-club span', minRatio: 4.5 },
       ];
 
@@ -1493,10 +1493,10 @@ test.describe('Scene S5 Real-Pixel Contrast Audit', () => {
   });
 });
 
-test.describe('Scene S5 Asha Face Region Overlap Audit', () => {
+test.describe('Scene S5 Pragati Face Region Overlap Audit', () => {
   test.setTimeout(90000);
 
-  test('verifies that no plate or panel covers Asha head region at progress 0, 0.25, 0.5, 0.75, 1', async ({
+  test('verifies that no plate or panel covers Pragati head region at progress 0, 0.25, 0.5, 0.75, 1', async ({
     page,
   }) => {
     const vp = { width: 1366, height: 650 };
@@ -1512,7 +1512,7 @@ test.describe('Scene S5 Asha Face Region Overlap Audit', () => {
     await expect(workScene).toBeAttached({ timeout: 15000 });
     await page.waitForTimeout(1500);
 
-    // Asha's head region: [45%, 75%] width and [8%, 50%] height
+    // Pragati's head region: [45%, 75%] width and [8%, 50%] height
     const headBox = {
       xMin: 0.45 * vp.width,
       xMax: 0.75 * vp.width,
@@ -1593,7 +1593,7 @@ test.describe('Scene S5 Asha Face Region Overlap Audit', () => {
 
       expect(
         evaluation.overlapFraction,
-        `Plate/panel overlap with Asha head region at progress ${progress} must be 0 (was ${(evaluation.overlapFraction * 100).toFixed(2)}%)`
+        `Plate/panel overlap with Pragati head region at progress ${progress} must be 0 (was ${(evaluation.overlapFraction * 100).toFixed(2)}%)`
       ).toBe(0);
     }
 

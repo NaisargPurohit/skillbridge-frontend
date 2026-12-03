@@ -39,7 +39,7 @@ describe('PassportScene (S7: Your verified Impact Passport)', () => {
     );
 
     // Holder name
-    expect(screen.getByTestId('passport-holder-name')).toHaveTextContent('Asha Patel');
+    expect(screen.getByTestId('passport-holder-name')).toHaveTextContent('Pragati Patel');
 
     // Three verified tasks
     expect(screen.getByText('Redesign the eco-club poster')).toBeInTheDocument();

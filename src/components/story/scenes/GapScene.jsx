@@ -13,11 +13,11 @@ import { User, Users } from 'lucide-react';
  * 2. Shared soft top SceneScrim layer positioned behind text block (default scrim z-index, eased multi-stop gradient).
  * 3. Code-drawn SVG overlay with bank markers (z-10, exact values from 9bc196f):
  *    - Two bank anchor points positioned with CSS variables (--bank-left-x, --bank-left-y, etc.)
- *    - Markers that pop in with labels 'Asha' and 'Campus club'
+ *    - Markers that pop in with labels 'Pragati' and 'Campus club'
  *    - An arch bridge path animated via stroke-dasharray and stroke-dashoffset plus plank marks
  *    - Simple SVG cliffs and water fallback when media is in placeholder mode
  * 4. Text layer (z-20, real h2 and paragraphs with light text and subtle shadow):
- *    - Line 1: 'Asha has skills.'
+ *    - Line 1: 'Pragati has skills.'
  *    - Line 2: 'A campus club has tasks.'
  *    - Line 3: 'Between them, a gap.'
  *    - Final Line: 'SkillBridge builds the bridge.'
@@ -131,7 +131,7 @@ export function GapScene({ scene, isMobile, reduced }) {
                 strokeLinecap="round"
               />
 
-              {/* Right cliff (Asha's bank) */}
+              {/* Right cliff (Pragati's bank) */}
               <path
                 d="M 780 390 L 1000 350 L 1000 600 L 810 600 Z"
                 fill={`url(#${clipId}-cliff-right)`}
@@ -200,16 +200,16 @@ export function GapScene({ scene, isMobile, reduced }) {
           </g>
         </svg>
 
-        {/* Bank Markers with Labels - Campus club on left bank, Asha on right bank */}
-        {/* Right Marker: Asha (Matches Story Line 1: 'Asha has skills') */}
+        {/* Bank Markers with Labels - Campus club on left bank, Pragati on right bank */}
+        {/* Right Marker: Pragati (Matches Story Line 1: 'Pragati has skills') */}
         <div
           style={{ left: 'var(--bank-right-x)', top: 'var(--bank-right-y)' }}
-          className="gap-marker gap-marker-asha absolute -translate-x-1/2 -translate-y-full pb-3 text-center"
+          className="gap-marker gap-marker-pragati absolute -translate-x-1/2 -translate-y-full pb-3 text-center"
         >
           <div className="flex flex-col items-center">
             <div className="flex items-center gap-1.5 rounded-chip border border-teal/30 bg-sand/95 px-3 py-1 text-xs font-bold text-teal shadow-soft backdrop-blur-sm">
               <User className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Asha</span>
+              <span>Pragati</span>
             </div>
             <div className="relative mt-1 flex h-4 w-4 items-center justify-center">
               <span className="absolute h-3 w-3 rounded-full bg-teal" />
@@ -248,7 +248,7 @@ export function GapScene({ scene, isMobile, reduced }) {
           <div className="gap-lines-stacked flex flex-col items-center gap-3">
             <h2 className="gap-line gap-line-1 relative inline-block w-fit isolate font-display text-2xl font-bold tracking-tight text-sand story-text-legible sm:text-4xl">
               <CaptionPlate />
-              Asha has skills.
+              Pragati has skills.
             </h2>
             <p className="gap-line gap-line-2 relative inline-block w-fit isolate font-body text-xl font-medium text-sand story-text-legible sm:text-3xl">
               <CaptionPlate />
@@ -268,7 +268,7 @@ export function GapScene({ scene, isMobile, reduced }) {
           <div className="gap-stage relative flex h-32 w-full max-w-3xl items-center justify-center sm:h-36">
             <h2 className="gap-line gap-line-1 absolute w-fit isolate font-display text-3xl font-bold tracking-tight text-sand story-text-legible sm:text-5xl md:text-6xl">
               <CaptionPlate />
-              Asha has skills.
+              Pragati has skills.
             </h2>
             <p className="gap-line gap-line-2 absolute w-fit isolate font-body text-2xl font-medium text-sand story-text-legible sm:text-4xl md:text-5xl">
               <CaptionPlate />
@@ -296,8 +296,8 @@ export function GapScene({ scene, isMobile, reduced }) {
  * Builds the GSAP timeline mapping for Scene S1:
  * Values restored from 9bc196f:
  * - 0 to 1 drives sequence frame index.
- * - 0.08 to 0.28: Line 1 ('Asha has skills.')
- * - 0.28 to 0.50: Line 2 ('A campus club has tasks.') + markers ('Asha' & 'Campus club') pop in.
+ * - 0.08 to 0.28: Line 1 ('Pragati has skills.')
+ * - 0.28 to 0.50: Line 2 ('A campus club has tasks.') + markers ('Pragati' & 'Campus club') pop in.
  * - 0.50 to 0.68: Line 3 ('Between them, a gap.')
  * - 0.68 to 0.95: Bridge draws across + planks fade in, and final line ('SkillBridge builds the bridge.') appears.
  * - 0.95 to 1.00: Hold final state.

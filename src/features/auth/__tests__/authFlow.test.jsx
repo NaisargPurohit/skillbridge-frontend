@@ -166,8 +166,8 @@ describe('Auth Flow: Register, Login, and Logout', () => {
 
         await screen.findByRole('heading', { name: /join skillbridge/i }, { timeout: 8000 });
 
-        await user.type(screen.getByLabelText(/full name/i), 'Asha Patel');
-        await user.type(screen.getByLabelText(/campus email address/i), 'asha.patel@bmsce.ac.in');
+        await user.type(screen.getByLabelText(/full name/i), 'Pragati Patel');
+        await user.type(screen.getByLabelText(/campus email address/i), 'pragati.patel@bmsce.ac.in');
         await user.type(screen.getByLabelText(/^password/i), 'SecurePass2026!');
         await user.type(screen.getByLabelText(/college or institution/i), 'BMS College of Engineering');
 

@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 /**
- * Default verified tasks featured on Asha's Impact Passport.
+ * Default verified tasks featured on Pragati's Impact Passport.
  */
 export const DEFAULT_PASSPORT_TASKS = [
   {
@@ -88,8 +88,8 @@ export const DEFAULT_PASSPORT_BADGES = [
  * Reusable PassportCard component representing a verified student Impact Passport.
  *
  * @param {Object} props
- * @param {string} [props.name='Asha Patel'] - Student holder name.
- * @param {string} [props.passportId='pass_asha_01'] - Passport unique reference ID.
+ * @param {string} [props.name='Pragati Patel'] - Student holder name.
+ * @param {string} [props.passportId='pass_pragati_01'] - Passport unique reference ID.
  * @param {string} [props.university='State University'] - Institution name.
  * @param {string} [props.avatarUrl] - Optional avatar photo URL.
  * @param {string} [props.joinedDate] - Human-formatted membership date (e.g. 'Sep 2026').
@@ -106,8 +106,8 @@ export const DEFAULT_PASSPORT_BADGES = [
  * @param {string} [props.className=''] - Additional CSS classes.
  */
 export function PassportCard({
-  name = 'Asha Patel',
-  passportId = 'pass_asha_01',
+  name = 'Pragati Patel',
+  passportId = 'pass_pragati_01',
   university = 'State University',
   avatarUrl,
   joinedDate,

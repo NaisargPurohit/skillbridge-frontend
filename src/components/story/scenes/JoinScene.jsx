@@ -161,7 +161,7 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
                     className="join-val-name absolute font-body text-sm font-semibold text-ink"
                     style={reduced ? { opacity: 1, transform: 'none' } : undefined}
                   >
-                    Asha Patel
+                    Pragati Patel
                   </span>
                 </div>
               </div>
@@ -176,7 +176,7 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
                     className="join-val-email absolute font-body text-sm font-semibold text-ink"
                     style={reduced ? { opacity: 1, transform: 'none' } : undefined}
                   >
-                    asha.patel@university.edu
+                    pragati.patel@university.edu
                   </span>
                 </div>
               </div>

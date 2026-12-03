@@ -145,7 +145,7 @@ export function PremiumScene({ scene, _isMobile = false }) {
               </div>
               <div className="text-left">
                 <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sand/65 block">
-                  Asha&apos;s Balance
+                  Pragati&apos;s Balance
                 </span>
                 <div className="flex items-baseline gap-1">
                   <span
