@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, ShieldCheck } from 'lucide-react';
+import { FooterParticleWordmark } from './FooterParticleWordmark.jsx';
 
 /**
  * StoryFooter component.
@@ -119,6 +120,9 @@ export function StoryFooter({ className = '' }) {
             SkillCoins are educational points with no cash value and cannot be bought or sold.
           </div>
         </div>
+
+        {/* 4. Interactive Particle Text Wordmark (Landing Footer Only) */}
+        <FooterParticleWordmark />
       </div>
     </footer>
   );
