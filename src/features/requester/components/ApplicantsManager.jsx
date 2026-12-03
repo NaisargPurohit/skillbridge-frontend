@@ -166,15 +166,15 @@ export function ApplicantsManager() {
   return (
     <div className="space-y-6" data-testid="applicants-manager">
       {/* Header with Navigation */}
-      <div className="flex flex-col gap-3 rounded-card border border-teal/15 bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-card border border-surface-border bg-surface-card p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link
             to="/requester"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Requester Hub
           </Link>
-          <h1 className="font-display text-2xl font-bold text-ink">
+          <h1 className="font-display text-2xl font-bold text-surface-heading">
             Applicants for: {taskTitle}
           </h1>
           <p className="font-body text-xs text-surface-muted mt-0.5">
@@ -210,9 +210,9 @@ export function ApplicantsManager() {
 
       {/* Applicants List */}
       {applicants.length === 0 ? (
-        <Card className="border border-teal/10 bg-white p-12 text-center shadow-soft">
+        <Card className="border border-surface-border bg-surface-card p-12 text-center shadow-soft">
           <User className="mx-auto h-12 w-12 text-surface-muted/40 mb-3" />
-          <h2 className="font-display text-base font-bold text-ink">No Applicants Yet</h2>
+          <h2 className="font-display text-base font-bold text-surface-heading">No Applicants Yet</h2>
           <p className="font-body text-xs text-surface-muted mt-1 max-w-md mx-auto">
             This task is published and visible on the student Discovery board. You will receive notifications as soon as students submit application notes.
           </p>
@@ -227,7 +227,7 @@ export function ApplicantsManager() {
                 className={`border p-6 shadow-soft transition-all duration-micro ${
                   isBoosted
                     ? 'border-amber/40 bg-amber/5'
-                    : 'border-teal/15 bg-white'
+                    : 'border-surface-border bg-surface-card'
                 }`}
                 data-testid={`applicant-card-${applicant.studentId}`}
               >
@@ -237,17 +237,17 @@ export function ApplicantsManager() {
                       <img
                         src={applicant.avatarUrl}
                         alt=""
-                        className="h-12 w-12 rounded-full border border-teal/20 object-cover"
+                        className="h-12 w-12 rounded-full border border-surface-border object-cover"
                       />
                     ) : (
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-soft font-bold text-teal">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft font-bold text-brand-text">
                         {(applicant.name || 'S')[0]}
                       </div>
                     )}
 
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="font-display text-base font-bold text-ink">
+                        <h2 className="font-display text-base font-bold text-surface-heading">
                           {applicant.name}
                         </h2>
                         {isBoosted && (
@@ -260,7 +260,7 @@ export function ApplicantsManager() {
                           </span>
                         )}
                         {applicant.match?.percentage && (
-                          <span className="rounded-chip border border-teal/25 bg-teal-soft px-2 py-0.5 text-xs font-bold text-teal">
+                          <span className="rounded-chip border border-teal/25 bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand-text">
                             {applicant.match.percentage}% Match
                           </span>
                         )}
@@ -275,7 +275,7 @@ export function ApplicantsManager() {
                           {applicant.match.reasons.map((reason, idx) => (
                             <span
                               key={idx}
-                              className="rounded-chip bg-sand px-2 py-0.5 text-[11px] font-medium text-ink"
+                              className="rounded-chip bg-surface-page px-2 py-0.5 text-[11px] font-medium text-surface-heading"
                             >
                               &bull; {reason}
                             </span>
@@ -310,11 +310,11 @@ export function ApplicantsManager() {
                 </div>
 
                 {/* Application Note */}
-                <div className="mt-4 rounded-card border border-teal/10 bg-white/80 p-3.5 text-xs text-ink">
+                <div className="mt-4 rounded-card border border-surface-border bg-white/80 p-3.5 text-xs text-surface-heading">
                   <span className="font-bold text-surface-muted block mb-1">
                     Student Application Note:
                   </span>
-                  <p className="font-body text-ink leading-relaxed">
+                  <p className="font-body text-surface-heading leading-relaxed">
                     &ldquo;{applicant.note}&rdquo;
                   </p>
                 </div>
@@ -332,7 +332,7 @@ export function ApplicantsManager() {
         description="Assigning will lock the task for this student and close applications. The student will receive a notification to begin work immediately according to the Scope Clarity Card."
       >
         <div className="space-y-4">
-          <div className="rounded-card border border-teal/20 bg-sand/30 p-3.5 text-xs space-y-1">
+          <div className="rounded-card border border-surface-border bg-sand/30 p-3.5 text-xs space-y-1">
             <p>
               <strong>Student:</strong> {selectConfirmApplicant?.name}
             </p>
@@ -341,7 +341,7 @@ export function ApplicantsManager() {
             </p>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-teal/10">
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-surface-border">
             <Button
               type="button"
               variant="outline"
@@ -374,7 +374,7 @@ export function ApplicantsManager() {
         description="Are you sure you want to decline this student application? This action cannot be undone."
       >
         <div className="space-y-4">
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-teal/10">
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-surface-border">
             <Button
               type="button"
               variant="outline"

@@ -125,7 +125,7 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-ink">
+          <h3 className="text-sm font-semibold text-surface-heading">
             Skills &amp; Proficiency
           </h3>
           <p className="text-xs text-[#4B5563]">
@@ -147,15 +147,15 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
         <div
           role="region"
           aria-label="Your Added Skills"
-          className="flex flex-wrap items-center gap-2 rounded-md border border-teal/15 bg-white p-3.5 shadow-soft"
+          className="flex flex-wrap items-center gap-2 rounded-md border border-surface-border bg-surface-card p-3.5 shadow-soft"
         >
           {skills.map((item) => (
             <div
               key={item.skill}
-              className="flex items-center gap-2 rounded-chip border border-teal/30 bg-teal-soft/40 py-1 pl-3 pr-1.5 text-xs text-ink transition-colors"
+              className="flex items-center gap-2 rounded-chip border border-teal/30 bg-teal-soft/40 py-1 pl-3 pr-1.5 text-xs text-surface-heading transition-colors"
             >
-              <span className="font-semibold text-ink">{item.skill}</span>
-              <span className="rounded-chip border border-teal/20 bg-white px-2 py-0.5 text-[11px] font-bold text-[#0B5C55] tabular-nums shadow-xs">
+              <span className="font-semibold text-surface-heading">{item.skill}</span>
+              <span className="rounded-chip border border-surface-border bg-surface-card px-2 py-0.5 text-[11px] font-bold text-[#0B5C55] tabular-nums shadow-xs">
                 Level {item.level} ({LEVEL_LABELS[item.level] || `${item.level} of 5`})
               </span>
               <button
@@ -219,9 +219,9 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
 
       {/* Normalized Skill Suggestion */}
       {suggestion && (
-        <div className="flex items-center justify-between rounded-md border border-teal/30 bg-teal/10 p-2.5 text-xs text-ink">
+        <div className="flex items-center justify-between rounded-md border border-teal/30 bg-teal/10 p-2.5 text-xs text-surface-heading">
           <span>
-            Did you mean <strong className="text-teal font-semibold">{suggestion}</strong>?
+            Did you mean <strong className="text-brand-text font-semibold">{suggestion}</strong>?
           </span>
           <button
             type="button"

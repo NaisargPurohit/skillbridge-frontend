@@ -78,7 +78,7 @@ export function AnalyticsPage() {
       {/* Header with single visible h1 */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
             Performance &amp; Impact Analytics
           </h1>
           <p className="font-body text-xs text-surface-muted sm:text-sm">
@@ -90,7 +90,7 @@ export function AnalyticsPage() {
         <div className="flex items-center gap-2">
           {isPremium ? (
             <Badge variant="teal" size="lg">
-              <Sparkles className="mr-1 h-3.5 w-3.5 text-teal" />
+              <Sparkles className="mr-1 h-3.5 w-3.5 text-brand-text" />
               Premium Telemetry Active
             </Badge>
           ) : (
@@ -118,7 +118,7 @@ export function AnalyticsPage() {
         <StatCard
           label="Search Appearances"
           value={isLoading ? '...' : kpis.searchAppearances.toLocaleString()}
-          icon={<Search className="h-5 w-5 text-teal" />}
+          icon={<Search className="h-5 w-5 text-brand-text" />}
         />
         <StatCard
           label="Verified Rating"
@@ -164,10 +164,10 @@ export function AnalyticsPage() {
         >
           <div className="space-y-6">
             {/* Chart 1: Weekly Impressions & Profile Reach */}
-            <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
+            <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
               <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h2 className="font-display text-base font-bold text-ink">
+                  <h2 className="font-display text-base font-bold text-surface-heading">
                     Weekly Discovery &amp; Profile Reach
                   </h2>
                   <p className="text-xs text-surface-muted">
@@ -175,7 +175,7 @@ export function AnalyticsPage() {
                   </p>
                 </div>
                 <div className="flex gap-1.5 text-xs">
-                  <span className="inline-flex items-center gap-1 font-medium text-teal">
+                  <span className="inline-flex items-center gap-1 font-medium text-brand-text">
                     <span className="h-2 w-2 rounded-full bg-teal" /> Profile Views
                   </span>
                   <span className="inline-flex items-center gap-1 font-medium text-amber-700">
@@ -208,42 +208,42 @@ export function AnalyticsPage() {
               <div className="h-64 w-full" aria-hidden="true">
                 <ResponsiveContainer width="100%" height={256} minWidth={100} minHeight={100}>
                   <LineChart data={viewsTimeline} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#F0EBE1" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid, #F0EBE1)" vertical={false} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fill: '#6B7280', fontSize: 11 }}
-                      stroke="#E5E7EB"
+                      tick={{ fill: 'var(--chart-axis, #6B7280)', fontSize: 11 }}
+                      stroke="var(--chart-grid, #E5E7EB)"
                       tickLine={false}
                     />
                     <YAxis
-                      tick={{ fill: '#6B7280', fontSize: 11 }}
-                      stroke="#E5E7EB"
+                      tick={{ fill: 'var(--chart-axis, #6B7280)', fontSize: 11 }}
+                      stroke="var(--chart-grid, #E5E7EB)"
                       tickLine={false}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#FFFFFF',
+                        backgroundColor: 'var(--surface-card, #FFFFFF)',
                         borderRadius: '8px',
-                        border: '1px solid #E5E7EB',
+                        border: '1px solid var(--surface-border, #E5E7EB)',
                         fontSize: '12px',
-                        color: '#0B1F1D',
+                        color: 'var(--surface-heading, #0B1F1D)',
                       }}
                     />
                     <Line
                       type="monotone"
                       dataKey="views"
-                      stroke="#0F766E"
+                      stroke="var(--chart-1, #0F766E)"
                       strokeWidth={2.5}
-                      dot={{ fill: '#0F766E', r: 4 }}
+                      dot={{ fill: 'var(--chart-1, #0F766E)', r: 4 }}
                       name="Profile Views"
                     />
                     <Line
                       type="monotone"
                       dataKey="searches"
-                      stroke="#F59E0B"
+                      stroke="var(--chart-2, #F59E0B)"
                       strokeWidth={2}
                       strokeDasharray="4 4"
-                      dot={{ fill: '#F59E0B', r: 3 }}
+                      dot={{ fill: 'var(--chart-2, #F59E0B)', r: 3 }}
                       name="Search Impressions"
                     />
                   </LineChart>
@@ -252,9 +252,9 @@ export function AnalyticsPage() {
             </div>
 
             {/* Chart 2: Task Applications & Acceptance Rate by Category */}
-            <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
+            <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
               <div className="mb-4">
-                <h2 className="font-display text-base font-bold text-ink">
+                <h2 className="font-display text-base font-bold text-surface-heading">
                   Application Success by Focus Area
                 </h2>
                 <p className="text-xs text-surface-muted">
@@ -287,25 +287,25 @@ export function AnalyticsPage() {
               <div className="h-64 w-full" aria-hidden="true">
                 <ResponsiveContainer width="100%" height={256} minWidth={100} minHeight={100}>
                   <BarChart data={categoryBreakdown} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#F0EBE1" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid, #F0EBE1)" vertical={false} />
                     <XAxis
                       dataKey="category"
-                      tick={{ fill: '#6B7280', fontSize: 10 }}
-                      stroke="#E5E7EB"
+                      tick={{ fill: 'var(--chart-axis, #6B7280)', fontSize: 10 }}
+                      stroke="var(--chart-grid, #E5E7EB)"
                       tickLine={false}
                     />
                     <YAxis
-                      tick={{ fill: '#6B7280', fontSize: 11 }}
-                      stroke="#E5E7EB"
+                      tick={{ fill: 'var(--chart-axis, #6B7280)', fontSize: 11 }}
+                      stroke="var(--chart-grid, #E5E7EB)"
                       tickLine={false}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#FFFFFF',
+                        backgroundColor: 'var(--surface-card, #FFFFFF)',
                         borderRadius: '8px',
-                        border: '1px solid #E5E7EB',
+                        border: '1px solid var(--surface-border, #E5E7EB)',
                         fontSize: '12px',
-                        color: '#0B1F1D',
+                        color: 'var(--surface-heading, #0B1F1D)',
                       }}
                     />
                     <Bar dataKey="applied" fill="#CBD5E1" name="Applied" radius={[4, 4, 0, 0]} maxBarSize={30} />

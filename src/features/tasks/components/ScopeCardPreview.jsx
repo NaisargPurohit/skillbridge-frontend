@@ -74,7 +74,7 @@ export function ScopeCardPreview({
   return (
     <article
       data-testid="scope-card-preview"
-      className={`scope-card relative w-full rounded-card border border-ink/10 bg-white ${
+      className={`scope-card relative w-full rounded-card border border-ink/10 bg-surface-card ${
         compact ? 'p-4 sm:p-5' : 'p-5 sm:p-7 md:p-8'
       } shadow-card ${className}`}
       style={reduced ? { opacity: 1, transform: 'none' } : undefined}
@@ -113,11 +113,11 @@ export function ScopeCardPreview({
       {/* Task Title */}
       <div className={`scope-field-title ${compact ? 'mb-4' : 'mb-6'}`}>
         {headingLevel === 'h1' ? (
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
             {title}
           </h1>
         ) : (
-          <h3 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h3 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
             {title}
           </h3>
         )}
@@ -134,7 +134,7 @@ export function ScopeCardPreview({
           <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Deliverable
           </dt>
-          <dd className="scope-value scope-value-deliverable mt-1 text-sm sm:text-base font-medium text-ink leading-relaxed">
+          <dd className="scope-value scope-value-deliverable mt-1 text-sm sm:text-base font-medium text-surface-heading leading-relaxed">
             {deliverable}
           </dd>
         </div>
@@ -160,7 +160,7 @@ export function ScopeCardPreview({
                     className={`scope-checkbox mt-0.5 relative flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors ${
                       reduced
                         ? 'border-teal bg-teal-soft/40'
-                        : 'border-ink/30 bg-white'
+                        : 'border-ink/30 bg-surface-card'
                     }`}
                   >
                     <svg
@@ -181,7 +181,7 @@ export function ScopeCardPreview({
                       />
                     </svg>
                   </div>
-                  <span className="scope-criterion-text text-xs sm:text-sm text-ink leading-snug font-normal">
+                  <span className="scope-criterion-text text-xs sm:text-sm text-surface-heading leading-snug font-normal">
                     {crit.text}
                   </span>
                 </li>
@@ -215,8 +215,8 @@ export function ScopeCardPreview({
           <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Effort
           </dt>
-          <dd className="scope-value scope-value-effort mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink">
-            <Clock className="h-4 w-4 text-teal shrink-0" aria-hidden="true" />
+          <dd className="scope-value scope-value-effort mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-surface-heading">
+            <Clock className="h-4 w-4 text-brand-text shrink-0" aria-hidden="true" />
             <span className="truncate">{effort}</span>
           </dd>
         </div>
@@ -226,8 +226,8 @@ export function ScopeCardPreview({
           <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Due Date
           </dt>
-          <dd className="scope-value scope-value-due mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink">
-            <Calendar className="h-4 w-4 text-teal shrink-0" aria-hidden="true" />
+          <dd className="scope-value scope-value-due mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-surface-heading">
+            <Calendar className="h-4 w-4 text-brand-text shrink-0" aria-hidden="true" />
             <span className="truncate">{dueDate}</span>
           </dd>
         </div>
@@ -237,8 +237,8 @@ export function ScopeCardPreview({
           <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Compensation
           </dt>
-          <dd className="scope-value scope-value-compensation mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink">
-            <HeartHandshake className="h-4 w-4 text-teal shrink-0" aria-hidden="true" />
+          <dd className="scope-value scope-value-compensation mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-surface-heading">
+            <HeartHandshake className="h-4 w-4 text-brand-text shrink-0" aria-hidden="true" />
             <span className="truncate">{compensation}</span>
           </dd>
         </div>
@@ -248,8 +248,8 @@ export function ScopeCardPreview({
           <dt className="scope-label text-[11px] sm:text-xs font-bold uppercase tracking-wider text-surface-muted">
             Revision Limit
           </dt>
-          <dd className="scope-value scope-value-revisions mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink">
-            <RotateCcw className="h-4 w-4 text-teal shrink-0" aria-hidden="true" />
+          <dd className="scope-value scope-value-revisions mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-surface-heading">
+            <RotateCcw className="h-4 w-4 text-brand-text shrink-0" aria-hidden="true" />
             <span className="truncate">{revisionLimit} revisions</span>
           </dd>
         </div>
@@ -259,15 +259,15 @@ export function ScopeCardPreview({
       {showStamp && (
         <div
           data-testid="ready-to-publish-stamp"
-          className="scope-stamp pointer-events-none absolute -top-3.5 right-2 sm:-top-5 sm:right-5 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-teal bg-white/95 px-3 py-1.5 text-teal shadow-card backdrop-blur-sm sm:px-4 sm:py-2"
+          className="scope-stamp pointer-events-none absolute -top-3.5 right-2 sm:-top-5 sm:right-5 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-teal bg-surface-card/95 px-3 py-1.5 text-brand-text shadow-card backdrop-blur-sm sm:px-4 sm:py-2"
           style={
             reduced
               ? { opacity: 1, transform: 'rotate(-8deg) scale(1)' }
               : { opacity: 0, transform: 'rotate(-25deg) scale(2.2)' }
           }
         >
-          <div className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-teal sm:text-sm">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-teal stroke-[2.5]" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-brand-text sm:text-sm">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-text stroke-[2.5]" aria-hidden="true" />
             <span>Ready to publish</span>
           </div>
           <span className="text-[9px] font-semibold uppercase tracking-widest text-teal/80 sm:text-[10px]">

@@ -109,7 +109,7 @@ export function PremiumLockOverlay({
           <h3
             data-testid="premium-lock-title"
             className={`font-display text-base font-bold tracking-tight ${
-              isLight ? 'text-ink' : 'text-sand'
+              isLight ? 'text-surface-heading' : 'text-sand'
             }`}
           >
             {title}
@@ -136,9 +136,9 @@ export function PremiumLockOverlay({
           tabIndex={isLocked ? 0 : -1}
           disabled={!isLocked}
           onClick={onUnlock}
-          className="premium-unlock-btn inline-flex items-center gap-2 rounded-chip border border-amber/40 bg-amber px-4 py-2 text-xs font-bold text-ink shadow-soft hover:bg-amber/90 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+          className="premium-unlock-btn inline-flex items-center gap-2 rounded-chip border border-amber/40 bg-amber px-4 py-2 text-xs font-bold text-surface-heading shadow-soft hover:bg-amber/90 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-white"
         >
-          <Coins className="h-3.5 w-3.5 text-ink shrink-0" aria-hidden="true" />
+          <Coins className="h-3.5 w-3.5 text-surface-heading shrink-0" aria-hidden="true" />
           <span>{buttonText}</span>
         </button>
       </div>

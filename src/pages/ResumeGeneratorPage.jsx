@@ -98,7 +98,7 @@ export function ResumeGeneratorPage() {
       <div>
         <Link
           to="/profile"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to student profile</span>
@@ -108,7 +108,7 @@ export function ResumeGeneratorPage() {
       {/* Header with single visible h1 */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
             Resume &amp; LinkedIn Bullet Generator
           </h1>
           <p className="font-body text-xs text-surface-muted sm:text-sm">
@@ -120,7 +120,7 @@ export function ResumeGeneratorPage() {
         <div>
           {isPremium ? (
             <Badge variant="teal" size="lg">
-              <Sparkles className="mr-1 h-3.5 w-3.5 text-teal" />
+              <Sparkles className="mr-1 h-3.5 w-3.5 text-brand-text" />
               AI Assistant Ready
             </Badge>
           ) : (
@@ -132,7 +132,7 @@ export function ResumeGeneratorPage() {
       </div>
 
       {/* Generator Configuration Bar */}
-      <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
+      <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="w-full sm:w-80">
             <Select
@@ -172,11 +172,11 @@ export function ResumeGeneratorPage() {
       >
         <div className="space-y-6">
           {/* Section 1: Resume Bullet Points */}
-          <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft space-y-3">
+          <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-surface-border/60 pb-3">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-teal" aria-hidden="true" />
-                <h2 className="font-display text-base font-bold text-ink">
+                <FileText className="h-4 w-4 text-brand-text" aria-hidden="true" />
+                <h2 className="font-display text-base font-bold text-surface-heading">
                   Impact Resume Bullets
                 </h2>
                 <Badge variant="warning" size="sm">
@@ -222,11 +222,11 @@ export function ResumeGeneratorPage() {
           </div>
 
           {/* Section 2: LinkedIn Summary & Headline */}
-          <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft space-y-3">
+          <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-surface-border/60 pb-3">
               <div className="flex items-center gap-2">
-                <Share2 className="h-4 w-4 text-teal" aria-hidden="true" />
-                <h2 className="font-display text-base font-bold text-ink">
+                <Share2 className="h-4 w-4 text-brand-text" aria-hidden="true" />
+                <h2 className="font-display text-base font-bold text-surface-heading">
                   LinkedIn About &amp; Project Summary
                 </h2>
                 <Badge variant="warning" size="sm">

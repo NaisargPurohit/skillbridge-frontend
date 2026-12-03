@@ -38,19 +38,19 @@ export function MediaDevPage() {
   };
 
   return (
-    <div className="min-h-screen bg-sand text-ink py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-surface-page text-surface-heading py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Header */}
         <header className="border-b border-ink/10 pb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs uppercase tracking-wider text-teal font-semibold">
+                <span className="font-mono text-xs uppercase tracking-wider text-brand-text font-semibold">
                   Developer Showcase
                 </span>
                 <Badge variant="outline">Prompt F4</Badge>
               </div>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-1">
+              <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-surface-heading mt-1">
                 Asset Manifest & Media Engine
               </h1>
               <p className="text-muted text-sm mt-1 max-w-2xl">
@@ -91,11 +91,11 @@ export function MediaDevPage() {
         {/* Tab 1: ScrollSequence Interactive Scrubbing */}
         {activeTab === 'sequence' && (
           <section className="space-y-6">
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-ink/5 space-y-6">
+            <div className="bg-surface-card rounded-2xl p-6 shadow-sm border border-ink/5 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-ink flex items-center gap-2">
-                    <Sliders className="w-5 h-5 text-teal" />
+                  <h2 className="font-display text-xl font-bold text-surface-heading flex items-center gap-2">
+                    <Sliders className="w-5 h-5 text-brand-text" />
                     Interactive Frame Scrubbing
                   </h2>
                   <p className="text-xs text-muted mt-0.5">
@@ -104,7 +104,7 @@ export function MediaDevPage() {
                 </div>
 
                 {/* Scene Selector */}
-                <div className="flex items-center gap-1.5 bg-sand p-1 rounded-lg border border-ink/10">
+                <div className="flex items-center gap-1.5 bg-surface-page p-1 rounded-lg border border-ink/10">
                   {['s0', 's1', 's3', 's4', 's5', 's7', 's9'].map((id) => (
                     <button
                       key={id}
@@ -116,7 +116,7 @@ export function MediaDevPage() {
                       className={`px-2.5 py-1 text-xs font-mono rounded font-medium transition-colors ${
                         selectedScene === id
                           ? 'bg-teal text-white shadow-sm'
-                          : 'text-ink/70 hover:text-ink hover:bg-white'
+                          : 'text-surface-text hover:text-ink hover:bg-white'
                       }`}
                     >
                       {id.toUpperCase()}
@@ -142,7 +142,7 @@ export function MediaDevPage() {
               <div className="space-y-4 pt-2">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-muted">Progress: {(sliderProgress * 100).toFixed(1)}%</span>
-                  <span className="text-teal font-semibold">
+                  <span className="text-brand-text font-semibold">
                     Frame {Math.round(sliderProgress * 59) + 1} / 60
                   </span>
                 </div>
@@ -154,7 +154,7 @@ export function MediaDevPage() {
                   step="0.005"
                   value={sliderProgress}
                   onChange={handleSliderChange}
-                  className="w-full accent-teal cursor-pointer h-2 bg-sand rounded-lg border border-ink/10"
+                  className="w-full accent-teal cursor-pointer h-2 bg-surface-page rounded-lg border border-ink/10"
                   aria-label="Frame scrub position"
                 />
 
@@ -193,10 +193,10 @@ export function MediaDevPage() {
         {/* Tab 2: Loop Video */}
         {activeTab === 'loop' && (
           <section className="space-y-6">
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-ink/5 space-y-6">
+            <div className="bg-surface-card rounded-2xl p-6 shadow-sm border border-ink/5 space-y-6">
               <div>
-                <h2 className="font-display text-xl font-bold text-ink flex items-center gap-2">
-                  <Video className="w-5 h-5 text-teal" />
+                <h2 className="font-display text-xl font-bold text-surface-heading flex items-center gap-2">
+                  <Video className="w-5 h-5 text-brand-text" />
                   Loop Video Component (Scene S2)
                 </h2>
                 <p className="text-xs text-muted mt-0.5">
@@ -223,7 +223,7 @@ export function MediaDevPage() {
 
                 {/* Features & Telemetry */}
                 <div className="bg-sand/60 rounded-xl p-5 border border-ink/5 space-y-4">
-                  <h3 className="font-medium text-sm text-ink">Playback Constraints & Guardrails</h3>
+                  <h3 className="font-medium text-sm text-surface-heading">Playback Constraints & Guardrails</h3>
                   <ul className="text-xs text-muted space-y-2.5">
                     <li className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-teal mt-1 shrink-0" />
@@ -251,11 +251,11 @@ export function MediaDevPage() {
         {/* Tab 3: Unified SceneMedia Container */}
         {activeTab === 'unified' && (
           <section className="space-y-6">
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-ink/5 space-y-6">
+            <div className="bg-surface-card rounded-2xl p-6 shadow-sm border border-ink/5 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-ink flex items-center gap-2">
-                    <Eye className="w-5 h-5 text-teal" />
+                  <h2 className="font-display text-xl font-bold text-surface-heading flex items-center gap-2">
+                    <Eye className="w-5 h-5 text-brand-text" />
                     Unified SceneMedia Component
                   </h2>
                   <p className="text-xs text-muted mt-0.5">
@@ -268,7 +268,7 @@ export function MediaDevPage() {
                   <select
                     value={selectedScene}
                     onChange={(e) => setSelectedScene(e.target.value)}
-                    className="text-xs font-mono bg-sand border border-ink/15 rounded-lg px-2.5 py-1.5 font-medium text-ink focus:outline-none focus:ring-1 focus:ring-teal"
+                    className="text-xs font-mono bg-surface-page border border-ink/15 rounded-lg px-2.5 py-1.5 font-medium text-surface-heading focus:outline-none focus:ring-1 focus:ring-teal"
                   >
                     <option value="s0">S0: Bridge Hero (Sequence)</option>
                     <option value="s1">S1: The Gap (Sequence)</option>
@@ -295,11 +295,11 @@ export function MediaDevPage() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-sand/60 border border-ink/5 font-mono text-xs">
                 <div>
                   <span className="text-muted block">Resolved Type</span>
-                  <span className="font-semibold text-teal">{media.type}</span>
+                  <span className="font-semibold text-brand-text">{media.type}</span>
                 </div>
                 <div>
                   <span className="text-muted block">Frame Count</span>
-                  <span className="font-semibold text-ink">{media.frameCount}</span>
+                  <span className="font-semibold text-surface-heading">{media.frameCount}</span>
                 </div>
                 <div>
                   <span className="text-muted block">Placeholder Mode</span>
@@ -309,7 +309,7 @@ export function MediaDevPage() {
                 </div>
                 <div>
                   <span className="text-muted block">Focal Point</span>
-                  <span className="font-semibold text-ink">
+                  <span className="font-semibold text-surface-heading">
                     [{media.focal.join(', ')}]
                   </span>
                 </div>

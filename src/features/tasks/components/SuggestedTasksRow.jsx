@@ -32,10 +32,10 @@ export function SuggestedTasksRow() {
     <section aria-label="Suggested for you" className="space-y-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-soft text-teal">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-soft text-brand-text">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
           </span>
-          <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
+          <h2 className="font-display text-lg font-bold text-surface-heading sm:text-xl">
             Suggested for you
           </h2>
         </div>
@@ -47,7 +47,7 @@ export function SuggestedTasksRow() {
       {isLoading ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="rounded-card border border-teal/15 bg-white p-4 space-y-3">
+            <div key={i} className="rounded-card border border-surface-border bg-surface-card p-4 space-y-3">
               <div className="flex items-center gap-3">
                 <Skeleton className="h-12 w-12 rounded-full" />
                 <div className="space-y-1.5 flex-1">
@@ -70,7 +70,7 @@ export function SuggestedTasksRow() {
                 key={match.id}
                 to={`/tasks/${match.id}`}
                 data-testid={`suggested-task-${match.id}`}
-                className="group relative flex flex-col justify-between rounded-card border border-teal/20 bg-gradient-to-br from-white to-teal-soft/10 p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-teal hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="group relative flex flex-col justify-between rounded-card border border-surface-border bg-gradient-to-br from-white to-teal-soft/10 p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-teal hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 <div>
                   <div className="flex items-start gap-3">
@@ -79,7 +79,7 @@ export function SuggestedTasksRow() {
                         value={percentage}
                         size={52}
                         strokeWidth={5}
-                        colorClass="text-teal"
+                        colorClass="text-brand-text"
                         label="Skill match score"
                       />
                     </div>
@@ -94,12 +94,12 @@ export function SuggestedTasksRow() {
                             <Leaf className="h-3.5 w-3.5" aria-label="Green Task" />
                           </span>
                         )}
-                        <span className="text-xs font-semibold text-ink/85 truncate">
+                        <span className="text-xs font-semibold text-surface-text truncate">
                           {org}
                         </span>
                       </div>
 
-                      <h3 className="mt-1 font-display text-sm font-bold text-ink group-hover:text-teal transition-colors line-clamp-1">
+                      <h3 className="mt-1 font-display text-sm font-bold text-surface-heading group-hover:text-teal transition-colors line-clamp-1">
                         {match.title}
                       </h3>
 
@@ -110,13 +110,13 @@ export function SuggestedTasksRow() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-teal/10 pt-2.5 text-xs text-[#4B5563]">
-                  <span className="inline-flex items-center gap-1 font-medium text-ink">
-                    <Clock className="h-3 w-3 text-teal shrink-0" aria-hidden="true" />
+                <div className="mt-3 flex items-center justify-between border-t border-surface-border pt-2.5 text-xs text-[#4B5563]">
+                  <span className="inline-flex items-center gap-1 font-medium text-surface-heading">
+                    <Clock className="h-3 w-3 text-brand-text shrink-0" aria-hidden="true" />
                     <span>Est. {match.estimatedHours || 3}h</span>
                   </span>
 
-                  <span className="inline-flex items-center gap-1 font-semibold text-teal group-hover:translate-x-0.5 transition-transform">
+                  <span className="inline-flex items-center gap-1 font-semibold text-brand-text group-hover:translate-x-0.5 transition-transform">
                     <span>View Task</span>
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </span>

@@ -56,7 +56,7 @@ export function ProfileViewsPage() {
       <div>
         <Link
           to="/profile"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to student profile</span>
@@ -66,7 +66,7 @@ export function ProfileViewsPage() {
       {/* Single visible h1 per page */}
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
             Profile Views &amp; Viewer Intelligence
           </h1>
           <p className="font-body text-xs text-surface-muted sm:text-sm">
@@ -77,7 +77,7 @@ export function ProfileViewsPage() {
 
         {isPremium ? (
           <Badge variant="teal" size="lg">
-            <Sparkles className="mr-1 h-3.5 w-3.5 text-teal" />
+            <Sparkles className="mr-1 h-3.5 w-3.5 text-brand-text" />
             Premium Unlocked
           </Badge>
         ) : (
@@ -98,7 +98,7 @@ export function ProfileViewsPage() {
         <StatCard
           label="Past 30 Days"
           value={isLoading ? '...' : thirtyDayCount.toLocaleString()}
-          icon={<TrendingUp className="h-5 w-5 text-teal" />}
+          icon={<TrendingUp className="h-5 w-5 text-brand-text" />}
         />
         <StatCard
           label="All-Time Discovery"
@@ -110,7 +110,7 @@ export function ProfileViewsPage() {
       {/* Detailed Viewer Breakdown List (Protected by PremiumLockOverlay) */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-ink">
+          <h2 className="font-display text-lg font-bold text-surface-heading">
             Organisation Viewer Log
           </h2>
           <span className="text-xs text-surface-muted">
@@ -159,8 +159,8 @@ export function ProfileViewsPage() {
                 description="When campus organisations inspect your profile or review task applications, viewer records will appear here."
               />
             ) : (
-              <div className="w-full overflow-x-auto rounded-card border border-surface-border bg-white shadow-soft">
-                <table className="w-full text-left text-sm text-ink">
+              <div className="w-full overflow-x-auto rounded-card border border-surface-border bg-surface-card shadow-soft">
+                <table className="w-full text-left text-sm text-surface-heading">
                   <caption className="sr-only">
                     Campus organisation profile viewer events
                   </caption>
@@ -182,14 +182,14 @@ export function ProfileViewsPage() {
                       <tr key={item.id} className="hover:bg-sand/30 transition-colors">
                         <td className="px-4 py-3.5 sm:px-6">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-soft/80 text-teal">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-soft/80 text-brand-text">
                               <Building2 className="h-4 w-4" aria-hidden="true" />
                             </div>
                             <div className="min-w-0">
-                              <div className="flex items-center gap-1.5 font-bold text-ink">
+                              <div className="flex items-center gap-1.5 font-bold text-surface-heading">
                                 <span className="truncate">{item.organization}</span>
                                 <CheckCircle2
-                                  className="h-3.5 w-3.5 shrink-0 text-teal"
+                                  className="h-3.5 w-3.5 shrink-0 text-brand-text"
                                   title="Verified Organisation"
                                 />
                               </div>

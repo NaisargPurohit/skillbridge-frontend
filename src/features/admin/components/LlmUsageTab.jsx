@@ -78,7 +78,7 @@ export function LlmUsageTab() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-display text-lg font-bold text-ink">AI &amp; LLM Service Telemetry</h2>
+          <h2 className="font-display text-lg font-bold text-surface-heading">AI &amp; LLM Service Telemetry</h2>
           <p className="font-body text-xs text-surface-muted">
             Operational monitoring of generative matching heuristics, fallback triggers, and campus
             API costs.
@@ -101,7 +101,7 @@ export function LlmUsageTab() {
         <div
           role="note"
           aria-label="Synthetic evaluation disclaimer"
-          className="flex items-center gap-2 rounded-lg border border-amber/30 bg-amber/10 px-3.5 py-2.5 text-xs text-ink"
+          className="flex items-center gap-2 rounded-lg border border-amber/30 bg-amber/10 px-3.5 py-2.5 text-xs text-surface-heading"
         >
           <ShieldAlert className="h-4 w-4 shrink-0 text-amber" />
           <span>
@@ -130,9 +130,9 @@ export function LlmUsageTab() {
       </div>
 
       {/* Contract AI Cost & Token Telemetry (INR Contract) */}
-      <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
+      <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
         <div className="mb-4">
-          <h3 className="font-display text-base font-bold text-ink">
+          <h3 className="font-display text-base font-bold text-surface-heading">
             Campus AI Cost &amp; Token Volume (Contract Telemetry)
           </h3>
           <p className="text-xs text-surface-muted">
@@ -143,13 +143,13 @@ export function LlmUsageTab() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-lg border border-surface-border bg-sand/30 p-3.5">
             <span className="text-xs font-medium text-surface-muted">Platform Cost (INR)</span>
-            <p className="mt-1 text-xl font-bold text-ink">₹{totals.costINR?.toFixed(2) || '0.05'}</p>
+            <p className="mt-1 text-xl font-bold text-surface-heading">₹{totals.costINR?.toFixed(2) || '0.05'}</p>
             <span className="mt-0.5 block text-[11px] text-surface-muted">All-time campus volume</span>
           </div>
 
           <div className="rounded-lg border border-surface-border bg-sand/30 p-3.5">
             <span className="text-xs font-medium text-surface-muted">Total Tokens Processed</span>
-            <p className="mt-1 text-xl font-bold text-ink">{totals.totalTokens?.toLocaleString() || '20,000'}</p>
+            <p className="mt-1 text-xl font-bold text-surface-heading">{totals.totalTokens?.toLocaleString() || '20,000'}</p>
             <span className="mt-0.5 block text-[11px] text-surface-muted">
               {totals.promptTokens?.toLocaleString() || '15,000'} prompt / {totals.completionTokens?.toLocaleString() || '5,000'} compl.
             </span>
@@ -157,13 +157,13 @@ export function LlmUsageTab() {
 
           <div className="rounded-lg border border-surface-border bg-sand/30 p-3.5">
             <span className="text-xs font-medium text-surface-muted">Semantic Cache Hit Rate</span>
-            <p className="mt-1 text-xl font-bold text-teal">{((totals.cacheHitRate || 0) * 100).toFixed(0)}%</p>
+            <p className="mt-1 text-xl font-bold text-brand-text">{((totals.cacheHitRate || 0) * 100).toFixed(0)}%</p>
             <span className="mt-0.5 block text-[11px] text-surface-muted">Zero-cost repeated prompts</span>
           </div>
 
           <div className="rounded-lg border border-surface-border bg-sand/30 p-3.5">
             <span className="text-xs font-medium text-surface-muted">Inference Latency</span>
-            <p className="mt-1 text-xl font-bold text-ink">{latency.p50}ms <span className="text-xs font-normal text-surface-muted">p50</span></p>
+            <p className="mt-1 text-xl font-bold text-surface-heading">{latency.p50}ms <span className="text-xs font-normal text-surface-muted">p50</span></p>
             <span className="mt-0.5 block text-[11px] text-surface-muted">p95: {latency.p95}ms SLA</span>
           </div>
         </div>
@@ -174,30 +174,30 @@ export function LlmUsageTab() {
             Campus Scale Cost Projections (INR)
           </h4>
           <div className="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs">
-            <div className="rounded border border-surface-border/80 bg-white p-2.5">
+            <div className="rounded border border-surface-border/80 bg-surface-card p-2.5">
               <span className="text-surface-muted">100 Active Users</span>
-              <p className="mt-0.5 font-bold text-ink">₹{projections.users_100?.toFixed(2) || '0.40'}</p>
+              <p className="mt-0.5 font-bold text-surface-heading">₹{projections.users_100?.toFixed(2) || '0.40'}</p>
             </div>
-            <div className="rounded border border-surface-border/80 bg-white p-2.5">
+            <div className="rounded border border-surface-border/80 bg-surface-card p-2.5">
               <span className="text-surface-muted">500 Active Users</span>
-              <p className="mt-0.5 font-bold text-ink">₹{projections.users_500?.toFixed(2) || '1.98'}</p>
+              <p className="mt-0.5 font-bold text-surface-heading">₹{projections.users_500?.toFixed(2) || '1.98'}</p>
             </div>
-            <div className="rounded border border-surface-border/80 bg-white p-2.5">
+            <div className="rounded border border-surface-border/80 bg-surface-card p-2.5">
               <span className="text-surface-muted">1,000 Active Users</span>
-              <p className="mt-0.5 font-bold text-ink">₹{projections.users_1000?.toFixed(2) || '3.96'}</p>
+              <p className="mt-0.5 font-bold text-surface-heading">₹{projections.users_1000?.toFixed(2) || '3.96'}</p>
             </div>
-            <div className="rounded border border-surface-border/80 bg-white p-2.5">
+            <div className="rounded border border-surface-border/80 bg-surface-card p-2.5">
               <span className="text-surface-muted">Budget Safety Cap</span>
-              <p className="mt-0.5 font-bold text-teal">₹{projections.budget_limit_inr?.toLocaleString() || '5,000'}</p>
+              <p className="mt-0.5 font-bold text-brand-text">₹{projections.budget_limit_inr?.toLocaleString() || '5,000'}</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* 7-Day Usage Volume Chart */}
-      <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
+      <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
         <div className="mb-4">
-          <h3 className="font-display text-base font-bold text-ink">Recent Daily Request Volume</h3>
+          <h3 className="font-display text-base font-bold text-surface-heading">Recent Daily Request Volume</h3>
           <p className="text-xs text-surface-muted">
             Number of task matching and chatbot inference calls handled over the past 7 days.
           </p>
@@ -230,40 +230,40 @@ export function LlmUsageTab() {
         <div className="h-64 w-full" aria-hidden="true">
           <ResponsiveContainer width="100%" height={250} minWidth={100} minHeight={100}>
             <BarChart data={history} margin={{ top: 10, right: 10, left: -20, bottom: 20 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid, #E5E7EB)" />
               <XAxis
                 dataKey="date"
-                tick={{ fontSize: 12, fill: '#4B5563' }}
-                axisLine={{ stroke: '#D1D5DB' }}
+                tick={{ fontSize: 12, fill: 'var(--chart-axis, #4B5563)' }}
+                axisLine={{ stroke: 'var(--chart-grid, #D1D5DB)' }}
                 tickLine={false}
               />
               <YAxis
                 allowDecimals={false}
-                tick={{ fontSize: 12, fill: '#4B5563' }}
-                axisLine={{ stroke: '#D1D5DB' }}
+                tick={{ fontSize: 12, fill: 'var(--chart-axis, #4B5563)' }}
+                axisLine={{ stroke: 'var(--chart-grid, #D1D5DB)' }}
                 tickLine={false}
               />
               <Tooltip
-                cursor={{ fill: '#FAF7F2' }}
+                cursor={{ fill: 'var(--surface-muted-bg, #FAF7F2)' }}
                 contentStyle={{
-                  backgroundColor: '#FFFFFF',
+                  backgroundColor: 'var(--surface-card, #FFFFFF)',
                   borderRadius: '8px',
-                  border: '1px solid #E5E7EB',
+                  border: '1px solid var(--surface-border, #E5E7EB)',
                   boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
                   fontSize: '12px',
-                  color: '#0B1F1D',
+                  color: 'var(--surface-heading, #0B1F1D)',
                 }}
                 formatter={(val) => [`${val} requests`, 'Requests']}
               />
-              <Bar dataKey="calls" fill="#0F766E" radius={[4, 4, 0, 0]} maxBarSize={40} />
+              <Bar dataKey="calls" fill="var(--chart-1, #0F766E)" radius={[4, 4, 0, 0]} maxBarSize={40} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
       {/* Model Distribution Breakdown */}
-      <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
-        <h3 className="mb-3 font-display text-base font-bold text-ink">
+      <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
+        <h3 className="mb-3 font-display text-base font-bold text-surface-heading">
           Model Routing &amp; Fallback Allocation
         </h3>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -273,13 +273,13 @@ export function LlmUsageTab() {
               className="bg-sand/40 flex flex-col justify-between rounded-lg border border-surface-border p-3.5"
             >
               <div className="flex items-center justify-between">
-                <span className="truncate text-xs font-semibold text-ink">{item.model}</span>
+                <span className="truncate text-xs font-semibold text-surface-heading">{item.model}</span>
                 <Badge variant={item.model.includes('fallback') ? 'warning' : 'teal'} size="sm">
                   {item.percentage}
                 </Badge>
               </div>
               <div className="mt-2 text-xs text-surface-muted">
-                <span className="font-bold text-ink">{item.calls?.toLocaleString()}</span> total
+                <span className="font-bold text-surface-heading">{item.calls?.toLocaleString()}</span> total
                 calls
               </div>
             </div>

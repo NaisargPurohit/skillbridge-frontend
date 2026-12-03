@@ -56,7 +56,7 @@ export function CaptchaField({
   return (
     <div
       data-testid="captcha-field"
-      className={`rounded-card border border-teal/20 bg-sand/60 p-3.5 transition-colors ${
+      className={`rounded-card border border-surface-border bg-sand/60 p-3.5 transition-colors ${
         error ? 'border-danger/40 bg-danger/5' : ''
       } ${className}`.trim()}
     >
@@ -68,9 +68,9 @@ export function CaptchaField({
             onChange={handleToggle}
             aria-label={`Verify with ${getProviderLabel()}`}
             aria-invalid={Boolean(error)}
-            className="h-5 w-5 rounded border-surface-border text-teal focus:ring-teal"
+            className="h-5 w-5 rounded border-surface-border text-brand-text focus:ring-teal"
           />
-          <span className="text-xs font-medium text-ink">
+          <span className="text-xs font-medium text-surface-heading">
             {isVerified ? 'Verification passed' : 'I am human (security check)'}
           </span>
         </label>
@@ -79,7 +79,7 @@ export function CaptchaField({
           {isVerified ? (
             <CheckCircle2 className="h-4 w-4 text-leaf" aria-hidden="true" />
           ) : (
-            <ShieldCheck className="h-4 w-4 text-teal" aria-hidden="true" />
+            <ShieldCheck className="h-4 w-4 text-brand-text" aria-hidden="true" />
           )}
           <span className="text-[11px] font-semibold">{getProviderLabel()}</span>
         </div>

@@ -90,7 +90,7 @@ export function TasksPage() {
     <div className="space-y-6 sm:space-y-8 max-w-7xl mx-auto px-2 sm:px-4 py-2">
       {/* Header */}
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
           Discover Micro-Tasks
         </h1>
         <p className="mt-1 font-body text-xs sm:text-sm text-[#4B5563] max-w-2xl">
@@ -114,8 +114,8 @@ export function TasksPage() {
               'Searching available tasks...'
             ) : (
               <>
-                Showing <strong className="text-ink">{projects.length}</strong> of{' '}
-                <strong className="text-ink">{total}</strong> {total === 1 ? 'task' : 'tasks'}
+                Showing <strong className="text-surface-heading">{projects.length}</strong> of{' '}
+                <strong className="text-surface-heading">{total}</strong> {total === 1 ? 'task' : 'tasks'}
               </>
             )}
           </span>
@@ -136,7 +136,7 @@ export function TasksPage() {
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div
                 key={i}
-                className="rounded-card border border-teal/15 bg-white p-5 space-y-3"
+                className="rounded-card border border-surface-border bg-surface-card p-5 space-y-3"
               >
                 <div className="flex gap-2">
                   <Skeleton className="h-5 w-20 rounded-chip" />
@@ -159,10 +159,10 @@ export function TasksPage() {
           <div
             role="alert"
             data-testid="tasks-error-state"
-            className="rounded-card border border-danger/25 bg-white p-8 text-center shadow-soft"
+            className="rounded-card border border-danger/25 bg-surface-card p-8 text-center shadow-soft"
           >
             <AlertCircle className="mx-auto h-10 w-10 text-danger" aria-hidden="true" />
-            <h2 className="mt-3 font-display text-lg font-bold text-ink">Unable to Load Tasks</h2>
+            <h2 className="mt-3 font-display text-lg font-bold text-surface-heading">Unable to Load Tasks</h2>
             <p className="mt-1 font-body text-xs sm:text-sm text-[#4B5563] max-w-md mx-auto">
               We encountered a problem loading available tasks. Please check your network connection
               and try again.
@@ -238,7 +238,7 @@ export function TasksPage() {
                 className={`flex h-9 w-9 items-center justify-center rounded-card text-xs font-semibold transition-colors ${
                   p === page
                     ? 'bg-teal text-white shadow-soft'
-                    : 'bg-white border border-teal/20 text-[#4B5563] hover:border-teal hover:text-ink'
+                    : 'bg-surface-card border border-surface-border text-[#4B5563] hover:border-teal hover:text-ink'
                 }`}
               >
                 {p}

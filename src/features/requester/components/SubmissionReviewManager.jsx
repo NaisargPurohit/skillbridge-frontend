@@ -181,15 +181,15 @@ export function SubmissionReviewManager() {
   return (
     <div className="space-y-6" data-testid="submission-review-manager">
       {/* Header & Breadcrumb */}
-      <div className="flex flex-col gap-3 rounded-card border border-teal/15 bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-card border border-surface-border bg-surface-card p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link
             to="/requester"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Requester Hub
           </Link>
-          <h1 className="font-display text-2xl font-bold text-ink">
+          <h1 className="font-display text-2xl font-bold text-surface-heading">
             Review Submission: {getTaskTitle(task)}
           </h1>
           <p className="font-body text-xs text-surface-muted mt-0.5">
@@ -211,17 +211,17 @@ export function SubmissionReviewManager() {
       {/* Main Review Card */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
-          <Card className="border border-teal/15 bg-white p-6 shadow-soft sm:p-7 space-y-6">
-            <div className="border-b border-teal/10 pb-4">
+          <Card className="border border-surface-border bg-surface-card p-6 shadow-soft sm:p-7 space-y-6">
+            <div className="border-b border-surface-border pb-4">
               <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
                 Student Deliverable Submission
               </span>
-              <h2 className="font-display text-lg font-bold text-ink mt-0.5">
+              <h2 className="font-display text-lg font-bold text-surface-heading mt-0.5">
                 Submitted Links &amp; Notes
               </h2>
               {submission?.submittedAt && (
                 <p className="font-body text-xs text-surface-muted mt-1 flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-teal" /> Submitted on{' '}
+                  <Clock className="h-3.5 w-3.5 text-brand-text" /> Submitted on{' '}
                   {new Date(submission.submittedAt).toLocaleString()}
                 </p>
               )}
@@ -240,9 +240,9 @@ export function SubmissionReviewManager() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between rounded-card border border-teal/20 bg-sand/30 p-3.5 text-xs text-ink hover:border-teal hover:bg-sand/60 transition-colors"
+                      className="flex items-center justify-between rounded-card border border-surface-border bg-sand/30 p-3.5 text-xs text-surface-heading hover:border-teal hover:bg-sand/60 transition-colors"
                     >
-                      <span className="font-semibold text-teal truncate">{link.label}</span>
+                      <span className="font-semibold text-brand-text truncate">{link.label}</span>
                       <span className="flex items-center gap-1 text-surface-muted">
                         <span className="truncate max-w-[200px] sm:max-w-xs">{link.url}</span>
                         <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -260,19 +260,19 @@ export function SubmissionReviewManager() {
               <h3 className="font-display text-xs font-bold uppercase tracking-wider text-surface-muted mb-2">
                 Student Notes
               </h3>
-              <div className="rounded-card border border-teal/10 bg-white p-4 text-xs font-body text-ink leading-relaxed">
+              <div className="rounded-card border border-surface-border bg-surface-card p-4 text-xs font-body text-surface-heading leading-relaxed">
                 {submission?.note || 'No additional note provided by the student.'}
               </div>
             </div>
 
             {/* Action Bar (when not yet accepted) */}
             {!isAccepted && (
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-teal/10">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-surface-border">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="font-bold text-ink">Revisions:</span>
+                  <span className="font-bold text-surface-heading">Revisions:</span>
                   <span
                     className={`rounded-chip px-2.5 py-0.5 font-bold ${
-                      isRevisionLimitReached ? 'bg-danger/15 text-danger' : 'bg-teal-soft text-teal'
+                      isRevisionLimitReached ? 'bg-danger/15 text-danger' : 'bg-brand-soft text-brand-text'
                     }`}
                   >
                     {revisionsUsed} of {revisionLimit} used ({revisionsLeft} remaining)
@@ -319,11 +319,11 @@ export function SubmissionReviewManager() {
 
           {/* Requester Feedback Section (revealed when accepted) */}
           {isAccepted && (
-            <Card data-testid="requester-feedback-form" className="border border-teal/20 bg-white p-6 shadow-soft sm:p-7 space-y-6">
-              <div className="border-b border-teal/10 pb-4">
+            <Card data-testid="requester-feedback-form" className="border border-surface-border bg-surface-card p-6 shadow-soft sm:p-7 space-y-6">
+              <div className="border-b border-surface-border pb-4">
                 <div className="flex items-center gap-2">
-                  <FileCheck className="h-5 w-5 text-teal" />
-                  <h2 className="font-display text-lg font-bold text-ink">
+                  <FileCheck className="h-5 w-5 text-brand-text" />
+                  <h2 className="font-display text-lg font-bold text-surface-heading">
                     Requester Review &amp; Feedback
                   </h2>
                 </div>
@@ -333,10 +333,10 @@ export function SubmissionReviewManager() {
               </div>
 
               {/* Double-Blind Review Explainer Banner */}
-              <div className="flex items-start gap-3 rounded-card border border-teal/30 bg-teal-soft/60 p-4 text-xs text-ink">
-                <EyeOff className="h-5 w-5 text-teal shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 rounded-card border border-teal/30 bg-teal-soft/60 p-4 text-xs text-surface-heading">
+                <EyeOff className="h-5 w-5 text-brand-text shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
-                  <p className="font-bold text-teal">Double-Blind Review Policy</p>
+                  <p className="font-bold text-brand-text">Double-Blind Review Policy</p>
                   <p className="text-surface-muted leading-relaxed">
                     Your ratings and comments are sealed and will not be displayed to the student until they have also submitted their review of your organisation.
                   </p>
@@ -357,10 +357,10 @@ export function SubmissionReviewManager() {
                   )}
 
                   {/* 3 Requester Ratings: Quality, Communication, Timeliness */}
-                  <div className="space-y-4 rounded-card border border-teal/10 bg-sand/20 p-5">
+                  <div className="space-y-4 rounded-card border border-surface-border bg-sand/20 p-5">
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <span className="font-display text-xs font-bold text-ink">
+                        <span className="font-display text-xs font-bold text-surface-heading">
                           Quality of Deliverable
                         </span>
                         <p className="text-[11px] text-surface-muted">
@@ -375,9 +375,9 @@ export function SubmissionReviewManager() {
                       />
                     </div>
 
-                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between border-t border-teal/10 pt-3">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between border-t border-surface-border pt-3">
                       <div>
-                        <span className="font-display text-xs font-bold text-ink">
+                        <span className="font-display text-xs font-bold text-surface-heading">
                           Communication &amp; Responsiveness
                         </span>
                         <p className="text-[11px] text-surface-muted">
@@ -392,9 +392,9 @@ export function SubmissionReviewManager() {
                       />
                     </div>
 
-                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between border-t border-teal/10 pt-3">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between border-t border-surface-border pt-3">
                       <div>
-                        <span className="font-display text-xs font-bold text-ink">
+                        <span className="font-display text-xs font-bold text-surface-heading">
                           Timeliness &amp; Reliability
                         </span>
                         <p className="text-[11px] text-surface-muted">
@@ -412,7 +412,7 @@ export function SubmissionReviewManager() {
 
                   {/* Suggested Tags */}
                   <div>
-                    <span className="font-display text-xs font-bold text-ink block mb-2">
+                    <span className="font-display text-xs font-bold text-surface-heading block mb-2">
                       Feedback Tags (Select all that apply)
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -426,7 +426,7 @@ export function SubmissionReviewManager() {
                             className={`rounded-chip border px-3 py-1 text-xs font-semibold transition-colors ${
                               isSelected
                                 ? 'border-teal bg-teal text-white shadow-soft'
-                                : 'border-teal/20 bg-white text-ink hover:bg-sand'
+                                : 'border-surface-border bg-surface-card text-surface-heading hover:bg-sand'
                             }`}
                           >
                             {tag}
@@ -467,21 +467,21 @@ export function SubmissionReviewManager() {
 
         {/* Right Column: Task & Student Meta */}
         <div className="space-y-6 lg:col-span-4">
-          <Card className="border border-teal/15 bg-white p-5 shadow-soft space-y-4">
-            <h3 className="font-display text-sm font-bold text-ink border-b border-teal/10 pb-2.5">
+          <Card className="border border-surface-border bg-surface-card p-5 shadow-soft space-y-4">
+            <h3 className="font-display text-sm font-bold text-surface-heading border-b border-surface-border pb-2.5">
               Task Scope Summary
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
                 <span className="text-surface-muted block font-semibold">Deliverable Objective:</span>
-                <p className="text-ink font-medium mt-0.5">{task?.deliverable}</p>
+                <p className="text-surface-heading font-medium mt-0.5">{task?.deliverable}</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 border-t border-teal/10 pt-2.5">
+              <div className="grid grid-cols-2 gap-2 border-t border-surface-border pt-2.5">
                 <div>
                   <span className="text-surface-muted block font-semibold">Compensation:</span>
-                  <p className="text-ink font-bold">
+                  <p className="text-surface-heading font-bold">
                     {task?.compensation === 'Paid'
                       ? `$${task?.paidAmount} (paid by college outside app)`
                       : 'Volunteer'}
@@ -489,13 +489,13 @@ export function SubmissionReviewManager() {
                 </div>
                 <div>
                   <span className="text-surface-muted block font-semibold">Virtual Coins:</span>
-                  <p className="text-teal font-bold">{task?.rewardCoins || 20} coins</p>
+                  <p className="text-brand-text font-bold">{task?.rewardCoins || 20} coins</p>
                 </div>
               </div>
 
-              <div className="border-t border-teal/10 pt-2.5">
+              <div className="border-t border-surface-border pt-2.5">
                 <span className="text-surface-muted block font-semibold">Assigned Student:</span>
-                <p className="text-ink font-bold">{student?.name}</p>
+                <p className="text-surface-heading font-bold">{student?.name}</p>
                 <p className="text-surface-muted text-[11px]">{student?.email}</p>
               </div>
             </div>
@@ -552,7 +552,7 @@ export function SubmissionReviewManager() {
             required
           />
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-teal/10">
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-surface-border">
             <Button
               type="button"
               variant="outline"

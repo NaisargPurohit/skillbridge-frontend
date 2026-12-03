@@ -152,6 +152,11 @@ export const routes = [
             path: '/students/:id',
             element: withSuspense(PublicProfilePage),
           },
+          // 404 Catch-All Route inside PublicLayout so navbar, ThemeSwitch, and footer appear
+          {
+            path: '*',
+            element: withSuspense(NotFound),
+          },
         ],
       },
       // Authenticated App Shell Routes (AppLayout with sidebar, CoinChip, bell placeholder)
@@ -285,11 +290,6 @@ export const routes = [
             },
           ]
         : []),
-      // 404 Catch-All Route
-      {
-        path: '*',
-        element: withSuspense(NotFound),
-      },
     ],
   },
 ];

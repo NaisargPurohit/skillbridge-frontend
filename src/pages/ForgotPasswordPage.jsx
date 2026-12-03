@@ -49,12 +49,12 @@ export function ForgotPasswordPage() {
 
   return (
     <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-8 sm:py-12">
-      <div className="w-full max-w-md rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
+      <div className="w-full max-w-md rounded-card border border-surface-border bg-surface-card p-6 shadow-soft sm:p-8">
         <div className="mb-6 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
             <KeyRound className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading">
             Reset Your Password
           </h1>
           <p className="mt-1.5 font-body text-sm text-surface-muted">
@@ -71,7 +71,7 @@ export function ForgotPasswordPage() {
               <MailCheck className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="font-display text-base font-bold text-ink">
+              <h2 className="font-display text-base font-bold text-surface-heading">
                 Check Your Inbox
               </h2>
               <p className="mt-1 text-xs text-surface-muted">
@@ -80,7 +80,7 @@ export function ForgotPasswordPage() {
             </div>
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Return to Sign In
@@ -126,7 +126,7 @@ export function ForgotPasswordPage() {
               Remember your password?{' '}
               <Link
                 to="/login"
-                className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                className="font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
               >
                 Back to sign in
               </Link>

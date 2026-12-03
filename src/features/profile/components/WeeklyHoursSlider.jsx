@@ -61,9 +61,9 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
       <div className="flex items-center justify-between">
         <label
           htmlFor={`${id}-slider`}
-          className="flex items-center gap-1.5 text-sm font-semibold text-ink"
+          className="flex items-center gap-1.5 text-sm font-semibold text-surface-heading"
         >
-          <Clock className="h-4 w-4 text-teal" aria-hidden="true" />
+          <Clock className="h-4 w-4 text-brand-text" aria-hidden="true" />
           <span>Weekly Availability</span>
         </label>
         <span className="text-sm font-bold tabular-nums text-[#0B5C55]">
@@ -71,7 +71,7 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
         </span>
       </div>
 
-      <div className="rounded-md border border-teal/15 bg-sand/60 p-4 shadow-soft">
+      <div className="rounded-md border border-surface-border bg-sand/60 p-4 shadow-soft">
         <input
           id={`${id}-slider`}
           type="range"
@@ -87,7 +87,7 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
           aria-valuenow={numValue}
           aria-valuetext={`${numValue} hours per week. ${getHoursDescription(numValue)}`}
           style={{ background: trackBackground }}
-          className="h-2.5 w-full cursor-pointer appearance-none rounded-full accent-teal border border-teal/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          className="h-2.5 w-full cursor-pointer appearance-none rounded-full accent-teal border border-surface-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
         />
 
         <div className="relative mt-1 h-1.5" aria-hidden="true">

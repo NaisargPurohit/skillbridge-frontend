@@ -119,7 +119,7 @@ export function TaskFilterBar() {
   );
 
   return (
-    <div className="rounded-card border border-teal/15 bg-white p-4 sm:p-5 shadow-soft space-y-4">
+    <div className="rounded-card border border-surface-border bg-surface-card p-4 sm:p-5 shadow-soft space-y-4">
       {/* Primary search & quick chip bar */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         {/* Search Box */}
@@ -164,7 +164,7 @@ export function TaskFilterBar() {
       </div>
 
       {/* Filter Chips Bar (Compensation, Green, Toggle More) */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-teal/10">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-surface-border">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {/* Compensation Chips */}
           <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563] mr-1 hidden sm:inline-block">
@@ -179,7 +179,7 @@ export function TaskFilterBar() {
             className={`rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               !compParam
                 ? 'bg-teal text-white shadow-soft'
-                : 'bg-sand text-[#4B5563] hover:bg-teal-soft/40 hover:text-ink border border-teal/15'
+                : 'bg-surface-page text-[#4B5563] hover:bg-teal-soft/40 hover:text-ink border border-surface-border'
             }`}
           >
             All
@@ -193,7 +193,7 @@ export function TaskFilterBar() {
             className={`inline-flex items-center gap-1 rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               compParam === 'volunteer'
                 ? 'bg-teal text-white shadow-soft'
-                : 'bg-sand text-[#4B5563] hover:bg-teal-soft/40 hover:text-ink border border-teal/15'
+                : 'bg-surface-page text-[#4B5563] hover:bg-teal-soft/40 hover:text-ink border border-surface-border'
             }`}
           >
             <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
@@ -208,7 +208,7 @@ export function TaskFilterBar() {
             className={`inline-flex items-center gap-1 rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               compParam === 'paid'
                 ? 'bg-amber-600 text-white shadow-soft'
-                : 'bg-sand text-[#4B5563] hover:bg-amber/15 hover:text-amber-900 border border-teal/15'
+                : 'bg-surface-page text-[#4B5563] hover:bg-amber/15 hover:text-amber-900 border border-surface-border'
             }`}
           >
             <DollarSign className="h-3.5 w-3.5" aria-hidden="true" />
@@ -226,7 +226,7 @@ export function TaskFilterBar() {
             className={`inline-flex items-center gap-1.5 rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               greenParam === 'true'
                 ? 'bg-leaf text-white shadow-soft'
-                : 'bg-sand text-[#4B5563] hover:bg-leaf/15 hover:text-leaf border border-teal/15'
+                : 'bg-surface-page text-[#4B5563] hover:bg-leaf/15 hover:text-leaf border border-surface-border'
             }`}
           >
             <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
@@ -243,8 +243,8 @@ export function TaskFilterBar() {
             aria-expanded={isExpanded}
             className={`inline-flex items-center gap-1.5 rounded-card px-3 py-1.5 text-xs font-bold transition-colors border ${
               isExpanded
-                ? 'border-teal bg-teal-soft/40 text-teal'
-                : 'border-teal/20 bg-sand text-[#4B5563] hover:text-ink hover:bg-teal-soft/20'
+                ? 'border-teal bg-teal-soft/40 text-brand-text'
+                : 'border-surface-border bg-surface-page text-[#4B5563] hover:text-ink hover:bg-teal-soft/20'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -269,7 +269,7 @@ export function TaskFilterBar() {
       {isExpanded && (
         <div
           data-testid="expanded-filter-tray"
-          className="grid gap-3 pt-3 border-t border-teal/10 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-3 pt-3 border-t border-surface-border sm:grid-cols-2 lg:grid-cols-4"
         >
           {/* Skill selector */}
           <Select

@@ -10,8 +10,8 @@ import { Compass, Home, Search, HelpCircle } from 'lucide-react';
 export function NotFound() {
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center p-4 sm:p-6 text-center">
-      <div className="border-teal/20 max-w-lg w-full rounded-card border bg-white p-6 sm:p-8 shadow-soft">
-        <div className="bg-teal-soft mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full text-teal">
+      <div className="max-w-lg w-full rounded-card border border-surface-border bg-surface-card p-6 sm:p-8 shadow-soft">
+        <div className="bg-brand-soft mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full text-brand-text">
           <Compass className="h-8 w-8 animate-spin-slow" aria-hidden="true" />
         </div>
 
@@ -19,7 +19,7 @@ export function NotFound() {
           Error 404
         </Badge>
 
-        <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+        <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
           Bridge Not Found
         </h1>
 

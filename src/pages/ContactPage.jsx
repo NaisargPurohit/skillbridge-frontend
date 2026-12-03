@@ -56,7 +56,7 @@ export function ContactPage() {
         <Badge variant="teal" size="sm" className="font-semibold uppercase tracking-wider">
           Contact Us
         </Badge>
-        <h1 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
+        <h1 className="font-display text-3xl font-extrabold text-surface-heading sm:text-4xl">
           Get in Touch with SkillBridge
         </h1>
         <p className="font-body text-base text-surface-muted leading-relaxed max-w-2xl">
@@ -68,16 +68,16 @@ export function ContactPage() {
       <div className="grid gap-8 lg:grid-cols-5">
         {/* Office & Direct Contact Info (2 cols) */}
         <section aria-labelledby="office-info-heading" className="space-y-6 lg:col-span-2">
-          <Card className="border-teal/15 bg-white p-6 shadow-soft space-y-6">
-            <h2 id="office-info-heading" className="font-display text-lg font-bold text-ink">
+          <Card className="border-surface-border bg-surface-card p-6 shadow-soft space-y-6">
+            <h2 id="office-info-heading" className="font-display text-lg font-bold text-surface-heading">
               Campus Office
             </h2>
 
             {/* Address with configured details */}
             <div className="flex items-start gap-3">
-              <MapPin className="h-5 w-5 text-teal shrink-0 mt-0.5" aria-hidden="true" />
+              <MapPin className="h-5 w-5 text-brand-text shrink-0 mt-0.5" aria-hidden="true" />
               <div className="text-xs leading-relaxed text-surface-muted space-y-1">
-                <p className="font-semibold text-ink">{siteConfig.contact.address.desk}</p>
+                <p className="font-semibold text-surface-heading">{siteConfig.contact.address.desk}</p>
                 <p>{siteConfig.contact.address.institution}</p>
                 <p>{siteConfig.contact.address.street}</p>
                 <p>{siteConfig.contact.address.city}</p>
@@ -89,17 +89,17 @@ export function ContactPage() {
               </div>
             </div>
 
-            <hr className="border-teal/10" />
+            <hr className="border-surface-border" />
 
             {/* Direct Inboxes */}
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-teal shrink-0 mt-0.5" aria-hidden="true" />
+                <Mail className="h-5 w-5 text-brand-text shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-xs leading-relaxed text-surface-muted">
-                  <p className="font-semibold text-ink">General Support</p>
+                  <p className="font-semibold text-surface-heading">General Support</p>
                   <a
                     href={`mailto:${siteConfig.contact.generalEmail}`}
-                    className="text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                    className="text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
                   >
                     {siteConfig.contact.generalEmail}
                   </a>
@@ -107,12 +107,12 @@ export function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-teal shrink-0 mt-0.5" aria-hidden="true" />
+                <Mail className="h-5 w-5 text-brand-text shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-xs leading-relaxed text-surface-muted">
-                  <p className="font-semibold text-ink">Accessibility Desk</p>
+                  <p className="font-semibold text-surface-heading">Accessibility Desk</p>
                   <a
                     href={`mailto:${siteConfig.contact.accessibilityEmail}`}
-                    className="text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                    className="text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
                   >
                     {siteConfig.contact.accessibilityEmail}
                   </a>
@@ -120,12 +120,12 @@ export function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-teal shrink-0 mt-0.5" aria-hidden="true" />
+                <Mail className="h-5 w-5 text-brand-text shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-xs leading-relaxed text-surface-muted">
-                  <p className="font-semibold text-ink">Privacy &amp; Data Rights</p>
+                  <p className="font-semibold text-surface-heading">Privacy &amp; Data Rights</p>
                   <a
                     href={`mailto:${siteConfig.contact.privacyEmail}`}
-                    className="text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                    className="text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
                   >
                     {siteConfig.contact.privacyEmail}
                   </a>
@@ -137,8 +137,8 @@ export function ContactPage() {
 
         {/* Contact Form (3 cols) */}
         <section aria-labelledby="form-heading" className="lg:col-span-3">
-          <Card className="border-teal/15 bg-white p-6 sm:p-8 shadow-soft">
-            <h2 id="form-heading" className="font-display text-xl font-bold text-ink mb-1">
+          <Card className="border-surface-border bg-surface-card p-6 sm:p-8 shadow-soft">
+            <h2 id="form-heading" className="font-display text-xl font-bold text-surface-heading mb-1">
               Send a Message
             </h2>
             <p className="text-xs text-surface-muted mb-6">
@@ -154,7 +154,7 @@ export function ContactPage() {
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-leaf text-white">
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-lg font-bold text-ink">Message Received</h3>
+                <h3 className="font-display text-lg font-bold text-surface-heading">Message Received</h3>
                 <p className="text-sm text-surface-muted leading-relaxed max-w-md mx-auto">
                   Thank you for reaching out, {formData.name}. Our campus coordinator will get back to
                   you at {formData.email}.

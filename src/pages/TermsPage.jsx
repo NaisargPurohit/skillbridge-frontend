@@ -13,7 +13,7 @@ export function TermsPage() {
         <Badge variant="teal" size="sm" className="font-semibold uppercase tracking-wider">
           Terms of Service
         </Badge>
-        <h1 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
+        <h1 className="font-display text-3xl font-extrabold text-surface-heading sm:text-4xl">
           Platform Terms &amp; Student Honor Code
         </h1>
         <p className="text-xs text-surface-muted">
@@ -22,10 +22,10 @@ export function TermsPage() {
       </section>
 
       {/* Summary Box */}
-      <Card className="border-teal/20 bg-white p-6 shadow-soft space-y-3">
-        <div className="flex items-center gap-2 text-teal">
+      <Card className="border-surface-border bg-surface-card p-6 shadow-soft space-y-3">
+        <div className="flex items-center gap-2 text-brand-text">
           <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-          <h2 className="font-display text-base font-bold text-ink">Summary in Plain Language</h2>
+          <h2 className="font-display text-base font-bold text-surface-heading">Summary in Plain Language</h2>
         </div>
         <p className="text-sm leading-relaxed text-surface-muted">
           SkillBridge is an educational micro-work platform for students and verified campus organisations.
@@ -39,7 +39,7 @@ export function TermsPage() {
       <div className="space-y-8 text-sm leading-relaxed text-surface-muted">
         {/* Section 1 */}
         <section aria-labelledby="terms-section-1" className="space-y-2">
-          <h2 id="terms-section-1" className="font-display text-lg font-bold text-ink">
+          <h2 id="terms-section-1" className="font-display text-lg font-bold text-surface-heading">
             1. Nature of SkillCoins &amp; Virtual Economy
           </h2>
           <p>
@@ -67,7 +67,7 @@ export function TermsPage() {
 
         {/* Section 2 */}
         <section aria-labelledby="terms-section-2" className="space-y-2">
-          <h2 id="terms-section-2" className="font-display text-lg font-bold text-ink">
+          <h2 id="terms-section-2" className="font-display text-lg font-bold text-surface-heading">
             2. No Financial Payments
           </h2>
           <p>
@@ -79,7 +79,7 @@ export function TermsPage() {
 
         {/* Section 3 */}
         <section aria-labelledby="terms-section-3" className="space-y-2">
-          <h2 id="terms-section-3" className="font-display text-lg font-bold text-ink">
+          <h2 id="terms-section-3" className="font-display text-lg font-bold text-surface-heading">
             3. No Direct File Uploads
           </h2>
           <p>
@@ -91,7 +91,7 @@ export function TermsPage() {
 
         {/* Section 4 */}
         <section aria-labelledby="terms-section-4" className="space-y-2">
-          <h2 id="terms-section-4" className="font-display text-lg font-bold text-ink">
+          <h2 id="terms-section-4" className="font-display text-lg font-bold text-surface-heading">
             4. Task Scopes &amp; Estimated Hours
           </h2>
           <p>
@@ -103,7 +103,7 @@ export function TermsPage() {
 
         {/* Section 5 */}
         <section aria-labelledby="terms-section-5" className="space-y-2">
-          <h2 id="terms-section-5" className="font-display text-lg font-bold text-ink">
+          <h2 id="terms-section-5" className="font-display text-lg font-bold text-surface-heading">
             5. Two-Way Blind Reviews
           </h2>
           <p>
@@ -115,7 +115,7 @@ export function TermsPage() {
 
         {/* Section 6 */}
         <section aria-labelledby="terms-section-6" className="space-y-2">
-          <h2 id="terms-section-6" className="font-display text-lg font-bold text-ink">
+          <h2 id="terms-section-6" className="font-display text-lg font-bold text-surface-heading">
             6. Academic Integrity &amp; AI Drafts
           </h2>
           <p>
@@ -127,7 +127,7 @@ export function TermsPage() {
 
         {/* Section 7 */}
         <section aria-labelledby="terms-section-7" className="space-y-2">
-          <h2 id="terms-section-7" className="font-display text-lg font-bold text-ink">
+          <h2 id="terms-section-7" className="font-display text-lg font-bold text-surface-heading">
             7. Moderation &amp; Content Removal
           </h2>
           <p>
@@ -139,7 +139,7 @@ export function TermsPage() {
 
         {/* Section 8 */}
         <section aria-labelledby="terms-section-8" className="space-y-2">
-          <h2 id="terms-section-8" className="font-display text-lg font-bold text-ink">
+          <h2 id="terms-section-8" className="font-display text-lg font-bold text-surface-heading">
             8. Governing Campus Policies
           </h2>
           <p>
@@ -150,11 +150,11 @@ export function TermsPage() {
 
         {/* Section 9 */}
         <section aria-labelledby="terms-section-9" className="space-y-2">
-          <h2 id="terms-section-9" className="font-display text-lg font-bold text-ink">
+          <h2 id="terms-section-9" className="font-display text-lg font-bold text-surface-heading">
             9. Cookies &amp; Session Integrity
           </h2>
           <p>
-            SkillBridge uses one essential httpOnly token session cookie for account authentication and one preference cookie (sb_cookie_consent) that remembers you dismissed the notice. No tracking or advertising cookies are ever used.
+            SkillBridge uses one essential httpOnly token session cookie for account authentication and one preference cookie (sb_cookie_consent) that remembers you dismissed the notice. A non-identifying theme preference (sb_theme) is stored in browser local storage (not a cookie, and never sent to a server). No tracking or advertising cookies are ever used.
           </p>
         </section>
       </div>

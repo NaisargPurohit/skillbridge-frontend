@@ -166,10 +166,10 @@ export function SubmitWorkForm({
   return (
     <div
       data-testid="submit-work-form"
-      className="rounded-card border border-teal/15 bg-white p-6 shadow-soft space-y-6"
+      className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft space-y-6"
     >
       <div>
-        <h2 className="font-display text-lg font-bold text-ink">
+        <h2 className="font-display text-lg font-bold text-surface-heading">
           {revisionsUsed > 0 ? 'Resubmit Deliverables' : 'Submit Your Work'}
         </h2>
         <p className="mt-0.5 text-xs text-[#4B5563]">
@@ -181,7 +181,7 @@ export function SubmitWorkForm({
       {isLate && (
         <div
           data-testid="late-submission-notice"
-          className="rounded-card border border-amber/30 bg-amber/10 p-3.5 flex items-start gap-2.5 text-xs text-ink"
+          className="rounded-card border border-amber/30 bg-amber/10 p-3.5 flex items-start gap-2.5 text-xs text-surface-heading"
         >
           <Clock className="h-4 w-4 text-amber shrink-0 mt-0.5" aria-hidden="true" />
           <p className="leading-relaxed">
@@ -200,7 +200,7 @@ export function SubmitWorkForm({
           <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
             <p className="font-bold">REVISION_LIMIT_REACHED</p>
-            <p className="text-ink leading-relaxed">
+            <p className="text-surface-heading leading-relaxed">
               The maximum number of revisions ({revisionLimit}) for this task has been reached. Further resubmissions are locked. Please contact the requester or campus coordinator if additional review is required.
             </p>
           </div>
@@ -217,7 +217,7 @@ export function SubmitWorkForm({
           <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
             <p className="font-bold">ILLEGAL_TRANSITION</p>
-            <p className="text-ink leading-relaxed">
+            <p className="text-surface-heading leading-relaxed">
               This task is currently in <strong className="capitalize">{status.replace('_', ' ')}</strong> status and is not accepting work submissions right now.
             </p>
           </div>
@@ -240,14 +240,14 @@ export function SubmitWorkForm({
         {/* Deliverable Links: 1 to 5 */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-ink">
+            <span className="text-xs font-bold text-surface-heading">
               Deliverable Links ({links.length} of 5)
             </span>
             {links.length < 5 && !isRevisionLimitReached && !isIllegalTransition && (
               <button
                 type="button"
                 onClick={handleAddLink}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Add another link</span>
@@ -258,7 +258,7 @@ export function SubmitWorkForm({
           {links.map((link, idx) => (
             <div
               key={idx}
-              className="rounded-card border border-teal/15 bg-sand/20 p-3.5 sm:p-4"
+              className="rounded-card border border-surface-border bg-sand/20 p-3.5 sm:p-4"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                 <div className="sm:w-5/12 space-y-1">

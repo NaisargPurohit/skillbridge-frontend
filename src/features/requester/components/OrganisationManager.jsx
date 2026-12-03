@@ -189,14 +189,14 @@ export function OrganisationManager() {
       {!orgData && (
         <div
           data-testid="org-create-banner"
-          className="flex items-start gap-3.5 rounded-card border border-teal/30 bg-teal-soft/40 p-5 text-ink shadow-soft"
+          className="flex items-start gap-3.5 rounded-card border border-teal/30 bg-teal-soft/40 p-5 text-surface-heading shadow-soft"
           role="status"
         >
-          <div className="rounded-chip bg-teal/20 p-2 text-teal shrink-0">
+          <div className="rounded-chip bg-teal/20 p-2 text-brand-text shrink-0">
             <Building2 className="h-6 w-6" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <h2 className="font-display text-base font-bold text-ink">
+            <h2 className="font-display text-base font-bold text-surface-heading">
               Create Your Campus Organisation Profile
             </h2>
             <p className="font-body text-sm text-[#4B5563]">
@@ -209,7 +209,7 @@ export function OrganisationManager() {
       {status === 'verified' && Boolean(orgData) && (
         <div
           data-testid="org-verified-banner"
-          className="flex items-start gap-3.5 rounded-card border border-leaf/30 bg-leaf/10 p-5 text-ink shadow-soft"
+          className="flex items-start gap-3.5 rounded-card border border-leaf/30 bg-leaf/10 p-5 text-surface-heading shadow-soft"
           role="status"
         >
           <div className="rounded-chip bg-leaf/20 p-2 text-leaf shrink-0">
@@ -217,7 +217,7 @@ export function OrganisationManager() {
           </div>
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <h2 className="font-display text-base font-bold text-ink">
+              <h2 className="font-display text-base font-bold text-surface-heading">
                 Verified Campus Organisation
               </h2>
               <Badge variant="leaf" size="sm">
@@ -235,7 +235,7 @@ export function OrganisationManager() {
       {status === 'pending' && Boolean(orgData) && (
         <div
           data-testid="org-pending-banner"
-          className="flex items-start gap-3.5 rounded-card border border-amber/35 bg-amber/10 p-5 text-ink shadow-soft"
+          className="flex items-start gap-3.5 rounded-card border border-amber/35 bg-amber/10 p-5 text-surface-heading shadow-soft"
           role="status"
         >
           <div className="rounded-chip bg-amber/20 p-2 text-amber-900 shrink-0">
@@ -243,7 +243,7 @@ export function OrganisationManager() {
           </div>
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <h2 className="font-display text-base font-bold text-ink">
+              <h2 className="font-display text-base font-bold text-surface-heading">
                 Verification Review Pending
               </h2>
               <Badge variant="amber" size="sm">
@@ -261,7 +261,7 @@ export function OrganisationManager() {
       {status === 'rejected' && Boolean(orgData) && (
         <div
           data-testid="org-rejected-banner"
-          className="flex items-start gap-3.5 rounded-card border border-danger/30 bg-danger/10 p-5 text-ink shadow-soft"
+          className="flex items-start gap-3.5 rounded-card border border-danger/30 bg-danger/10 p-5 text-surface-heading shadow-soft"
           role="alert"
         >
           <div className="rounded-chip bg-danger/20 p-2 text-danger shrink-0">
@@ -281,7 +281,7 @@ export function OrganisationManager() {
               approved.
             </p>
             {rejectionReason && (
-              <div className="rounded-card border border-danger/20 bg-white/80 p-3 text-xs text-ink font-medium">
+              <div className="rounded-card border border-danger/20 bg-white/80 p-3 text-xs text-surface-heading font-medium">
                 <span className="font-bold text-danger">Moderator Reason: </span>
                 {rejectionReason}
               </div>
@@ -295,8 +295,8 @@ export function OrganisationManager() {
 
       {/* DEV/Mock verification status switcher (hidden in live builds) */}
       {(import.meta.env.VITE_DEMO_MODE === 'true' || (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MSW !== 'false')) && (
-        <div className="rounded-card border border-teal/20 bg-teal-soft/40 p-3 text-xs flex flex-wrap items-center justify-between gap-2">
-          <span className="font-semibold text-teal flex items-center gap-1.5">
+        <div className="rounded-card border border-surface-border bg-teal-soft/40 p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+          <span className="font-semibold text-brand-text flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5" /> Mock Verification Switcher (DEV/Demo only):
           </span>
           <div className="flex items-center gap-2">
@@ -348,11 +348,11 @@ export function OrganisationManager() {
       )}
 
       {/* 2. Organisation Profile Form */}
-      <Card className="border border-teal/15 bg-white p-6 shadow-soft sm:p-8">
+      <Card className="border border-surface-border bg-surface-card p-6 shadow-soft sm:p-8">
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="border-b border-teal/10 pb-4">
-            <h2 className="font-display text-lg font-bold text-ink flex items-center gap-2">
-              <Building2 className="h-5 w-5 text-teal" />
+          <div className="border-b border-surface-border pb-4">
+            <h2 className="font-display text-lg font-bold text-surface-heading flex items-center gap-2">
+              <Building2 className="h-5 w-5 text-brand-text" />
               Organisation Profile Details
             </h2>
             <p className="font-body text-xs text-surface-muted mt-0.5">
@@ -422,8 +422,8 @@ export function OrganisationManager() {
             error={fieldErrors.description}
           />
 
-          <div className="border-t border-teal/10 pt-5">
-            <h3 className="font-display text-sm font-bold text-ink mb-1">
+          <div className="border-t border-surface-border pt-5">
+            <h3 className="font-display text-sm font-bold text-surface-heading mb-1">
               Faculty / Departmental Endorsement
             </h3>
             <p className="font-body text-xs text-surface-muted mb-4">
@@ -452,7 +452,7 @@ export function OrganisationManager() {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-teal/10">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-surface-border">
             <Button
               type="submit"
               variant="primary"

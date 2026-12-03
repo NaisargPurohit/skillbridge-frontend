@@ -49,7 +49,7 @@ export function TaskCard({ task, className = '' }) {
       aria-labelledby={titleId}
       data-testid={`task-card-${task.id}`}
       data-flip-id={`task-${task.id}`}
-      className={`group relative flex flex-col justify-between rounded-card border border-teal/15 bg-white p-5 sm:p-6 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-teal/40 hover:shadow-card ${className}`}
+      className={`group relative flex flex-col justify-between rounded-card border border-surface-border bg-surface-card p-5 sm:p-6 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-teal/40 hover:shadow-card ${className}`}
     >
       {/* Stretched interactive Link covering card */}
       <Link
@@ -99,17 +99,17 @@ export function TaskCard({ task, className = '' }) {
         {/* Title */}
         <h2
           id={titleId}
-          className="font-display text-lg font-bold tracking-tight text-ink group-hover:text-teal transition-colors sm:text-xl line-clamp-2"
+          className="font-display text-lg font-bold tracking-tight text-surface-heading group-hover:text-teal transition-colors sm:text-xl line-clamp-2"
         >
           {task.title}
         </h2>
 
         {/* Organisation with Verified Badge */}
         <div className="mt-2 flex items-center gap-1.5 text-xs text-[#4B5563]">
-          <span className="font-medium text-ink/80 truncate max-w-[240px]">{orgName}</span>
+          <span className="font-medium text-surface-text truncate max-w-[240px]">{orgName}</span>
           {isVerified && (
             <span
-              className="inline-flex items-center text-teal shrink-0"
+              className="inline-flex items-center text-brand-text shrink-0"
               title="Verified Campus Organisation"
             >
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
@@ -127,16 +127,16 @@ export function TaskCard({ task, className = '' }) {
       </div>
 
       {/* Footer Meta Details */}
-      <div className="relative z-0 mt-5 border-t border-teal/10 pt-4">
+      <div className="relative z-0 mt-5 border-t border-surface-border pt-4">
         {/* Meta row: Effort, Due date */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5563] mb-2.5">
-          <span className="inline-flex items-center gap-1 font-medium text-ink">
-            <Clock className="h-3.5 w-3.5 text-teal shrink-0" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 font-medium text-surface-heading">
+            <Clock className="h-3.5 w-3.5 text-brand-text shrink-0" aria-hidden="true" />
             <span>Est. {task.estimatedHours || 3}h effort</span>
           </span>
 
           <span className="inline-flex items-center gap-1 font-medium text-[#4B5563]">
-            <Calendar className="h-3.5 w-3.5 text-teal shrink-0" aria-hidden="true" />
+            <Calendar className="h-3.5 w-3.5 text-brand-text shrink-0" aria-hidden="true" />
             <span>Due {formattedDate}</span>
           </span>
         </div>
@@ -148,18 +148,18 @@ export function TaskCard({ task, className = '' }) {
             className={`inline-flex items-center gap-1 rounded-chip px-2.5 py-1 text-xs font-semibold ${
               isPaid
                 ? 'bg-amber/15 text-amber-900 border border-amber/30'
-                : 'bg-sand text-[#4B5563] border border-surface-border'
+                : 'bg-surface-page text-[#4B5563] border border-surface-border'
             }`}
           >
             {isPaid ? (
               <DollarSign className="h-3 w-3 shrink-0 text-amber-700" aria-hidden="true" />
             ) : (
-              <HeartHandshake className="h-3.5 w-3.5 shrink-0 text-teal" aria-hidden="true" />
+              <HeartHandshake className="h-3.5 w-3.5 shrink-0 text-brand-text" aria-hidden="true" />
             )}
             <span>{compensationText}</span>
           </span>
 
-          <span className="inline-flex items-center gap-1 text-xs font-bold text-teal group-hover:translate-x-0.5 transition-transform pointer-events-none">
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-text group-hover:translate-x-0.5 transition-transform pointer-events-none">
             <span>View scope</span>
             <ArrowRight className="h-3 w-3" aria-hidden="true" />
           </span>

@@ -158,11 +158,11 @@ export function StudentDashboard() {
   return (
     <div className="space-y-8" data-testid="student-dashboard">
       {/* 1. Header & Welcome Banner with Single H1 */}
-      <div className="rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
+      <div className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
                 Welcome back, {user?.name || 'Explorer'}!
               </h1>
               <Badge variant="teal" size="sm">
@@ -209,14 +209,14 @@ export function StudentDashboard() {
         {/* Wallet Summary Block */}
         <div
           data-testid="dashboard-wallet-card"
-          className="flex flex-col justify-between rounded-card border border-teal/15 bg-white p-6 shadow-soft"
+          className="flex flex-col justify-between rounded-card border border-surface-border bg-surface-card p-6 shadow-soft"
         >
           <div>
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563]">
                 Campus Wallet
               </span>
-              <Wallet className="h-5 w-5 text-teal" aria-hidden="true" />
+              <Wallet className="h-5 w-5 text-brand-text" aria-hidden="true" />
             </div>
 
             {isLoading ? (
@@ -227,7 +227,7 @@ export function StudentDashboard() {
             ) : (
               <>
                 <div className="mt-3 flex items-baseline gap-2">
-                  <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+                  <span className="font-display text-3xl font-extrabold text-surface-heading tabular-nums">
                     {wallet.available}
                   </span>
                   <span className="text-sm font-medium text-[#4B5563]">SkillCoins available</span>
@@ -235,24 +235,24 @@ export function StudentDashboard() {
 
                 <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#4B5563]">
                   <span>
-                    <strong className="text-ink font-semibold tabular-nums">{wallet.locked}</strong> locked in stakes
+                    <strong className="text-surface-heading font-semibold tabular-nums">{wallet.locked}</strong> locked in stakes
                   </span>
                   <span>&bull;</span>
                   <span>
-                    <strong className="text-ink font-semibold tabular-nums">{wallet.lifetimeEarned}</strong> lifetime earned
+                    <strong className="text-surface-heading font-semibold tabular-nums">{wallet.lifetimeEarned}</strong> lifetime earned
                   </span>
                 </div>
               </>
             )}
           </div>
 
-          <div className="mt-5 border-t border-teal/10 pt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-5 border-t border-surface-border pt-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-[11px] text-[#4B5563] leading-tight">
               SkillCoins are points with no cash value and cannot be bought or redeemed for cash.
             </p>
             <Link
               to="/wallet"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
             >
               <span>Wallet Details</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -263,7 +263,7 @@ export function StudentDashboard() {
         {/* Streak Summary Block */}
         <div
           data-testid="dashboard-streak-card"
-          className="flex flex-col justify-between rounded-card border border-teal/15 bg-white p-6 shadow-soft"
+          className="flex flex-col justify-between rounded-card border border-surface-border bg-surface-card p-6 shadow-soft"
         >
           <div>
             <div className="flex items-center justify-between">
@@ -281,7 +281,7 @@ export function StudentDashboard() {
             ) : (
               <>
                 <div className="mt-3 flex items-baseline gap-2">
-                  <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+                  <span className="font-display text-3xl font-extrabold text-surface-heading tabular-nums">
                     {streak.currentStreak}
                   </span>
                   <span className="text-sm font-medium text-[#4B5563]">days consecutive</span>
@@ -289,7 +289,7 @@ export function StudentDashboard() {
 
                 <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#4B5563]">
                   <span>
-                    Best: <strong className="text-ink font-semibold tabular-nums">{streak.longestStreak}</strong> days
+                    Best: <strong className="text-surface-heading font-semibold tabular-nums">{streak.longestStreak}</strong> days
                   </span>
                   <span>&bull;</span>
                   <span className="text-[#0B5C55] font-semibold">
@@ -300,13 +300,13 @@ export function StudentDashboard() {
             )}
           </div>
 
-          <div className="mt-5 border-t border-teal/10 pt-3 flex items-center justify-between">
+          <div className="mt-5 border-t border-surface-border pt-3 flex items-center justify-between">
             <span className="text-[11px] text-[#4B5563]">
               Complete daily campus tasks to build your streak.
             </span>
             <Link
               to="/streak"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
             >
               <span>View Streak Calendar</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -316,10 +316,10 @@ export function StudentDashboard() {
       </div>
 
       {/* 3. Active Tasks Section */}
-      <section aria-labelledby="active-tasks-heading" className="rounded-card border border-teal/15 bg-white p-6 shadow-soft">
+      <section aria-labelledby="active-tasks-heading" className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 id="active-tasks-heading" className="font-display text-xl font-bold text-ink">
+            <h2 id="active-tasks-heading" className="font-display text-xl font-bold text-surface-heading">
               Active Tasks
             </h2>
             <p className="mt-0.5 text-xs text-[#4B5563]">
@@ -328,7 +328,7 @@ export function StudentDashboard() {
           </div>
           <Link
             to="/tasks"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
           >
             <span>Explore More Tasks</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -345,11 +345,11 @@ export function StudentDashboard() {
             {activeTasks.map((task) => (
               <div
                 key={task.id}
-                className="flex flex-col gap-3 rounded-card border border-teal/15 bg-sand/40 p-4 transition-all hover:border-teal/30 hover:bg-sand/70 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-card border border-surface-border bg-sand/40 p-4 transition-all hover:border-teal/30 hover:bg-sand/70 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display text-base font-bold text-ink">
+                    <h3 className="font-display text-base font-bold text-surface-heading">
                       {getTaskTitle(task)}
                     </h3>
                     <Badge variant="teal" size="sm">
@@ -358,7 +358,7 @@ export function StudentDashboard() {
                   </div>
                   <div className="flex flex-wrap items-center gap-3 text-xs text-[#4B5563]">
                     <span className="flex items-center gap-1">
-                      <Briefcase className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                      <Briefcase className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
                       <span>{task.organization}</span>
                     </span>
                     <span>&bull;</span>
@@ -404,12 +404,12 @@ export function StudentDashboard() {
         {/* Recent Applications */}
         <section
           aria-labelledby="recent-apps-heading"
-          className="rounded-card border border-teal/15 bg-white p-6 shadow-soft flex flex-col justify-between"
+          className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft flex flex-col justify-between"
         >
           <div>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 id="recent-apps-heading" className="font-display text-lg font-bold text-ink">
+                <h2 id="recent-apps-heading" className="font-display text-lg font-bold text-surface-heading">
                   Recent Applications
                 </h2>
                 <p className="mt-0.5 text-xs text-[#4B5563]">
@@ -433,14 +433,14 @@ export function StudentDashboard() {
                   return (
                     <div
                       key={app.id}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-md border border-teal/10 bg-sand/30 p-3 text-xs"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-md border border-surface-border bg-sand/30 p-3 text-xs"
                       data-testid={`application-row-${app.id}`}
                     >
                       <div className="min-w-0 space-y-0.5">
                         <div className="flex items-center gap-2">
                           <Link
                             to={`/tasks/${app.taskId}`}
-                            className="font-semibold text-ink hover:text-teal hover:underline line-clamp-1"
+                            className="font-semibold text-surface-heading hover:text-teal hover:underline line-clamp-1"
                           >
                             {app.taskTitle}
                           </Link>
@@ -544,12 +544,12 @@ export function StudentDashboard() {
         {/* Upcoming Deadlines */}
         <section
           aria-labelledby="deadlines-heading"
-          className="rounded-card border border-teal/15 bg-white p-6 shadow-soft flex flex-col justify-between"
+          className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft flex flex-col justify-between"
         >
           <div>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 id="deadlines-heading" className="font-display text-lg font-bold text-ink">
+                <h2 id="deadlines-heading" className="font-display text-lg font-bold text-surface-heading">
                   Upcoming Deadlines
                 </h2>
                 <p className="mt-0.5 text-xs text-[#4B5563]">
@@ -568,10 +568,10 @@ export function StudentDashboard() {
                 {upcomingDeadlines.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between gap-3 rounded-md border border-teal/10 bg-sand/30 p-3 text-xs"
+                    className="flex items-center justify-between gap-3 rounded-md border border-surface-border bg-sand/30 p-3 text-xs"
                   >
                     <div className="min-w-0 space-y-0.5">
-                      <p className="font-semibold text-ink line-clamp-1">{item.taskTitle}</p>
+                      <p className="font-semibold text-surface-heading line-clamp-1">{item.taskTitle}</p>
                       <p className="text-[#4B5563]">
                         {new Date(item.deadline).toLocaleDateString(undefined, {
                           month: 'short',
@@ -603,11 +603,11 @@ export function StudentDashboard() {
         {/* Feedback to Give */}
         <section
           aria-labelledby="feedback-give-heading"
-          className="rounded-card border border-teal/15 bg-white p-6 shadow-soft flex flex-col justify-between"
+          className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft flex flex-col justify-between"
         >
           <div>
             <div className="mb-4">
-              <h2 id="feedback-give-heading" className="font-display text-lg font-bold text-ink">
+              <h2 id="feedback-give-heading" className="font-display text-lg font-bold text-surface-heading">
                 Feedback to Give
               </h2>
               <p className="mt-0.5 text-xs text-[#4B5563]">
@@ -624,10 +624,10 @@ export function StudentDashboard() {
                 {feedbackToGive.map((item) => (
                   <div
                     key={item.taskId}
-                    className="rounded-card border border-teal/20 bg-teal-soft/20 p-4 space-y-2 text-xs"
+                    className="rounded-card border border-surface-border bg-teal-soft/20 p-4 space-y-2 text-xs"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-ink">{item.taskTitle}</span>
+                      <span className="font-bold text-surface-heading">{item.taskTitle}</span>
                       <span className="text-[11px] text-[#4B5563]">{item.organization}</span>
                     </div>
                     <p className="text-[#4B5563] leading-relaxed">
@@ -655,11 +655,11 @@ export function StudentDashboard() {
         {/* Recent Revealed Feedback */}
         <section
           aria-labelledby="feedback-revealed-heading"
-          className="rounded-card border border-teal/15 bg-white p-6 shadow-soft flex flex-col justify-between"
+          className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft flex flex-col justify-between"
         >
           <div>
             <div className="mb-4">
-              <h2 id="feedback-revealed-heading" className="font-display text-lg font-bold text-ink">
+              <h2 id="feedback-revealed-heading" className="font-display text-lg font-bold text-surface-heading">
                 Recent Verified Feedback
               </h2>
               <p className="mt-0.5 text-xs text-[#4B5563]">
@@ -676,19 +676,19 @@ export function StudentDashboard() {
                 {recentRevealedFeedback.map((rev) => (
                   <div
                     key={rev.id}
-                    className="rounded-card border border-teal/15 bg-sand/40 p-4 space-y-2 text-xs"
+                    className="rounded-card border border-surface-border bg-sand/40 p-4 space-y-2 text-xs"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-ink">{rev.taskTitle}</span>
+                      <span className="font-bold text-surface-heading">{rev.taskTitle}</span>
                       <StarRating value={rev.rating || 5} readonly size="sm" />
                     </div>
-                    <p className="text-ink font-body italic">&ldquo;{rev.comment}&rdquo;</p>
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-teal/10 text-[11px] text-[#4B5563]">
+                    <p className="text-surface-heading font-body italic">&ldquo;{rev.comment}&rdquo;</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-surface-border text-[11px] text-[#4B5563]">
                       <div className="flex flex-wrap gap-1">
                         {rev.tags?.map((t) => (
                           <span
                             key={t}
-                            className="rounded-chip border border-teal/20 bg-white px-2 py-0.5 text-[10px] font-semibold text-teal"
+                            className="rounded-chip border border-surface-border bg-surface-card px-2 py-0.5 text-[10px] font-semibold text-brand-text"
                           >
                             {t}
                           </span>
@@ -723,7 +723,7 @@ export function StudentDashboard() {
         <div className="space-y-4">
           <p className="text-sm text-[#4B5563]">
             Are you sure you want to withdraw your application for{' '}
-            <strong className="text-ink">{withdrawTarget?.taskTitle}</strong>?
+            <strong className="text-surface-heading">{withdrawTarget?.taskTitle}</strong>?
           </p>
           <p className="text-xs text-[#4B5563]">
             Any SkillCoins held as a paid-work claim stake will be released back to your available balance immediately.
@@ -775,16 +775,16 @@ export function StudentDashboard() {
         <div className="space-y-4">
           <p className="text-sm text-[#4B5563]">
             Boost your application for{' '}
-            <strong className="text-ink">{boostTarget?.taskTitle}</strong>.
+            <strong className="text-surface-heading">{boostTarget?.taskTitle}</strong>.
           </p>
           <div className="rounded-card border border-amber/30 bg-amber/10 p-3.5 space-y-1.5 text-xs">
-            <div className="flex items-center justify-between font-bold text-ink">
+            <div className="flex items-center justify-between font-bold text-surface-heading">
               <span>Boost Placement:</span>
               <span className="text-amber">Top of Applicant List</span>
             </div>
             <div className="flex items-center justify-between text-[#4B5563]">
               <span>Cost:</span>
-              <span className="font-semibold text-ink">
+              <span className="font-semibold text-surface-heading">
                 {isPremium ? 'Free (Premium Benefit)' : `${ECONOMY.APPLICATION_BOOST_COST} SkillCoins`}
               </span>
             </div>

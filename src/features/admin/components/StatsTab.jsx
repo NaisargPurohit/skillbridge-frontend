@@ -78,7 +78,7 @@ export function StatsTab() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-lg font-bold text-ink">Campus Network Overview</h2>
+        <h2 className="font-display text-lg font-bold text-surface-heading">Campus Network Overview</h2>
         <p className="font-body text-xs text-surface-muted">
           Real-time activity telemetry across student participation, verified organisations, and
           task distribution.
@@ -108,7 +108,7 @@ export function StatsTab() {
             value={formatCoins(metrics.circulatingCoins)}
             icon={<Coins className="h-5 w-5 text-amber" />}
           />
-          <span className="mt-1.5 block px-1 text-xs font-medium text-ink/70">
+          <span className="mt-1.5 block px-1 text-xs font-medium text-surface-text">
             SkillCoins have no cash value.
           </span>
         </div>
@@ -125,9 +125,9 @@ export function StatsTab() {
       </div>
 
       {/* Small Bar Chart of Tasks by Status (Recharts) */}
-      <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
+      <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
         <div className="mb-4">
-          <h3 className="font-display text-base font-bold text-ink">
+          <h3 className="font-display text-base font-bold text-surface-heading">
             Task Volume by Lifecycle Status
           </h3>
           <p className="text-xs text-surface-muted">
@@ -159,28 +159,28 @@ export function StatsTab() {
         <div className="h-64 w-full" aria-hidden="true">
           <ResponsiveContainer width="100%" height={250} minWidth={100} minHeight={100}>
             <BarChart data={tasksByStatus} margin={{ top: 10, right: 10, left: -20, bottom: 20 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid, #E5E7EB)" />
               <XAxis
                 dataKey="status"
-                tick={{ fontSize: 12, fill: '#4B5563' }}
-                axisLine={{ stroke: '#D1D5DB' }}
+                tick={{ fontSize: 12, fill: 'var(--chart-axis, #4B5563)' }}
+                axisLine={{ stroke: 'var(--chart-grid, #D1D5DB)' }}
                 tickLine={false}
               />
               <YAxis
                 allowDecimals={false}
-                tick={{ fontSize: 12, fill: '#4B5563' }}
-                axisLine={{ stroke: '#D1D5DB' }}
+                tick={{ fontSize: 12, fill: 'var(--chart-axis, #4B5563)' }}
+                axisLine={{ stroke: 'var(--chart-grid, #D1D5DB)' }}
                 tickLine={false}
               />
               <Tooltip
-                cursor={{ fill: '#FAF7F2' }}
+                cursor={{ fill: 'var(--surface-muted-bg, #FAF7F2)' }}
                 contentStyle={{
-                  backgroundColor: '#FFFFFF',
+                  backgroundColor: 'var(--surface-card, #FFFFFF)',
                   borderRadius: '8px',
-                  border: '1px solid #E5E7EB',
+                  border: '1px solid var(--surface-border, #E5E7EB)',
                   boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
                   fontSize: '12px',
-                  color: '#0B1F1D',
+                  color: 'var(--surface-heading, #0B1F1D)',
                 }}
                 formatter={(val) => [`${val} tasks`, 'Volume']}
               />
@@ -194,7 +194,7 @@ export function StatsTab() {
       <div className="space-y-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="font-display text-base font-bold text-ink">
+            <h3 className="font-display text-base font-bold text-surface-heading">
               System Health &amp; Platform Integrity
             </h3>
             <p className="text-xs text-surface-muted">
@@ -215,11 +215,11 @@ export function StatsTab() {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {/* System Health Status Card */}
-          <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
+          <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
             <div className="flex items-center justify-between pb-3 border-b border-surface-border">
               <div className="flex items-center gap-2">
-                <Server className="h-5 w-5 text-teal" />
-                <h4 className="font-bold text-sm text-ink">System Health &amp; Liveness</h4>
+                <Server className="h-5 w-5 text-brand-text" />
+                <h4 className="font-bold text-sm text-surface-heading">System Health &amp; Liveness</h4>
               </div>
               <Badge variant={readiness.status === 'ready' || health.status === 'ok' ? 'leaf' : 'danger'} size="sm">
                 {readiness.status === 'ready' ? 'Ready' : health.status?.toUpperCase() || 'OK'}
@@ -231,7 +231,7 @@ export function StatsTab() {
                 <span className="text-surface-muted flex items-center gap-1.5">
                   <Database className="h-3.5 w-3.5" /> Database Connectivity
                 </span>
-                <span className="font-medium text-ink">
+                <span className="font-medium text-surface-heading">
                   {readiness.database?.status || health.db || 'connected'}
                   {readiness.database?.pingMs ? ` (${readiness.database.pingMs}ms ping)` : ''}
                 </span>
@@ -241,21 +241,21 @@ export function StatsTab() {
                 <span className="text-surface-muted flex items-center gap-1.5">
                   <Activity className="h-3.5 w-3.5" /> Process Uptime
                 </span>
-                <span className="font-medium text-ink">
+                <span className="font-medium text-surface-heading">
                   {(readiness.uptime || health.uptime || 0).toFixed(1)}s
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
                 <span className="text-surface-muted">Background Schedulers</span>
-                <span className="font-medium text-ink">
+                <span className="font-medium text-surface-heading">
                   {readiness.jobs?.status || 'Active'}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
                 <span className="text-surface-muted">Inference Engine Mode</span>
-                <span className="font-medium text-ink capitalize">
+                <span className="font-medium text-surface-heading capitalize">
                   {readiness.llm?.provider || 'Standard'} ({readiness.llm?.mode || 'live'})
                 </span>
               </div>
@@ -263,11 +263,11 @@ export function StatsTab() {
           </div>
 
           {/* Platform Integrity Card */}
-          <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft">
+          <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
             <div className="flex items-center justify-between pb-3 border-b border-surface-border">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-teal" />
-                <h4 className="font-bold text-sm text-ink">Database &amp; Ledger Integrity</h4>
+                <ShieldCheck className="h-5 w-5 text-brand-text" />
+                <h4 className="font-bold text-sm text-surface-heading">Database &amp; Ledger Integrity</h4>
               </div>
               <Badge variant={integrity.clean ? 'leaf' : 'danger'} size="sm">
                 {integrity.clean ? 'Clean (0 violations)' : `${integrity.errorCount} Errors`}
@@ -276,7 +276,7 @@ export function StatsTab() {
 
             <div className="mt-3.5 space-y-2 text-xs">
               <p className="text-surface-muted">
-                Last checked: <span className="font-mono text-ink">{integrity.timestamp ? new Date(integrity.timestamp).toLocaleTimeString() : 'Just now'}</span>
+                Last checked: <span className="font-mono text-surface-heading">{integrity.timestamp ? new Date(integrity.timestamp).toLocaleTimeString() : 'Just now'}</span>
               </p>
 
               <div className="space-y-1.5 pt-1">
@@ -285,7 +285,7 @@ export function StatsTab() {
                     key={chk.name}
                     className="flex items-center justify-between rounded bg-sand/30 px-2.5 py-1.5"
                   >
-                    <span className="font-mono text-[11px] text-ink capitalize">
+                    <span className="font-mono text-[11px] text-surface-heading capitalize">
                       {chk.name.replace(/_/g, ' ')}
                     </span>
                     <span className="flex items-center gap-1 text-[11px] font-medium text-leaf">
@@ -295,7 +295,7 @@ export function StatsTab() {
                 ))}
                 {(!integrity.checks || integrity.checks.length === 0) && (
                   <div className="flex items-center justify-between rounded bg-sand/30 px-2.5 py-1.5">
-                    <span className="text-[11px] text-ink">Referential &amp; Financial Invariants</span>
+                    <span className="text-[11px] text-surface-heading">Referential &amp; Financial Invariants</span>
                     <span className="flex items-center gap-1 text-[11px] font-medium text-leaf">
                       <CheckCircle2 className="h-3.5 w-3.5 text-leaf" /> Clean
                     </span>

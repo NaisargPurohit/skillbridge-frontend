@@ -173,7 +173,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <label htmlFor="apply-note-input" className="text-xs font-semibold text-ink">
+              <label htmlFor="apply-note-input" className="text-xs font-semibold text-surface-heading">
                 Application note
               </label>
               {isAiDrafted && (
@@ -188,7 +188,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
                 <button
                   type="button"
                   onClick={handleCopyDraft}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-teal hover:underline focus-visible:outline-none"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-text hover:underline focus-visible:outline-none"
                   aria-label="Copy draft to clipboard"
                 >
                   {copied ? (
@@ -248,8 +248,8 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
 
         {/* Team Application: Teammate invitations */}
         {isTeamTask && (
-          <div className="rounded-card border border-teal/20 bg-teal-soft/20 p-3 space-y-1.5 text-xs">
-            <label htmlFor="team-members-input" className="font-semibold text-ink flex items-center justify-between">
+          <div className="rounded-card border border-surface-border bg-teal-soft/20 p-3 space-y-1.5 text-xs">
+            <label htmlFor="team-members-input" className="font-semibold text-surface-heading flex items-center justify-between">
               <span>Team Application (Team Size: {teamSize})</span>
               <span className="text-[#4B5563] font-normal">Max {teamSize - 1} teammate(s)</span>
             </label>
@@ -259,7 +259,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
               placeholder="Teammate student IDs or usernames (comma-separated)"
               value={teamMembersInput}
               onChange={(e) => setTeamMembersInput(e.target.value)}
-              className="w-full rounded-md border border-teal/20 bg-white px-3 py-1.5 text-xs text-ink focus:border-teal focus:outline-none"
+              className="w-full rounded-md border border-surface-border bg-surface-card px-3 py-1.5 text-xs text-surface-heading focus:border-teal focus:outline-none"
             />
             <p className="text-[11px] text-[#4B5563]">
               Invited teammates will receive an invitation on their dashboard with 48 hours to confirm participation.
@@ -303,7 +303,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
         )}
 
         {/* Dialog Action Buttons inside the form */}
-        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-teal/10">
+        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-surface-border">
           <Button
             variant="outline"
             size="sm"

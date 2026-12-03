@@ -53,7 +53,7 @@ export function WalletPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
           SkillCoin Wallet
         </h1>
         <p className="mt-1 font-body text-sm text-[#4B5563]">
@@ -67,7 +67,7 @@ export function WalletPage() {
           <Coin size={26} ariaHidden />
         </div>
         <div className="space-y-1">
-          <p className="font-semibold text-ink">
+          <p className="font-semibold text-surface-heading">
             SkillCoins have no cash value and cannot be bought
           </p>
           <p className="text-[#92400E]">
@@ -78,7 +78,7 @@ export function WalletPage() {
 
       {/* Balance Metric Cards */}
       <div className={`grid gap-4 ${hasPending ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-        <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
+        <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft sm:p-6">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
             Current Balance
           </span>
@@ -92,7 +92,7 @@ export function WalletPage() {
         </div>
 
         {hasPending && (
-          <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
+          <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft sm:p-6">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
               Pending Verification
             </span>
@@ -108,7 +108,7 @@ export function WalletPage() {
           </div>
         )}
 
-        <div className="rounded-card border border-teal/20 bg-white p-5 shadow-soft sm:p-6">
+        <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft sm:p-6">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
             Lifetime Earned
           </span>
@@ -116,7 +116,7 @@ export function WalletPage() {
             {isLoading ? (
               <Skeleton className="h-8 w-20" />
             ) : (
-              <span className="font-display text-2xl font-bold text-ink tabular-nums">
+              <span className="font-display text-2xl font-bold text-surface-heading tabular-nums">
                 {lifetimeEarned}
               </span>
             )}
@@ -125,15 +125,15 @@ export function WalletPage() {
       </div>
 
       {/* Transaction History */}
-      <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft sm:p-6">
+      <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft sm:p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-display text-lg font-bold text-ink">Transaction History</h2>
+            <h2 className="font-display text-lg font-bold text-surface-heading">Transaction History</h2>
             <p className="mt-0.5 text-xs text-[#4B5563]">
               All earned, bonus, and spent virtual SkillCoins from GET /api/wallet/history
             </p>
           </div>
-          <span className="rounded-chip bg-sand px-2.5 py-1 text-xs font-semibold text-ink">
+          <span className="rounded-chip bg-surface-page px-2.5 py-1 text-xs font-semibold text-surface-heading">
             {transactions.length} entries
           </span>
         </div>
@@ -145,9 +145,9 @@ export function WalletPage() {
             ))}
           </div>
         ) : transactions.length === 0 ? (
-          <div className="mt-6 rounded-card border border-dashed border-teal/20 p-8 text-center">
+          <div className="mt-6 rounded-card border border-dashed border-surface-border p-8 text-center">
             <Coins className="mx-auto h-8 w-8 text-[#4B5563]" aria-hidden="true" />
-            <p className="mt-2 text-sm font-medium text-ink">No transactions recorded yet</p>
+            <p className="mt-2 text-sm font-medium text-surface-heading">No transactions recorded yet</p>
             <p className="mt-1 text-xs text-[#4B5563]">
               Complete your first verified micro-task to earn +{ECONOMY.TASK_COMPLETED_REWARD} SkillCoins!
             </p>
@@ -179,7 +179,7 @@ export function WalletPage() {
                       )}
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-ink">{tx.description}</p>
+                      <p className="text-sm font-medium text-surface-heading">{tx.description}</p>
                       <p className="text-xs text-[#4B5563]">
                         {new Date(tx.date).toLocaleDateString(undefined, {
                           month: 'short',

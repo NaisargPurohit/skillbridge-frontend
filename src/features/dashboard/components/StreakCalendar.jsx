@@ -94,7 +94,7 @@ export function StreakCalendar({
             {nextMilestone && (
               <span
                 data-testid="streak-next-milestone"
-                className="ml-2 inline-flex items-center gap-1 rounded-chip border border-teal/30 bg-teal/10 px-2 py-0.5 text-[11px] font-semibold text-teal"
+                className="ml-2 inline-flex items-center gap-1 rounded-chip border border-teal/30 bg-teal/10 px-2 py-0.5 text-[11px] font-semibold text-brand-text"
               >
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 Next: Day {nextMilestone}
@@ -106,11 +106,11 @@ export function StreakCalendar({
         <div
           className={`flex items-center gap-1.5 rounded-chip border px-2.5 py-0.5 text-xs font-semibold shadow-soft ${
             isLight
-              ? 'border-teal/20 bg-teal-soft/60 text-[#0B5C55]'
+              ? 'border-surface-border bg-teal-soft/60 text-[#0B5C55]'
               : 'border-teal-soft/30 bg-teal-soft/15 text-teal-soft'
           }`}
         >
-          <Sparkles className={`h-3 w-3 ${isLight ? 'text-teal' : 'text-teal-soft'}`} aria-hidden="true" />
+          <Sparkles className={`h-3 w-3 ${isLight ? 'text-brand-text' : 'text-teal-soft'}`} aria-hidden="true" />
           <span className="streak-summary-chip font-display tabular-nums">
             {totalActiveDays} Active Days
           </span>
@@ -137,15 +137,15 @@ export function StreakCalendar({
           const isActive = Boolean(day.active);
           const cellClasses = isLight
             ? isActive
-              ? 'border-teal bg-teal-soft/60 text-ink shadow-sm'
-              : 'border-teal/15 bg-sand/60 text-[#4B5563]'
+              ? 'border-teal bg-teal-soft/60 text-surface-heading shadow-sm'
+              : 'border-surface-border bg-sand/60 text-[#4B5563]'
             : isActive
             ? 'border-teal bg-teal/20 text-sand shadow-[0_0_10px_rgba(15,118,110,0.3)]'
             : 'border-white/15 bg-white/10 text-sand/80';
 
           const textClasses = isLight
             ? isActive
-              ? 'text-ink font-bold'
+              ? 'text-surface-heading font-bold'
               : 'text-[#4B5563]'
             : 'text-sand/90';
 

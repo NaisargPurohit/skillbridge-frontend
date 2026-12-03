@@ -37,7 +37,7 @@ export function ScopeCardScene({ scene: _scene, isMobile: _isMobile = false, red
     <div
       ref={rootRef}
       data-testid="scope-card-scene"
-      className="scope-scene relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-sand pl-4 pr-14 py-16 text-ink selection:bg-teal-soft selection:text-teal sm:px-6 sm:py-24 lg:px-8"
+      className="scope-scene relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-sand dark:bg-surface-page pl-4 pr-14 py-16 text-ink dark:text-surface-heading selection:bg-teal-soft selection:text-teal sm:px-6 sm:py-24 lg:px-8"
     >
       {/* Decorative ambient sand glow */}
       <div

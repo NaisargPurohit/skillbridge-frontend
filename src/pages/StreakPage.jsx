@@ -135,7 +135,7 @@ export function StreakPage() {
       {/* Header & Single H1 */}
       <div>
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
             Streak Calendar
           </h1>
           <span className="rounded-chip border border-amber/30 bg-amber/15 px-2.5 py-0.5 text-xs font-bold text-[#92400E] dark:text-amber">
@@ -164,7 +164,7 @@ export function StreakPage() {
 
       {/* Streak Stats Overview */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div data-testid="current-streak-card" className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+        <div data-testid="current-streak-card" className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563]">
               Current Streak
@@ -178,26 +178,26 @@ export function StreakPage() {
               ) : isStreakError ? (
                 <span className="font-display text-2xl font-bold text-danger">-</span>
               ) : (
-                <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+                <span className="font-display text-3xl font-extrabold text-surface-heading tabular-nums">
                   {currentStreak ?? 0}
                 </span>
               )}
               <span className="text-xs text-[#4B5563]">days active</span>
             </div>
             {nextMilestone && (
-              <span className="mt-1 inline-flex items-center gap-1 rounded-chip border border-teal/30 bg-teal/10 px-2 py-0.5 text-[11px] font-semibold text-teal w-fit">
+              <span className="mt-1 inline-flex items-center gap-1 rounded-chip border border-teal/30 bg-teal/10 px-2 py-0.5 text-[11px] font-semibold text-brand-text w-fit">
                 Next milestone: {nextMilestone} days
               </span>
             )}
           </div>
         </div>
 
-        <div data-testid="longest-streak-card" className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+        <div data-testid="longest-streak-card" className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563]">
               Longest Streak
             </span>
-            <Sparkles className="h-5 w-5 text-teal" aria-hidden="true" />
+            <Sparkles className="h-5 w-5 text-brand-text" aria-hidden="true" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             {isStreakLoading ? (
@@ -205,7 +205,7 @@ export function StreakPage() {
             ) : isStreakError ? (
               <span className="font-display text-2xl font-bold text-danger">-</span>
             ) : (
-              <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+              <span className="font-display text-3xl font-extrabold text-surface-heading tabular-nums">
                 {longestStreak ?? 0}
               </span>
             )}
@@ -213,18 +213,18 @@ export function StreakPage() {
           </div>
         </div>
 
-        <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+        <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563]">
               Streak Freezes
             </span>
-            <Snowflake className="h-5 w-5 text-teal" aria-hidden="true" />
+            <Snowflake className="h-5 w-5 text-brand-text" aria-hidden="true" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             {isStreakLoading || isCalendarLoading ? (
               <Skeleton className="h-9 w-12" />
             ) : (
-              <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+              <span className="font-display text-3xl font-extrabold text-surface-heading tabular-nums">
                 {freezesRemaining}
               </span>
             )}
@@ -236,10 +236,10 @@ export function StreakPage() {
       </div>
 
       {/* Main Calendar Card */}
-      <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft sm:p-8 space-y-6">
+      <div className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft sm:p-8 space-y-6">
         {/* Month Switcher Header */}
-        <div className="flex items-center justify-between border-b border-teal/10 pb-4">
-          <h2 className="font-display text-xl font-bold text-ink">
+        <div className="flex items-center justify-between border-b border-surface-border pb-4">
+          <h2 className="font-display text-xl font-bold text-surface-heading">
             {calendarData?.monthName || `${currentMonth} / ${currentYear}`}
           </h2>
 
@@ -248,7 +248,7 @@ export function StreakPage() {
               type="button"
               onClick={handlePrevMonth}
               aria-label="Previous month"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-card border border-teal/20 text-[#4B5563] hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-card border border-surface-border text-[#4B5563] hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -256,7 +256,7 @@ export function StreakPage() {
               type="button"
               onClick={handleNextMonth}
               aria-label="Next month"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-card border border-teal/20 text-[#4B5563] hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-card border border-surface-border text-[#4B5563] hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -282,10 +282,10 @@ export function StreakPage() {
       </div>
 
       {/* Streak Freeze Card with PremiumLockOverlay for Free Users */}
-      <div className="rounded-card border border-teal/15 bg-white p-6 shadow-soft space-y-4">
+      <div className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft space-y-4">
         <div>
-          <h2 className="font-display text-lg font-bold text-ink flex items-center gap-2">
-            <Snowflake className="h-5 w-5 text-teal" aria-hidden="true" />
+          <h2 className="font-display text-lg font-bold text-surface-heading flex items-center gap-2">
+            <Snowflake className="h-5 w-5 text-brand-text" aria-hidden="true" />
             <span>Streak Freeze Protection</span>
           </h2>
           <p className="mt-1 text-xs text-[#4B5563]">
@@ -315,7 +315,7 @@ export function StreakPage() {
             >
               <div className="p-6 bg-sand/40 rounded-card flex flex-col sm:flex-row items-center justify-between gap-4 min-h-[140px]">
                 <div className="space-y-1 text-center sm:text-left">
-                  <p className="text-base font-bold text-ink">Freeze Today&apos;s Streak</p>
+                  <p className="text-base font-bold text-surface-heading">Freeze Today&apos;s Streak</p>
                   <p className="text-xs text-[#4B5563]">Maintains streak counter through tomorrow</p>
                 </div>
                 <Button variant="primary" disabled>
@@ -327,12 +327,12 @@ export function StreakPage() {
         ) : (
           <div
             data-testid="freeze-premium-active"
-            className="flex flex-col gap-3 rounded-card border border-teal/20 bg-teal-soft/20 p-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 rounded-card border border-surface-border bg-teal-soft/20 p-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="space-y-0.5">
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-teal" aria-hidden="true" />
-                <span className="text-sm font-bold text-ink">
+                <ShieldCheck className="h-4 w-4 text-brand-text" aria-hidden="true" />
+                <span className="text-sm font-bold text-surface-heading">
                   {isFrozen ? 'Streak Freeze Active Today' : 'Freeze Today’s Streak'}
                 </span>
               </div>

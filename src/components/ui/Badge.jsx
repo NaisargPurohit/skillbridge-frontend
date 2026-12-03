@@ -8,32 +8,32 @@ const VARIANTS = {
     prefix: '',
   },
   teal: {
-    classes: 'bg-teal-soft text-[#0B5C55] border-teal/30 font-semibold',
+    classes: 'bg-brand-soft text-[#0B5C55] dark:text-teal-soft border-teal/30 dark:border-teal-soft/25 font-semibold',
     icon: null,
     prefix: '',
   },
   success: {
-    classes: 'bg-leaf/15 text-leaf border-leaf/30',
+    classes: 'bg-leaf/15 text-[#15803d] dark:text-green-300 border-leaf/30',
     icon: CheckCircle2,
     prefix: 'Success: ',
   },
   warning: {
-    classes: 'bg-amber/15 text-[#92400E] border-amber/30 dark:text-amber',
+    classes: 'bg-amber/15 text-[#92400E] border-amber/30 dark:text-amber-300',
     icon: AlertTriangle,
     prefix: 'Warning: ',
   },
   amber: {
-    classes: 'bg-amber/15 text-[#92400E] border-amber/30 dark:text-amber',
+    classes: 'bg-amber/15 text-[#92400E] border-amber/30 dark:text-amber-300',
     icon: AlertTriangle,
     prefix: 'Warning: ',
   },
   danger: {
-    classes: 'bg-danger/15 text-danger border-danger/30',
+    classes: 'bg-danger/15 text-danger dark:text-red-300 border-danger/30',
     icon: AlertCircle,
     prefix: 'Alert: ',
   },
   info: {
-    classes: 'bg-teal-soft text-[#0B5C55] border-teal/30',
+    classes: 'bg-brand-soft text-[#0B5C55] dark:text-teal-soft border-teal/30 dark:border-teal-soft/25',
     icon: Info,
     prefix: 'Note: ',
   },

@@ -81,7 +81,7 @@ export function LinksEditor({ links = [], onChange, error }) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-ink">
+          <h3 className="text-sm font-semibold text-surface-heading">
             External Links &amp; Profiles
           </h3>
           <p className="text-xs text-[#4B5563]">

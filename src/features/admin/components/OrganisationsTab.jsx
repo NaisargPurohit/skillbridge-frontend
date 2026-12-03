@@ -93,7 +93,7 @@ export function OrganisationsTab() {
     <div className="space-y-4">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-display text-lg font-bold text-ink">
+          <h2 className="font-display text-lg font-bold text-surface-heading">
             Organisations Awaiting Verification
           </h2>
           <p className="font-body text-xs text-surface-muted">
@@ -107,8 +107,8 @@ export function OrganisationsTab() {
       </div>
 
       {/* Accessible Table Container */}
-      <div className="w-full overflow-x-auto rounded-card border border-surface-border bg-white shadow-soft">
-        <table className="w-full text-left text-sm text-ink">
+      <div className="w-full overflow-x-auto rounded-card border border-surface-border bg-surface-card shadow-soft">
+        <table className="w-full text-left text-sm text-surface-heading">
           <caption className="sr-only">Organisations pending moderation verification</caption>
           <thead className="bg-sand/50 border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
             <tr>
@@ -142,13 +142,13 @@ export function OrganisationsTab() {
               return (
                 <tr key={org.id} className="hover:bg-sand/30 transition-colors">
                   <td className="px-4 py-4 sm:px-6">
-                    <div className="font-semibold text-ink">{org.name}</div>
+                    <div className="font-semibold text-surface-heading">{org.name}</div>
                     {org.website && (
                       <a
                         href={org.website}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="inline-flex items-center gap-1 text-xs text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                        className="inline-flex items-center gap-1 text-xs text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
                       >
                         <span>Visit Website</span>
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -156,13 +156,13 @@ export function OrganisationsTab() {
                     )}
                   </td>
                   <td className="px-4 py-4">
-                    <div className="text-ink">{org.department || 'Campus Department'}</div>
+                    <div className="text-surface-heading">{org.department || 'Campus Department'}</div>
                     <span className="mt-0.5 inline-block text-xs text-surface-muted">
                       {org.category || 'Organisation'}
                     </span>
                   </td>
                   <td className="px-4 py-4">
-                    <div className="font-medium text-ink">{org.submittedBy}</div>
+                    <div className="font-medium text-surface-heading">{org.submittedBy}</div>
                     <div className="text-xs text-surface-muted">{org.submittedByEmail}</div>
                   </td>
                   <td className="whitespace-nowrap px-4 py-4 text-xs text-surface-muted">
@@ -212,7 +212,7 @@ export function OrganisationsTab() {
           description="Organisation registration details and verification summary."
           size="lg"
         >
-          <div className="space-y-4 font-body text-sm text-ink">
+          <div className="space-y-4 font-body text-sm text-surface-heading">
             <div className="bg-sand/50 grid grid-cols-1 gap-4 rounded-lg border border-surface-border p-4 sm:grid-cols-2">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
@@ -245,7 +245,7 @@ export function OrganisationsTab() {
                       href={selectedOrgForDetails.website}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1 text-teal hover:underline"
+                      className="inline-flex items-center gap-1 text-brand-text hover:underline"
                     >
                       {selectedOrgForDetails.website}
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -258,7 +258,7 @@ export function OrganisationsTab() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-ink">Description &amp; Work Scope</h3>
+              <h3 className="font-semibold text-surface-heading">Description &amp; Work Scope</h3>
               <p className="mt-1 leading-relaxed text-[#4B5563]">
                 {selectedOrgForDetails.description || 'No description provided.'}
               </p>
@@ -303,9 +303,9 @@ export function OrganisationsTab() {
           size="md"
         >
           <div className="space-y-4">
-            <div className="border-teal/20 bg-teal/5 flex items-start gap-3 rounded-lg border p-3 text-sm text-teal">
+            <div className="border-surface-border bg-teal/5 flex items-start gap-3 rounded-lg border p-3 text-sm text-brand-text">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-              <p className="font-body text-xs text-ink">
+              <p className="font-body text-xs text-surface-heading">
                 Verified organisations can create tasks, stake compensation, and award verified
                 SkillCoins (no cash value) to student Impact Passports.
               </p>

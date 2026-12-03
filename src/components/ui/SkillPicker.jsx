@@ -103,21 +103,21 @@ export function SkillPicker({
   }, []);
 
   const containerClasses = isLight
-    ? 'space-y-4 rounded-card border border-surface-border bg-white p-5 shadow-soft'
+    ? 'space-y-4 rounded-card border border-surface-border bg-surface-card p-5 shadow-soft'
     : 'space-y-4 rounded-card border border-teal-soft/20 bg-[#132B29] p-5 shadow-soft';
 
-  const labelClasses = isLight ? 'text-sm font-semibold text-ink' : 'text-sm font-semibold text-sand';
+  const labelClasses = isLight ? 'text-sm font-semibold text-surface-heading' : 'text-sm font-semibold text-sand';
 
   const inputClasses = isLight
-    ? 'min-h-[44px] w-full rounded-md border border-surface-border bg-white px-3.5 py-2 text-sm text-ink transition-colors duration-micro placeholder:text-[#52525B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 focus-visible:border-teal [color-scheme:light]'
+    ? 'min-h-[44px] w-full rounded-md border border-surface-border bg-surface-card px-3.5 py-2 text-sm text-surface-heading transition-colors duration-micro placeholder:text-[#52525B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 focus-visible:border-teal [color-scheme:light]'
     : 'min-h-[44px] w-full rounded-md border border-teal-soft/20 bg-[#0B1F1D] px-3.5 py-2 text-sm text-sand transition-colors duration-micro placeholder:text-sand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-soft focus-visible:ring-offset-1 focus-visible:border-teal-soft/40 [color-scheme:dark]';
 
   const listboxClasses = isLight
-    ? 'absolute z-30 mt-1 max-h-56 w-full overflow-auto rounded-md border border-surface-border bg-white py-1 shadow-soft-lg text-ink'
+    ? 'absolute z-30 mt-1 max-h-56 w-full overflow-auto rounded-md border border-surface-border bg-surface-card py-1 shadow-soft-lg text-surface-heading'
     : 'absolute z-30 mt-1 max-h-56 w-full overflow-auto rounded-md border border-teal-soft/20 bg-[#0B1F1D] py-1 shadow-soft-lg text-sand';
 
   const sliderBoxClasses = isLight
-    ? 'space-y-2 rounded-md border border-teal/15 bg-sand/80 p-3.5'
+    ? 'space-y-2 rounded-md border border-surface-border bg-sand/80 p-3.5'
     : 'space-y-2 rounded-md border border-teal-soft/20 bg-[#0B1F1D]/60 p-3.5';
 
   return (
@@ -189,14 +189,14 @@ export function SkillPicker({
                     onMouseEnter={() => setHighlightedIndex(idx)}
                     className={`flex cursor-pointer items-center justify-between px-3.5 py-2 text-sm ${
                       isHighlighted
-                        ? 'bg-teal-soft text-[#0B5C55] font-semibold'
+                        ? 'bg-brand-soft text-[#0B5C55] font-semibold'
                         : isLight
-                        ? 'text-ink hover:bg-sand'
+                        ? 'text-surface-heading hover:bg-sand'
                         : 'text-sand hover:bg-teal-soft/10'
                     }`}
                   >
                     <span>{skill}</span>
-                    {isSelected && <Check className="h-4 w-4 text-teal" aria-hidden="true" />}
+                    {isSelected && <Check className="h-4 w-4 text-brand-text" aria-hidden="true" />}
                   </li>
                 );
               })}
@@ -210,10 +210,10 @@ export function SkillPicker({
         <div className="flex items-center justify-between">
           <label
             htmlFor={`${id}-level-slider`}
-            className={`text-xs font-semibold ${isLight ? 'text-ink' : 'text-sand'}`}
+            className={`text-xs font-semibold ${isLight ? 'text-surface-heading' : 'text-sand'}`}
           >
             Proficiency Level:{' '}
-            <span className="font-bold tabular-nums text-teal">Level {level}</span>
+            <span className="font-bold tabular-nums text-brand-text">Level {level}</span>
           </label>
           <span className={`text-xs font-medium ${isLight ? 'text-[#4B5563]' : 'text-sand/70'}`}>
             {LEVEL_LABELS[level]}
@@ -275,7 +275,7 @@ export function SkillPicker({
                 aria-valuenow={level}
                 aria-valuetext={`Level ${level}: ${LEVEL_LABELS[level]}`}
                 style={{ background: levelTrackBackground }}
-                className="h-2.5 w-full cursor-pointer appearance-none rounded-full accent-teal border border-teal/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="h-2.5 w-full cursor-pointer appearance-none rounded-full accent-teal border border-surface-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               />
 
               <div className="relative mt-1 h-1.5" aria-hidden="true">
@@ -289,7 +289,7 @@ export function SkillPicker({
                         transform: 'translateX(-50%)',
                       }}
                       className={`absolute top-0 h-1.5 w-0.5 rounded-full ${
-                        tPct <= levelPct ? (isLight ? 'bg-teal' : 'bg-teal-soft') : (isLight ? 'bg-gray-500' : 'bg-gray-400')
+                        tPct <= levelPct ? (isLight ? 'bg-teal' : 'bg-brand-soft') : (isLight ? 'bg-gray-500' : 'bg-gray-400')
                       }`}
                     />
                   );

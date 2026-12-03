@@ -99,12 +99,12 @@ export function RegisterPage() {
 
   return (
     <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-8 sm:py-12">
-      <div className="w-full max-w-md rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
+      <div className="w-full max-w-md rounded-card border border-surface-border bg-surface-card p-6 shadow-soft sm:p-8">
         <div className="mb-6 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
             <Sparkles className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading">
             Join SkillBridge
           </h1>
           <p className="mt-1.5 font-body text-sm text-surface-muted">
@@ -118,7 +118,7 @@ export function RegisterPage() {
             <Coin size={24} ariaHidden />
           </div>
           <div className="space-y-1">
-            <p className="font-semibold text-ink">
+            <p className="font-semibold text-surface-heading">
               New accounts receive {ECONOMY.INITIAL_WELCOME_COINS} SkillCoins on sign up!
             </p>
             <p className="text-[#92400E]">
@@ -189,15 +189,15 @@ export function RegisterPage() {
 
           {/* Role Choice: Student or Requester only */}
           <fieldset className="space-y-1.5">
-            <legend className="font-body text-xs font-semibold uppercase tracking-wider text-ink">
+            <legend className="font-body text-xs font-semibold uppercase tracking-wider text-surface-heading">
               I am joining as a <span className="font-bold text-danger" aria-hidden="true">*</span>
             </legend>
             <div className="grid grid-cols-2 gap-3">
               <label
                 className={`flex cursor-pointer items-center justify-center rounded-card border p-3 text-xs font-semibold transition-all focus-within:ring-2 focus-within:ring-teal ${
                   selectedRole === 'student'
-                    ? 'border-teal bg-teal-soft text-teal'
-                    : 'border-teal/20 bg-sand text-ink hover:border-teal/50'
+                    ? 'border-teal bg-brand-soft text-brand-text'
+                    : 'border-surface-border bg-surface-page text-surface-heading hover:border-teal/50'
                 }`}
               >
                 <input
@@ -212,8 +212,8 @@ export function RegisterPage() {
               <label
                 className={`flex cursor-pointer items-center justify-center rounded-card border p-3 text-xs font-semibold transition-all focus-within:ring-2 focus-within:ring-teal ${
                   selectedRole === 'requester'
-                    ? 'border-teal bg-teal-soft text-teal'
-                    : 'border-teal/20 bg-sand text-ink hover:border-teal/50'
+                    ? 'border-teal bg-brand-soft text-brand-text'
+                    : 'border-surface-border bg-surface-page text-surface-heading hover:border-teal/50'
                 }`}
               >
                 <input
@@ -254,7 +254,7 @@ export function RegisterPage() {
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+            className="font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
           >
             Sign in here
           </Link>

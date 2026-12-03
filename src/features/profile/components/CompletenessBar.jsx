@@ -16,7 +16,7 @@ export function CompletenessBar({ profile, className = '' }) {
   return (
     <section
       aria-label="Profile Completeness"
-      className={`rounded-card border border-teal/20 bg-white p-5 shadow-soft transition-all duration-micro ${className}`.trim()}
+      className={`rounded-card border border-surface-border bg-surface-card p-5 shadow-soft transition-all duration-micro ${className}`.trim()}
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
@@ -25,7 +25,7 @@ export function CompletenessBar({ profile, className = '' }) {
           ) : (
             <Sparkles className="h-5 w-5 text-amber shrink-0" aria-hidden="true" />
           )}
-          <h2 className="font-display text-base font-bold text-ink">
+          <h2 className="font-display text-base font-bold text-surface-heading">
             Profile Completeness
           </h2>
           <span className="rounded-chip bg-teal/10 px-2.5 py-0.5 text-xs font-bold tabular-nums text-[#0B5C55]">
@@ -38,7 +38,7 @@ export function CompletenessBar({ profile, className = '' }) {
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
             aria-expanded={isExpanded}
-            className="flex items-center gap-1 self-start text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal sm:self-auto"
+            className="flex items-center gap-1 self-start text-xs font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal sm:self-auto"
           >
             <span>{isExpanded ? 'Hide tips' : 'What is missing?'}</span>
             {isExpanded ? (
@@ -58,7 +58,7 @@ export function CompletenessBar({ profile, className = '' }) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label="Profile completeness progress"
-          className="h-2.5 w-full overflow-hidden rounded-full bg-sand border border-teal/10"
+          className="h-2.5 w-full overflow-hidden rounded-full bg-surface-page border border-surface-border"
         >
           <div
             className={`h-full rounded-full transition-all duration-base ${
@@ -88,7 +88,7 @@ export function CompletenessBar({ profile, className = '' }) {
               <li key={item.id} className="flex items-start gap-2">
                 <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" aria-hidden="true" />
                 <div>
-                  <span className="font-semibold text-ink">{item.label}: </span>
+                  <span className="font-semibold text-surface-heading">{item.label}: </span>
                   <span className="text-[#4B5563]">{item.tip}</span>
                 </div>
               </li>

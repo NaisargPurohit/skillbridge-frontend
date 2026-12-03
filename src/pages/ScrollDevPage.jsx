@@ -92,13 +92,13 @@ function ScrollDevContent() {
   );
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-sand text-surface-text">
+    <div ref={containerRef} className="min-h-screen bg-surface-page text-surface-text">
       {/* Sticky Progress & Control Bar */}
-      <div className="sticky top-0 z-50 border-b border-teal/20 bg-white/95 px-4 py-3 shadow-soft backdrop-blur-md sm:px-8">
+      <div className="sticky top-0 z-50 border-b border-surface-border bg-surface-card/95 px-4 py-3 shadow-soft backdrop-blur-md sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="font-display font-bold text-ink">Scroll Engine Demo</span>
-            <span className="rounded-chip bg-teal-soft px-2.5 py-0.5 text-xs font-semibold text-teal">
+            <span className="font-display font-bold text-surface-heading">Scroll Engine Demo</span>
+            <span className="rounded-chip bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-text">
               /dev/scroll
             </span>
             <span
@@ -115,21 +115,21 @@ function ScrollDevContent() {
             <button
               type="button"
               onClick={() => scrollTo('#section-1')}
-              className="rounded-chip border border-teal/20 bg-sand px-3 py-1 font-semibold text-teal hover:bg-teal-soft"
+              className="rounded-chip border border-surface-border bg-surface-page px-3 py-1 font-semibold text-brand-text hover:bg-teal-soft"
             >
               Scene 1
             </button>
             <button
               type="button"
               onClick={() => scrollTo('#section-2')}
-              className="rounded-chip border border-teal/20 bg-sand px-3 py-1 font-semibold text-teal hover:bg-teal-soft"
+              className="rounded-chip border border-surface-border bg-surface-page px-3 py-1 font-semibold text-brand-text hover:bg-teal-soft"
             >
               Scene 2
             </button>
             <button
               type="button"
               onClick={() => scrollTo('#section-3')}
-              className="rounded-chip border border-teal/20 bg-sand px-3 py-1 font-semibold text-teal hover:bg-teal-soft"
+              className="rounded-chip border border-surface-border bg-surface-page px-3 py-1 font-semibold text-brand-text hover:bg-teal-soft"
             >
               Scene 3
             </button>
@@ -150,12 +150,12 @@ function ScrollDevContent() {
                 type="checkbox"
                 checked={overrideReduced}
                 onChange={(e) => setOverrideReduced(e.target.checked)}
-                className="rounded border-teal/30 text-teal focus:ring-teal"
+                className="rounded border-teal/30 text-brand-text focus:ring-teal"
               />
               <span>Simulate Reduced Motion</span>
             </label>
 
-            <div className="font-mono text-xs font-bold text-ink">
+            <div className="font-mono text-xs font-bold text-surface-heading">
               Progress: {Math.round(pageProgress * 100)}%
             </div>
           </div>
@@ -172,7 +172,7 @@ function ScrollDevContent() {
 
       {/* Intro Hero Section */}
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
-        <h1 className="font-display text-3xl font-extrabold text-ink sm:text-5xl">
+        <h1 className="font-display text-3xl font-extrabold text-surface-heading sm:text-5xl">
           GSAP + Lenis Scroll Engine
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base text-surface-muted leading-relaxed">
@@ -182,15 +182,15 @@ function ScrollDevContent() {
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs font-medium text-surface-muted">
-          <span className="flex items-center gap-1.5 rounded-card border border-teal/15 bg-white p-3 shadow-soft">
+          <span className="flex items-center gap-1.5 rounded-card border border-surface-border bg-surface-card p-3 shadow-soft">
             <CheckCircle2 className="h-4 w-4 text-leaf" />
             <span>Lenis Instance: {lenis ? 'Active' : 'Disabled (Reduced)'}</span>
           </span>
-          <span className="flex items-center gap-1.5 rounded-card border border-teal/15 bg-white p-3 shadow-soft">
-            <Sliders className="h-4 w-4 text-teal" />
+          <span className="flex items-center gap-1.5 rounded-card border border-surface-border bg-surface-card p-3 shadow-soft">
+            <Sliders className="h-4 w-4 text-brand-text" />
             <span>Viewport: {isMobile ? 'Mobile (<768px)' : 'Desktop (≥768px)'}</span>
           </span>
-          <span className="flex items-center gap-1.5 rounded-card border border-teal/15 bg-white p-3 shadow-soft">
+          <span className="flex items-center gap-1.5 rounded-card border border-surface-border bg-surface-card p-3 shadow-soft">
             <Layers className="h-4 w-4 text-amber" />
             <span>3 Pinned Scenes with Scrub 0.6</span>
           </span>
@@ -213,12 +213,12 @@ function ScrollDevContent() {
         className={`relative ${isReduced ? 'py-16' : 'min-h-[160vh]'}`}
       >
         <div className="pin-content flex min-h-screen flex-col items-center justify-center px-4">
-          <div className="pin-card mx-auto max-w-2xl rounded-card border-2 border-teal/20 bg-white p-8 shadow-soft-lg text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-chip bg-teal-soft text-teal shadow-soft">
+          <div className="pin-card mx-auto max-w-2xl rounded-card border-2 border-surface-border bg-surface-card p-8 shadow-soft-lg text-center">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-chip bg-brand-soft text-brand-text shadow-soft">
               <Sparkles className="h-7 w-7" />
             </div>
-            <span className="text-xs font-bold uppercase tracking-widest text-teal">Scene 1 / 3</span>
-            <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-text">Scene 1 / 3</span>
+            <h2 className="mt-2 font-display text-2xl font-bold text-surface-heading sm:text-3xl">
               Scene S1: The Scope Gap
             </h2>
             <p className="mt-3 text-sm text-surface-muted leading-relaxed">
@@ -226,7 +226,7 @@ function ScrollDevContent() {
               animates progress from 0% to 100%, and unpins seamlessly to transition to Scene 2.
             </p>
 
-            <div className="mt-6 overflow-hidden rounded-full bg-sand h-2 w-full border border-teal/10">
+            <div className="mt-6 overflow-hidden rounded-full bg-surface-page h-2 w-full border border-surface-border">
               <div className="pin-progress-bar h-full w-full origin-left bg-teal" />
             </div>
 
@@ -274,12 +274,12 @@ function ScrollDevContent() {
         className={`relative ${isReduced ? 'py-16' : 'min-h-[160vh]'}`}
       >
         <div className="pin-content flex min-h-screen flex-col items-center justify-center px-4">
-          <div className="pin-card mx-auto max-w-2xl rounded-card border-2 border-leaf/30 bg-white p-8 shadow-soft-lg text-center">
+          <div className="pin-card mx-auto max-w-2xl rounded-card border-2 border-leaf/30 bg-surface-card p-8 shadow-soft-lg text-center">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-chip bg-leaf/15 text-leaf shadow-soft">
               <Award className="h-7 w-7" />
             </div>
             <span className="text-xs font-bold uppercase tracking-widest text-leaf">Scene 3 / 3</span>
-            <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-bold text-surface-heading sm:text-3xl">
               Scene S3: The Impact Outcome
             </h2>
             <p className="mt-3 text-sm text-surface-muted leading-relaxed">
@@ -287,7 +287,7 @@ function ScrollDevContent() {
               navigation actions.
             </p>
 
-            <div className="mt-6 overflow-hidden rounded-full bg-sand h-2 w-full border border-leaf/20">
+            <div className="mt-6 overflow-hidden rounded-full bg-surface-page h-2 w-full border border-leaf/20">
               <div className="pin-progress-bar h-full w-full origin-left bg-leaf" />
             </div>
 
@@ -308,7 +308,7 @@ function ScrollDevContent() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-teal/10 bg-white py-12 text-center text-xs text-surface-muted">
+      <footer className="border-t border-surface-border bg-surface-card py-12 text-center text-xs text-surface-muted">
         <p>SkillBridge Scroll Engine &bull; Lenis + GSAP ScrollTrigger Integration</p>
         <p className="mt-1">
           Zero-dependency text splitting &bull; Single rAF animation ticker &bull; WCAG 2.2 AA Accessible

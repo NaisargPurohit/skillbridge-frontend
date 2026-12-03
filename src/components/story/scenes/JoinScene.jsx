@@ -57,7 +57,7 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
     <div
       ref={rootRef}
       data-testid="join-scene"
-      className="join-scene relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-sand px-4 py-16 text-ink selection:bg-teal-soft selection:text-teal sm:px-6 sm:py-24 lg:px-8"
+      className="join-scene relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-sand dark:bg-surface-page px-4 py-16 text-ink dark:text-surface-heading selection:bg-teal-soft selection:text-teal sm:px-6 sm:py-24 lg:px-8"
     >
       {/* Decorative ambient backdrop */}
       <div

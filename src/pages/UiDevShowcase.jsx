@@ -66,14 +66,14 @@ export function UiDevShowcase() {
   };
 
   return (
-    <div className="min-h-screen bg-sand text-surface-text overflow-x-hidden">
+    <div className="min-h-screen bg-surface-page text-surface-text overflow-x-hidden">
       <SkipLink targetId="showcase-main" />
 
       {/* Header */}
       <header className="bg-sand/90 sticky top-0 z-40 border-b border-surface-border px-4 py-3 sm:px-6 sm:py-4 shadow-soft backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-ink">
+            <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-surface-heading">
               SkillBridge UI Showcase
             </h1>
             <Badge variant="info">Development Route /dev/ui</Badge>
@@ -88,7 +88,7 @@ export function UiDevShowcase() {
       <main id="showcase-main" className="mx-auto max-w-7xl space-y-12 p-4 sm:p-10">
         {/* Buttons & IconButtons */}
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-ink">1. Buttons & Icon Buttons</h2>
+          <h2 className="font-display text-xl font-bold text-surface-heading">1. Buttons & Icon Buttons</h2>
           <Card className="space-y-6">
             <div>
               <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-surface-muted">
@@ -155,7 +155,7 @@ export function UiDevShowcase() {
 
         {/* Chips & Badges */}
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-ink">2. Chips & Status Badges</h2>
+          <h2 className="font-display text-xl font-bold text-surface-heading">2. Chips & Status Badges</h2>
           <Card className="space-y-6">
             <div>
               <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-surface-muted">
@@ -195,7 +195,7 @@ export function UiDevShowcase() {
 
         {/* Form Inputs */}
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-ink">3. Form Primitives</h2>
+          <h2 className="font-display text-xl font-bold text-surface-heading">3. Form Primitives</h2>
           <Card className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <Input
               label="Student Email"
@@ -247,7 +247,7 @@ export function UiDevShowcase() {
 
         {/* Interactive Complex Primitives */}
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-ink">
+          <h2 className="font-display text-xl font-bold text-surface-heading">
             4. Complex Interactive Controls (SkillPicker & StarRating)
           </h2>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -283,7 +283,7 @@ export function UiDevShowcase() {
 
         {/* Dialog, Toast & Tooltip */}
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-ink">
+          <h2 className="font-display text-xl font-bold text-surface-heading">
             5. Overlays, Dialogs & Toast System
           </h2>
           <Card className="space-y-6">
@@ -366,7 +366,7 @@ export function UiDevShowcase() {
 
         {/* Tabs & Stepper */}
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-ink">6. Tabs & Stepper Navigation</h2>
+          <h2 className="font-display text-xl font-bold text-surface-heading">6. Tabs & Stepper Navigation</h2>
           <Card className="space-y-8">
             <div>
               <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-surface-muted">
@@ -450,7 +450,7 @@ export function UiDevShowcase() {
 
         {/* ProgressRing, StatCards & Skeletons */}
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-ink">
+          <h2 className="font-display text-xl font-bold text-surface-heading">
             7. Visual Metrics, Progress Ring & Skeletons
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -476,7 +476,7 @@ export function UiDevShowcase() {
               <button
                 type="button"
                 onClick={() => setProgressVal((prev) => (prev >= 100 ? 20 : prev + 20))}
-                className="mt-3 text-xs font-semibold text-teal hover:underline"
+                className="mt-3 text-xs font-semibold text-brand-text hover:underline"
               >
                 Cycle Progress Value
               </button>
@@ -498,7 +498,7 @@ export function UiDevShowcase() {
 
         {/* Empty State */}
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-ink">8. Empty State Component</h2>
+          <h2 className="font-display text-xl font-bold text-surface-heading">8. Empty State Component</h2>
           <EmptyState
             title="No Active Applications"
             description="You haven't applied to any campus micro-work yet. Browse open opportunities to start earning SkillCoins."
@@ -512,7 +512,7 @@ export function UiDevShowcase() {
 
         {/* Dark Surface (Ink Scene) Variant Showcase */}
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-ink">
+          <h2 className="font-display text-xl font-bold text-surface-heading">
             9. Dark-Surface Variant (Ink Scenes Contrast)
           </h2>
           <div

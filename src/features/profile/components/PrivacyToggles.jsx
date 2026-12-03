@@ -25,7 +25,7 @@ export function PrivacyToggles({
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="font-display text-base font-bold text-ink">
+        <h2 className="font-display text-base font-bold text-surface-heading">
           Privacy &amp; Visibility Controls
         </h2>
         <p className="text-xs text-[#4B5563]">
@@ -33,17 +33,17 @@ export function PrivacyToggles({
         </p>
       </div>
 
-      <div className="space-y-4 rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+      <div className="space-y-4 rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
         {/* Toggle 1: Hide my profile from search */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-teal/20 bg-teal-soft text-[#0B5C55]">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-surface-border bg-brand-soft text-[#0B5C55]">
               <EyeOff className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="space-y-1">
               <label
                 htmlFor="toggle-hide-search"
-                className="text-sm font-semibold text-ink"
+                className="text-sm font-semibold text-surface-heading"
               >
                 Hide my profile from search
               </label>
@@ -55,8 +55,8 @@ export function PrivacyToggles({
           </div>
 
           <div className="flex items-center gap-2.5 self-end sm:self-center shrink-0">
-            {isUpdating && <Loader2 className="h-4 w-4 animate-spin text-teal" />}
-            <span className="text-xs font-bold text-ink" aria-hidden="true">
+            {isUpdating && <Loader2 className="h-4 w-4 animate-spin text-brand-text" />}
+            <span className="text-xs font-bold text-surface-heading" aria-hidden="true">
               {hideFromSearch ? 'On' : 'Off'}
             </span>
             <button
@@ -73,7 +73,7 @@ export function PrivacyToggles({
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-soft ring-0 transition duration-micro ${
+                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-card shadow-soft ring-0 transition duration-micro ${
                   hideFromSearch ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
@@ -81,18 +81,18 @@ export function PrivacyToggles({
           </div>
         </div>
 
-        <div className="border-t border-teal/10" />
+        <div className="border-t border-surface-border" />
 
         {/* Toggle 2: Make my Impact Passport public */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-teal/20 bg-teal-soft text-[#0B5C55]">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-surface-border bg-brand-soft text-[#0B5C55]">
               <Share2 className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="space-y-1">
               <label
                 htmlFor="toggle-passport-public"
-                className="text-sm font-semibold text-ink"
+                className="text-sm font-semibold text-surface-heading"
               >
                 Make my Impact Passport public
               </label>
@@ -106,7 +106,7 @@ export function PrivacyToggles({
                     to={`/passport/${passportId}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-text hover:underline"
                   >
                     <span>View your public passport</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -117,8 +117,8 @@ export function PrivacyToggles({
           </div>
 
           <div className="flex items-center gap-2.5 self-end sm:self-center shrink-0">
-            {isUpdating && <Loader2 className="h-4 w-4 animate-spin text-teal" />}
-            <span className="text-xs font-bold text-ink" aria-hidden="true">
+            {isUpdating && <Loader2 className="h-4 w-4 animate-spin text-brand-text" />}
+            <span className="text-xs font-bold text-surface-heading" aria-hidden="true">
               {passportPublic ? 'On' : 'Off'}
             </span>
             <button
@@ -135,7 +135,7 @@ export function PrivacyToggles({
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-soft ring-0 transition duration-micro ${
+                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-card shadow-soft ring-0 transition duration-micro ${
                   passportPublic ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />

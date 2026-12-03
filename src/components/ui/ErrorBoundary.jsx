@@ -42,12 +42,12 @@ export class ErrorBoundary extends React.Component {
           aria-live="assertive"
           className="flex min-h-[50vh] flex-col items-center justify-center p-6 text-center"
         >
-          <div className="border-teal/20 max-w-lg rounded-card border bg-white p-8 shadow-soft">
-            <div className="bg-amber/15 mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-[#B45309]">
+          <div className="max-w-lg rounded-card border border-surface-border bg-surface-card p-8 shadow-soft">
+            <div className="bg-amber/15 mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-[#B45309] dark:text-amber-300">
               <AlertTriangle className="h-8 w-8 text-amber" aria-hidden="true" />
             </div>
 
-            <h2 className="mb-2 font-display text-2xl font-bold text-ink">
+            <h2 className="mb-2 font-display text-2xl font-bold text-surface-heading">
               Something didn&apos;t go as planned
             </h2>
 
@@ -57,7 +57,7 @@ export class ErrorBoundary extends React.Component {
             </p>
 
             {this.state.error && process.env.NODE_ENV !== 'production' && (
-              <pre className="mt-4 max-h-32 overflow-auto rounded-card bg-sand p-3 text-left font-mono text-xs text-danger">
+              <pre className="mt-4 max-h-32 overflow-auto rounded-card bg-surface-mutedBg p-3 text-left font-mono text-xs text-danger dark:text-red-300">
                 {this.state.error.message || String(this.state.error)}
               </pre>
             )}

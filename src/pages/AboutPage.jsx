@@ -62,7 +62,7 @@ export function AboutPage() {
         <Badge variant="teal" size="sm" className="font-semibold uppercase tracking-wider">
           How SkillBridge Works
         </Badge>
-        <h1 className="font-display text-3xl font-extrabold text-ink sm:text-4xl lg:text-5xl">
+        <h1 className="font-display text-3xl font-extrabold text-surface-heading sm:text-4xl lg:text-5xl">
           Skills meet real campus work.
         </h1>
         <p className="font-body mx-auto max-w-2xl text-base text-surface-muted leading-relaxed sm:text-lg">
@@ -74,7 +74,7 @@ export function AboutPage() {
       {/* The 5 Steps */}
       <section aria-labelledby="workflow-heading" className="space-y-8">
         <div className="text-center sm:text-left">
-          <h2 id="workflow-heading" className="font-display text-2xl font-bold text-ink sm:text-3xl">
+          <h2 id="workflow-heading" className="font-display text-2xl font-bold text-surface-heading sm:text-3xl">
             The Five-Step Workflow
           </h2>
           <p className="mt-1 text-sm text-surface-muted">
@@ -88,11 +88,11 @@ export function AboutPage() {
             return (
               <Card
                 key={item.step}
-                className="relative flex flex-col justify-between border-teal/15 p-6 shadow-soft transition-all hover:border-teal/30"
+                className="relative flex flex-col justify-between border-surface-border p-6 shadow-soft transition-all hover:border-teal/30"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-2xl font-black text-teal">
+                    <span className="font-display text-2xl font-black text-brand-text">
                       {item.step}
                     </span>
                     <Badge variant="neutral" size="sm">
@@ -100,10 +100,10 @@ export function AboutPage() {
                     </Badge>
                   </div>
                   <div className="mt-4 flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-teal-soft text-teal">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-brand-soft text-brand-text">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="font-display text-lg font-bold text-ink">{item.title}</h3>
+                    <h3 className="font-display text-lg font-bold text-surface-heading">{item.title}</h3>
                   </div>
                   <p className="font-body mt-3 text-sm leading-relaxed text-surface-muted">
                     {item.desc}
@@ -116,10 +116,10 @@ export function AboutPage() {
       </section>
 
       {/* SkillCoins & Premium Fairness */}
-      <section aria-labelledby="economy-heading" className="rounded-card border border-teal/15 bg-white p-6 sm:p-8 shadow-soft space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-teal/10 pb-6">
+      <section aria-labelledby="economy-heading" className="rounded-card border border-surface-border bg-surface-card p-6 sm:p-8 shadow-soft space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-surface-border pb-6">
           <div>
-            <h2 id="economy-heading" className="font-display text-2xl font-bold text-ink">
+            <h2 id="economy-heading" className="font-display text-2xl font-bold text-surface-heading">
               SkillCoins &amp; Fair Access
             </h2>
             <p className="mt-1 text-sm text-surface-muted">
@@ -134,9 +134,9 @@ export function AboutPage() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="space-y-2 rounded-card bg-sand/60 p-4 border border-teal/10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-teal">Signup Grant</span>
-            <p className="font-display text-2xl font-bold text-ink">
+          <div className="space-y-2 rounded-card bg-sand/60 p-4 border border-surface-border">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-text">Signup Grant</span>
+            <p className="font-display text-2xl font-bold text-surface-heading">
               {ECONOMY.INITIAL_WELCOME_COINS} SkillCoins
             </p>
             <p className="text-xs text-surface-muted leading-relaxed">
@@ -144,9 +144,9 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="space-y-2 rounded-card bg-sand/60 p-4 border border-teal/10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-teal">Task Earnings</span>
-            <p className="font-display text-2xl font-bold text-ink">
+          <div className="space-y-2 rounded-card bg-sand/60 p-4 border border-surface-border">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-text">Task Earnings</span>
+            <p className="font-display text-2xl font-bold text-surface-heading">
               +{ECONOMY.TASK_COMPLETED_REWARD} to +{ECONOMY.TASK_COMPLETED_REWARD + ECONOMY.RATING_BONUS_REWARD} Coins
             </p>
             <p className="text-xs text-surface-muted leading-relaxed">
@@ -154,9 +154,9 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="space-y-2 rounded-card bg-sand/60 p-4 border border-teal/10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-teal">Earned Premium</span>
-            <p className="font-display text-2xl font-bold text-ink">
+          <div className="space-y-2 rounded-card bg-sand/60 p-4 border border-surface-border">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-text">Earned Premium</span>
+            <p className="font-display text-2xl font-bold text-surface-heading">
               {ECONOMY.PREMIUM_7_DAYS_COST} / {ECONOMY.PREMIUM_30_DAYS_COST} Coins
             </p>
             <p className="text-xs text-surface-muted leading-relaxed">
@@ -165,7 +165,7 @@ export function AboutPage() {
           </div>
         </div>
 
-        <div className="rounded-card bg-teal/5 p-4 text-xs text-surface-muted space-y-1 border border-teal/15">
+        <div className="rounded-card bg-teal/5 p-4 text-xs text-surface-muted space-y-1 border border-surface-border">
           <p className="font-semibold text-teal-800">
             Plain language promise:
           </p>
@@ -179,7 +179,7 @@ export function AboutPage() {
       {/* What We Do Not Do */}
       <section aria-labelledby="limits-heading" className="space-y-6">
         <div>
-          <h2 id="limits-heading" className="font-display text-2xl font-bold text-ink">
+          <h2 id="limits-heading" className="font-display text-2xl font-bold text-surface-heading">
             What SkillBridge Does Not Do
           </h2>
           <p className="mt-1 text-sm text-surface-muted">
@@ -188,12 +188,12 @@ export function AboutPage() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2">
-          <div className="flex gap-4 rounded-card border border-teal/15 bg-white p-6 shadow-soft">
+          <div className="flex gap-4 rounded-card border border-surface-border bg-surface-card p-6 shadow-soft">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-danger/10 text-danger">
               <Ban className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="space-y-1">
-              <h3 className="font-display text-base font-bold text-ink">No Financial Payments</h3>
+              <h3 className="font-display text-base font-bold text-surface-heading">No Financial Payments</h3>
               <p className="text-sm text-surface-muted leading-relaxed">
                 SkillBridge does not process payments, bank transfers, or cash payouts. All rewards are virtual
                 SkillCoins. We never ask for credit cards or banking credentials.
@@ -201,12 +201,12 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="flex gap-4 rounded-card border border-teal/15 bg-white p-6 shadow-soft">
+          <div className="flex gap-4 rounded-card border border-surface-border bg-surface-card p-6 shadow-soft">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-danger/10 text-danger">
               <ExternalLink className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="space-y-1">
-              <h3 className="font-display text-base font-bold text-ink">No Direct File Uploads</h3>
+              <h3 className="font-display text-base font-bold text-surface-heading">No Direct File Uploads</h3>
               <p className="text-sm text-surface-muted leading-relaxed">
                 SkillBridge does not host file uploads. Students submit deliverables via external links
                 (Google Drive, GitHub, Figma). You retain full ownership and access control of your files.
@@ -217,12 +217,12 @@ export function AboutPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-card border border-teal/20 bg-teal-soft/40 p-8">
+      <section className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-card border border-surface-border bg-teal-soft/40 p-8">
         <div className="space-y-1 text-center sm:text-left">
-          <h2 className="font-display text-xl font-bold text-ink">
+          <h2 className="font-display text-xl font-bold text-surface-heading">
             Ready to explore verified campus tasks?
           </h2>
-          <p className="text-sm text-ink/80">
+          <p className="text-sm text-surface-text">
             Find micro-work that matches your course skills today.
           </p>
         </div>

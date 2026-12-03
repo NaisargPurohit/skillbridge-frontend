@@ -29,7 +29,7 @@ export function ChatMessage({ message, onRetry, isSending = false }) {
         ) : (
           <>
             <span>You</span>
-            <div className="bg-sand-dark flex h-4 w-4 items-center justify-center rounded-full text-ink">
+            <div className="bg-sand-dark flex h-4 w-4 items-center justify-center rounded-full text-surface-heading">
               <User className="h-2.5 w-2.5" aria-hidden="true" />
             </div>
           </>
@@ -40,9 +40,9 @@ export function ChatMessage({ message, onRetry, isSending = false }) {
       <div
         className={`max-w-[85%] break-words rounded-card px-3.5 py-2.5 text-xs leading-relaxed shadow-soft sm:text-sm ${
           isError
-            ? 'border-danger/30 bg-danger/10 border text-ink'
+            ? 'border-danger/30 bg-danger/10 border text-surface-heading'
             : isAssistant
-              ? 'border-teal/15 border bg-white text-ink'
+              ? 'border-surface-border border bg-surface-card text-surface-heading'
               : 'bg-teal text-white'
         }`}
       >
@@ -61,7 +61,7 @@ export function ChatMessage({ message, onRetry, isSending = false }) {
               type="button"
               onClick={() => onRetry(message.retryText, message.id)}
               disabled={isSending}
-              className="border-teal/30 shadow-xs hover:text-teal-dark inline-flex items-center gap-1.5 rounded-chip border bg-white px-2.5 py-1 text-xs font-semibold text-teal transition-colors hover:bg-teal-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:opacity-50"
+              className="border-teal/30 shadow-xs hover:text-teal-dark inline-flex items-center gap-1.5 rounded-chip border bg-surface-card px-2.5 py-1 text-xs font-semibold text-brand-text transition-colors hover:bg-teal-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:opacity-50"
             >
               <RefreshCw
                 className={`h-3 w-3 shrink-0 ${isSending ? 'animate-spin' : ''}`}

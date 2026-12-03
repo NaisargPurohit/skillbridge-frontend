@@ -18,9 +18,9 @@ export function Card({
   ...props
 }) {
   const variantStyles = {
-    default: 'bg-white text-surface-text border border-surface-border shadow-soft',
+    default: 'bg-surface-card text-surface-text border border-surface-border shadow-soft',
     ink: 'bg-[#132B29] text-sand border border-teal-soft/20 shadow-ink',
-    muted: 'bg-sand/60 text-surface-text border border-surface-border/80 shadow-soft',
+    muted: 'bg-surface-mutedBg text-surface-text border border-surface-border/80 shadow-soft',
   };
 
   const interactiveStyles = interactive

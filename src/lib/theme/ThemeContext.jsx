@@ -33,7 +33,7 @@ function writeStoredTheme(theme) {
 function getSystemTheme() {
   try {
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-      return Boolean(window.matchMedia(DARK_QUERY)?.matches) ? 'dark' : 'light';
+      return window.matchMedia(DARK_QUERY)?.matches ? 'dark' : 'light';
     }
   } catch {
     // Ignore matchMedia errors
