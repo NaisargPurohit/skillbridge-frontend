@@ -516,3 +516,19 @@ Pragati's head sits roughly between 45% and 75% of the frame width ($X \in [614.
 2. **Mock LLM Mode**: Live E2E runs with `LLM_PROVIDER=mock`; AI response text and token metrics are deterministic mock values rather than live Gemini/OpenAI outputs.
 3. **Story Scene Placeholders**: `npm run assets:check` reports 4 production scenes (`S0`, `S1`, `S5`, `S9`) and 6 procedural placeholder scenes (`S2`, `S3`, `S4`, `S6`, `S7`, `S8`).
 4. **Cross-Origin `Idempotency-Key` CORS Header**: Backend `src/middleware/security.js:48` omits `Idempotency-Key` from CORS `allowedHeaders`, so cross-origin `POST /api/premium/purchase` in live Flow 12 forwards the request via Playwright `page.route` (same-origin production deployments are unaffected).
+
+---
+
+## 13. Round 7: UI Polish, Dark Mode Audit, Particle Footer & Live Verification
+
+**Audit Date**: 2026-12-04
+**Branch**: `feat/ui-polish` (base `1ad7e1b`)
+
+### 13.1 Summary of Changes & Verification
+- **Sticky Navbar (`e2e/sticky-navbar.spec.js`)**: Verified across `/`, `/tasks`, `/dashboard`, `/requester`, and `/admin` after 1500px scroll, plus SkipLink focus and `scroll-padding-top: 4rem` (5/5 passed).
+- **Dark Mode & Axe Contrast (`e2e/theme-axe.spec.js`, `e2e/scene-contrast.spec.js`)**: All 34 routes verified in both `light` and `dark` modes (68 route checks, 0 serious/critical axe violations). `ThemeSwitch` unit tests (`src/lib/theme/__tests__/ThemeSwitch.test.jsx`: 5/5 passed) and `storageAudit.test.js` (allowlisting `sb_theme` only) passed.
+- **Unit & Integration Suite**: 66/66 test files passed, 506/506 tests passed. ESLint: 0 errors, 0 warnings.
+- **Production Build & Assets**: 2882 modules built; `ParticleText` isolated in lazy chunk `ParticleText-BQKojHtd.js` (`13.07 kB` / `5.60 kB` gzip); `npm run assets:check` passed (4 production, 6 placeholders, 0 failed).
+- **Mock Playwright Suite**: 180/180 Chromium tests passed; 44 `@key-flow` tests on Firefox/WebKit timed out at 30s against local Vite dev server.
+- **Live Backend Suite (`e2e-live/live-smoke.spec.js`)**: Run 1: 20 passed, 1 skipped (42.7s); Run 2: 20 passed, 1 skipped (40.2s) against `skillbridge-backend` + `MongoMemoryReplSet` + `LLM_PROVIDER=mock`.
+- **Lighthouse (Production Preview `/`)**: Mobile Perf 46 -> 46 (0-point delta, LCP 4.8 s -> 5.5 s, TBT 2,020 ms -> 4,240 ms, CLS 0 -> 0); Desktop Perf 92 -> 82 (LCP 1.2 s -> 1.2 s, TBT 140 ms -> 280 ms, CLS 0 -> 0).

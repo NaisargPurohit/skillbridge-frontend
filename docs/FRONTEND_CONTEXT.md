@@ -12,8 +12,18 @@ voice is warm, hopeful and plain-spoken. No jargon.
 - Metaphor: a bridge between skills and real work.
 - Colours (define as CSS variables and Tailwind tokens): ink #0B1F1D, teal
   #0F766E, teal-soft #CCFBF1, sand #FAF7F2, amber #F59E0B (coins and premium),
-  leaf #16A34A (Green Tasks), text #1F2937, muted #6B7280, danger #DC2626.
-  Landing scenes alternate dark (ink) and light (sand) backgrounds.
+  leaf #16A34A (Green Tasks), text #1F2937, muted #4B5563, danger #B91C1C.
+  Landing scenes alternate dark (ink) and light (sand/surface-page) backgrounds.
+- Dark Mode & ThemeSwitch: Tailwind `darkMode: 'class'` on `<html>` driven by
+  `ThemeContext` (`src/lib/theme/ThemeContext.jsx`) and `ThemeSwitch`
+  (`src/components/ui/ThemeSwitch.jsx`) on every navbar. Semantic surface tokens
+  (`--surface-page`, `--surface-bg`, `--surface-card`, `--surface-muted-bg`,
+  `--surface-border`, `--surface-text`, `--surface-heading`, `--surface-muted`,
+  `--color-brand-text`, `--color-focus`, `--chart-*`) adapt automatically in
+  `html.dark`. Initial theme follows `prefers-color-scheme` via an inline
+  no-flash script in `index.html`; manual toggles persist ONLY the
+  non-identifying `sb_theme` (`"light"` | `"dark"`) key in `localStorage`
+  (allowlisted in `storageAudit.test.js`, wrapped in `try/catch`).
 - Fonts: Fraunces (display headings) and DM Sans (body), each with a system
   fallback. Tabular numerals for counters.
 - Shapes: 16px card radius, pill chips, soft shadows, 8px spacing grid.

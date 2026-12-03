@@ -61,8 +61,8 @@ export function AccessibilityPage() {
               <span>High Color Contrast &amp; Non-Color Cues</span>
             </div>
             <p className="text-xs text-surface-muted leading-relaxed">
-              We aim for text contrast of at least 4.5:1 against all backgrounds and test every release with
-              automated audits. Statuses use icons and text labels in addition to color.
+              We aim for text contrast of at least 4.5:1 against all backgrounds in both light and dark modes
+              and test every release with automated audits. Statuses use icons and text labels in addition to color.
             </p>
           </Card>
 
@@ -84,6 +84,7 @@ export function AccessibilityPage() {
             </div>
             <p className="text-xs text-surface-muted leading-relaxed">
               A skip link is provided at the very top of each page. Semantic landmarks (header, nav, main, footer)
+              and sticky navigation with scroll-padding-top keep focused elements unobscured (WCAG 2.2) and
               facilitate rapid screen reader navigation.
             </p>
           </Card>
