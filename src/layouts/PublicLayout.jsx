@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { SkipLink } from '../components/ui/SkipLink.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { CoinChip } from '../components/ui/CoinChip.jsx';
 import { useAuth } from '../features/auth/useAuth.js';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight, Menu, X } from 'lucide-react';
 
 /**
  * PublicLayout serves the landing page, documentation, and static public pages.
@@ -13,6 +13,19 @@ export function PublicLayout() {
   const { isAuthenticated, coins } = useAuth();
   const location = useLocation();
   const isLanding = location.pathname === '/';
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   if (isLanding) {
     return <Outlet />;
@@ -37,21 +50,38 @@ export function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-sand text-surface-text selection:bg-teal-soft selection:text-teal">
       {/* Public Header */}
-      <header className="sticky top-0 z-40 border-b border-teal/10 bg-sand/90 backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-40 border-b bg-sand/90 backdrop-blur-md transition-shadow duration-micro ${
+          scrolled ? 'border-teal/20 shadow-soft' : 'border-teal/10'
+        }`}
+      >
         <SkipLink targetId="main-content" />
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Brand Logo */}
-          <Link
-            to="/"
-            className="flex items-center gap-2.5 rounded-card p-1 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-          >
-            <div className="bg-teal flex h-9 w-9 items-center justify-center rounded-chip text-sand shadow-soft">
-              <Sparkles className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <span className="font-display text-xl font-bold tracking-tight text-ink">
-              SkillBridge
-            </span>
-          </Link>
+          <div className="flex items-center gap-2">
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="rounded-card p-2 text-surface-muted hover:bg-teal/10 md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+
+            {/* Brand Logo */}
+            <Link
+              to="/"
+              className="flex items-center gap-2.5 rounded-card p-1 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+            >
+              <div className="bg-teal flex h-9 w-9 items-center justify-center rounded-chip text-sand shadow-soft">
+                <Sparkles className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <span className="font-display text-xl font-bold tracking-tight text-ink">
+                SkillBridge
+              </span>
+            </Link>
+          </div>
 
           {/* Navigation */}
           <nav aria-label="Main Navigation" className="hidden items-center gap-6 md:flex">
@@ -98,10 +128,38 @@ export function PublicLayout() {
             )}
           </div>
         </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile Navigation"
+            className="border-t border-teal/10 bg-sand/95 px-4 py-3 backdrop-blur-md md:hidden"
+          >
+            <div className="flex flex-col space-y-1">
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`rounded-card px-3 py-2 text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-teal-soft font-semibold text-teal'
+                        : 'text-surface-muted hover:bg-teal/10 hover:text-ink'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        )}
       </header>
 
       {/* Page Content */}
-      <main id="main-content" className="flex-1 focus:outline-none">
+      <main id="main-content" tabIndex="-1" className="flex-1 focus:outline-none">
         <Outlet />
       </main>
 

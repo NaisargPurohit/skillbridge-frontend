@@ -9,6 +9,7 @@
     background-color: var(--color-sand);
     color: var(--color-text);
     scroll-behavior: auto;
+    scroll-padding-top: 4rem;
   }
 
   body {

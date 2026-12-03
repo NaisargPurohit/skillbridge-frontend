@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Preloader } from '../components/story/Preloader.jsx';
 import { ProgressRail } from '../components/story/ProgressRail.jsx';
 import { Scene } from '../components/story/Scene.jsx';
 import { StoryFooter } from '../components/story/StoryFooter.jsx';
+import { HeroNavbar } from '../components/story/scenes/HeroScene.jsx';
+import { SkipLink } from '../components/ui/SkipLink.jsx';
 import { sceneRegistry } from '../components/story/sceneRegistry.js';
 import { useRefreshOnReady } from '../lib/scroll/useRefreshOnReady.js';
 import { ScrollProvider } from '../lib/scroll/ScrollProvider.jsx';
@@ -24,11 +26,30 @@ import { ScrollProvider } from '../lib/scroll/ScrollProvider.jsx';
 function LandingContent() {
   // Re-calculate ScrollTrigger triggers once fonts and resources are ready
   useRefreshOnReady();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <div className="landing-story relative min-h-screen bg-ink text-sand selection:bg-teal-soft selection:text-teal">
       {/* Preloader overlay (skipped under prefers-reduced-motion) */}
       <Preloader />
+
+      {/* Sticky / Fixed Landing Navbar across all story scenes */}
+      <header
+        data-testid="landing-navbar"
+        className={`hero-navbar fixed top-0 left-0 right-0 z-40 w-full border-b bg-ink/85 backdrop-blur-md transition-shadow duration-micro ${
+          scrolled ? 'border-sand/20 shadow-ink' : 'border-sand/10'
+        }`}
+      >
+        <SkipLink targetId="main-content" />
+        <HeroNavbar />
+      </header>
 
       {/* Story Progress Rail */}
       <ProgressRail scenes={sceneRegistry} />
@@ -36,7 +57,11 @@ function LandingContent() {
       {/* Main Story Container */}
       <main id="main-content" tabIndex="-1" className="relative outline-none">
         {sceneRegistry.map((scene) => (
-          <Scene key={scene.id} scene={scene} />
+          <Scene
+            key={scene.id}
+            scene={scene}
+            {...(scene.id === 'hero' ? { renderNavbar: false } : {})}
+          />
         ))}
       </main>
 

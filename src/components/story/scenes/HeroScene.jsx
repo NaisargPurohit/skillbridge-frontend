@@ -143,12 +143,14 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
       {/* Shared SceneScrim container */}
       <SceneScrim variant="hero" overlayTestId="hero-scene-overlay" reduced={isReduced} />
 
-      {/* Navbar with logo, Login and Sign up */}
-      {renderNavbar && (
+      {/* Navbar with logo, Login and Sign up (or spacer when rendered by LandingPage) */}
+      {renderNavbar ? (
         <header className="hero-navbar relative z-20 w-full border-b border-sand/10 bg-ink/85 backdrop-blur-md">
           <SkipLink targetId="main-content" />
           <HeroNavbar />
         </header>
+      ) : (
+        <div className="h-16 shrink-0" aria-hidden="true" />
       )}
 
       {/* Main Hero Content */}

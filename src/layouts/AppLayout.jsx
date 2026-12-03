@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { SkipLink } from '../components/ui/SkipLink.jsx';
 import { PremiumBadge } from '../components/ui/PremiumBadge.jsx';
@@ -46,6 +46,14 @@ export function AppLayout() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleLogout = async () => {
     await logout();
@@ -154,10 +162,11 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-screen bg-sand text-surface-text">
+      <SkipLink targetId="app-content" />
       {/* Desktop Sidebar */}
       <aside
         aria-label="Sidebar Navigation"
-        className="hidden w-64 shrink-0 flex-col border-r border-teal/10 bg-white md:flex"
+        className="hidden w-64 shrink-0 flex-col border-r border-teal/10 bg-white md:sticky md:top-0 md:flex md:h-screen md:overflow-y-auto"
       >
         {/* Brand header */}
         <div className="flex h-16 items-center gap-2.5 border-b border-teal/10 px-6">
@@ -236,10 +245,13 @@ export function AppLayout() {
       </aside>
 
       {/* Main Container */}
-      <div className="flex flex-1 flex-col overflow-hidden">
+      <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Navbar */}
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-teal/10 bg-white/95 px-4 backdrop-blur-md sm:px-6">
-          <SkipLink targetId="app-content" />
+        <header
+          className={`sticky top-0 z-40 flex h-16 shrink-0 items-center justify-between border-b bg-white/95 px-4 backdrop-blur-md transition-shadow duration-micro sm:px-6 ${
+            scrolled ? 'border-teal/20 shadow-soft' : 'border-teal/10'
+          }`}
+        >
           <div className="flex items-center gap-3">
             {/* Mobile Menu Toggle Button */}
             <button
@@ -402,7 +414,7 @@ export function AppLayout() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation Drawer"
-            className="border-b border-teal/10 bg-white p-4 shadow-soft md:hidden"
+            className="fixed inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-teal/10 bg-white p-4 shadow-soft md:hidden"
           >
             <nav className="space-y-1">
               {navItems.map((item) => {
@@ -438,7 +450,7 @@ export function AppLayout() {
         )}
 
         {/* Dynamic App Content */}
-        <main id="app-content" className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 focus:outline-none">
+        <main id="app-content" tabIndex="-1" className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 focus:outline-none">
           <Outlet />
         </main>
       </div>
