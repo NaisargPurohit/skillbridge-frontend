@@ -3,6 +3,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 import { SkipLink } from '../components/ui/SkipLink.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { CoinChip } from '../components/ui/CoinChip.jsx';
+import { ThemeSwitch } from '../components/ui/ThemeSwitch.jsx';
 import { useAuth } from '../features/auth/useAuth.js';
 import { Sparkles, ArrowRight, Menu, X } from 'lucide-react';
 
@@ -48,11 +49,11 @@ export function PublicLayout() {
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-sand text-surface-text selection:bg-teal-soft selection:text-teal">
+    <div className="flex min-h-screen flex-col bg-surface-page text-surface-text selection:bg-teal-soft selection:text-teal">
       {/* Public Header */}
       <header
-        className={`sticky top-0 z-40 border-b bg-sand/90 backdrop-blur-md transition-shadow duration-micro ${
-          scrolled ? 'border-teal/20 shadow-soft' : 'border-teal/10'
+        className={`sticky top-0 z-40 border-b bg-surface-page/90 backdrop-blur-md transition-shadow duration-micro ${
+          scrolled ? 'border-surface-border shadow-soft' : 'border-surface-border/70'
         }`}
       >
         <SkipLink targetId="main-content" />
@@ -64,7 +65,7 @@ export function PublicLayout() {
               aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="rounded-card p-2 text-surface-muted hover:bg-teal/10 md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="rounded-card p-2 text-surface-muted hover:bg-surface-mutedBg md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -72,12 +73,12 @@ export function PublicLayout() {
             {/* Brand Logo */}
             <Link
               to="/"
-              className="flex items-center gap-2.5 rounded-card p-1 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="flex items-center gap-2.5 rounded-card p-1 text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               <div className="bg-teal flex h-9 w-9 items-center justify-center rounded-chip text-sand shadow-soft">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </div>
-              <span className="font-display text-xl font-bold tracking-tight text-ink">
+              <span className="font-display text-xl font-bold tracking-tight text-surface-heading">
                 SkillBridge
               </span>
             </Link>
@@ -91,8 +92,8 @@ export function PublicLayout() {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-teal ${
-                    isActive ? 'font-semibold text-teal' : 'text-surface-muted'
+                  className={`text-sm font-medium transition-colors hover:text-brand-text ${
+                    isActive ? 'font-semibold text-brand-text' : 'text-surface-muted'
                   }`}
                 >
                   {link.label}
@@ -102,7 +103,8 @@ export function PublicLayout() {
           </nav>
 
           {/* User / Auth Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <ThemeSwitch className="hidden sm:inline-flex" />
             {isAuthenticated ? (
               <div className="flex items-center gap-3">
                 <CoinChip amount={coins} size="sm" />
@@ -133,7 +135,7 @@ export function PublicLayout() {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile Navigation"
-            className="border-t border-teal/10 bg-sand/95 px-4 py-3 backdrop-blur-md md:hidden"
+            className="border-t border-surface-border bg-surface-card/95 px-4 py-3 backdrop-blur-md md:hidden"
           >
             <div className="flex flex-col space-y-1">
               {navLinks.map((link) => {
@@ -145,14 +147,18 @@ export function PublicLayout() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`rounded-card px-3 py-2 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-teal-soft font-semibold text-teal'
-                        : 'text-surface-muted hover:bg-teal/10 hover:text-ink'
+                        ? 'bg-brand-soft font-semibold text-brand-text'
+                        : 'text-surface-muted hover:bg-surface-mutedBg hover:text-surface-heading'
                     }`}
                   >
                     {link.label}
                   </Link>
                 );
               })}
+              <div className="mt-2 flex items-center justify-between border-t border-surface-border px-3 pt-3 sm:hidden">
+                <span className="text-sm font-medium text-surface-text">Dark mode</span>
+                <ThemeSwitch />
+              </div>
             </div>
           </nav>
         )}
@@ -164,11 +170,11 @@ export function PublicLayout() {
       </main>
 
       {/* Public Footer */}
-      <footer className="border-t border-teal/10 bg-white py-12 text-surface-muted">
+      <footer className="border-t border-surface-border bg-surface-card py-12 text-surface-muted">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-left">
-              <span className="font-display text-lg font-bold text-ink">SkillBridge</span>
+              <span className="font-display text-lg font-bold text-surface-heading">SkillBridge</span>
               <p className="font-body max-w-md text-xs leading-relaxed text-surface-muted">
                 A verified campus micro-work bridge connecting student potential with real-world
                 campus impact. Earn SkillCoins and build a verifiable Impact Passport.
@@ -180,7 +186,7 @@ export function PublicLayout() {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className="transition-colors hover:text-teal hover:underline focus-visible:outline-none focus-visible:underline"
+                  className="transition-colors hover:text-brand-text hover:underline focus-visible:outline-none focus-visible:underline"
                 >
                   {link.label}
                 </Link>
@@ -188,7 +194,7 @@ export function PublicLayout() {
             </nav>
           </div>
 
-          <div className="mt-8 border-t border-teal/10 pt-6 text-center text-xs text-surface-muted">
+          <div className="mt-8 border-t border-surface-border pt-6 text-center text-xs text-surface-muted">
             <p>&copy; {new Date().getFullYear()} SkillBridge. All rights reserved.</p>
           </div>
         </div>

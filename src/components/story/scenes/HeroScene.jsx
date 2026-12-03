@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../ui/Button.jsx';
 import { SkipLink } from '../../ui/SkipLink.jsx';
+import { ThemeSwitch } from '../../ui/ThemeSwitch.jsx';
 import { LoopVideo } from '../LoopVideo.jsx';
 import { SceneScrim, CaptionPlate } from '../SceneScrim.jsx';
 import { splitText } from '../../../lib/gsap/splitText.js';
@@ -33,8 +34,9 @@ export function HeroNavbar({ className = '' }) {
         </span>
       </Link>
 
-      {/* Auth Actions */}
-      <div className="flex items-center gap-3">
+      {/* Auth Actions & Theme Switch */}
+      <div className="flex items-center gap-2.5 sm:gap-3">
+        <ThemeSwitch />
         <Link to="/login">
           <Button
             variant="ghost-light"

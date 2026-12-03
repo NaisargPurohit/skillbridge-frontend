@@ -6,6 +6,7 @@ import { ToastProvider } from '../components/ui/Toast.jsx';
 import { GlobalApiToast } from '../components/ui/GlobalApiToast.jsx';
 import { CookieNotice } from '../components/ui/CookieNotice.jsx';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary.jsx';
+import { ThemeProvider } from '../lib/theme/ThemeContext.jsx';
 
 /**
  * AppProviders composes global state, network queries, authentication,
@@ -14,15 +15,17 @@ import { ErrorBoundary } from '../components/ui/ErrorBoundary.jsx';
 export function AppProviders({ children }) {
   return (
     <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <AuthProvider>
-          <ToastProvider>
-            <GlobalApiToast />
-            {children}
-            <CookieNotice />
-          </ToastProvider>
-        </AuthProvider>
-      </QueryClientProvider>
+      <ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>
+            <ToastProvider>
+              <GlobalApiToast />
+              {children}
+              <CookieNotice />
+            </ToastProvider>
+          </AuthProvider>
+        </QueryClientProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }
