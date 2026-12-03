@@ -42,7 +42,7 @@ export function LlmUsageTab() {
         role="alert"
         className="border-danger/20 bg-danger/5 rounded-card border p-6 text-center"
       >
-        <p className="font-body text-sm font-medium text-danger">
+        <p className="font-body text-sm font-medium text-danger dark:text-red-400">
           {error?.message || 'Failed to load AI usage metrics.'}
         </p>
         <Button
@@ -120,7 +120,7 @@ export function LlmUsageTab() {
         <StatCard
           label="Estimated Cost"
           value={summary.estimatedCost || '$0.00'}
-          icon={<DollarSign className="h-5 w-5 text-leaf" />}
+          icon={<DollarSign className="h-5 w-5 text-[#15803d] dark:text-green-400" />}
         />
         <StatCard
           label="Fallback Rate"
@@ -141,13 +141,13 @@ export function LlmUsageTab() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-lg border border-surface-border bg-sand/30 p-3.5">
+          <div className="rounded-lg border border-surface-border bg-surface-mutedBg p-3.5">
             <span className="text-xs font-medium text-surface-muted">Platform Cost (INR)</span>
             <p className="mt-1 text-xl font-bold text-surface-heading">₹{totals.costINR?.toFixed(2) || '0.05'}</p>
             <span className="mt-0.5 block text-[11px] text-surface-muted">All-time campus volume</span>
           </div>
 
-          <div className="rounded-lg border border-surface-border bg-sand/30 p-3.5">
+          <div className="rounded-lg border border-surface-border bg-surface-mutedBg p-3.5">
             <span className="text-xs font-medium text-surface-muted">Total Tokens Processed</span>
             <p className="mt-1 text-xl font-bold text-surface-heading">{totals.totalTokens?.toLocaleString() || '20,000'}</p>
             <span className="mt-0.5 block text-[11px] text-surface-muted">
@@ -155,13 +155,13 @@ export function LlmUsageTab() {
             </span>
           </div>
 
-          <div className="rounded-lg border border-surface-border bg-sand/30 p-3.5">
+          <div className="rounded-lg border border-surface-border bg-surface-mutedBg p-3.5">
             <span className="text-xs font-medium text-surface-muted">Semantic Cache Hit Rate</span>
             <p className="mt-1 text-xl font-bold text-brand-text">{((totals.cacheHitRate || 0) * 100).toFixed(0)}%</p>
             <span className="mt-0.5 block text-[11px] text-surface-muted">Zero-cost repeated prompts</span>
           </div>
 
-          <div className="rounded-lg border border-surface-border bg-sand/30 p-3.5">
+          <div className="rounded-lg border border-surface-border bg-surface-mutedBg p-3.5">
             <span className="text-xs font-medium text-surface-muted">Inference Latency</span>
             <p className="mt-1 text-xl font-bold text-surface-heading">{latency.p50}ms <span className="text-xs font-normal text-surface-muted">p50</span></p>
             <span className="mt-0.5 block text-[11px] text-surface-muted">p95: {latency.p95}ms SLA</span>
@@ -270,7 +270,7 @@ export function LlmUsageTab() {
           {modelBreakdown.map((item) => (
             <div
               key={item.model}
-              className="bg-sand/40 flex flex-col justify-between rounded-lg border border-surface-border p-3.5"
+              className="bg-surface-mutedBg flex flex-col justify-between rounded-lg border border-surface-border p-3.5"
             >
               <div className="flex items-center justify-between">
                 <span className="truncate text-xs font-semibold text-surface-heading">{item.model}</span>

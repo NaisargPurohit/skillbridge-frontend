@@ -89,7 +89,7 @@ export function RequesterDashboard() {
         role="alert"
         className="rounded-card border border-danger/20 bg-danger/5 p-6 text-center"
       >
-        <p className="font-body text-sm font-medium text-danger">
+        <p className="font-body text-sm font-medium text-danger dark:text-red-400">
           {error?.message || 'Failed to load requester dashboard.'}
         </p>
         <Button variant="outline" size="sm" onClick={() => refetch()} className="mt-4">
@@ -127,7 +127,7 @@ export function RequesterDashboard() {
                 Organisation Host
               </Badge>
             </div>
-            <p className="font-body text-sm text-[#4B5563] mt-1.5">
+            <p className="font-body text-sm text-[#4B5563] dark:text-surface-muted mt-1.5">
               Manage {org?.name || 'your campus organisation'}&apos;s micro-tasks, review student deliverables, and evaluate applicants.
             </p>
           </div>
@@ -151,7 +151,7 @@ export function RequesterDashboard() {
         <div className="mt-6 border-t border-surface-border pt-4">
           {orgStatus === 'verified' && (
             <div className="flex items-center justify-between rounded-chip border border-leaf/30 bg-leaf/10 px-4 py-2 text-xs">
-              <div className="flex items-center gap-2 font-semibold text-[#166534] dark:text-leaf">
+              <div className="flex items-center gap-2 font-semibold text-[#166534] dark:text-[#15803d] dark:text-green-400">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>Verified Organisation: {org?.name}</span>
               </div>
@@ -175,11 +175,11 @@ export function RequesterDashboard() {
 
           {orgStatus === 'rejected' && (
             <div className="flex items-center justify-between rounded-chip border border-danger/30 bg-danger/10 px-4 py-2 text-xs">
-              <div className="flex items-center gap-2 font-semibold text-danger">
+              <div className="flex items-center gap-2 font-semibold text-danger dark:text-red-400">
                 <AlertTriangle className="h-4 w-4 shrink-0" />
                 <span>Verification Rejected: {org?.rejectionReason || 'Requires revisions.'}</span>
               </div>
-              <Link to="/requester/organisation" className="font-bold text-danger hover:underline">
+              <Link to="/requester/organisation" className="font-bold text-danger dark:text-red-400 hover:underline">
                 Update &amp; Resubmit &rarr;
               </Link>
             </div>
@@ -213,7 +213,7 @@ export function RequesterDashboard() {
         <StatCard
           label="Approved Impact"
           value={metrics.completedTasks}
-          icon={<CheckCircle2 className="h-5 w-5 text-leaf" />}
+          icon={<CheckCircle2 className="h-5 w-5 text-[#15803d] dark:text-green-400" />}
           description="Completed tasks"
         />
       </div>
@@ -257,7 +257,7 @@ export function RequesterDashboard() {
 
           {/* Feedback to Give */}
           {feedbackToGive.length > 0 && (
-            <Card className="border border-teal/25 bg-teal-soft/40 p-5 shadow-soft">
+            <Card className="border border-teal/25 bg-brand-soft p-5 shadow-soft">
               <div className="flex items-center justify-between border-b border-surface-border pb-3 mb-3">
                 <h2 className="font-display text-sm font-bold text-surface-heading flex items-center gap-2">
                   <MessageSquare className="h-4 w-4 text-brand-text" />
@@ -344,7 +344,7 @@ export function RequesterDashboard() {
               return (
                 <div
                   key={task.id}
-                  className="flex flex-col gap-3 rounded-card border border-surface-border bg-sand/20 p-4 transition-all duration-micro hover:border-teal/30 hover:bg-sand/40 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-card border border-surface-border bg-surface-mutedBg p-4 transition-all duration-micro hover:border-teal/30 hover:bg-surface-mutedBg sm:flex-row sm:items-center sm:justify-between"
                   data-testid={`task-row-${task.id}`}
                 >
                   <div className="space-y-1">
@@ -446,16 +446,16 @@ export function RequesterDashboard() {
         size="sm"
       >
         <div className="space-y-4">
-          <p className="text-sm text-[#4B5563]">
+          <p className="text-sm text-[#4B5563] dark:text-surface-muted">
             Are you sure you want to permanently delete draft project{' '}
             <strong className="text-surface-heading">{deleteDraftTarget?.title}</strong>?
           </p>
-          <p className="text-xs text-[#4B5563]">
+          <p className="text-xs text-[#4B5563] dark:text-surface-muted">
             This action cannot be undone. All draft Scope Clarity Card details will be removed.
           </p>
 
           {deleteError && (
-            <div role="alert" className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center gap-2">
+            <div role="alert" className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger dark:text-red-400 flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{deleteError}</span>
             </div>

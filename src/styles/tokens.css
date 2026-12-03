@@ -17,8 +17,8 @@
   --color-leaf-rgb: 22 163 74;
   --color-text: #1f2937;
   --color-muted: #6b7280;
-  --color-danger: #dc2626;
-  --color-danger-rgb: 220 38 38;
+  --color-danger: #b91c1c;
+  --color-danger-rgb: 185 28 28;
 
   /* Light surface tokens (default) */
   --surface-page: #faf7f2;
@@ -35,8 +35,8 @@
   --surface-text-rgb: 31 41 55;
   --surface-heading: #0b1f1d;
   --surface-heading-rgb: 11 31 29;
-  --surface-muted: #6b7280;
-  --surface-muted-rgb: 107 114 128;
+  --surface-muted: #4b5563;
+  --surface-muted-rgb: 75 85 99;
 
   /* Semantic brand & status tokens */
   --color-brand: #0f766e;

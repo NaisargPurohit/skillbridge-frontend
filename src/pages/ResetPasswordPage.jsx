@@ -94,7 +94,7 @@ export function ResetPasswordPage() {
             role="alert"
             className="space-y-4 rounded-card border border-danger/30 bg-danger/10 p-5 text-center"
           >
-            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-danger/20 text-danger">
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-danger/20 text-danger dark:text-red-400">
               <ShieldAlert className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -118,7 +118,7 @@ export function ResetPasswordPage() {
             role="status"
             className="space-y-4 rounded-card border border-leaf/30 bg-leaf/10 p-5 text-center"
           >
-            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-leaf/20 text-leaf">
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-leaf/20 text-[#15803d] dark:text-green-400">
               <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -141,7 +141,7 @@ export function ResetPasswordPage() {
             {formError && (
               <div
                 role="alert"
-                className="mb-4 flex items-center gap-2 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger"
+                className="mb-4 flex items-center gap-2 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger dark:text-red-400"
               >
                 <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{formError}</span>

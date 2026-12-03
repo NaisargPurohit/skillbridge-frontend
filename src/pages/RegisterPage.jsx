@@ -121,7 +121,7 @@ export function RegisterPage() {
             <p className="font-semibold text-surface-heading">
               New accounts receive {ECONOMY.INITIAL_WELCOME_COINS} SkillCoins on sign up!
             </p>
-            <p className="text-[#92400E]">
+            <p className="text-[#92400E] dark:text-[#FCD34D]">
               SkillCoins are campus micro-work recognition points with <strong>no cash value</strong> that cannot be bought or redeemed for money.
             </p>
           </div>
@@ -130,7 +130,7 @@ export function RegisterPage() {
         {formError && (
           <div
             role="alert"
-            className="mb-4 flex items-center gap-2 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger"
+            className="mb-4 flex items-center gap-2 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger dark:text-red-400"
           >
             <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{formError}</span>
@@ -190,7 +190,7 @@ export function RegisterPage() {
           {/* Role Choice: Student or Requester only */}
           <fieldset className="space-y-1.5">
             <legend className="font-body text-xs font-semibold uppercase tracking-wider text-surface-heading">
-              I am joining as a <span className="font-bold text-danger" aria-hidden="true">*</span>
+              I am joining as a <span className="font-bold text-danger dark:text-red-400" aria-hidden="true">*</span>
             </legend>
             <div className="grid grid-cols-2 gap-3">
               <label
@@ -226,7 +226,7 @@ export function RegisterPage() {
               </label>
             </div>
             {errors.role?.message && (
-              <p role="alert" className="mt-1 text-xs font-medium text-danger">
+              <p role="alert" className="mt-1 text-xs font-medium text-danger dark:text-red-400">
                 {errors.role.message}
               </p>
             )}

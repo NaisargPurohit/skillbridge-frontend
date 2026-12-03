@@ -150,15 +150,15 @@ export function PassportPage() {
         </div>
         <div className="rounded-card border border-surface-border bg-ink p-6 space-y-6">
           <div className="flex items-center gap-4">
-            <Skeleton className="h-16 w-16 rounded-chip bg-sand/20" />
+            <Skeleton className="h-16 w-16 rounded-chip bg-surface-mutedBg" />
             <div className="space-y-2 flex-1">
-              <Skeleton className="h-6 w-48 bg-sand/20" />
+              <Skeleton className="h-6 w-48 bg-surface-mutedBg" />
               <Skeleton className="h-4 w-64 bg-sand/15" />
             </div>
           </div>
-          <Skeleton className="h-20 w-full rounded-md bg-sand/10" />
-          <Skeleton className="h-32 w-full rounded-md bg-sand/10" />
-          <Skeleton className="h-20 w-full rounded-md bg-sand/10" />
+          <Skeleton className="h-20 w-full rounded-md bg-surface-mutedBg" />
+          <Skeleton className="h-32 w-full rounded-md bg-surface-mutedBg" />
+          <Skeleton className="h-20 w-full rounded-md bg-surface-mutedBg" />
         </div>
       </div>
     );
@@ -171,7 +171,7 @@ export function PassportPage() {
         data-testid="passport-private-visitor"
         className="mx-auto max-w-lg py-16 px-4 text-center space-y-5"
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sand/60 text-surface-muted border border-surface-border">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-surface-mutedBg text-surface-muted border border-surface-border">
           <Lock className="h-7 w-7 text-surface-heading" aria-hidden="true" />
         </div>
         <div>
@@ -200,7 +200,7 @@ export function PassportPage() {
         data-testid="passport-not-found"
         className="mx-auto max-w-lg py-16 px-4 text-center space-y-5"
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-danger/10 text-danger border border-danger/20">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-danger/10 text-danger dark:text-red-400 border border-danger/20">
           <AlertTriangle className="h-7 w-7" aria-hidden="true" />
         </div>
         <div>
@@ -320,8 +320,8 @@ export function PassportPage() {
           <div className="flex items-start gap-2.5">
             <Lock className="h-4 w-4 text-amber shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <p className="font-bold text-[#92400E]">Your Impact Passport is Private</p>
-              <p className="text-[#92400E] mt-0.5">
+              <p className="font-bold text-[#92400E] dark:text-[#FCD34D]">Your Impact Passport is Private</p>
+              <p className="text-[#92400E] dark:text-[#FCD34D] mt-0.5">
                 Only you can view this certificate. External visitors cannot access this link unless made public.
               </p>
             </div>

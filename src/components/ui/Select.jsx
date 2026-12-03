@@ -67,7 +67,7 @@ export const Select = React.forwardRef(function Select(
         <label htmlFor={id} className={`mb-1.5 block ${labelClasses}`}>
           {label}
           {required && (
-            <span className="ml-1 font-bold text-danger" aria-hidden="true">
+            <span className="ml-1 font-bold text-danger dark:text-red-400" aria-hidden="true">
               *
             </span>
           )}
@@ -105,7 +105,7 @@ export const Select = React.forwardRef(function Select(
       </div>
 
       {error && (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-danger">
+        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-danger dark:text-red-400">
           {error}
         </p>
       )}

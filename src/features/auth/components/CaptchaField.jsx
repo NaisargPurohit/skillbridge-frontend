@@ -56,7 +56,7 @@ export function CaptchaField({
   return (
     <div
       data-testid="captcha-field"
-      className={`rounded-card border border-surface-border bg-sand/60 p-3.5 transition-colors ${
+      className={`rounded-card border border-surface-border bg-surface-mutedBg p-3.5 transition-colors ${
         error ? 'border-danger/40 bg-danger/5' : ''
       } ${className}`.trim()}
     >
@@ -77,7 +77,7 @@ export function CaptchaField({
 
         <div className="flex items-center gap-1.5 text-xs text-surface-muted">
           {isVerified ? (
-            <CheckCircle2 className="h-4 w-4 text-leaf" aria-hidden="true" />
+            <CheckCircle2 className="h-4 w-4 text-[#15803d] dark:text-green-400" aria-hidden="true" />
           ) : (
             <ShieldCheck className="h-4 w-4 text-brand-text" aria-hidden="true" />
           )}
@@ -88,7 +88,7 @@ export function CaptchaField({
       {error && (
         <p
           role="alert"
-          className="mt-2 flex items-center gap-1 text-xs font-medium text-danger"
+          className="mt-2 flex items-center gap-1 text-xs font-medium text-danger dark:text-red-400"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{error}</span>

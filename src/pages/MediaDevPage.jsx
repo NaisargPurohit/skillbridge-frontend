@@ -222,7 +222,7 @@ export function MediaDevPage() {
                 </div>
 
                 {/* Features & Telemetry */}
-                <div className="bg-sand/60 rounded-xl p-5 border border-ink/5 space-y-4">
+                <div className="bg-surface-mutedBg rounded-xl p-5 border border-ink/5 space-y-4">
                   <h3 className="font-medium text-sm text-surface-heading">Playback Constraints & Guardrails</h3>
                   <ul className="text-xs text-muted space-y-2.5">
                     <li className="flex items-start gap-2">
@@ -292,7 +292,7 @@ export function MediaDevPage() {
               </div>
 
               {/* Resolved Metadata Footer */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-sand/60 border border-ink/5 font-mono text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-surface-mutedBg border border-ink/5 font-mono text-xs">
                 <div>
                   <span className="text-muted block">Resolved Type</span>
                   <span className="font-semibold text-brand-text">{media.type}</span>

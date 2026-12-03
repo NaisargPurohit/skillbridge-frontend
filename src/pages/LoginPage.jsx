@@ -98,7 +98,7 @@ export function LoginPage() {
         {formError && (
           <div
             role="alert"
-            className="mb-4 flex items-center gap-2 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger"
+            className="mb-4 flex items-center gap-2 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger dark:text-red-400"
           >
             <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{formError}</span>
@@ -172,7 +172,7 @@ export function LoginPage() {
                 onClick={() => handleQuickLogin('requester@skillbridge.edu')}
                 className="flex flex-col items-center rounded-card border border-surface-border bg-surface-page p-2 text-center text-xs font-medium text-surface-heading transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
-                <Briefcase className="mb-1 h-4 w-4 text-[#B45309]" aria-hidden="true" />
+                <Briefcase className="mb-1 h-4 w-4 text-[#92400E] dark:text-[#FCD34D]" aria-hidden="true" />
                 <span>Requester</span>
               </button>
               <button
@@ -180,7 +180,7 @@ export function LoginPage() {
                 onClick={() => handleQuickLogin('admin@skillbridge.edu')}
                 className="flex flex-col items-center rounded-card border border-surface-border bg-surface-page p-2 text-center text-xs font-medium text-surface-heading transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
-                <Shield className="mb-1 h-4 w-4 text-leaf" aria-hidden="true" />
+                <Shield className="mb-1 h-4 w-4 text-[#15803d] dark:text-green-400" aria-hidden="true" />
                 <span>Admin</span>
               </button>
             </div>

@@ -45,7 +45,7 @@ export function Stepper({
                       : isCurrent
                         ? 'border-2 border-teal bg-brand-soft font-extrabold text-brand-text ring-4 ring-teal/20'
                         : isLight
-                          ? 'border border-surface-border bg-sand/60 text-[#4B5563]'
+                          ? 'border border-surface-border bg-surface-mutedBg text-[#4B5563] dark:text-surface-muted'
                           : 'dark:border-teal-soft/20 border border-surface-border bg-surface-card text-surface-muted dark:bg-[#132B29] dark:text-sand/80'
                   }`}
                 >
@@ -67,14 +67,14 @@ export function Stepper({
                             ? 'font-semibold text-surface-heading'
                             : 'text-surface-text dark:text-sand'
                           : isLight
-                            ? 'font-medium text-[#4B5563]'
+                            ? 'font-medium text-[#4B5563] dark:text-surface-muted'
                             : 'text-surface-muted dark:text-sand/80'
                     }`}
                   >
                     {step.label}
                   </p>
                   {!hideDescriptions && step.description && (
-                    <p className={`text-[11px] ${isLight ? 'text-[#6B7280]' : 'text-surface-muted'}`}>
+                    <p className={`text-[11px] ${isLight ? 'text-surface-muted' : 'text-surface-muted'}`}>
                       {step.description}
                     </p>
                   )}

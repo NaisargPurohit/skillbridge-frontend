@@ -134,9 +134,9 @@ export function TaskDetailPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-12 text-center">
         <div className="rounded-card border border-danger/25 bg-surface-card p-8 shadow-soft">
-          <AlertCircle className="mx-auto h-12 w-12 text-danger" aria-hidden="true" />
+          <AlertCircle className="mx-auto h-12 w-12 text-danger dark:text-red-400" aria-hidden="true" />
           <h1 className="mt-3 font-display text-xl font-bold text-surface-heading">Task Not Found</h1>
-          <p className="mt-2 text-xs sm:text-sm text-[#4B5563]">
+          <p className="mt-2 text-xs sm:text-sm text-[#4B5563] dark:text-surface-muted">
             The requested micro-task could not be found, or you do not have permission to view it.
           </p>
           <div className="mt-6">
@@ -218,7 +218,7 @@ export function TaskDetailPage() {
             variant="ghost"
             size="xs"
             onClick={() => setIsReportDialogOpen(true)}
-            className="text-[#4B5563] hover:text-danger gap-1.5"
+            className="text-[#4B5563] dark:text-surface-muted hover:text-danger gap-1.5"
             leftIcon={<Flag className="h-3.5 w-3.5" aria-hidden="true" />}
             aria-label="Report this task"
             data-testid="report-task-btn"
@@ -249,7 +249,7 @@ export function TaskDetailPage() {
               <h2 className="font-display text-base font-bold text-surface-heading">
                 Your Match Preview
               </h2>
-              <span className="text-[11px] font-semibold text-brand-text bg-teal-soft/60 px-2 py-0.5 rounded-chip">
+              <span className="text-[11px] font-semibold text-brand-text bg-brand-soft px-2 py-0.5 rounded-chip">
                 AI Analysis
               </span>
             </div>
@@ -266,7 +266,7 @@ export function TaskDetailPage() {
               </div>
 
               <div className="min-w-0">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
                   Alignment Score
                 </span>
                 <p className="font-display text-xl font-bold text-surface-heading">
@@ -278,13 +278,13 @@ export function TaskDetailPage() {
             {effectiveMatchReason && (
               <p
                 data-testid="detail-match-reason"
-                className="rounded-card border border-surface-border bg-sand/80 p-3 font-body text-xs text-surface-text italic leading-relaxed"
+                className="rounded-card border border-surface-border bg-surface-mutedBg p-3 font-body text-xs text-surface-text italic leading-relaxed"
               >
                 &ldquo;{effectiveMatchReason}&rdquo;
               </p>
             )}
 
-            <div className="pt-2 text-xs text-[#4B5563] leading-relaxed">
+            <div className="pt-2 text-xs text-[#4B5563] dark:text-surface-muted leading-relaxed">
               Based on your skills profile, relevant coursework, and SDG interests.
             </div>
 
@@ -299,7 +299,7 @@ export function TaskDetailPage() {
 
           {/* Requester & Organisation Card (NEVER shows applicant data) */}
           <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#4B5563]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
               Campus Organisation
             </h3>
 
@@ -326,13 +326,13 @@ export function TaskDetailPage() {
                     <span className="sr-only">Verified Campus Organisation</span>
                   </span>
                 </div>
-                <p className="text-xs text-[#4B5563] truncate">
+                <p className="text-xs text-[#4B5563] dark:text-surface-muted truncate">
                   {task.requester?.name || 'Faculty & Staff Coordinator'}
                 </p>
               </div>
             </div>
 
-            <div className="border-t border-surface-border pt-2 text-xs text-[#4B5563] flex items-center gap-1.5">
+            <div className="border-t border-surface-border pt-2 text-xs text-[#4B5563] dark:text-surface-muted flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-brand-text shrink-0" />
               <span>Verified fixed-scope micro-task</span>
             </div>
@@ -389,7 +389,7 @@ export function TaskDetailPage() {
               </Button>
             )}
 
-            <p className="text-center text-[11px] text-[#4B5563] leading-tight">
+            <p className="text-center text-[11px] text-[#4B5563] dark:text-surface-muted leading-tight">
               {isAssignedToMe
                 ? 'You are assigned to this task. Manage deliverables and submit work in your workspace.'
                 : hasApplied

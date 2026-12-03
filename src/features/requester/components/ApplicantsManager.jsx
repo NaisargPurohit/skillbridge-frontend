@@ -107,7 +107,7 @@ export function ApplicantsManager() {
         role="alert"
         className="rounded-card border border-danger/20 bg-danger/5 p-6 text-center"
       >
-        <p className="font-body text-sm font-medium text-danger">
+        <p className="font-body text-sm font-medium text-danger dark:text-red-400">
           {error?.message || 'Failed to load task applicants.'}
         </p>
         <Button variant="outline" size="sm" onClick={() => refetch()} className="mt-4">
@@ -202,7 +202,7 @@ export function ApplicantsManager() {
       {actionSuccessMessage && (
         <div
           role="status"
-          className="rounded-card border border-leaf/30 bg-leaf/10 p-3 text-xs font-semibold text-leaf"
+          className="rounded-card border border-leaf/30 bg-leaf/10 p-3 text-xs font-semibold text-[#15803d] dark:text-green-400"
         >
           {actionSuccessMessage}
         </div>
@@ -292,7 +292,7 @@ export function ApplicantsManager() {
                       variant="outline"
                       size="sm"
                       onClick={() => setRejectConfirmApplicant(applicant)}
-                      className="text-danger hover:bg-danger/10 hover:text-danger"
+                      className="text-danger dark:text-red-400 hover:bg-danger/10 hover:text-danger"
                     >
                       Reject
                     </Button>
@@ -310,7 +310,7 @@ export function ApplicantsManager() {
                 </div>
 
                 {/* Application Note */}
-                <div className="mt-4 rounded-card border border-surface-border bg-white/80 p-3.5 text-xs text-surface-heading">
+                <div className="mt-4 rounded-card border border-surface-border bg-surface-card/80 p-3.5 text-xs text-surface-heading">
                   <span className="font-bold text-surface-muted block mb-1">
                     Student Application Note:
                   </span>
@@ -332,7 +332,7 @@ export function ApplicantsManager() {
         description="Assigning will lock the task for this student and close applications. The student will receive a notification to begin work immediately according to the Scope Clarity Card."
       >
         <div className="space-y-4">
-          <div className="rounded-card border border-surface-border bg-sand/30 p-3.5 text-xs space-y-1">
+          <div className="rounded-card border border-surface-border bg-surface-mutedBg p-3.5 text-xs space-y-1">
             <p>
               <strong>Student:</strong> {selectConfirmApplicant?.name}
             </p>

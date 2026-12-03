@@ -117,7 +117,7 @@ export function SkillPicker({
     : 'absolute z-30 mt-1 max-h-56 w-full overflow-auto rounded-md border border-teal-soft/20 bg-[#0B1F1D] py-1 shadow-soft-lg text-sand';
 
   const sliderBoxClasses = isLight
-    ? 'space-y-2 rounded-md border border-surface-border bg-sand/80 p-3.5'
+    ? 'space-y-2 rounded-md border border-surface-border bg-surface-mutedBg p-3.5'
     : 'space-y-2 rounded-md border border-teal-soft/20 bg-[#0B1F1D]/60 p-3.5';
 
   return (
@@ -129,7 +129,7 @@ export function SkillPicker({
         >
           <span>{label}</span>
           {selectedSkill && (
-            <span className="text-xs font-semibold text-[#0B5C55]">
+            <span className="text-xs font-semibold text-[#0B5C55] dark:text-teal-soft">
               Selected: {selectedSkill}
             </span>
           )}
@@ -189,7 +189,7 @@ export function SkillPicker({
                     onMouseEnter={() => setHighlightedIndex(idx)}
                     className={`flex cursor-pointer items-center justify-between px-3.5 py-2 text-sm ${
                       isHighlighted
-                        ? 'bg-brand-soft text-[#0B5C55] font-semibold'
+                        ? 'bg-brand-soft text-[#0B5C55] dark:text-teal-soft font-semibold'
                         : isLight
                         ? 'text-surface-heading hover:bg-sand'
                         : 'text-sand hover:bg-teal-soft/10'
@@ -215,7 +215,7 @@ export function SkillPicker({
             Proficiency Level:{' '}
             <span className="font-bold tabular-nums text-brand-text">Level {level}</span>
           </label>
-          <span className={`text-xs font-medium ${isLight ? 'text-[#4B5563]' : 'text-sand/70'}`}>
+          <span className={`text-xs font-medium ${isLight ? 'text-[#4B5563] dark:text-surface-muted' : 'text-sand/70'}`}>
             {LEVEL_LABELS[level]}
           </span>
         </div>
@@ -298,7 +298,7 @@ export function SkillPicker({
 
               <div
                 className={`relative mt-1 h-5 text-[11px] font-semibold tabular-nums ${
-                  isLight ? 'text-[#4B5563]' : 'text-sand/70'
+                  isLight ? 'text-[#4B5563] dark:text-surface-muted' : 'text-sand/70'
                 }`}
                 aria-hidden="true"
               >
@@ -329,7 +329,7 @@ export function SkillPicker({
       </div>
 
       {error && (
-        <p role="alert" className="text-xs font-medium text-danger">
+        <p role="alert" className="text-xs font-medium text-danger dark:text-red-400">
           {error}
         </p>
       )}

@@ -170,7 +170,7 @@ export function OrganisationManager() {
         role="alert"
         className="rounded-card border border-danger/20 bg-danger/5 p-6 text-center"
       >
-        <p className="font-body text-sm font-medium text-danger">
+        <p className="font-body text-sm font-medium text-danger dark:text-red-400">
           {error?.message || 'Failed to load organisation profile.'}
         </p>
         <Button variant="outline" size="sm" onClick={() => refetch()} className="mt-4">
@@ -189,7 +189,7 @@ export function OrganisationManager() {
       {!orgData && (
         <div
           data-testid="org-create-banner"
-          className="flex items-start gap-3.5 rounded-card border border-teal/30 bg-teal-soft/40 p-5 text-surface-heading shadow-soft"
+          className="flex items-start gap-3.5 rounded-card border border-teal/30 bg-brand-soft p-5 text-surface-heading shadow-soft"
           role="status"
         >
           <div className="rounded-chip bg-teal/20 p-2 text-brand-text shrink-0">
@@ -199,7 +199,7 @@ export function OrganisationManager() {
             <h2 className="font-display text-base font-bold text-surface-heading">
               Create Your Campus Organisation Profile
             </h2>
-            <p className="font-body text-sm text-[#4B5563]">
+            <p className="font-body text-sm text-[#4B5563] dark:text-surface-muted">
               Before creating and publishing micro-tasks, register your campus department, club, or research group.
             </p>
           </div>
@@ -212,7 +212,7 @@ export function OrganisationManager() {
           className="flex items-start gap-3.5 rounded-card border border-leaf/30 bg-leaf/10 p-5 text-surface-heading shadow-soft"
           role="status"
         >
-          <div className="rounded-chip bg-leaf/20 p-2 text-leaf shrink-0">
+          <div className="rounded-chip bg-leaf/20 p-2 text-[#15803d] dark:text-green-400 shrink-0">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
           <div className="space-y-1">
@@ -224,7 +224,7 @@ export function OrganisationManager() {
                 Verified
               </Badge>
             </div>
-            <p className="font-body text-sm text-[#4B5563]">
+            <p className="font-body text-sm text-[#4B5563] dark:text-surface-muted">
               Your organisation is officially verified by campus administration. Tasks published by
               your team appear immediately on the student discovery board.
             </p>
@@ -250,7 +250,7 @@ export function OrganisationManager() {
                 Pending Approval
               </Badge>
             </div>
-            <p className="font-body text-sm text-[#4B5563]">
+            <p className="font-body text-sm text-[#4B5563] dark:text-surface-muted">
               Your organisation application is currently under review by campus moderators. You can
               draft and preview tasks; once verified, they will publish live to students.
             </p>
@@ -264,25 +264,25 @@ export function OrganisationManager() {
           className="flex items-start gap-3.5 rounded-card border border-danger/30 bg-danger/10 p-5 text-surface-heading shadow-soft"
           role="alert"
         >
-          <div className="rounded-chip bg-danger/20 p-2 text-danger shrink-0">
+          <div className="rounded-chip bg-danger/20 p-2 text-danger dark:text-red-400 shrink-0">
             <AlertTriangle className="h-6 w-6" aria-hidden="true" />
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <h2 className="font-display text-base font-bold text-danger">
+              <h2 className="font-display text-base font-bold text-danger dark:text-red-400">
                 Verification Application Rejected
               </h2>
               <Badge variant="danger" size="sm">
                 Action Required
               </Badge>
             </div>
-            <p className="font-body text-sm text-[#4B5563]">
+            <p className="font-body text-sm text-[#4B5563] dark:text-surface-muted">
               The campus governance team requested revisions before this organisation can be
               approved.
             </p>
             {rejectionReason && (
-              <div className="rounded-card border border-danger/20 bg-white/80 p-3 text-xs text-surface-heading font-medium">
-                <span className="font-bold text-danger">Moderator Reason: </span>
+              <div className="rounded-card border border-danger/20 bg-surface-card/80 p-3 text-xs text-surface-heading font-medium">
+                <span className="font-bold text-danger dark:text-red-400">Moderator Reason: </span>
                 {rejectionReason}
               </div>
             )}
@@ -295,7 +295,7 @@ export function OrganisationManager() {
 
       {/* DEV/Mock verification status switcher (hidden in live builds) */}
       {(import.meta.env.VITE_DEMO_MODE === 'true' || (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MSW !== 'false')) && (
-        <div className="rounded-card border border-surface-border bg-teal-soft/40 p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-card border border-surface-border bg-brand-soft p-3 text-xs flex flex-wrap items-center justify-between gap-2">
           <span className="font-semibold text-brand-text flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5" /> Mock Verification Switcher (DEV/Demo only):
           </span>
@@ -341,7 +341,7 @@ export function OrganisationManager() {
       {successMessage && (
         <div
           role="status"
-          className="rounded-card border border-leaf/30 bg-leaf/10 p-4 text-xs font-semibold text-leaf"
+          className="rounded-card border border-leaf/30 bg-leaf/10 p-4 text-xs font-semibold text-[#15803d] dark:text-green-400"
         >
           {successMessage}
         </div>
@@ -361,7 +361,7 @@ export function OrganisationManager() {
           </div>
 
           {fieldErrors.general && (
-            <p className="font-body text-xs text-danger font-medium">{fieldErrors.general}</p>
+            <p className="font-body text-xs text-danger dark:text-red-400 font-medium">{fieldErrors.general}</p>
           )}
 
           <div className="grid gap-5 sm:grid-cols-2">

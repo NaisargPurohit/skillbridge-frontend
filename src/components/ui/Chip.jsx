@@ -5,8 +5,8 @@ const VARIANTS = {
   default: 'bg-surface-border/50 text-surface-text border-transparent hover:bg-surface-border',
   teal: 'bg-brand-soft text-brand-text border-surface-border hover:bg-teal-soft/80',
   amber: 'bg-amber/15 text-amber border-amber/30 hover:bg-amber/25',
-  leaf: 'bg-leaf/15 text-leaf border-leaf/30 hover:bg-leaf/25',
-  ink: 'bg-teal-soft/10 text-teal-soft border-teal-soft/20 hover:bg-teal-soft/20',
+  leaf: 'bg-leaf/15 text-[#15803d] dark:text-green-400 border-leaf/30 hover:bg-leaf/25',
+  ink: 'bg-brand-soft text-teal-soft border-teal-soft/20 hover:bg-teal-soft/20',
 };
 
 /**

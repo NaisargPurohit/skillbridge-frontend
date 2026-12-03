@@ -129,7 +129,7 @@ export function ProfileViewsPage() {
             role="alert"
             className="border-danger/25 bg-danger/5 rounded-card border p-6 text-center"
           >
-            <p className="font-body text-sm font-medium text-danger">
+            <p className="font-body text-sm font-medium text-danger dark:text-red-400">
               {error?.message || 'Failed to load profile view records.'}
             </p>
             <Button
@@ -164,7 +164,7 @@ export function ProfileViewsPage() {
                   <caption className="sr-only">
                     Campus organisation profile viewer events
                   </caption>
-                  <thead className="bg-sand/50 border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
+                  <thead className="bg-surface-mutedBg border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
                     <tr>
                       <th scope="col" className="px-4 py-3 sm:px-6">
                         Organisation &amp; Viewer
@@ -179,10 +179,10 @@ export function ProfileViewsPage() {
                   </thead>
                   <tbody className="divide-surface-border/60 divide-y">
                     {viewsList.map((item) => (
-                      <tr key={item.id} className="hover:bg-sand/30 transition-colors">
+                      <tr key={item.id} className="hover:bg-surface-mutedBg transition-colors">
                         <td className="px-4 py-3.5 sm:px-6">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-soft/80 text-brand-text">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-text">
                               <Building2 className="h-4 w-4" aria-hidden="true" />
                             </div>
                             <div className="min-w-0">

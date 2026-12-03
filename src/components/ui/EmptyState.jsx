@@ -24,7 +24,7 @@ export function EmptyState({ icon, title, description, action, className = '', t
       className={`dark:border-teal-soft/20 flex flex-col items-center justify-center rounded-card border border-dashed border-surface-border p-8 text-center ${className}`.trim()}
     >
       <div
-        className="bg-teal-soft/60 dark:bg-teal-soft/10 mb-4 flex h-14 w-14 items-center justify-center rounded-full text-teal dark:text-teal-soft"
+        className="bg-brand-soft dark:bg-teal-soft/10 mb-4 flex h-14 w-14 items-center justify-center rounded-full text-teal dark:text-teal-soft"
         aria-hidden="true"
       >
         {renderedIcon}

@@ -58,7 +58,7 @@ export function ProtectedRoute({ roles, children }) {
         className="flex min-h-[60vh] flex-col items-center justify-center p-6 text-center"
       >
         <div className="border-danger/20 max-w-md rounded-card border bg-surface-card p-8 shadow-soft">
-          <div className="bg-danger/10 mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-danger">
+          <div className="bg-danger/10 mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-danger dark:text-red-400">
             <ShieldAlert className="h-8 w-8" aria-hidden="true" />
           </div>
           <h1 className="mb-2 font-display text-2xl font-bold text-surface-heading">Access Restricted</h1>

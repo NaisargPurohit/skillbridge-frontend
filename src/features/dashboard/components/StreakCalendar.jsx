@@ -79,14 +79,14 @@ export function StreakCalendar({
             <span
               data-testid="streak-count"
               className={`streak-count font-display text-xl font-bold tracking-tight ${
-                isLight ? 'text-[#92400E]' : 'text-amber'
+                isLight ? 'text-[#92400E] dark:text-[#FCD34D]' : 'text-amber'
               }`}
             >
               {streakLabel}
             </span>
             <span
               className={`text-xs font-semibold uppercase tracking-wider ${
-                isLight ? 'text-[#4B5563]' : 'text-sand/85'
+                isLight ? 'text-[#4B5563] dark:text-surface-muted' : 'text-sand/85'
               }`}
             >
               Active Streak
@@ -106,8 +106,8 @@ export function StreakCalendar({
         <div
           className={`flex items-center gap-1.5 rounded-chip border px-2.5 py-0.5 text-xs font-semibold shadow-soft ${
             isLight
-              ? 'border-surface-border bg-teal-soft/60 text-[#0B5C55]'
-              : 'border-teal-soft/30 bg-teal-soft/15 text-teal-soft'
+              ? 'border-surface-border bg-brand-soft text-[#0B5C55] dark:text-teal-soft'
+              : 'border-teal-soft/30 bg-brand-soft text-teal-soft'
           }`}
         >
           <Sparkles className={`h-3 w-3 ${isLight ? 'text-brand-text' : 'text-teal-soft'}`} aria-hidden="true" />
@@ -119,7 +119,7 @@ export function StreakCalendar({
 
       {/* Optional Weekday Headers for full month view */}
       {showWeekdays && (
-        <div className="mb-2 grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-[#4B5563] sm:gap-2">
+        <div className="mb-2 grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-[#4B5563] dark:text-surface-muted sm:gap-2">
           {weekdays.map((wd) => (
             <span key={wd} className="uppercase tracking-wider">
               {wd}
@@ -137,8 +137,8 @@ export function StreakCalendar({
           const isActive = Boolean(day.active);
           const cellClasses = isLight
             ? isActive
-              ? 'border-teal bg-teal-soft/60 text-surface-heading shadow-sm'
-              : 'border-surface-border bg-sand/60 text-[#4B5563]'
+              ? 'border-teal bg-brand-soft text-surface-heading shadow-sm'
+              : 'border-surface-border bg-surface-mutedBg text-[#4B5563] dark:text-surface-muted'
             : isActive
             ? 'border-teal bg-teal/20 text-sand shadow-[0_0_10px_rgba(15,118,110,0.3)]'
             : 'border-white/15 bg-white/10 text-sand/80';
@@ -146,7 +146,7 @@ export function StreakCalendar({
           const textClasses = isLight
             ? isActive
               ? 'text-surface-heading font-bold'
-              : 'text-[#4B5563]'
+              : 'text-[#4B5563] dark:text-surface-muted'
             : 'text-sand/90';
 
           return (

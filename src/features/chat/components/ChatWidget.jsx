@@ -314,7 +314,7 @@ export function ChatWidget() {
 
           {/* Suggested Questions (only if short message list) */}
           {messages.length <= 2 && (
-            <div className="border-surface-border shrink-0 border-b bg-white/50 px-3 py-2">
+            <div className="border-surface-border shrink-0 border-b bg-surface-card/50 px-3 py-2">
               <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-surface-muted">
                 Suggested Questions
               </span>
@@ -379,7 +379,7 @@ export function ChatWidget() {
           </div>
 
           {/* Disclaimer Note */}
-          <div className="border-surface-border shrink-0 border-t bg-white/70 px-3 py-1.5 text-center text-[10px] leading-tight text-surface-muted">
+          <div className="border-surface-border shrink-0 border-t bg-surface-card/70 px-3 py-1.5 text-center text-[10px] leading-tight text-surface-muted">
             <span>AI can make mistakes. Check important details in the </span>
             <Link
               to="/faq"
@@ -417,7 +417,7 @@ export function ChatWidget() {
                 maxLength={500}
                 placeholder="Ask about tasks, SkillCoins, or verification..."
                 rows={2}
-                className="border-surface-border bg-sand/30 w-full resize-none rounded-card border p-2.5 text-xs text-surface-heading placeholder:text-surface-muted focus:border-teal focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal disabled:opacity-50 sm:text-sm"
+                className="border-surface-border bg-surface-mutedBg w-full resize-none rounded-card border p-2.5 text-xs text-surface-heading placeholder:text-surface-muted focus:border-teal focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal disabled:opacity-50 sm:text-sm"
               />
             </div>
 

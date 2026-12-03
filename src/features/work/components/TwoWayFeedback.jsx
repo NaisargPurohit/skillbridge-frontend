@@ -116,11 +116,11 @@ export function TwoWayFeedback({
         data-testid="feedback-locked"
         className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft space-y-2 text-center"
       >
-        <EyeOff className="mx-auto h-7 w-7 text-[#4B5563]" aria-hidden="true" />
+        <EyeOff className="mx-auto h-7 w-7 text-[#4B5563] dark:text-surface-muted" aria-hidden="true" />
         <h2 className="font-display text-base font-bold text-surface-heading">
           Feedback Unlocks Upon Acceptance
         </h2>
-        <p className="text-xs text-[#4B5563] max-w-md mx-auto">
+        <p className="text-xs text-[#4B5563] dark:text-surface-muted max-w-md mx-auto">
           Mutual ratings open once the requester officially accepts your completed deliverable.
         </p>
       </div>
@@ -144,7 +144,7 @@ export function TwoWayFeedback({
                 Revealed
               </Badge>
             </div>
-            <p className="mt-0.5 text-xs text-[#4B5563]">
+            <p className="mt-0.5 text-xs text-[#4B5563] dark:text-surface-muted">
               Double-blind ratings unlocked. Both reviews are permanently recorded to verified portfolios.
             </p>
           </div>
@@ -155,13 +155,13 @@ export function TwoWayFeedback({
           {/* Card 1: Student Review of Requester */}
           <div
             data-testid="student-review-card"
-            className="rounded-card border border-surface-border bg-sand/30 p-5 space-y-3"
+            className="rounded-card border border-surface-border bg-surface-mutedBg p-5 space-y-3"
           >
             <div className="flex items-center justify-between">
               <span className="font-display text-sm font-bold text-surface-heading">
                 Your Review of Requester
               </span>
-              <span className="text-[11px] text-[#4B5563]">
+              <span className="text-[11px] text-[#4B5563] dark:text-surface-muted">
                 {studentReview.submittedAt
                   ? new Date(studentReview.submittedAt).toLocaleDateString(undefined, {
                       month: 'short',
@@ -173,15 +173,15 @@ export function TwoWayFeedback({
 
             <div className="space-y-1.5 py-1">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#4B5563]">Clarity of Brief:</span>
+                <span className="text-[#4B5563] dark:text-surface-muted">Clarity of Brief:</span>
                 <StarRating value={studentReview.ratings?.clarity || 5} readonly size="sm" />
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#4B5563]">Communication:</span>
+                <span className="text-[#4B5563] dark:text-surface-muted">Communication:</span>
                 <StarRating value={studentReview.ratings?.communication || 5} readonly size="sm" />
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#4B5563]">Fairness & Respect:</span>
+                <span className="text-[#4B5563] dark:text-surface-muted">Fairness & Respect:</span>
                 <StarRating value={studentReview.ratings?.fairness || 5} readonly size="sm" />
               </div>
             </div>
@@ -207,13 +207,13 @@ export function TwoWayFeedback({
           {/* Card 2: Requester Review of Student */}
           <div
             data-testid="requester-review-card"
-            className="rounded-card border border-surface-border bg-teal-soft/15 p-5 space-y-3"
+            className="rounded-card border border-surface-border bg-brand-soft p-5 space-y-3"
           >
             <div className="flex items-center justify-between">
               <span className="font-display text-sm font-bold text-surface-heading">
                 Requester&apos;s Review of You
               </span>
-              <span className="text-[11px] text-[#4B5563]">
+              <span className="text-[11px] text-[#4B5563] dark:text-surface-muted">
                 {requesterReview.submittedAt
                   ? new Date(requesterReview.submittedAt).toLocaleDateString(undefined, {
                       month: 'short',
@@ -276,7 +276,7 @@ export function TwoWayFeedback({
           </div>
         </div>
 
-        <div className="rounded-md border border-amber/20 bg-white/70 p-4 text-xs text-[#4B5563] space-y-1">
+        <div className="rounded-md border border-amber/20 bg-surface-card/70 p-4 text-xs text-[#4B5563] dark:text-surface-muted space-y-1">
           <p className="font-semibold text-surface-heading">What happens next?</p>
           <p>
             As soon as the organisation completes their review of your work, both sides will unlock simultaneously and be added to your verified Impact Passport.
@@ -301,7 +301,7 @@ export function TwoWayFeedback({
             Task Accepted
           </Badge>
         </div>
-        <p className="mt-0.5 text-xs text-[#4B5563]">
+        <p className="mt-0.5 text-xs text-[#4B5563] dark:text-surface-muted">
           Rate your experience working with this campus organisation.
         </p>
       </div>
@@ -309,12 +309,12 @@ export function TwoWayFeedback({
       {/* Blind-reveal explainer banner */}
       <div
         data-testid="blind-reveal-explanation"
-        className="rounded-card border border-surface-border bg-teal-soft/20 p-4 flex items-start gap-3 text-xs"
+        className="rounded-card border border-surface-border bg-brand-soft p-4 flex items-start gap-3 text-xs"
       >
         <EyeOff className="h-5 w-5 text-brand-text shrink-0 mt-0.5" aria-hidden="true" />
         <div className="space-y-1">
           <p className="font-bold text-surface-heading">Double-Blind Review Policy</p>
-          <p className="text-[#4B5563] leading-relaxed">
+          <p className="text-[#4B5563] dark:text-surface-muted leading-relaxed">
             Both sides review blind. Your ratings and comments are sealed until both you and the requester have submitted, preventing retaliatory scores and ensuring complete trust.
           </p>
         </div>
@@ -322,8 +322,8 @@ export function TwoWayFeedback({
 
       <form onSubmit={handleSubmit} className="space-y-5" noValidate>
         {/* Three Ratings */}
-        <div className="rounded-card border border-surface-border bg-sand/30 p-4 space-y-3 text-xs">
-          <span className="font-bold uppercase tracking-wider text-[#4B5563]">
+        <div className="rounded-card border border-surface-border bg-surface-mutedBg p-4 space-y-3 text-xs">
+          <span className="font-bold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
             Organisation Ratings
           </span>
 
@@ -375,7 +375,7 @@ export function TwoWayFeedback({
                   className={`rounded-chip px-3 py-1 text-xs font-semibold transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
                     isSelected
                       ? 'border border-teal bg-teal text-white shadow-xs'
-                      : 'border border-surface-border bg-surface-card text-[#4B5563] hover:bg-sand/60'
+                      : 'border border-surface-border bg-surface-card text-[#4B5563] dark:text-surface-muted hover:bg-surface-mutedBg'
                   }`}
                 >
                   {tag}

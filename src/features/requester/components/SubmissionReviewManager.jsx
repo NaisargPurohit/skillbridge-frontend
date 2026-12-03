@@ -155,7 +155,7 @@ export function SubmissionReviewManager() {
         role="alert"
         className="rounded-card border border-danger/20 bg-danger/5 p-6 text-center"
       >
-        <p className="font-body text-sm font-medium text-danger">
+        <p className="font-body text-sm font-medium text-danger dark:text-red-400">
           {error?.message || 'Failed to load submission review.'}
         </p>
         <Button variant="outline" size="sm" onClick={() => refetch()} className="mt-4">
@@ -240,7 +240,7 @@ export function SubmissionReviewManager() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between rounded-card border border-surface-border bg-sand/30 p-3.5 text-xs text-surface-heading hover:border-teal hover:bg-sand/60 transition-colors"
+                      className="flex items-center justify-between rounded-card border border-surface-border bg-surface-mutedBg p-3.5 text-xs text-surface-heading hover:border-teal hover:bg-surface-mutedBg transition-colors"
                     >
                       <span className="font-semibold text-brand-text truncate">{link.label}</span>
                       <span className="flex items-center gap-1 text-surface-muted">
@@ -272,7 +272,7 @@ export function SubmissionReviewManager() {
                   <span className="font-bold text-surface-heading">Revisions:</span>
                   <span
                     className={`rounded-chip px-2.5 py-0.5 font-bold ${
-                      isRevisionLimitReached ? 'bg-danger/15 text-danger' : 'bg-brand-soft text-brand-text'
+                      isRevisionLimitReached ? 'bg-danger/15 text-danger dark:text-red-400' : 'bg-brand-soft text-brand-text'
                     }`}
                   >
                     {revisionsUsed} of {revisionLimit} used ({revisionsLeft} remaining)
@@ -307,7 +307,7 @@ export function SubmissionReviewManager() {
             {isRevisionLimitReached && !isAccepted && (
               <div
                 role="alert"
-                className="rounded-card border border-danger/30 bg-danger/10 p-3.5 text-xs text-danger font-semibold flex items-center gap-2"
+                className="rounded-card border border-danger/30 bg-danger/10 p-3.5 text-xs text-danger dark:text-red-400 font-semibold flex items-center gap-2"
               >
                 <AlertTriangle className="h-4 w-4 shrink-0" />
                 <span>
@@ -333,7 +333,7 @@ export function SubmissionReviewManager() {
               </div>
 
               {/* Double-Blind Review Explainer Banner */}
-              <div className="flex items-start gap-3 rounded-card border border-teal/30 bg-teal-soft/60 p-4 text-xs text-surface-heading">
+              <div className="flex items-start gap-3 rounded-card border border-teal/30 bg-brand-soft p-4 text-xs text-surface-heading">
                 <EyeOff className="h-5 w-5 text-brand-text shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
                   <p className="font-bold text-brand-text">Double-Blind Review Policy</p>
@@ -346,18 +346,18 @@ export function SubmissionReviewManager() {
               {feedbackSuccessMessage ? (
                 <div
                   role="status"
-                  className="rounded-card border border-leaf/30 bg-leaf/10 p-4 text-xs font-semibold text-leaf"
+                  className="rounded-card border border-leaf/30 bg-leaf/10 p-4 text-xs font-semibold text-[#15803d] dark:text-green-400"
                 >
                   {feedbackSuccessMessage}
                 </div>
               ) : (
                 <form onSubmit={handleFeedbackSubmit} className="space-y-6">
                   {feedbackError && (
-                    <p className="font-body text-xs text-danger font-semibold">{feedbackError}</p>
+                    <p className="font-body text-xs text-danger dark:text-red-400 font-semibold">{feedbackError}</p>
                   )}
 
                   {/* 3 Requester Ratings: Quality, Communication, Timeliness */}
-                  <div className="space-y-4 rounded-card border border-surface-border bg-sand/20 p-5">
+                  <div className="space-y-4 rounded-card border border-surface-border bg-surface-mutedBg p-5">
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <span className="font-display text-xs font-bold text-surface-heading">
@@ -538,7 +538,7 @@ export function SubmissionReviewManager() {
       >
         <form onSubmit={handleRequestRevisionSubmit} className="space-y-4">
           {revisionError && (
-            <p className="font-body text-xs text-danger font-semibold">{revisionError}</p>
+            <p className="font-body text-xs text-danger dark:text-red-400 font-semibold">{revisionError}</p>
           )}
 
           <Textarea

@@ -71,7 +71,7 @@ export const Input = React.forwardRef(function Input(
             <label htmlFor={id} className={`block ${labelClasses}`}>
               {label}
               {required && (
-                <span className="ml-1 font-bold text-danger" aria-hidden="true">
+                <span className="ml-1 font-bold text-danger dark:text-red-400" aria-hidden="true">
                   *
                 </span>
               )}
@@ -106,7 +106,7 @@ export const Input = React.forwardRef(function Input(
         />
 
         {error ? (
-          <span className="pointer-events-none absolute right-3.5 text-danger" aria-hidden="true">
+          <span className="pointer-events-none absolute right-3.5 text-danger dark:text-red-400" aria-hidden="true">
             <AlertCircle className="h-4 w-4" />
           </span>
         ) : (
@@ -125,7 +125,7 @@ export const Input = React.forwardRef(function Input(
         <p
           id={errorId}
           role="alert"
-          className="mt-1.5 flex items-center gap-1 text-xs font-medium text-danger"
+          className="mt-1.5 flex items-center gap-1 text-xs font-medium text-danger dark:text-red-400"
         >
           <span>{error}</span>
         </p>

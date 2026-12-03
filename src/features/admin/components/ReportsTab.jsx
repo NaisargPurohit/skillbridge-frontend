@@ -124,7 +124,7 @@ export function ReportsTab() {
           role="alert"
           className="border-danger/20 bg-danger/5 rounded-card border p-6 text-center"
         >
-          <p className="font-body text-sm font-medium text-danger">
+          <p className="font-body text-sm font-medium text-danger dark:text-red-400">
             {error?.message || 'Failed to load moderation reports.'}
           </p>
           <Button
@@ -160,7 +160,7 @@ export function ReportsTab() {
         <div className="w-full overflow-x-auto rounded-card border border-surface-border bg-surface-card shadow-soft">
           <table className="w-full text-left text-sm text-surface-heading">
             <caption className="sr-only">Platform moderation reports</caption>
-            <thead className="bg-sand/50 border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
+            <thead className="bg-surface-mutedBg border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
               <tr>
                 <th scope="col" className="px-4 py-3 sm:px-6">
                   Type &amp; Target
@@ -198,7 +198,7 @@ export function ReportsTab() {
                 const reportedEmail = report.reportedUser?.email || report.targetUser?.email || '';
 
                 return (
-                  <tr key={reportKey} className="hover:bg-sand/30 transition-colors">
+                  <tr key={reportKey} className="hover:bg-surface-mutedBg transition-colors">
                     <td className="px-4 py-4 sm:px-6">
                       <div className="font-semibold text-surface-heading">{displayTitle}</div>
                       <span className="inline-block text-xs uppercase tracking-wider text-surface-muted">
@@ -210,7 +210,7 @@ export function ReportsTab() {
                       {reportedEmail && <div className="text-xs text-surface-muted">{reportedEmail}</div>}
                     </td>
                     <td className="px-4 py-4">
-                      <span className="font-medium text-[#4B5563]">{report.reason}</span>
+                      <span className="font-medium text-[#4B5563] dark:text-surface-muted">{report.reason}</span>
                     </td>
                     <td className="whitespace-nowrap px-4 py-4">{getStatusBadge(report.status)}</td>
                     <td className="whitespace-nowrap px-4 py-4 text-xs text-surface-muted">
@@ -245,7 +245,7 @@ export function ReportsTab() {
           size="lg"
         >
           <div className="space-y-4 font-body text-sm text-surface-heading">
-            <div className="bg-sand/50 grid grid-cols-1 gap-4 rounded-lg border border-surface-border p-4 sm:grid-cols-2">
+            <div className="bg-surface-mutedBg grid grid-cols-1 gap-4 rounded-lg border border-surface-border p-4 sm:grid-cols-2">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
                   Reported User
@@ -264,7 +264,7 @@ export function ReportsTab() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
                   Category / Reason
                 </span>
-                <p className="mt-0.5 font-medium text-danger">{activeReport.reason}</p>
+                <p className="mt-0.5 font-medium text-danger dark:text-red-400">{activeReport.reason}</p>
               </div>
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">

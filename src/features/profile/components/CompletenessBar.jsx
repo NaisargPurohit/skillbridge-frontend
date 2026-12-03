@@ -21,14 +21,14 @@ export function CompletenessBar({ profile, className = '' }) {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           {isComplete ? (
-            <CheckCircle2 className="h-5 w-5 text-leaf shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="h-5 w-5 text-[#15803d] dark:text-green-400 shrink-0" aria-hidden="true" />
           ) : (
             <Sparkles className="h-5 w-5 text-amber shrink-0" aria-hidden="true" />
           )}
           <h2 className="font-display text-base font-bold text-surface-heading">
             Profile Completeness
           </h2>
-          <span className="rounded-chip bg-teal/10 px-2.5 py-0.5 text-xs font-bold tabular-nums text-[#0B5C55]">
+          <span className="rounded-chip bg-teal/10 px-2.5 py-0.5 text-xs font-bold tabular-nums text-[#0B5C55] dark:text-teal-soft">
             {percentage}%
           </span>
         </div>
@@ -70,7 +70,7 @@ export function CompletenessBar({ profile, className = '' }) {
       </div>
 
       {/* Status message */}
-      <p className="mt-2 text-xs text-[#4B5563]">
+      <p className="mt-2 text-xs text-[#4B5563] dark:text-surface-muted">
         {isComplete
           ? 'Your profile is 100% complete! Campus organisations can discover your verified skills.'
           : `${missingItems.length} suggestion${missingItems.length > 1 ? 's' : ''} to reach 100% completeness.`}
@@ -79,7 +79,7 @@ export function CompletenessBar({ profile, className = '' }) {
       {/* Expandable missing items explanation */}
       {!isComplete && isExpanded && (
         <div className="mt-4 rounded-md border border-amber/35 bg-amber/10 p-3.5">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#92400E]">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#92400E] dark:text-[#FCD34D]">
             <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Complete these items to strengthen your task matches:</span>
           </div>
@@ -89,7 +89,7 @@ export function CompletenessBar({ profile, className = '' }) {
                 <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" aria-hidden="true" />
                 <div>
                   <span className="font-semibold text-surface-heading">{item.label}: </span>
-                  <span className="text-[#4B5563]">{item.tip}</span>
+                  <span className="text-[#4B5563] dark:text-surface-muted">{item.tip}</span>
                 </div>
               </li>
             ))}

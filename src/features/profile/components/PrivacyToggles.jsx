@@ -28,7 +28,7 @@ export function PrivacyToggles({
         <h2 className="font-display text-base font-bold text-surface-heading">
           Privacy &amp; Visibility Controls
         </h2>
-        <p className="text-xs text-[#4B5563]">
+        <p className="text-xs text-[#4B5563] dark:text-surface-muted">
           Control how your profile and verified work appear across campus. Changes update immediately.
         </p>
       </div>
@@ -37,7 +37,7 @@ export function PrivacyToggles({
         {/* Toggle 1: Hide my profile from search */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-surface-border bg-brand-soft text-[#0B5C55]">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-surface-border bg-brand-soft text-[#0B5C55] dark:text-teal-soft">
               <EyeOff className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="space-y-1">
@@ -47,7 +47,7 @@ export function PrivacyToggles({
               >
                 Hide my profile from search
               </label>
-              <p className="text-xs text-[#4B5563] leading-relaxed">
+              <p className="text-xs text-[#4B5563] dark:text-surface-muted leading-relaxed">
                 When enabled, campus organisations cannot discover your profile by browsing the student directory.
                 Your profile remains completely private until you actively submit an application to a task.
               </p>
@@ -86,7 +86,7 @@ export function PrivacyToggles({
         {/* Toggle 2: Make my Impact Passport public */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-surface-border bg-brand-soft text-[#0B5C55]">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-surface-border bg-brand-soft text-[#0B5C55] dark:text-teal-soft">
               <Share2 className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="space-y-1">
@@ -96,7 +96,7 @@ export function PrivacyToggles({
               >
                 Make my Impact Passport public
               </label>
-              <p className="text-xs text-[#4B5563] leading-relaxed">
+              <p className="text-xs text-[#4B5563] dark:text-surface-muted leading-relaxed">
                 Allows anyone with your unique passport link to view your verified task history,
                 completed organisation hours, and SDG contributions without requiring a login.
               </p>

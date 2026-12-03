@@ -18,17 +18,17 @@ const VARIANTS = {
     prefix: 'Success: ',
   },
   warning: {
-    classes: 'bg-amber/15 text-[#92400E] border-amber/30 dark:text-amber-300',
+    classes: 'bg-amber/15 text-[#92400E] dark:text-[#FCD34D] border-amber/30 dark:text-[#FCD34D]',
     icon: AlertTriangle,
     prefix: 'Warning: ',
   },
   amber: {
-    classes: 'bg-amber/15 text-[#92400E] border-amber/30 dark:text-amber-300',
+    classes: 'bg-amber/15 text-[#92400E] dark:text-[#FCD34D] border-amber/30 dark:text-[#FCD34D]',
     icon: AlertTriangle,
     prefix: 'Warning: ',
   },
   danger: {
-    classes: 'bg-danger/15 text-danger dark:text-red-300 border-danger/30',
+    classes: 'bg-danger/15 text-danger dark:text-red-400 dark:text-red-300 border-danger/30',
     icon: AlertCircle,
     prefix: 'Alert: ',
   },

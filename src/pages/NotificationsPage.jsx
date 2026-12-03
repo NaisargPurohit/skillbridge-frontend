@@ -120,7 +120,7 @@ export function NotificationsPage() {
               </Badge>
             )}
           </div>
-          <p className="mt-1 font-body text-sm text-[#4B5563]">
+          <p className="mt-1 font-body text-sm text-[#4B5563] dark:text-surface-muted">
             Platform updates, task status changes, streak milestones, and mutual reviews.
           </p>
         </div>
@@ -142,7 +142,7 @@ export function NotificationsPage() {
       {isError && (
         <div
           role="alert"
-          className="rounded-card border border-danger/30 bg-danger/10 p-4 text-sm text-danger flex items-center justify-between gap-3"
+          className="rounded-card border border-danger/30 bg-danger/10 p-4 text-sm text-danger dark:text-red-400 flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-2">
             <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -169,8 +169,8 @@ export function NotificationsPage() {
                 key={item.id}
                 className={`flex flex-col gap-3 rounded-card border p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${
                   item.read
-                    ? 'border-surface-border bg-surface-card hover:bg-sand/30'
-                    : 'border-surface-border bg-teal-soft/15 hover:bg-teal-soft/25'
+                    ? 'border-surface-border bg-surface-card hover:bg-surface-mutedBg'
+                    : 'border-surface-border bg-brand-soft hover:bg-teal-soft/25'
                 }`}
               >
                 <div className="flex items-start gap-3 min-w-0">
@@ -186,8 +186,8 @@ export function NotificationsPage() {
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#4B5563] leading-relaxed">{item.message}</p>
-                    <p className="text-[11px] text-[#4B5563]">
+                    <p className="text-xs text-[#4B5563] dark:text-surface-muted leading-relaxed">{item.message}</p>
+                    <p className="text-[11px] text-[#4B5563] dark:text-surface-muted">
                       {new Date(item.createdAt).toLocaleDateString(undefined, {
                         month: 'short',
                         day: 'numeric',
@@ -232,7 +232,7 @@ export function NotificationsPage() {
         {!isLoading && notifications.length > 0 && (
           <div
             data-testid="notifications-pagination"
-            className="flex items-center justify-between border-t border-surface-border pt-4 text-xs font-medium text-[#4B5563]"
+            className="flex items-center justify-between border-t border-surface-border pt-4 text-xs font-medium text-[#4B5563] dark:text-surface-muted"
           >
             <Button
               variant="outline"

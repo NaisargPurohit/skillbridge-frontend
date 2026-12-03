@@ -23,7 +23,7 @@ export function SubmissionHistory({
           <h2 className="font-display text-lg font-bold text-surface-heading">
             Submission History
           </h2>
-          <p className="mt-0.5 text-xs text-[#4B5563]">
+          <p className="mt-0.5 text-xs text-[#4B5563] dark:text-surface-muted">
             Track delivery iterations, student notes, and requester feedback.
           </p>
         </div>
@@ -31,7 +31,7 @@ export function SubmissionHistory({
         <div className="flex items-center gap-2">
           <span
             data-testid="revisions-count-badge"
-            className="rounded-chip border border-surface-border bg-teal-soft/40 px-2.5 py-1 text-xs font-bold text-[#0B5C55]"
+            className="rounded-chip border border-surface-border bg-brand-soft px-2.5 py-1 text-xs font-bold text-[#0B5C55] dark:text-teal-soft"
           >
             {revisionsUsed} of {revisionLimit} revisions used
           </span>
@@ -41,11 +41,11 @@ export function SubmissionHistory({
       {submissions.length === 0 ? (
         <div
           data-testid="submissions-empty"
-          className="rounded-card border border-dashed border-surface-border bg-sand/30 p-8 text-center"
+          className="rounded-card border border-dashed border-surface-border bg-surface-mutedBg p-8 text-center"
         >
-          <FileText className="mx-auto h-8 w-8 text-[#4B5563]" aria-hidden="true" />
+          <FileText className="mx-auto h-8 w-8 text-[#4B5563] dark:text-surface-muted" aria-hidden="true" />
           <h3 className="mt-2 text-sm font-bold text-surface-heading">No Submissions Yet</h3>
-          <p className="mt-1 text-xs text-[#4B5563]">
+          <p className="mt-1 text-xs text-[#4B5563] dark:text-surface-muted">
             When you complete the deliverable, submit your links and notes using the form below.
           </p>
         </div>
@@ -62,8 +62,8 @@ export function SubmissionHistory({
                 data-testid={`submission-item-${index}`}
                 className={`rounded-card border p-4 sm:p-5 space-y-3 transition-colors ${
                   isLatest
-                    ? 'border-teal/30 bg-teal-soft/10'
-                    : 'border-surface-border bg-sand/20'
+                    ? 'border-teal/30 bg-brand-soft'
+                    : 'border-surface-border bg-surface-mutedBg'
                 }`}
               >
                 {/* Header: iteration and badge */}
@@ -80,7 +80,7 @@ export function SubmissionHistory({
                   </div>
 
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="flex items-center gap-1 text-[#4B5563]">
+                    <span className="flex items-center gap-1 text-[#4B5563] dark:text-surface-muted">
                       <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>
                         {sub.submittedAt
@@ -112,7 +112,7 @@ export function SubmissionHistory({
                 {/* Student Note */}
                 {sub.note && (
                   <div className="space-y-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#4B5563]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
                       Student Note
                     </span>
                     <p className="text-xs text-surface-heading leading-relaxed whitespace-pre-wrap">
@@ -124,7 +124,7 @@ export function SubmissionHistory({
                 {/* Submitted Deliverable Links */}
                 {sub.links && sub.links.length > 0 && (
                   <div className="space-y-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#4B5563]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
                       Deliverable Links
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -150,7 +150,7 @@ export function SubmissionHistory({
                     data-testid="requester-comment"
                     className="mt-3 rounded-card border border-amber/30 bg-amber/10 p-3.5 space-y-1 text-xs"
                   >
-                    <div className="flex items-center gap-1.5 font-bold text-[#B45309]">
+                    <div className="flex items-center gap-1.5 font-bold text-[#92400E] dark:text-[#FCD34D]">
                       <MessageSquare className="h-4 w-4" aria-hidden="true" />
                       <span>Requester Feedback & Comments</span>
                     </div>

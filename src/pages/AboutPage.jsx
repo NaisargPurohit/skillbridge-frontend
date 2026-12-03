@@ -134,7 +134,7 @@ export function AboutPage() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="space-y-2 rounded-card bg-sand/60 p-4 border border-surface-border">
+          <div className="space-y-2 rounded-card bg-surface-mutedBg p-4 border border-surface-border">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-text">Signup Grant</span>
             <p className="font-display text-2xl font-bold text-surface-heading">
               {ECONOMY.INITIAL_WELCOME_COINS} SkillCoins
@@ -144,7 +144,7 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="space-y-2 rounded-card bg-sand/60 p-4 border border-surface-border">
+          <div className="space-y-2 rounded-card bg-surface-mutedBg p-4 border border-surface-border">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-text">Task Earnings</span>
             <p className="font-display text-2xl font-bold text-surface-heading">
               +{ECONOMY.TASK_COMPLETED_REWARD} to +{ECONOMY.TASK_COMPLETED_REWARD + ECONOMY.RATING_BONUS_REWARD} Coins
@@ -154,7 +154,7 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="space-y-2 rounded-card bg-sand/60 p-4 border border-surface-border">
+          <div className="space-y-2 rounded-card bg-surface-mutedBg p-4 border border-surface-border">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-text">Earned Premium</span>
             <p className="font-display text-2xl font-bold text-surface-heading">
               {ECONOMY.PREMIUM_7_DAYS_COST} / {ECONOMY.PREMIUM_30_DAYS_COST} Coins
@@ -166,7 +166,7 @@ export function AboutPage() {
         </div>
 
         <div className="rounded-card bg-teal/5 p-4 text-xs text-surface-muted space-y-1 border border-surface-border">
-          <p className="font-semibold text-teal-800">
+          <p className="font-semibold text-brand-text">
             Plain language promise:
           </p>
           <p>
@@ -189,7 +189,7 @@ export function AboutPage() {
 
         <div className="grid gap-6 sm:grid-cols-2">
           <div className="flex gap-4 rounded-card border border-surface-border bg-surface-card p-6 shadow-soft">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-danger/10 text-danger">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-danger/10 text-danger dark:text-red-400">
               <Ban className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="space-y-1">
@@ -202,7 +202,7 @@ export function AboutPage() {
           </div>
 
           <div className="flex gap-4 rounded-card border border-surface-border bg-surface-card p-6 shadow-soft">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-danger/10 text-danger">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-danger/10 text-danger dark:text-red-400">
               <ExternalLink className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="space-y-1">
@@ -217,7 +217,7 @@ export function AboutPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-card border border-surface-border bg-teal-soft/40 p-8">
+      <section className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-card border border-surface-border bg-brand-soft p-8">
         <div className="space-y-1 text-center sm:text-left">
           <h2 className="font-display text-xl font-bold text-surface-heading">
             Ready to explore verified campus tasks?

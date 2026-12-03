@@ -193,7 +193,7 @@ export function ResumeGeneratorPage() {
                   data-testid="copy-resume-btn"
                   leftIcon={
                     copiedSection === 'resume' ? (
-                      <Check className="h-3.5 w-3.5 text-leaf" />
+                      <Check className="h-3.5 w-3.5 text-[#15803d] dark:text-green-400" />
                     ) : (
                       <Copy className="h-3.5 w-3.5 text-surface-muted" />
                     )
@@ -243,7 +243,7 @@ export function ResumeGeneratorPage() {
                   data-testid="copy-linkedin-btn"
                   leftIcon={
                     copiedSection === 'linkedin' ? (
-                      <Check className="h-3.5 w-3.5 text-leaf" />
+                      <Check className="h-3.5 w-3.5 text-[#15803d] dark:text-green-400" />
                     ) : (
                       <Copy className="h-3.5 w-3.5 text-surface-muted" />
                     )

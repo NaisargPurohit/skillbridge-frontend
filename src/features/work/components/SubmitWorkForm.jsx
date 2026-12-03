@@ -172,7 +172,7 @@ export function SubmitWorkForm({
         <h2 className="font-display text-lg font-bold text-surface-heading">
           {revisionsUsed > 0 ? 'Resubmit Deliverables' : 'Submit Your Work'}
         </h2>
-        <p className="mt-0.5 text-xs text-[#4B5563]">
+        <p className="mt-0.5 text-xs text-[#4B5563] dark:text-surface-muted">
           Provide 1 to 5 external links with descriptive labels and a note for the requester.
         </p>
       </div>
@@ -185,7 +185,7 @@ export function SubmitWorkForm({
         >
           <Clock className="h-4 w-4 text-amber shrink-0 mt-0.5" aria-hidden="true" />
           <p className="leading-relaxed">
-            <strong className="text-[#B45309]">Scheduled deadline passed:</strong> Late submissions are fully accepted with grace! Campus organisations appreciate clear communication and thorough work.
+            <strong className="text-[#92400E] dark:text-[#FCD34D]">Scheduled deadline passed:</strong> Late submissions are fully accepted with grace! Campus organisations appreciate clear communication and thorough work.
           </p>
         </div>
       )}
@@ -195,7 +195,7 @@ export function SubmitWorkForm({
         <div
           role="alert"
           data-testid="revision-limit-reached-message"
-          className="rounded-card border border-danger/30 bg-danger/10 p-4 flex items-start gap-3 text-xs text-danger"
+          className="rounded-card border border-danger/30 bg-danger/10 p-4 flex items-start gap-3 text-xs text-danger dark:text-red-400"
         >
           <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
@@ -212,7 +212,7 @@ export function SubmitWorkForm({
         <div
           role="alert"
           data-testid="illegal-transition-message"
-          className="rounded-card border border-amber/30 bg-amber/10 p-4 flex items-start gap-3 text-xs text-[#B45309]"
+          className="rounded-card border border-amber/30 bg-amber/10 p-4 flex items-start gap-3 text-xs text-[#92400E] dark:text-[#FCD34D]"
         >
           <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
@@ -229,7 +229,7 @@ export function SubmitWorkForm({
         <div
           role="alert"
           data-testid="submit-server-error"
-          className="rounded-card border border-danger/30 bg-danger/10 p-3.5 flex items-center gap-2 text-xs text-danger"
+          className="rounded-card border border-danger/30 bg-danger/10 p-3.5 flex items-center gap-2 text-xs text-danger dark:text-red-400"
         >
           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{serverError}</span>
@@ -258,7 +258,7 @@ export function SubmitWorkForm({
           {links.map((link, idx) => (
             <div
               key={idx}
-              className="rounded-card border border-surface-border bg-sand/20 p-3.5 sm:p-4"
+              className="rounded-card border border-surface-border bg-surface-mutedBg p-3.5 sm:p-4"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                 <div className="sm:w-5/12 space-y-1">
@@ -294,7 +294,7 @@ export function SubmitWorkForm({
                       type="button"
                       aria-label={`Remove link #${idx + 1}`}
                       onClick={() => handleRemoveLink(idx)}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-danger/25 text-[#6B7280] hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-danger/25 text-surface-muted hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>

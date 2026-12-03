@@ -145,7 +145,7 @@ export function RoadmapPage() {
             />
           </div>
 
-          <div className="flex items-center gap-3 rounded-card border border-surface-border bg-sand/60 px-4 py-2.5">
+          <div className="flex items-center gap-3 rounded-card border border-surface-border bg-surface-mutedBg px-4 py-2.5">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-surface-muted">
                 Role Readiness Score
@@ -172,7 +172,7 @@ export function RoadmapPage() {
           role="alert"
           className="border-danger/25 bg-danger/5 rounded-card border p-6 text-center"
         >
-          <p className="font-body text-sm font-medium text-danger">
+          <p className="font-body text-sm font-medium text-danger dark:text-red-400">
             {error?.message || 'Failed to load skill-gap roadmap.'}
           </p>
           <Button
@@ -202,7 +202,7 @@ export function RoadmapPage() {
               {/* Acquired Skills Card */}
               <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-3">
                 <div className="flex items-center gap-2 border-b border-surface-border/60 pb-2">
-                  <CheckCircle2 className="h-4 w-4 text-leaf" />
+                  <CheckCircle2 className="h-4 w-4 text-[#15803d] dark:text-green-400" />
                   <h2 className="font-display text-sm font-bold text-surface-heading">
                     Verified Acquired Skills ({roadmap.acquiredSkills.length})
                   </h2>
@@ -211,7 +211,7 @@ export function RoadmapPage() {
                   {roadmap.acquiredSkills.map((s) => (
                     <li
                       key={s.name}
-                      className="flex items-center justify-between rounded-lg bg-sand/50 p-2.5"
+                      className="flex items-center justify-between rounded-lg bg-surface-mutedBg p-2.5"
                     >
                       <span className="font-semibold text-surface-heading">{s.name}</span>
                       <Badge variant="leaf" size="sm">
@@ -264,7 +264,7 @@ export function RoadmapPage() {
                 {roadmap.milestones.map((m) => (
                   <div
                     key={m.step}
-                    className="flex items-start gap-3 rounded-lg border border-surface-border/80 p-3.5 transition-colors hover:bg-sand/30"
+                    className="flex items-start gap-3 rounded-lg border border-surface-border/80 p-3.5 transition-colors hover:bg-surface-mutedBg"
                   >
                     <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal text-sand text-xs font-bold">
                       {m.step}
@@ -298,7 +298,7 @@ export function RoadmapPage() {
                 {roadmap.recommendedTasks.map((t) => (
                   <div
                     key={t.id}
-                    className="flex flex-col justify-between rounded-lg border border-surface-border bg-sand/30 p-4 transition-all hover:border-teal hover:shadow-soft"
+                    className="flex flex-col justify-between rounded-lg border border-surface-border bg-surface-mutedBg p-4 transition-all hover:border-teal hover:shadow-soft"
                   >
                     <div>
                       <div className="flex items-center justify-between text-xs text-surface-muted">

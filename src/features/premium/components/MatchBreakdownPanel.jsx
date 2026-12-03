@@ -113,7 +113,7 @@ export function MatchBreakdownPanel({ task, isPremium = false, _matchData, match
           <span className="font-semibold uppercase tracking-wider text-surface-muted text-[11px]">
             Score Components
           </span>
-          <span className="text-[10px] text-[#4B5563]">Weighted Total: 100%</span>
+          <span className="text-[10px] text-[#4B5563] dark:text-surface-muted">Weighted Total: 100%</span>
         </div>
         <div className="mt-2 space-y-2.5">
           {components.map((comp) => (
@@ -121,7 +121,7 @@ export function MatchBreakdownPanel({ task, isPremium = false, _matchData, match
               <div className="flex justify-between text-xs">
                 <span className="font-medium text-surface-heading">{comp.name}</span>
                 <span className="font-bold tabular-nums text-brand-text">
-                  {comp.score}% <span className="font-normal text-[#4B5563]">({comp.weight})</span>
+                  {comp.score}% <span className="font-normal text-[#4B5563] dark:text-surface-muted">({comp.weight})</span>
                 </span>
               </div>
               <div
@@ -145,7 +145,7 @@ export function MatchBreakdownPanel({ task, isPremium = false, _matchData, match
       {/* 2. Matched Skills */}
       <div>
         <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-surface-muted">
-          <CheckCircle2 className="h-3.5 w-3.5 text-leaf" aria-hidden="true" />
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#15803d] dark:text-green-400" aria-hidden="true" />
           <span>Verified Matched Skills ({matchedSkills.length})</span>
         </div>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -154,7 +154,7 @@ export function MatchBreakdownPanel({ task, isPremium = false, _matchData, match
               key={skill}
               className="inline-flex items-center gap-1 rounded-chip border border-leaf/30 bg-leaf/10 px-2 py-0.5 text-[11px] font-medium text-leaf-800"
             >
-              <CheckCircle2 className="h-3 w-3 text-leaf" aria-hidden="true" />
+              <CheckCircle2 className="h-3 w-3 text-[#15803d] dark:text-green-400" aria-hidden="true" />
               {skill}
             </span>
           ))}
@@ -210,7 +210,7 @@ export function MatchBreakdownPanel({ task, isPremium = false, _matchData, match
         {showExplainer && (
           <div
             data-testid="matching-explainer-box"
-            className="mt-2 space-y-1.5 rounded-md border border-surface-border bg-sand/60 p-2.5 text-[11px] text-[#4B5563]"
+            className="mt-2 space-y-1.5 rounded-md border border-surface-border bg-surface-mutedBg p-2.5 text-[11px] text-[#4B5563] dark:text-surface-muted"
           >
             <p className="font-semibold text-surface-heading">Explainable Deterministic Weights:</p>
             <ul className="list-disc pl-4 space-y-0.5">
@@ -220,7 +220,7 @@ export function MatchBreakdownPanel({ task, isPremium = false, _matchData, match
               <li><strong>SDG Alignment (10%):</strong> Match with student stated campus and sustainability interests</li>
               <li><strong>Platform Activity (10%):</strong> Active check-ins over the preceding 30 days</li>
             </ul>
-            <p className="pt-1 text-[10px] italic text-[#4B5563]">
+            <p className="pt-1 text-[10px] italic text-[#4B5563] dark:text-surface-muted">
               SkillBridge strictly excludes protected attributes (gender, caste, religion, college year, grades) from matching algorithms.
             </p>
           </div>

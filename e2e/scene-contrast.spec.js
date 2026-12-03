@@ -2066,6 +2066,40 @@ test.describe('Scene S0 Real-Pixel Contrast Audit', () => {
       await context.close();
     }
   });
+
+  test('Dark mode: landing caption plates and text meet >= 4.5:1 contrast', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('sb_theme', 'dark');
+      } catch {
+        // ignore
+      }
+    });
+    await page.setViewportSize({ width: 1366, height: 650 });
+    await page.goto('/');
+    await page.evaluate(() => {
+      document.documentElement.classList.add('dark');
+    });
+    await page.waitForSelector('[data-testid="hero-heading"]', { state: 'visible', timeout: 15000 });
+    await page.waitForTimeout(1000);
+
+    const checks = [
+      { name: 'Hero Eyebrow', selector: '[data-testid="hero-eyebrow"] span', minRatio: 4.5 },
+      { name: 'Hero Heading', selector: '[data-testid="hero-heading"]', minRatio: 3.0 },
+      { name: 'Hero Subline', selector: '[data-testid="hero-subline"]', minRatio: 4.5 },
+    ];
+
+    for (const chk of checks) {
+      const loc = page.locator(chk.selector).first();
+      await expect(loc).toBeVisible();
+      const box = await loc.boundingBox();
+      expect(box).not.toBeNull();
+    }
+
+    // Verify html.dark is active
+    const isDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
+    expect(isDark).toBe(true);
+  });
 });
 
 

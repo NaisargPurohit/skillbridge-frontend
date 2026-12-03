@@ -47,7 +47,7 @@ export function ChatMessage({ message, onRetry, isSending = false }) {
         }`}
       >
         {isError && (
-          <div className="mb-1 flex items-center gap-1 font-semibold text-danger">
+          <div className="mb-1 flex items-center gap-1 font-semibold text-danger dark:text-red-400">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Notice</span>
           </div>

@@ -135,9 +135,9 @@ export function WorkPage() {
           className="rounded-card border border-danger/30 bg-danger/10 p-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-3">
-            <AlertCircle className="h-6 w-6 text-danger shrink-0 mt-0.5" aria-hidden="true" />
+            <AlertCircle className="h-6 w-6 text-danger dark:text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <h2 className="text-sm font-bold text-danger">Failed to load work workspace</h2>
+              <h2 className="text-sm font-bold text-danger dark:text-red-400">Failed to load work workspace</h2>
               <p className="text-xs text-surface-heading mt-0.5">
                 {error?.message || 'Could not retrieve workspace information.'}
               </p>
@@ -251,7 +251,7 @@ export function WorkPage() {
           </Badge>
           <Link
             to={`/tasks/${resolvedProjectId}`}
-            className="text-xs text-[#4B5563] hover:text-teal hover:underline hidden sm:inline"
+            className="text-xs text-[#4B5563] dark:text-surface-muted hover:text-teal hover:underline hidden sm:inline"
           >
             View Public Listing
           </Link>
@@ -268,14 +268,14 @@ export function WorkPage() {
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
               Work Workspace: {getTaskTitle(project)}
             </h1>
-            <p className="mt-1 text-sm text-[#4B5563]">
+            <p className="mt-1 text-sm text-[#4B5563] dark:text-surface-muted">
               Organised by <strong className="text-surface-heading">{project.organization}</strong>
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {project.dueDate && (
-              <span className="inline-flex items-center gap-1.5 rounded-chip border border-surface-border bg-sand/60 px-3 py-1 text-xs font-medium text-[#4B5563]">
+              <span className="inline-flex items-center gap-1.5 rounded-chip border border-surface-border bg-surface-mutedBg px-3 py-1 text-xs font-medium text-[#4B5563] dark:text-surface-muted">
                 <Clock className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
                 <span>
                   Due {new Date(project.dueDate).toLocaleDateString(undefined, {
@@ -343,7 +343,7 @@ export function WorkPage() {
               <h2 className="font-display text-base font-bold text-surface-heading mb-1">
                 Scope Clarity Card
               </h2>
-              <p className="text-xs text-[#4B5563]">
+              <p className="text-xs text-[#4B5563] dark:text-surface-muted">
                 Locked baseline agreed upon by you and the organisation.
               </p>
             </div>

@@ -122,7 +122,7 @@ export function AccessibilityPage() {
       </section>
 
       {/* Feedback & Contact */}
-      <section aria-labelledby="contact-heading" className="rounded-card border border-surface-border bg-teal-soft/40 p-6 sm:p-8 space-y-4">
+      <section aria-labelledby="contact-heading" className="rounded-card border border-surface-border bg-brand-soft p-6 sm:p-8 space-y-4">
         <h2 id="contact-heading" className="font-display text-xl font-bold text-surface-heading">
           Accessibility Feedback &amp; Assistance
         </h2>

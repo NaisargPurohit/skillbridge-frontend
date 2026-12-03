@@ -84,10 +84,10 @@ export function ActionConfirmDialog({
         {isDestructive && (
           <div
             role="note"
-            className="border-danger/20 bg-danger/5 flex items-start gap-3 rounded-lg border p-3 text-sm text-danger"
+            className="border-danger/20 bg-danger/5 flex items-start gap-3 rounded-lg border p-3 text-sm text-danger dark:text-red-400"
           >
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-            <p className="font-body text-xs text-danger">
+            <p className="font-body text-xs text-danger dark:text-red-400">
               This is a high-impact moderation action. Please ensure the rationale is clearly
               documented for audit records.
             </p>

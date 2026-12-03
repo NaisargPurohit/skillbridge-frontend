@@ -112,7 +112,7 @@ export function AnalyticsPage() {
         <StatCard
           label="Application Win Rate"
           value={isLoading ? '...' : `${kpis.conversionRate}%`}
-          icon={<CheckCircle2 className="h-5 w-5 text-leaf" />}
+          icon={<CheckCircle2 className="h-5 w-5 text-[#15803d] dark:text-green-400" />}
           trend={{ value: '12%', isPositive: true, label: 'above campus avg' }}
         />
         <StatCard
@@ -138,7 +138,7 @@ export function AnalyticsPage() {
           role="alert"
           className="border-danger/25 bg-danger/5 rounded-card border p-6 text-center"
         >
-          <p className="font-body text-sm font-medium text-danger">
+          <p className="font-body text-sm font-medium text-danger dark:text-red-400">
             {error?.message || 'Failed to load telemetry analytics.'}
           </p>
           <Button

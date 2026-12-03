@@ -61,7 +61,7 @@ export function AuditLogTab() {
           role="alert"
           className="border-danger/20 bg-danger/5 rounded-card border p-6 text-center"
         >
-          <p className="font-body text-sm font-medium text-danger">
+          <p className="font-body text-sm font-medium text-danger dark:text-red-400">
             {error?.message || 'Failed to load audit logs.'}
           </p>
           <Button
@@ -91,7 +91,7 @@ export function AuditLogTab() {
               <caption className="sr-only">
                 Platform moderation and administrative audit log
               </caption>
-              <thead className="bg-sand/50 border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
+              <thead className="bg-surface-mutedBg border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
                 <tr>
                   <th scope="col" className="px-4 py-3 sm:px-6">
                     Timestamp
@@ -123,7 +123,7 @@ export function AuditLogTab() {
                   });
 
                   return (
-                    <tr key={entry.id} className="hover:bg-sand/30 transition-colors">
+                    <tr key={entry.id} className="hover:bg-surface-mutedBg transition-colors">
                       <td className="whitespace-nowrap px-4 py-3.5 text-xs text-surface-muted sm:px-6">
                         {formattedTime}
                       </td>
@@ -142,7 +142,7 @@ export function AuditLogTab() {
                         <div className="font-medium text-surface-heading">{entry.actorName}</div>
                         <div className="text-xs text-surface-muted">{entry.actorEmail}</div>
                       </td>
-                      <td className="max-w-xs truncate px-4 py-3.5 text-xs text-[#4B5563]">
+                      <td className="max-w-xs truncate px-4 py-3.5 text-xs text-[#4B5563] dark:text-surface-muted">
                         {entry.details}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5 text-right">
@@ -209,7 +209,7 @@ export function AuditLogTab() {
           size="md"
         >
           <div className="space-y-4 font-body text-sm text-surface-heading">
-            <div className="bg-sand/50 space-y-2 rounded-lg border border-surface-border p-4">
+            <div className="bg-surface-mutedBg space-y-2 rounded-lg border border-surface-border p-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
                   Action

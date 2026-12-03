@@ -28,7 +28,7 @@ export function PremiumBadge({ size = 'md', animateBounce = false, className = '
     <span
       role="status"
       aria-label="SkillBridge Premium Member"
-      className={`border-amber/40 from-amber/20 to-amber/30 inline-flex items-center rounded-chip border bg-gradient-to-r font-bold uppercase tracking-wider text-[#B45309] shadow-soft dark:text-amber ${
+      className={`border-amber/40 from-amber/20 to-amber/30 inline-flex items-center rounded-chip border bg-gradient-to-r font-bold uppercase tracking-wider text-[#92400E] dark:text-[#FCD34D] shadow-soft dark:text-amber ${
         sizeClasses[size] || sizeClasses.md
       } ${bounceClass} ${className}`.trim()}
       {...props}

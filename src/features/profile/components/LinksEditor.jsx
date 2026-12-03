@@ -84,13 +84,13 @@ export function LinksEditor({ links = [], onChange, error }) {
           <h3 className="text-sm font-semibold text-surface-heading">
             External Links &amp; Profiles
           </h3>
-          <p className="text-xs text-[#4B5563]">
+          <p className="text-xs text-[#4B5563] dark:text-surface-muted">
             Add up to 5 links (e.g. GitHub, portfolio, LinkedIn) validated with http:// or https://.
           </p>
         </div>
         <span
           className={`text-xs font-bold tabular-nums ${
-            isMaxReached ? 'text-amber-800' : 'text-[#0B5C55]'
+            isMaxReached ? 'text-amber-800' : 'text-[#0B5C55] dark:text-teal-soft'
           }`}
           aria-live="polite"
         >
@@ -112,7 +112,7 @@ export function LinksEditor({ links = [], onChange, error }) {
                     variant="light"
                     value={link}
                     onChange={(e) => handleUpdateLink(idx, e.target.value)}
-                    leftIcon={<Globe className="h-4 w-4 text-[#4B5563]" />}
+                    leftIcon={<Globe className="h-4 w-4 text-[#4B5563] dark:text-surface-muted" />}
                     error={isInvalid ? 'Must be a valid URL starting with http:// or https://' : undefined}
                     placeholder="https://..."
                   />
@@ -121,7 +121,7 @@ export function LinksEditor({ links = [], onChange, error }) {
                   type="button"
                   onClick={() => handleRemoveLink(idx)}
                   aria-label={`Remove link ${idx + 1}`}
-                  className="mt-6 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-surface-border text-[#4B5563] hover:border-danger hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+                  className="mt-6 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-surface-border text-[#4B5563] dark:text-surface-muted hover:border-danger hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -130,7 +130,7 @@ export function LinksEditor({ links = [], onChange, error }) {
           })}
         </div>
       ) : (
-        <p className="text-xs text-[#4B5563]">
+        <p className="text-xs text-[#4B5563] dark:text-surface-muted">
           No external links added. Showcase your GitHub, personal portfolio, or LinkedIn profile.
         </p>
       )}
@@ -155,7 +155,7 @@ export function LinksEditor({ links = [], onChange, error }) {
                   }
                 }}
                 placeholder="https://github.com/your-username"
-                leftIcon={<Globe className="h-4 w-4 text-[#4B5563]" />}
+                leftIcon={<Globe className="h-4 w-4 text-[#4B5563] dark:text-surface-muted" />}
               />
             </div>
             <Button
@@ -171,7 +171,7 @@ export function LinksEditor({ links = [], onChange, error }) {
             </Button>
           </div>
           {!newLink.trim() && !isMaxReached && (
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-[#4B5563] dark:text-surface-muted">
               Enter a URL starting with http:// or https:// to add a link.
             </p>
           )}
@@ -180,7 +180,7 @@ export function LinksEditor({ links = [], onChange, error }) {
 
       {/* Errors */}
       {(localError || error) && (
-        <p role="alert" className="flex items-center gap-1.5 text-xs font-medium text-danger">
+        <p role="alert" className="flex items-center gap-1.5 text-xs font-medium text-danger dark:text-red-400">
           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{localError || error}</span>
         </p>

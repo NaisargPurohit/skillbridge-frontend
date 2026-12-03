@@ -388,7 +388,7 @@ export function TaskWizard({ initialTask = null }) {
       {draftSavedMessage && (
         <div
           role="status"
-          className="rounded-card border border-leaf/30 bg-leaf/10 p-3 text-xs font-semibold text-leaf"
+          className="rounded-card border border-leaf/30 bg-leaf/10 p-3 text-xs font-semibold text-[#15803d] dark:text-green-400"
         >
           {draftSavedMessage}
         </div>
@@ -397,7 +397,7 @@ export function TaskWizard({ initialTask = null }) {
       {fieldErrors.general && (
         <div
           role="alert"
-          className="rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-semibold text-danger"
+          className="rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-semibold text-danger dark:text-red-400"
         >
           {fieldErrors.general}
         </div>
@@ -417,17 +417,17 @@ export function TaskWizard({ initialTask = null }) {
                   aria-current={isCurrent ? 'step' : undefined}
                   className={`flex w-full flex-col text-left transition-colors duration-micro rounded-chip p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
                     isCurrent
-                      ? 'bg-teal-soft/80 border border-teal/30'
-                      : 'hover:bg-sand/60'
+                      ? 'bg-brand-soft border border-teal/30'
+                      : 'hover:bg-surface-mutedBg'
                   }`}
                 >
                   <span
                     className={`flex items-center gap-1.5 text-xs font-bold ${
-                      isCurrent ? 'text-brand-text' : isCompleted ? 'text-[#166534] dark:text-leaf' : 'text-[#4B5563]'
+                      isCurrent ? 'text-brand-text' : isCompleted ? 'text-[#166534] dark:text-[#15803d] dark:text-green-400' : 'text-[#4B5563] dark:text-surface-muted'
                     }`}
                   >
                     {isCompleted ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#166534] dark:text-leaf shrink-0" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#166534] dark:text-[#15803d] dark:text-green-400 shrink-0" />
                     ) : (
                       <span className="flex h-4 w-4 items-center justify-center rounded-full bg-sand-dark/30 text-[10px] text-surface-heading">
                         {s.id}
@@ -505,7 +505,7 @@ export function TaskWizard({ initialTask = null }) {
                   />
                 </div>
 
-                <div className="rounded-card border border-surface-border bg-sand/30 p-4 flex items-start gap-3">
+                <div className="rounded-card border border-surface-border bg-surface-mutedBg p-4 flex items-start gap-3">
                   <input
                     type="checkbox"
                     id="green-task-toggle"
@@ -518,7 +518,7 @@ export function TaskWizard({ initialTask = null }) {
                       htmlFor="green-task-toggle"
                       className="font-display text-sm font-bold text-surface-heading flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Leaf className="h-4 w-4 text-leaf" /> Green Task Certification
+                      <Leaf className="h-4 w-4 text-[#15803d] dark:text-green-400" /> Green Task Certification
                     </label>
                     <p className="font-body text-xs text-surface-muted mt-0.5">
                       Badge this task as contributing directly to campus environmental sustainability, clean energy, or waste reduction.
@@ -574,7 +574,7 @@ export function TaskWizard({ initialTask = null }) {
                   )}
 
                   {fieldErrors.criteria && (
-                    <p className="font-body text-xs text-danger font-medium">{fieldErrors.criteria}</p>
+                    <p className="font-body text-xs text-danger dark:text-red-400 font-medium">{fieldErrors.criteria}</p>
                   )}
 
                   <div className="space-y-2.5">
@@ -587,7 +587,7 @@ export function TaskWizard({ initialTask = null }) {
                           value={criterion.text}
                           onChange={(e) => handleUpdateCriterion(idx, e.target.value)}
                           placeholder="e.g. Date formats standardized to ISO 8601"
-                          className="w-full rounded-chip border border-surface-border bg-surface-card px-3.5 py-2 text-xs text-surface-heading placeholder:text-[#4B5563] focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
+                          className="w-full rounded-chip border border-surface-border bg-surface-card px-3.5 py-2 text-xs text-surface-heading placeholder:text-[#4B5563] dark:text-surface-muted focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
                         />
                         {formData.criteria.length > 1 && (
                           <button
@@ -630,14 +630,14 @@ export function TaskWizard({ initialTask = null }) {
                 </div>
 
                 {fieldErrors.skills && (
-                  <p className="font-body text-xs text-danger font-medium">{fieldErrors.skills}</p>
+                  <p className="font-body text-xs text-danger dark:text-red-400 font-medium">{fieldErrors.skills}</p>
                 )}
 
                 <div className="space-y-3">
                   {formData.skills.map((skill, idx) => (
                     <div
                       key={idx}
-                      className="flex flex-wrap items-center gap-3 rounded-card border border-surface-border bg-sand/20 p-3 sm:flex-nowrap"
+                      className="flex flex-wrap items-center gap-3 rounded-card border border-surface-border bg-surface-mutedBg p-3 sm:flex-nowrap"
                     >
                       <div className="w-full sm:w-1/2">
                         <Select
@@ -746,7 +746,7 @@ export function TaskWizard({ initialTask = null }) {
                     </div>
                   </div>
                   {fieldErrors.effort && (
-                    <p className="font-body text-xs text-danger font-medium mt-1">{fieldErrors.effort}</p>
+                    <p className="font-body text-xs text-danger dark:text-red-400 font-medium mt-1">{fieldErrors.effort}</p>
                   )}
                 </div>
 
@@ -762,7 +762,7 @@ export function TaskWizard({ initialTask = null }) {
                     required
                   />
 
-                  <div className="rounded-card border border-surface-border bg-sand/30 p-3.5 text-xs text-surface-muted">
+                  <div className="rounded-card border border-surface-border bg-surface-mutedBg p-3.5 text-xs text-surface-muted">
                     <span className="font-bold text-surface-heading flex items-center gap-1.5 mb-1">
                       <Clock className="h-3.5 w-3.5 text-brand-text" /> Completion Guarantee
                     </span>
@@ -789,7 +789,7 @@ export function TaskWizard({ initialTask = null }) {
                       onClick={() => handleFieldChange('compensationType', 'Volunteer')}
                       className={`flex flex-col rounded-card border p-4 text-left transition-all duration-micro ${
                         formData.compensationType === 'Volunteer'
-                          ? 'border-teal bg-teal-soft/80 shadow-soft'
+                          ? 'border-teal bg-brand-soft shadow-soft'
                           : 'border-surface-border bg-surface-card hover:bg-sand'
                       }`}
                     >
@@ -804,7 +804,7 @@ export function TaskWizard({ initialTask = null }) {
                       onClick={() => handleFieldChange('compensationType', 'Paid')}
                       className={`flex flex-col rounded-card border p-4 text-left transition-all duration-micro ${
                         formData.compensationType === 'Paid'
-                          ? 'border-teal bg-teal-soft/80 shadow-soft'
+                          ? 'border-teal bg-brand-soft shadow-soft'
                           : 'border-surface-border bg-surface-card hover:bg-sand'
                       }`}
                     >
@@ -817,7 +817,7 @@ export function TaskWizard({ initialTask = null }) {
                 </div>
 
                 {formData.compensationType === 'Paid' && (
-                  <div className="rounded-card border border-surface-border bg-sand/30 p-4 space-y-3">
+                  <div className="rounded-card border border-surface-border bg-surface-mutedBg p-4 space-y-3">
                     <Input
                       label="Stipend Amount ($ USD)"
                       id="task-paid-amount"
@@ -828,7 +828,7 @@ export function TaskWizard({ initialTask = null }) {
                       onChange={(e) => handleFieldChange('paidAmount', parseInt(e.target.value, 10) || 0)}
                       hint="Paid by the college outside the app directly through your departmental bursar/payroll."
                     />
-                    <div className="rounded-chip border border-surface-border bg-surface-card px-3 py-1.5 text-xs text-[#0B5C55] font-semibold">
+                    <div className="rounded-chip border border-surface-border bg-surface-card px-3 py-1.5 text-xs text-[#0B5C55] dark:text-teal-soft font-semibold">
                       Notice: Money is only a label on SkillBridge. Compensation is disbursed by the college outside the app.
                     </div>
                   </div>
@@ -925,7 +925,7 @@ export function TaskWizard({ initialTask = null }) {
               <span>Clarity Requirements Checklist</span>
               <span
                 className={`text-xs font-bold rounded-chip px-2 py-0.5 ${
-                  isFormCompletelyValid ? 'bg-leaf/15 text-leaf' : 'bg-amber/15 text-amber-900'
+                  isFormCompletelyValid ? 'bg-leaf/15 text-[#15803d] dark:text-green-400' : 'bg-amber/15 text-amber-900'
                 }`}
               >
                 {isFormCompletelyValid ? 'All Met' : 'Incomplete'}
@@ -935,7 +935,7 @@ export function TaskWizard({ initialTask = null }) {
             <ul className="mt-3 space-y-2 text-xs">
               <li className="flex items-center gap-2">
                 <CheckCircle2
-                  className={`h-4 w-4 shrink-0 ${hasValidTitle ? 'text-leaf' : 'text-sand-dark/50'}`}
+                  className={`h-4 w-4 shrink-0 ${hasValidTitle ? 'text-[#15803d] dark:text-green-400' : 'text-sand-dark/50'}`}
                 />
                 <span className={hasValidTitle ? 'text-surface-heading font-medium' : 'text-surface-muted'}>
                   Clear task title (at least 5 characters)
@@ -943,7 +943,7 @@ export function TaskWizard({ initialTask = null }) {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2
-                  className={`h-4 w-4 shrink-0 ${hasValidDeliverable ? 'text-leaf' : 'text-sand-dark/50'}`}
+                  className={`h-4 w-4 shrink-0 ${hasValidDeliverable ? 'text-[#15803d] dark:text-green-400' : 'text-sand-dark/50'}`}
                 />
                 <span className={hasValidDeliverable ? 'text-surface-heading font-medium' : 'text-surface-muted'}>
                   Deliverable specification (at least 10 characters)
@@ -951,7 +951,7 @@ export function TaskWizard({ initialTask = null }) {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2
-                  className={`h-4 w-4 shrink-0 ${hasValidCriteria ? 'text-leaf' : 'text-sand-dark/50'}`}
+                  className={`h-4 w-4 shrink-0 ${hasValidCriteria ? 'text-[#15803d] dark:text-green-400' : 'text-sand-dark/50'}`}
                 />
                 <span className={hasValidCriteria ? 'text-surface-heading font-medium' : 'text-surface-muted'}>
                   At least 1 verifiable acceptance criterion ({validCriteriaCount})
@@ -959,7 +959,7 @@ export function TaskWizard({ initialTask = null }) {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2
-                  className={`h-4 w-4 shrink-0 ${hasValidSkills ? 'text-leaf' : 'text-sand-dark/50'}`}
+                  className={`h-4 w-4 shrink-0 ${hasValidSkills ? 'text-[#15803d] dark:text-green-400' : 'text-sand-dark/50'}`}
                 />
                 <span className={hasValidSkills ? 'text-surface-heading font-medium' : 'text-surface-muted'}>
                   At least 1 required skill assigned
@@ -967,7 +967,7 @@ export function TaskWizard({ initialTask = null }) {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2
-                  className={`h-4 w-4 shrink-0 ${hasValidDueDate ? 'text-leaf' : 'text-sand-dark/50'}`}
+                  className={`h-4 w-4 shrink-0 ${hasValidDueDate ? 'text-[#15803d] dark:text-green-400' : 'text-sand-dark/50'}`}
                 />
                 <span className={hasValidDueDate ? 'text-surface-heading font-medium' : 'text-surface-muted'}>
                   Valid target due date selected
@@ -1009,11 +1009,11 @@ export function TaskWizard({ initialTask = null }) {
           />
 
           {aiErrorMessage && (
-            <p className="font-body text-xs text-danger font-medium">{aiErrorMessage}</p>
+            <p className="font-body text-xs text-danger dark:text-red-400 font-medium">{aiErrorMessage}</p>
           )}
 
           {aiGeneratedCard && (
-            <div className="rounded-card border border-surface-border bg-sand/30 p-4 space-y-3">
+            <div className="rounded-card border border-surface-border bg-surface-mutedBg p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="font-display text-sm font-bold text-surface-heading">Proposed Scope Card</span>
                 <Badge variant="teal" size="sm">

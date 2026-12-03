@@ -276,16 +276,16 @@ export function PrivacyPage() {
           {/* Plain Language Organisation Disclosure Box */}
           <div
             data-testid="privacy-disclosure-box"
-            className="rounded-card border border-surface-border bg-teal-soft/30 p-4 space-y-2 text-surface-heading"
+            className="rounded-card border border-surface-border bg-brand-soft p-4 space-y-2 text-surface-heading"
           >
             <div className="flex items-center gap-2 font-display text-sm font-bold text-brand-text">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>Campus Organisation Visibility Transparency</span>
             </div>
-            <p className="text-xs text-[#4B5563] leading-relaxed">
+            <p className="text-xs text-[#4B5563] dark:text-surface-muted leading-relaxed">
               {disclosureText}
             </p>
-            <div className="pt-1 text-[11px] text-[#4B5563] italic">
+            <div className="pt-1 text-[11px] text-[#4B5563] dark:text-surface-muted italic">
               Matching algorithms strictly exclude protected attributes (gender, caste, religion, college year, grades) by design.
             </div>
           </div>
@@ -336,7 +336,7 @@ export function PrivacyPage() {
             {/* Deletion Card */}
             <Card className="border-danger/20 bg-surface-card p-5 space-y-3 shadow-soft flex flex-col justify-between">
               <div className="space-y-2">
-                <div className="flex items-center gap-2 font-display text-base font-bold text-danger">
+                <div className="flex items-center gap-2 font-display text-base font-bold text-danger dark:text-red-400">
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                   <span>Delete My Account</span>
                 </div>
@@ -361,7 +361,7 @@ export function PrivacyPage() {
                     Delete Account
                   </Button>
                 ) : (
-                  <Link to="/login" className="text-xs font-semibold text-danger hover:underline">
+                  <Link to="/login" className="text-xs font-semibold text-danger dark:text-red-400 hover:underline">
                     Log in to manage account &rarr;
                   </Link>
                 )}
@@ -401,7 +401,7 @@ export function PrivacyPage() {
         size="md"
       >
         <form onSubmit={handleDeleteSubmit} className="space-y-4">
-          <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger space-y-1">
+          <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger dark:text-red-400 space-y-1">
             <p className="font-bold">Warning: This action is permanent and cannot be undone.</p>
             <p>
               Your personal profile, contact information, and active application records will be deleted.
@@ -433,13 +433,13 @@ export function PrivacyPage() {
               required
               disabled={deleteAccountMutation.isPending}
             />
-            <p className="text-[11px] text-[#4B5563]">Must be capitalized &quot;DELETE&quot; to proceed.</p>
+            <p className="text-[11px] text-[#4B5563] dark:text-surface-muted">Must be capitalized &quot;DELETE&quot; to proceed.</p>
           </div>
 
           {deleteError && (
             <div
               role="alert"
-              className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center gap-2"
+              className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger dark:text-red-400 flex items-center gap-2"
             >
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{deleteError}</span>

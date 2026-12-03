@@ -39,7 +39,7 @@ export function SuggestedTasksRow() {
             Suggested for you
           </h2>
         </div>
-        <span className="text-xs font-medium text-[#4B5563]">
+        <span className="text-xs font-medium text-[#4B5563] dark:text-surface-muted">
           Based on your profile skills &amp; SDG focus
         </span>
       </div>
@@ -88,7 +88,7 @@ export function SuggestedTasksRow() {
                       <div className="flex items-center gap-1.5">
                         {match.isGreenTask && (
                           <span
-                            className="inline-flex items-center text-leaf shrink-0"
+                            className="inline-flex items-center text-[#15803d] dark:text-green-400 shrink-0"
                             title="Green Task"
                           >
                             <Leaf className="h-3.5 w-3.5" aria-label="Green Task" />
@@ -103,14 +103,14 @@ export function SuggestedTasksRow() {
                         {match.title}
                       </h3>
 
-                      <p data-testid={`match-reason-${match.id}`} className="mt-0.5 font-body text-xs text-[#4B5563] line-clamp-1 leading-relaxed">
+                      <p data-testid={`match-reason-${match.id}`} className="mt-0.5 font-body text-xs text-[#4B5563] dark:text-surface-muted line-clamp-1 leading-relaxed">
                         {match.matchReason}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-surface-border pt-2.5 text-xs text-[#4B5563]">
+                <div className="mt-3 flex items-center justify-between border-t border-surface-border pt-2.5 text-xs text-[#4B5563] dark:text-surface-muted">
                   <span className="inline-flex items-center gap-1 font-medium text-surface-heading">
                     <Clock className="h-3 w-3 text-brand-text shrink-0" aria-hidden="true" />
                     <span>Est. {match.estimatedHours || 3}h</span>

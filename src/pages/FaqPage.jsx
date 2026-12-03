@@ -222,7 +222,7 @@ export function FaqPage() {
       </section>
 
       {/* Still have questions card */}
-      <section className="rounded-card border border-surface-border bg-sand/60 p-6 text-center space-y-2">
+      <section className="rounded-card border border-surface-border bg-surface-mutedBg p-6 text-center space-y-2">
         <h2 className="font-display text-lg font-bold text-surface-heading">Have a question not answered here?</h2>
         <p className="text-sm text-surface-muted max-w-lg mx-auto">
           Reach out to our campus community team or your department liaison for assistance.

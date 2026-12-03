@@ -66,7 +66,7 @@ export function TaskCard({ task, className = '' }) {
           {isGreen && (
             <span
               data-testid={`green-badge-${task.id}`}
-              className="inline-flex items-center gap-1 rounded-chip border border-leaf/30 bg-leaf/10 px-2.5 py-0.5 text-xs font-semibold text-leaf"
+              className="inline-flex items-center gap-1 rounded-chip border border-leaf/30 bg-leaf/10 px-2.5 py-0.5 text-xs font-semibold text-[#15803d] dark:text-green-400"
             >
               <Leaf className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Green Task</span>
@@ -105,7 +105,7 @@ export function TaskCard({ task, className = '' }) {
         </h2>
 
         {/* Organisation with Verified Badge */}
-        <div className="mt-2 flex items-center gap-1.5 text-xs text-[#4B5563]">
+        <div className="mt-2 flex items-center gap-1.5 text-xs text-[#4B5563] dark:text-surface-muted">
           <span className="font-medium text-surface-text truncate max-w-[240px]">{orgName}</span>
           {isVerified && (
             <span
@@ -120,7 +120,7 @@ export function TaskCard({ task, className = '' }) {
 
         {/* Description snippet */}
         {task.description && (
-          <p className="mt-3 font-body text-xs sm:text-sm text-[#4B5563] line-clamp-2 leading-relaxed">
+          <p className="mt-3 font-body text-xs sm:text-sm text-[#4B5563] dark:text-surface-muted line-clamp-2 leading-relaxed">
             {task.description}
           </p>
         )}
@@ -129,13 +129,13 @@ export function TaskCard({ task, className = '' }) {
       {/* Footer Meta Details */}
       <div className="relative z-0 mt-5 border-t border-surface-border pt-4">
         {/* Meta row: Effort, Due date */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5563] mb-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5563] dark:text-surface-muted mb-2.5">
           <span className="inline-flex items-center gap-1 font-medium text-surface-heading">
             <Clock className="h-3.5 w-3.5 text-brand-text shrink-0" aria-hidden="true" />
             <span>Est. {task.estimatedHours || 3}h effort</span>
           </span>
 
-          <span className="inline-flex items-center gap-1 font-medium text-[#4B5563]">
+          <span className="inline-flex items-center gap-1 font-medium text-[#4B5563] dark:text-surface-muted">
             <Calendar className="h-3.5 w-3.5 text-brand-text shrink-0" aria-hidden="true" />
             <span>Due {formattedDate}</span>
           </span>
@@ -148,7 +148,7 @@ export function TaskCard({ task, className = '' }) {
             className={`inline-flex items-center gap-1 rounded-chip px-2.5 py-1 text-xs font-semibold ${
               isPaid
                 ? 'bg-amber/15 text-amber-900 border border-amber/30'
-                : 'bg-surface-page text-[#4B5563] border border-surface-border'
+                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted border border-surface-border'
             }`}
           >
             {isPaid ? (

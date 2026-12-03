@@ -12,10 +12,10 @@ const ICONS = {
 };
 
 const STYLES = {
-  success: 'border-leaf/30 bg-leaf/10 text-leaf dark:bg-leaf/20',
-  error: 'border-danger/30 bg-danger/10 text-danger dark:bg-danger/20',
+  success: 'border-leaf/30 bg-leaf/10 text-[#15803d] dark:text-green-400 dark:bg-leaf/20',
+  error: 'border-danger/30 bg-danger/10 text-danger dark:text-red-400 dark:bg-danger/20',
   warning: 'border-amber/30 bg-amber/10 text-[#B45309] dark:text-amber dark:bg-amber/20',
-  info: 'border-teal/30 bg-teal-soft/80 text-teal dark:bg-teal/20 dark:text-teal-soft',
+  info: 'border-teal/30 bg-brand-soft text-teal dark:bg-teal/20 dark:text-teal-soft',
 };
 
 /**

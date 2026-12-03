@@ -56,7 +56,7 @@ export function WalletPage() {
         <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
           SkillCoin Wallet
         </h1>
-        <p className="mt-1 font-body text-sm text-[#4B5563]">
+        <p className="mt-1 font-body text-sm text-[#4B5563] dark:text-surface-muted">
           Your verified micro-task earnings, onboarding balance, and transaction history.
         </p>
       </div>
@@ -70,7 +70,7 @@ export function WalletPage() {
           <p className="font-semibold text-surface-heading">
             SkillCoins have no cash value and cannot be bought
           </p>
-          <p className="text-[#92400E]">
+          <p className="text-[#92400E] dark:text-[#FCD34D]">
             New accounts receive <strong>{ECONOMY.INITIAL_WELCOME_COINS} SkillCoins</strong> upon sign up. SkillCoins are virtual campus micro-work recognition points with <strong>no cash value</strong> that cannot be bought or exchanged for money. They are spent only on premium features and a {ECONOMY.PAID_WORK_CLAIM_STAKE}-coin paid-task stake that is returned if you are not selected.
           </p>
         </div>
@@ -79,7 +79,7 @@ export function WalletPage() {
       {/* Balance Metric Cards */}
       <div className={`grid gap-4 ${hasPending ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
         <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft sm:p-6">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
             Current Balance
           </span>
           <div className="mt-3 flex items-center gap-2">
@@ -93,14 +93,14 @@ export function WalletPage() {
 
         {hasPending && (
           <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft sm:p-6">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
               Pending Verification
             </span>
             <div className="mt-3 flex items-center gap-2">
               {isLoading ? (
                 <Skeleton className="h-8 w-20" />
               ) : (
-                <span className="font-display text-2xl font-bold text-[#4B5563] tabular-nums">
+                <span className="font-display text-2xl font-bold text-[#4B5563] dark:text-surface-muted tabular-nums">
                   +{wallet?.pendingBalance ?? 0}
                 </span>
               )}
@@ -109,7 +109,7 @@ export function WalletPage() {
         )}
 
         <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft sm:p-6">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
             Lifetime Earned
           </span>
           <div className="mt-3 flex items-center gap-2">
@@ -129,7 +129,7 @@ export function WalletPage() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-display text-lg font-bold text-surface-heading">Transaction History</h2>
-            <p className="mt-0.5 text-xs text-[#4B5563]">
+            <p className="mt-0.5 text-xs text-[#4B5563] dark:text-surface-muted">
               All earned, bonus, and spent virtual SkillCoins from GET /api/wallet/history
             </p>
           </div>
@@ -146,9 +146,9 @@ export function WalletPage() {
           </div>
         ) : transactions.length === 0 ? (
           <div className="mt-6 rounded-card border border-dashed border-surface-border p-8 text-center">
-            <Coins className="mx-auto h-8 w-8 text-[#4B5563]" aria-hidden="true" />
+            <Coins className="mx-auto h-8 w-8 text-[#4B5563] dark:text-surface-muted" aria-hidden="true" />
             <p className="mt-2 text-sm font-medium text-surface-heading">No transactions recorded yet</p>
-            <p className="mt-1 text-xs text-[#4B5563]">
+            <p className="mt-1 text-xs text-[#4B5563] dark:text-surface-muted">
               Complete your first verified micro-task to earn +{ECONOMY.TASK_COMPLETED_REWARD} SkillCoins!
             </p>
           </div>
@@ -164,10 +164,10 @@ export function WalletPage() {
                     <div
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-chip ${
                         isEarned
-                          ? 'bg-leaf/15 text-[#15803d] dark:text-leaf'
+                          ? 'bg-leaf/15 text-[#15803d] dark:text-[#15803d] dark:text-green-400'
                           : isBonus
                           ? 'bg-amber/15 text-[#92400E] dark:text-amber'
-                          : 'bg-danger/15 text-danger'
+                          : 'bg-danger/15 text-danger dark:text-red-400'
                       }`}
                     >
                       {isEarned ? (
@@ -180,7 +180,7 @@ export function WalletPage() {
                     </div>
                     <div>
                       <p className="text-sm font-medium text-surface-heading">{tx.description}</p>
-                      <p className="text-xs text-[#4B5563]">
+                      <p className="text-xs text-[#4B5563] dark:text-surface-muted">
                         {new Date(tx.date).toLocaleDateString(undefined, {
                           month: 'short',
                           day: 'numeric',
@@ -192,7 +192,7 @@ export function WalletPage() {
 
                   <span
                     className={`font-display text-sm font-bold tabular-nums ${
-                      tx.amount > 0 ? 'text-[#15803d] dark:text-leaf' : 'text-danger'
+                      tx.amount > 0 ? 'text-[#15803d] dark:text-[#15803d] dark:text-green-400' : 'text-danger dark:text-red-400'
                     }`}
                   >
                     {tx.amount > 0 ? `+${tx.amount}` : tx.amount} coins

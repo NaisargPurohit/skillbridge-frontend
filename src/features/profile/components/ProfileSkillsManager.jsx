@@ -128,13 +128,13 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
           <h3 className="text-sm font-semibold text-surface-heading">
             Skills &amp; Proficiency
           </h3>
-          <p className="text-xs text-[#4B5563]">
+          <p className="text-xs text-[#4B5563] dark:text-surface-muted">
             Select up to 15 skills from the approved vocabulary with proficiency levels 1 to 5.
           </p>
         </div>
         <span
           className={`text-xs font-bold tabular-nums ${
-            isMaxReached ? 'text-amber-800' : 'text-[#0B5C55]'
+            isMaxReached ? 'text-amber-800' : 'text-[#0B5C55] dark:text-teal-soft'
           }`}
           aria-live="polite"
         >
@@ -152,17 +152,17 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
           {skills.map((item) => (
             <div
               key={item.skill}
-              className="flex items-center gap-2 rounded-chip border border-teal/30 bg-teal-soft/40 py-1 pl-3 pr-1.5 text-xs text-surface-heading transition-colors"
+              className="flex items-center gap-2 rounded-chip border border-teal/30 bg-brand-soft py-1 pl-3 pr-1.5 text-xs text-surface-heading transition-colors"
             >
               <span className="font-semibold text-surface-heading">{item.skill}</span>
-              <span className="rounded-chip border border-surface-border bg-surface-card px-2 py-0.5 text-[11px] font-bold text-[#0B5C55] tabular-nums shadow-xs">
+              <span className="rounded-chip border border-surface-border bg-surface-card px-2 py-0.5 text-[11px] font-bold text-[#0B5C55] dark:text-teal-soft tabular-nums shadow-xs">
                 Level {item.level} ({LEVEL_LABELS[item.level] || `${item.level} of 5`})
               </span>
               <button
                 type="button"
                 onClick={() => handleRemoveSkill(item.skill)}
                 aria-label={`Remove ${item.skill}`}
-                className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-[#4B5563] hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-[#4B5563] dark:text-surface-muted hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -170,7 +170,7 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
           ))}
         </div>
       ) : (
-        <div className="rounded-md border border-dashed border-surface-border bg-sand/30 p-4 text-center text-xs text-[#4B5563]">
+        <div className="rounded-md border border-dashed border-surface-border bg-surface-mutedBg p-4 text-center text-xs text-[#4B5563] dark:text-surface-muted">
           No skills added yet. Choose your skills below to match with campus micro-tasks.
         </div>
       )}
@@ -205,7 +205,7 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
               Add Skill to Profile
             </Button>
             {!currentSelection.skill && !isMaxReached && (
-              <p className="mt-1.5 text-xs text-[#4B5563] text-right">
+              <p className="mt-1.5 text-xs text-[#4B5563] dark:text-surface-muted text-right">
                 Select or search an approved skill above to add it to your profile.
               </p>
             )}
@@ -239,7 +239,7 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
 
       {/* Errors */}
       {(localError || error) && (
-        <p role="alert" className="flex items-center gap-1.5 text-xs font-medium text-danger">
+        <p role="alert" className="flex items-center gap-1.5 text-xs font-medium text-danger dark:text-red-400">
           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{localError || error}</span>
         </p>

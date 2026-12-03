@@ -66,12 +66,12 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
           <Clock className="h-4 w-4 text-brand-text" aria-hidden="true" />
           <span>Weekly Availability</span>
         </label>
-        <span className="text-sm font-bold tabular-nums text-[#0B5C55]">
+        <span className="text-sm font-bold tabular-nums text-[#0B5C55] dark:text-teal-soft">
           {numValue} {numValue === 1 ? 'hour' : 'hours'} / week
         </span>
       </div>
 
-      <div className="rounded-md border border-surface-border bg-sand/60 p-4 shadow-soft">
+      <div className="rounded-md border border-surface-border bg-surface-mutedBg p-4 shadow-soft">
         <input
           id={`${id}-slider`}
           type="range"
@@ -109,7 +109,7 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
         </div>
 
         <div
-          className="relative mt-1 h-5 text-[11px] font-semibold tabular-nums text-[#4B5563]"
+          className="relative mt-1 h-5 text-[11px] font-semibold tabular-nums text-[#4B5563] dark:text-surface-muted"
           aria-hidden="true"
         >
           {ticks.map((t) => {
@@ -134,13 +134,13 @@ export function WeeklyHoursSlider({ value = 8, onChange, error }) {
           })}
         </div>
 
-        <p className="mt-2 text-xs text-[#4B5563]">
+        <p className="mt-2 text-xs text-[#4B5563] dark:text-surface-muted">
           {getHoursDescription(numValue)}
         </p>
       </div>
 
       {error && (
-        <p role="alert" className="text-xs font-medium text-danger">
+        <p role="alert" className="text-xs font-medium text-danger dark:text-red-400">
           {error}
         </p>
       )}

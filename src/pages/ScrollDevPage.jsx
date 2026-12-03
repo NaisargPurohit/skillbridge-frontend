@@ -103,7 +103,7 @@ function ScrollDevContent() {
             </span>
             <span
               className={`rounded-chip px-2.5 py-0.5 text-xs font-bold ${
-                isReduced ? 'bg-amber/20 text-[#B45309]' : 'bg-leaf/15 text-leaf'
+                isReduced ? 'bg-amber/20 text-[#92400E] dark:text-[#FCD34D]' : 'bg-leaf/15 text-[#15803d] dark:text-green-400'
               }`}
             >
               {isReduced ? 'Reduced Motion: ON' : 'Smooth Scroll: Active'}
@@ -183,7 +183,7 @@ function ScrollDevContent() {
 
         <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs font-medium text-surface-muted">
           <span className="flex items-center gap-1.5 rounded-card border border-surface-border bg-surface-card p-3 shadow-soft">
-            <CheckCircle2 className="h-4 w-4 text-leaf" />
+            <CheckCircle2 className="h-4 w-4 text-[#15803d] dark:text-green-400" />
             <span>Lenis Instance: {lenis ? 'Active' : 'Disabled (Reduced)'}</span>
           </span>
           <span className="flex items-center gap-1.5 rounded-card border border-surface-border bg-surface-card p-3 shadow-soft">
@@ -275,10 +275,10 @@ function ScrollDevContent() {
       >
         <div className="pin-content flex min-h-screen flex-col items-center justify-center px-4">
           <div className="pin-card mx-auto max-w-2xl rounded-card border-2 border-leaf/30 bg-surface-card p-8 shadow-soft-lg text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-chip bg-leaf/15 text-leaf shadow-soft">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-chip bg-leaf/15 text-[#15803d] dark:text-green-400 shadow-soft">
               <Award className="h-7 w-7" />
             </div>
-            <span className="text-xs font-bold uppercase tracking-widest text-leaf">Scene 3 / 3</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#15803d] dark:text-green-400">Scene 3 / 3</span>
             <h2 className="mt-2 font-display text-2xl font-bold text-surface-heading sm:text-3xl">
               Scene S3: The Impact Outcome
             </h2>

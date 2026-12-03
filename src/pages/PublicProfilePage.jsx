@@ -106,7 +106,7 @@ export function PublicProfilePage() {
       <div className="flex items-center justify-between">
         <Link
           to="/tasks"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5C55] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5C55] dark:text-teal-soft hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Tasks</span>
@@ -116,7 +116,7 @@ export function PublicProfilePage() {
           variant="ghost"
           size="xs"
           onClick={() => setIsReportDialogOpen(true)}
-          className="text-[#4B5563] hover:text-danger gap-1.5"
+          className="text-[#4B5563] dark:text-surface-muted hover:text-danger gap-1.5"
           leftIcon={<Flag className="h-3.5 w-3.5" aria-hidden="true" />}
           aria-label={`Report profile of ${profile.name || 'student'}`}
           data-testid="report-profile-btn"
@@ -154,7 +154,7 @@ export function PublicProfilePage() {
                 </Badge>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 text-xs text-[#4B5563]">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-[#4B5563] dark:text-surface-muted">
                 <span className="flex items-center gap-1">
                   <GraduationCap className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
                   <span>{profile.university || 'State University'}</span>
@@ -182,8 +182,8 @@ export function PublicProfilePage() {
             )}
 
             {profile.completedTasksCount > 0 && (
-              <div className="flex items-center gap-1.5 rounded-chip bg-leaf/15 px-3 py-1 text-xs font-bold text-[#166534]">
-                <CheckCircle2 className="h-4 w-4 text-[#166534]" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 rounded-chip bg-leaf/15 px-3 py-1 text-xs font-bold text-[#166534] dark:text-green-300">
+                <CheckCircle2 className="h-4 w-4 text-[#166534] dark:text-green-300" aria-hidden="true" />
                 <span>{profile.completedTasksCount} Verified Tasks</span>
               </div>
             )}
@@ -193,7 +193,7 @@ export function PublicProfilePage() {
         {/* Bio */}
         {profile.bio && (
           <div className="mt-6 border-t border-surface-border pt-5">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
               About
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-surface-text">
@@ -220,7 +220,7 @@ export function PublicProfilePage() {
                   href={link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-chip border border-surface-border bg-teal-soft/30 px-3 py-1 text-xs font-medium text-[#0B5C55] transition-colors hover:bg-teal-soft/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                  className="inline-flex items-center gap-1.5 rounded-chip border border-surface-border bg-brand-soft px-3 py-1 text-xs font-medium text-[#0B5C55] dark:text-teal-soft transition-colors hover:bg-teal-soft/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
                 >
                   <span>{displayLabel}</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -250,7 +250,7 @@ export function PublicProfilePage() {
               {profile.skills.map((item) => (
                 <div
                   key={item.skill}
-                  className="flex items-center justify-between rounded-md border border-surface-border bg-sand/40 px-3.5 py-2 text-xs"
+                  className="flex items-center justify-between rounded-md border border-surface-border bg-surface-mutedBg px-3.5 py-2 text-xs"
                 >
                   <span className="font-semibold text-surface-heading">{item.skill}</span>
                   <Badge variant="teal" size="sm" className="tabular-nums">
@@ -260,7 +260,7 @@ export function PublicProfilePage() {
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-[#4B5563] dark:text-surface-muted">
               No skills listed on this public profile.
             </p>
           )}
@@ -268,7 +268,7 @@ export function PublicProfilePage() {
           {profile.interests && (
             <div className="pt-3 border-t border-surface-border">
               <span className="text-xs font-semibold text-surface-heading">Interests: </span>
-              <span className="text-xs text-[#4B5563]">{profile.interests}</span>
+              <span className="text-xs text-[#4B5563] dark:text-surface-muted">{profile.interests}</span>
             </div>
           )}
         </section>
@@ -290,7 +290,7 @@ export function PublicProfilePage() {
               {profile.sdgInterests.map((sdgNum) => (
                 <div
                   key={sdgNum}
-                  className="inline-flex items-center gap-1.5 rounded-chip border border-surface-border bg-teal-soft/50 px-2.5 py-1 text-xs font-medium text-surface-heading"
+                  className="inline-flex items-center gap-1.5 rounded-chip border border-surface-border bg-brand-soft px-2.5 py-1 text-xs font-medium text-surface-heading"
                 >
                   <span className="flex h-4 w-4 items-center justify-center rounded-full bg-teal text-[10px] font-bold text-white">
                     {sdgNum}
@@ -300,7 +300,7 @@ export function PublicProfilePage() {
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-[#4B5563] dark:text-surface-muted">
               No UN SDG areas specified yet.
             </p>
           )}
@@ -311,7 +311,7 @@ export function PublicProfilePage() {
       {profile.passportPublic && profile.passportId && (
         <section
           aria-label="Verified Impact Passport"
-          className="flex flex-col gap-4 rounded-card border border-teal/30 bg-teal-soft/30 p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-4 rounded-card border border-teal/30 bg-brand-soft p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -320,7 +320,7 @@ export function PublicProfilePage() {
                 Verified Impact Passport Available
               </h3>
             </div>
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-[#4B5563] dark:text-surface-muted">
               View verified deliverable logs, campus organisation ratings, and cumulative hours.
             </p>
           </div>

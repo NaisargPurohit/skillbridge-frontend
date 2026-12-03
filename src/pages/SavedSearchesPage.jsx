@@ -239,7 +239,7 @@ export function SavedSearchesPage() {
             role="alert"
             className="border-danger/25 bg-danger/5 rounded-card border p-6 text-center"
           >
-            <p className="font-body text-sm font-medium text-danger">
+            <p className="font-body text-sm font-medium text-danger dark:text-red-400">
               {error?.message || 'Failed to load saved searches.'}
             </p>
             <Button
@@ -328,7 +328,7 @@ export function SavedSearchesPage() {
                       onClick={() => deleteMutation.mutate(s.id)}
                       isLoading={deleteMutation.isPending}
                       aria-label={`Delete saved search ${s.name}`}
-                      className="text-danger hover:bg-danger/10"
+                      className="text-danger dark:text-red-400 hover:bg-danger/10"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>

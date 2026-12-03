@@ -58,7 +58,7 @@ export function OrganisationsTab() {
         role="alert"
         className="border-danger/20 bg-danger/5 rounded-card border p-6 text-center"
       >
-        <p className="font-body text-sm font-medium text-danger">
+        <p className="font-body text-sm font-medium text-danger dark:text-red-400">
           {error?.message || 'Failed to load organisations for verification.'}
         </p>
         <Button
@@ -110,7 +110,7 @@ export function OrganisationsTab() {
       <div className="w-full overflow-x-auto rounded-card border border-surface-border bg-surface-card shadow-soft">
         <table className="w-full text-left text-sm text-surface-heading">
           <caption className="sr-only">Organisations pending moderation verification</caption>
-          <thead className="bg-sand/50 border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
+          <thead className="bg-surface-mutedBg border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
             <tr>
               <th scope="col" className="px-4 py-3 sm:px-6">
                 Organisation
@@ -140,7 +140,7 @@ export function OrganisationsTab() {
                 : 'Recent';
 
               return (
-                <tr key={org.id} className="hover:bg-sand/30 transition-colors">
+                <tr key={org.id} className="hover:bg-surface-mutedBg transition-colors">
                   <td className="px-4 py-4 sm:px-6">
                     <div className="font-semibold text-surface-heading">{org.name}</div>
                     {org.website && (
@@ -213,7 +213,7 @@ export function OrganisationsTab() {
           size="lg"
         >
           <div className="space-y-4 font-body text-sm text-surface-heading">
-            <div className="bg-sand/50 grid grid-cols-1 gap-4 rounded-lg border border-surface-border p-4 sm:grid-cols-2">
+            <div className="bg-surface-mutedBg grid grid-cols-1 gap-4 rounded-lg border border-surface-border p-4 sm:grid-cols-2">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
                   Department
@@ -259,7 +259,7 @@ export function OrganisationsTab() {
 
             <div>
               <h3 className="font-semibold text-surface-heading">Description &amp; Work Scope</h3>
-              <p className="mt-1 leading-relaxed text-[#4B5563]">
+              <p className="mt-1 leading-relaxed text-[#4B5563] dark:text-surface-muted">
                 {selectedOrgForDetails.description || 'No description provided.'}
               </p>
             </div>

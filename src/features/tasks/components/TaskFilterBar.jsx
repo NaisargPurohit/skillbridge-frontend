@@ -131,7 +131,7 @@ export function TaskFilterBar() {
             placeholder="Search by title, description or keyword..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            leftIcon={<Search className="h-4 w-4 text-[#4B5563]" />}
+            leftIcon={<Search className="h-4 w-4 text-[#4B5563] dark:text-surface-muted" />}
             rightIcon={
               searchTerm ? (
                 <button
@@ -140,7 +140,7 @@ export function TaskFilterBar() {
                     setSearchTerm('');
                     updateFilter('q', '');
                   }}
-                  className="rounded p-1 text-[#4B5563] hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                  className="rounded p-1 text-[#4B5563] dark:text-surface-muted hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
                   aria-label="Clear search query"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -167,7 +167,7 @@ export function TaskFilterBar() {
       <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-surface-border">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {/* Compensation Chips */}
-          <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563] mr-1 hidden sm:inline-block">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted mr-1 hidden sm:inline-block">
             Type:
           </span>
 
@@ -179,7 +179,7 @@ export function TaskFilterBar() {
             className={`rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               !compParam
                 ? 'bg-teal text-white shadow-soft'
-                : 'bg-surface-page text-[#4B5563] hover:bg-teal-soft/40 hover:text-ink border border-surface-border'
+                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted hover:bg-teal-soft/40 hover:text-ink border border-surface-border'
             }`}
           >
             All
@@ -193,7 +193,7 @@ export function TaskFilterBar() {
             className={`inline-flex items-center gap-1 rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               compParam === 'volunteer'
                 ? 'bg-teal text-white shadow-soft'
-                : 'bg-surface-page text-[#4B5563] hover:bg-teal-soft/40 hover:text-ink border border-surface-border'
+                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted hover:bg-teal-soft/40 hover:text-ink border border-surface-border'
             }`}
           >
             <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
@@ -208,7 +208,7 @@ export function TaskFilterBar() {
             className={`inline-flex items-center gap-1 rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               compParam === 'paid'
                 ? 'bg-amber-600 text-white shadow-soft'
-                : 'bg-surface-page text-[#4B5563] hover:bg-amber/15 hover:text-amber-900 border border-surface-border'
+                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted hover:bg-amber/15 hover:text-amber-900 border border-surface-border'
             }`}
           >
             <DollarSign className="h-3.5 w-3.5" aria-hidden="true" />
@@ -226,7 +226,7 @@ export function TaskFilterBar() {
             className={`inline-flex items-center gap-1.5 rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               greenParam === 'true'
                 ? 'bg-leaf text-white shadow-soft'
-                : 'bg-surface-page text-[#4B5563] hover:bg-leaf/15 hover:text-leaf border border-surface-border'
+                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted hover:bg-leaf/15 hover:text-[#15803d] dark:text-green-400 border border-surface-border'
             }`}
           >
             <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
@@ -243,8 +243,8 @@ export function TaskFilterBar() {
             aria-expanded={isExpanded}
             className={`inline-flex items-center gap-1.5 rounded-card px-3 py-1.5 text-xs font-bold transition-colors border ${
               isExpanded
-                ? 'border-teal bg-teal-soft/40 text-brand-text'
-                : 'border-surface-border bg-surface-page text-[#4B5563] hover:text-ink hover:bg-teal-soft/20'
+                ? 'border-teal bg-brand-soft text-brand-text'
+                : 'border-surface-border bg-surface-page text-[#4B5563] dark:text-surface-muted hover:text-ink hover:bg-teal-soft/20'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -256,7 +256,7 @@ export function TaskFilterBar() {
               type="button"
               data-testid="clear-all-filters-btn"
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1 rounded-card px-2.5 py-1.5 text-xs font-semibold text-danger hover:bg-danger/10 transition-colors"
+              className="inline-flex items-center gap-1 rounded-card px-2.5 py-1.5 text-xs font-semibold text-danger dark:text-red-400 hover:bg-danger/10 transition-colors"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>Reset</span>

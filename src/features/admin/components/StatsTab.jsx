@@ -53,7 +53,7 @@ export function StatsTab() {
         role="alert"
         className="border-danger/20 bg-danger/5 rounded-card border p-6 text-center"
       >
-        <p className="font-body text-sm font-medium text-danger">
+        <p className="font-body text-sm font-medium text-danger dark:text-red-400">
           {error?.message || 'Failed to load platform statistics.'}
         </p>
         <Button
@@ -283,21 +283,21 @@ export function StatsTab() {
                 {(integrity.checks || []).map((chk) => (
                   <div
                     key={chk.name}
-                    className="flex items-center justify-between rounded bg-sand/30 px-2.5 py-1.5"
+                    className="flex items-center justify-between rounded bg-surface-mutedBg px-2.5 py-1.5"
                   >
                     <span className="font-mono text-[11px] text-surface-heading capitalize">
                       {chk.name.replace(/_/g, ' ')}
                     </span>
-                    <span className="flex items-center gap-1 text-[11px] font-medium text-leaf">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-leaf" /> Passed
+                    <span className="flex items-center gap-1 text-[11px] font-medium text-[#15803d] dark:text-green-400">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#15803d] dark:text-green-400" /> Passed
                     </span>
                   </div>
                 ))}
                 {(!integrity.checks || integrity.checks.length === 0) && (
-                  <div className="flex items-center justify-between rounded bg-sand/30 px-2.5 py-1.5">
+                  <div className="flex items-center justify-between rounded bg-surface-mutedBg px-2.5 py-1.5">
                     <span className="text-[11px] text-surface-heading">Referential &amp; Financial Invariants</span>
-                    <span className="flex items-center gap-1 text-[11px] font-medium text-leaf">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-leaf" /> Clean
+                    <span className="flex items-center gap-1 text-[11px] font-medium text-[#15803d] dark:text-green-400">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#15803d] dark:text-green-400" /> Clean
                     </span>
                   </div>
                 )}
