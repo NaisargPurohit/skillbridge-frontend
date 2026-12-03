@@ -1,0 +1,72 @@
+/* From Uiverse.io by iZOXVL - https://uiverse.io/iZOXVL/wise-goat-75
+ * MIT License, Copyright (c) iZOXVL (Armando VL)
+ */
+.button {
+  padding: 15px 30px;
+  border: 2px solid #52525b;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+:global(html.dark) .button {
+  border-color: #6b7280;
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+}
+
+.button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+  transform: scale(0);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.button:hover::after,
+.button:focus-visible::after {
+  transform: scale(4);
+}
+
+.button:hover {
+  border-color: #666666;
+  background: #292929;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-focus, #5eead4);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .button::after {
+    transition: none;
+    transform: scale(0);
+  }
+  .button:hover::after,
+  .button:focus-visible::after {
+    transform: scale(0);
+  }
+}

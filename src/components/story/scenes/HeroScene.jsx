@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../ui/Button.jsx';
 import { GetStartedButton } from '../../ui/GetStartedButton.jsx';
+import { ElegantButton } from '../../ui/ElegantButton.jsx';
 import { SkipLink } from '../../ui/SkipLink.jsx';
 import { ThemeSwitch } from '../../ui/ThemeSwitch.jsx';
 import { LoopVideo } from '../LoopVideo.jsx';
@@ -202,15 +203,12 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
           <GetStartedButton to="/register" data-testid="hero-btn-get-started">
             Get started
           </GetStartedButton>
-          <Button
-            variant="outline"
-            size="lg"
+          <ElegantButton
             data-testid="hero-btn-see-how"
-            className="border-teal-soft/40 text-sand hover:bg-teal/20"
             onClick={handleSeeHowItWorks}
           >
             See how it works
-          </Button>
+          </ElegantButton>
         </div>
 
         {/* Scroll Hint */}
