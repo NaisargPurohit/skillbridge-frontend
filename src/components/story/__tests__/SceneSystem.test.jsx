@@ -89,7 +89,7 @@ describe('Landing Page Scene System & Hero (F6)', () => {
     expect(screen.getByRole('button', { name: /sign up/i })).toBeInTheDocument();
 
     // CTA buttons
-    expect(screen.getByRole('button', { name: /get started/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /get started/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /see how it works/i })).toBeInTheDocument();
 
     // Sub-headline

@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../ui/Button.jsx';
+import { GetStartedButton } from '../../ui/GetStartedButton.jsx';
 import { SkipLink } from '../../ui/SkipLink.jsx';
 import { ThemeSwitch } from '../../ui/ThemeSwitch.jsx';
 import { LoopVideo } from '../LoopVideo.jsx';
@@ -10,7 +11,7 @@ import { useMotion } from '../../../lib/gsap/motionPrefs.js';
 import { useLenis } from '../../../lib/scroll/ScrollProvider.jsx';
 import { useSceneMedia } from '../../../lib/assets/useSceneMedia.js';
 import { BRAND_COLORS } from '../../../lib/assets/placeholders.js';
-import { Sparkles, ArrowRight, ChevronDown } from 'lucide-react';
+import { Sparkles, ChevronDown } from 'lucide-react';
 
 /**
  * HeroNavbar provides accessible navigation on the dark ink hero background.
@@ -198,16 +199,9 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
           data-testid="hero-buttons-group"
           className="hero-buttons-group mt-8 relative inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 p-2 sm:p-2.5 rounded-[22px] bg-ink/85 border border-white/10 shadow-lg backdrop-blur-md"
         >
-          <Link to="/register">
-            <Button
-              variant="primary"
-              size="lg"
-              data-testid="hero-btn-get-started"
-              rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-            >
-              Get started
-            </Button>
-          </Link>
+          <GetStartedButton to="/register" data-testid="hero-btn-get-started">
+            Get started
+          </GetStartedButton>
           <Button
             variant="outline"
             size="lg"
