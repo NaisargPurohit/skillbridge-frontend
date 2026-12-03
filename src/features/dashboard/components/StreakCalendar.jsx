@@ -107,7 +107,7 @@ export function StreakCalendar({
           className={`flex items-center gap-1.5 rounded-chip border px-2.5 py-0.5 text-xs font-semibold shadow-soft ${
             isLight
               ? 'border-surface-border bg-brand-soft text-[#0B5C55] dark:text-teal-soft'
-              : 'border-teal-soft/30 bg-brand-soft text-teal-soft'
+              : 'border-teal-soft/30 bg-[#134e4a] text-teal-soft'
           }`}
         >
           <Sparkles className={`h-3 w-3 ${isLight ? 'text-brand-text' : 'text-teal-soft'}`} aria-hidden="true" />

@@ -57,15 +57,15 @@ export function PublicLayout() {
         }`}
       >
         <SkipLink targetId="main-content" />
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Mobile Menu Toggle */}
             <button
               type="button"
               aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="rounded-card p-2 text-surface-muted hover:bg-surface-mutedBg md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="rounded-card p-1.5 sm:p-2 text-surface-muted hover:bg-surface-mutedBg md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -73,12 +73,12 @@ export function PublicLayout() {
             {/* Brand Logo */}
             <Link
               to="/"
-              className="flex items-center gap-2.5 rounded-card p-1 text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="flex items-center gap-2 rounded-card p-1 text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
-              <div className="bg-teal flex h-9 w-9 items-center justify-center rounded-chip text-sand shadow-soft">
-                <Sparkles className="h-5 w-5" aria-hidden="true" />
+              <div className="bg-teal flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-chip text-sand shadow-soft">
+                <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </div>
-              <span className="font-display text-xl font-bold tracking-tight text-surface-heading">
+              <span className="font-display text-base sm:text-xl font-bold tracking-tight text-surface-heading">
                 SkillBridge
               </span>
             </Link>
@@ -103,10 +103,10 @@ export function PublicLayout() {
           </nav>
 
           {/* User / Auth Actions */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             <ThemeSwitch className="hidden sm:inline-flex" />
             {isAuthenticated ? (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <CoinChip amount={coins} size="sm" />
                 <Link to="/dashboard">
                   <Button variant="primary" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
@@ -115,14 +115,14 @@ export function PublicLayout() {
                 </Link>
               </div>
             ) : (
-              <div className="flex items-center gap-2 sm:gap-3">
+              <div className="flex items-center gap-1 sm:gap-3">
                 <Link to="/login">
-                  <Button variant="ghost" size="sm">
+                  <Button variant="ghost" size="sm" className="px-2 sm:px-3">
                     Sign In
                   </Button>
                 </Link>
                 <Link to="/register">
-                  <Button variant="primary" size="sm">
+                  <Button variant="primary" size="sm" className="px-2 sm:px-3">
                     Get Started
                   </Button>
                 </Link>

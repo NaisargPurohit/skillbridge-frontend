@@ -36,7 +36,7 @@ function LandingContent() {
   }, []);
 
   return (
-    <div className="landing-story relative min-h-screen bg-ink text-sand selection:bg-teal-soft selection:text-teal">
+    <div className="landing-story relative min-h-screen overflow-x-clip bg-ink text-sand selection:bg-teal-soft selection:text-teal">
       {/* Preloader overlay (skipped under prefers-reduced-motion) */}
       <Preloader />
 

@@ -21,35 +21,37 @@ export function HeroNavbar({ className = '' }) {
   return (
     <nav
       aria-label="Main Navigation"
-      className={`mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 ${className}`}
+      className={`mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 ${className}`}
     >
       {/* Brand Logo */}
       <Link
         to="/"
-        className="flex items-center gap-2.5 rounded-card p-1 text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+        className="flex items-center gap-2 rounded-card p-1 text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
       >
-        <div className="flex h-9 w-9 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
-          <Sparkles className="h-5 w-5" aria-hidden="true" />
+        <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
+          <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
         </div>
-        <span className="font-display text-xl font-bold tracking-tight text-sand">
+        <span className="font-display text-sm sm:text-xl font-bold tracking-tight text-sand">
           SkillBridge
         </span>
       </Link>
 
       {/* Auth Actions & Theme Switch */}
-      <div className="flex items-center gap-2.5 sm:gap-3">
-        <ThemeSwitch />
+      <div className="flex items-center gap-1 sm:gap-3">
+        <div className="w-[56px] sm:w-[68px] flex justify-end">
+          <ThemeSwitch className="scale-[0.82] sm:scale-100 origin-right" />
+        </div>
         <Link to="/login">
           <Button
             variant="ghost-light"
             size="sm"
-            className="text-sand font-medium hover:text-white hover:bg-white/10 hover:border-sand/50"
+            className="px-2 sm:px-3 text-sand font-medium hover:text-white hover:bg-white/10 hover:border-sand/50"
           >
             Login
           </Button>
         </Link>
         <Link to="/register">
-          <Button variant="primary" size="sm">
+          <Button variant="primary" size="sm" className="px-2 sm:px-3">
             Sign up
           </Button>
         </Link>
@@ -214,7 +216,7 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
         {/* Scroll Hint */}
         <div
           data-testid="hero-scroll-hint"
-          className="hero-scroll-hint relative isolate mt-12 inline-flex flex-col items-center gap-1.5"
+          className="hero-scroll-hint relative isolate mt-6 inline-flex flex-col items-center gap-1.5"
           aria-hidden="true"
         >
           <CaptionPlate

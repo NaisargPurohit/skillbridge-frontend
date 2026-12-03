@@ -46,7 +46,7 @@ export function FinishScene({ scene, isMobile: _isMobile = false, reduced = fals
       <div
         ref={rootRef}
         data-testid="finish-scene"
-        className="finish-scene relative flex min-h-screen w-full flex-col justify-start overflow-hidden bg-sand dark:bg-surface-page pl-4 pr-14 pt-10 sm:pt-14 lg:pt-18 text-ink dark:text-surface-heading selection:bg-teal-soft selection:text-teal sm:px-6 lg:px-8"
+        className="finish-scene relative flex min-h-screen w-full flex-col justify-start overflow-hidden bg-sand dark:bg-surface-page pl-4 pr-14 pt-20 sm:pt-24 text-ink dark:text-surface-heading selection:bg-teal-soft selection:text-teal sm:px-6 lg:px-8"
       >
         {/* Background: SceneMedia for scene s9 at full strength */}
         <div className="absolute inset-0 z-0 h-full w-full pointer-events-none">
