@@ -23,7 +23,11 @@ test.describe('Public Navbar About us and FAQs Links', () => {
     const aboutBox = await aboutLink.boundingBox();
     const faqBox = await faqLink.boundingBox();
     expect(aboutBox.height).toBeLessThanOrEqual(36);
-    expect(faqBox.height).toBeLessThanOrEqual(36);
+    expect(faqBox.height).toBeLessThanOrEqual(44);
+
+    // Tooltip appears on keyboard focus
+    await faqLink.focus();
+    await expect(faqLink.getByText('FAQ')).toBeVisible();
 
     await aboutLink.click();
     await expect(page).toHaveURL(/\/about$/);

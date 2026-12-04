@@ -4,6 +4,7 @@ import { ProgressRail } from '../components/story/ProgressRail.jsx';
 import { Scene } from '../components/story/Scene.jsx';
 import { StoryFooter } from '../components/story/StoryFooter.jsx';
 import { FloatingNavbar } from '../components/nav/FloatingNavbar.jsx';
+import { FaqButton } from '../components/nav/FaqButton.jsx';
 import { sceneRegistry } from '../components/story/sceneRegistry.js';
 import { useRefreshOnReady } from '../lib/scroll/useRefreshOnReady.js';
 import { ScrollProvider } from '../lib/scroll/ScrollProvider.jsx';
@@ -56,10 +57,8 @@ function LandingContent() {
       <FloatingNavbar
         variant="hero"
         testId="landing-navbar"
-        navLinks={[
-          { label: 'About us', href: '/about' },
-          { label: 'FAQs', href: '/faq' },
-        ]}
+        navLinks={[{ label: 'About us', href: '/about' }]}
+        faqSlot={<FaqButton />}
         scrolled={scrolled}
         visible={heroRevealed}
         revealStyle={

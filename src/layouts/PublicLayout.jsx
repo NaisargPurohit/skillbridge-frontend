@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { FloatingNavbar } from '../components/nav/FloatingNavbar.jsx';
+import { FaqButton } from '../components/nav/FaqButton.jsx';
 import { useAuth } from '../features/auth/useAuth.js';
 
 /**
@@ -26,7 +27,6 @@ export function PublicLayout() {
   const navLinks = [
     { label: 'Explore Tasks', href: '/tasks' },
     { label: 'About us', href: '/about' },
-    { label: 'FAQs', href: '/faq' },
     { label: 'Contact', href: '/contact' },
   ];
 
@@ -46,6 +46,7 @@ export function PublicLayout() {
         variant="surface"
         testId="public-navbar"
         navLinks={navLinks}
+        faqSlot={<FaqButton />}
         isAuthenticated={isAuthenticated}
         coins={coins}
         scrolled={scrolled}
