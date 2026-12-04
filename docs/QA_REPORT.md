@@ -532,3 +532,93 @@ Pragati's head sits roughly between 45% and 75% of the frame width ($X \in [614.
 - **Mock Playwright Suite**: 180/180 Chromium tests passed; 44 `@key-flow` tests on Firefox/WebKit timed out at 30s against local Vite dev server.
 - **Live Backend Suite (`e2e-live/live-smoke.spec.js`)**: Run 1: 20 passed, 1 skipped (42.7s); Run 2: 20 passed, 1 skipped (40.2s) against `skillbridge-backend` + `MongoMemoryReplSet` + `LLM_PROVIDER=mock`.
 - **Lighthouse (Production Preview `/`)**: Mobile Perf 46 -> 46 (0-point delta, LCP 4.8 s -> 5.5 s, TBT 2,020 ms -> 4,240 ms, CLS 0 -> 0); Desktop Perf 92 -> 82 (LCP 1.2 s -> 1.2 s, TBT 140 ms -> 280 ms, CLS 0 -> 0).
+
+---
+
+## 14. Round 8: Dark-Mode Remediation, Hero Compactness, Intro Bar, Cross-Browser & Perf Restoration
+
+**Audit Date**: 2026-12-04
+**Branch**: `feat/ui-fixes-r8` (base `e5b78e1`)
+
+### 14.1 Summary of Changes & Verification
+- **Role Label (`src/lib/roleLabel.js`)**: Mapped `'moderator'` -> `'Admin'` across all UI surfaces (`AppLayout`, `ReportDialog`, `faq.json`, `AuditLogTab`, `ReportsTab`, `OrganisationManager`, `RequesterDashboard`, `TermsPage`, docs) while keeping backend role `'moderator'` intact.
+- **Dark Mode D1–D8 & Pixel Contrast Sweep (`e2e/theme-pixel-sweep.spec.js`)**: Fixed all dark-mode contrast, hover, native `<select>`, checkbox, sidebar badge clipping, and badge contrast defects across all 34 routes in light & dark mode plus interactive states and 10 landing scroll positions.
+- **Hero Compactness & Plateless S0 (`e2e/hero-layout.spec.js`)**: Compacted S0 hero (`clamp(2.25rem, 4.6vw, 4rem)`, `size="md"` CTAs) to fit `1366x768`, `1440x900`, `1920x1080`, and `390x844`; removed `.hero-caption-plate` patches on S0 in favor of a `<=30%` neutral radial vignette and layered text-shadow.
+- **Public Navbar Links (`e2e/public-nav-links.spec.js`)**: Added `"About us"` (`/about`) and `"FAQs"` (`/faq`) with `aria-current="page"` and mobile drawer support to `HeroNavbar` and `PublicLayout`.
+- **Loading Intro Bar & 3D Reveal (`Preloader.jsx`, `e2e/intro.spec.js`)**: Rebuilt GSAP 55px bar (`LOADING` + `/0`–`/100`), vertical expand + 3D hero card zoom, Lenis scroll lock, `"Skip intro"` (first Tab stop) + `Escape`, `prefers-reduced-motion`, `?intro=0`, and memory-only once-per-load flag.
+- **Unit & Lint**: ESLint 0 errors / 0 warnings; Vitest 67/67 files, 509/509 tests passed; `npm run assets:check` passed (4 production, 6 placeholders, 0 failed).
+- **Playwright (Production Preview `PW_PREVIEW=1`)**: Chromium **195/195 passed**; Firefox & WebKit `@key-flow` **44/44 passed** (22 Firefox, 22 WebKit).
+- **Live Backend Suite (`e2e-live/live-smoke.spec.js`)**: Run 1: **21/21 passed** (46.5s); Run 2: **21/21 passed** (42.1s) including Flow 20 (`429 RATE_LIMITED`) on secondary port `5003` (`RATE_LIMIT_AUTH_MAX=10`).
+- **Lighthouse 3-Run Medians (Clean Prod Build)**:
+  - `/?intro=0` Mobile: Perf **53** (vs `1ad7e1b` 50), TBT **1818 ms** (vs `1ad7e1b` 2239 ms & Round 7 `5562f09` 3293 ms), LCP **4939 ms**.
+  - `/?intro=0` Desktop: Perf **81**, TBT **333 ms**, LCP **1114 ms**.
+  - `/` (with intro) Mobile: Perf **34**, TBT **2328 ms**, LCP **5007 ms**; Desktop: Perf **65**, TBT **374 ms**, LCP **1124 ms**.
+  - `/tasks` Desktop (`VITE_DEMO_MODE=true`): Perf **100**, TBT **0 ms**, LCP **304 ms**.
+  - `/dashboard` Desktop (`VITE_DEMO_MODE=true`): Perf **100**, TBT **0 ms**, LCP **311 ms**.
+
+---
+
+## 15. Round 9: Slower Intro, Animated Logout, FlipText Hero, Floating Navbar, FAQ & Premium Pricing
+
+**Audit Date**: 2026-12-04
+**Branch**: `feat/ui-fixes-r9` (base `652dbc3`)
+
+### 15.1 Summary of Changes & Verification
+- **Unit & Integration (`npm test`)**: **72/72 files, 520/520 tests passed** (includes `LogoutButton.test.jsx`, `FlipText.test.jsx`, `FaqButton.test.jsx`, `FaqAccordion.test.jsx`, `PricingSection.test.jsx`).
+- **ESLint (`npm run lint`)**: 0 errors, 0 warnings.
+- **Assets (`npm run assets:check`)**: 10 total, 4 passed, 6 placeholders, 0 failed.
+- **Production Build (`npm run build`)**: 3322 modules transformed; `framer-motion` isolated into lazy `vendor-motion` chunk (`145.86 kB` / `49.97 kB` gzip); `vendor-common` unchanged at `91.15 kB` (`31.25 kB` gzip); zero MSW references in `dist/`.
+- **Playwright (Mock & Preview)**:
+  - `e2e/round9-ui.spec.js`: 4/4 passed (LogoutButton, FaqButton, `/faq` keyboard + 390/1440 screenshots, `/premium` purchase flow).
+  - `e2e/theme-pixel-sweep.spec.js`: 4/4 passed (all routes + `/faq` open/closed/hover/focus, `/premium` hover/focus, scrolled floating navbar).
+  - Firefox & WebKit `@key-flow` (`PW_PREVIEW=1` with `VITE_DEMO_MODE=true`): **22/22 Firefox, 22/22 WebKit**.
+- **Lighthouse 3-Run Medians**:
+  - `/?intro=0` Mobile: Perf **54**, TBT **1620 ms**, LCP **5048 ms**, CLS **0**.
+  - `/?intro=0` Desktop: Perf **90**, TBT **218 ms**, LCP **1112 ms**, CLS **0**.
+  - `/` (with intro) Mobile: Perf **64**, TBT **1367 ms**, LCP **3793 ms**, CLS **0**.
+  - `/` (with intro) Desktop (after `clip-path` CLS fix): Perf **72**, TBT **376 ms**, LCP **1174 ms**, CLS **0**.
+  - `/premium` Desktop: Perf **100**, TBT **0 ms**, LCP **297 ms**, CLS **0**.
+- **Live Backend Suite (`e2e-live/`)**: NOT RUN (backend not listening on port 5001; backend repo untouched per scope rules).
+
+---
+
+## 16. Round 10: Exact FlipText, Navbar Cleanup, Moving-Border Buttons, Mock-Login Removal & Google Sign-In
+
+**Audit Date**: 2026-12-04
+**Branch**: `feat/ui-fixes-r10` (base `754021f`)
+
+### 16.1 Summary of Changes & Verification
+- **Playwright Chromium Mock Suite (`npx playwright test --project=chromium`)**: **204/204 passed** (19.0m).
+- **Live Backend Suite (`e2e-live/live-smoke.spec.js` against `skillbridge-backend` on port 5001)**:
+  - Run 1: **20 passed, 1 skipped** (44.0s; Flow 20 skipped because `RATE_LIMIT_AUTH_MAX=500`).
+  - Run 2: **20 passed, 1 skipped** (43.0s).
+- **Lighthouse 3-Run Medians (Non-Demo Live Production Preview on `4173`)**:
+  - `/?intro=0` Mobile: Perf **45**, TBT **2025 ms**, LCP **5327 ms**, CLS **0.002**.
+  - `/?intro=0` Desktop: Perf **81**, TBT **333 ms**, LCP **1206 ms**, CLS **0.001**.
+  - `/premium` Desktop (live API): Perf **100**, TBT **0 ms**, LCP **302 ms**, CLS **0**.
+  - `/tasks` Desktop (live API): Perf **100**, TBT **0 ms**, LCP **296 ms**, CLS **0**.
+- **Mock-Login Removal**: `0` matches for `quick-sign-in|handleQuickLogin|mock-toggle-premium-btn|Quick Sign In|Mock Login` in production `dist/assets/*.js`.
+- **Firefox & WebKit `@key-flow` against `vite preview` without `VITE_DEMO_MODE`**: NOT RUN against non-demo preview because MSW is stripped from non-demo `dist/` (requires `VITE_DEMO_MODE=true` or dev server for MSW).
+
+---
+
+## 17. Round 11: Restored Lever Theme Switch, Perf Bisect & Fix, and Closed Test Gaps
+
+**Audit Date**: 2026-12-04
+**Branch**: `feat/ui-fixes-r11` (base `f32b68f`)
+
+### 17.1 Verification Summary
+- **ThemeSwitch Restoration (`bdecb51`)**: Restored Round 7 Uiverse 3D lever switch (`71x40px`) with SkillBridge light/dark glass bar tokens; `ThemeSwitch.test.jsx` (`5/5` passed), `theme-axe.spec.js` (`6/6` passed), `theme-pixel-sweep.spec.js` (`4/4` passed), and multi-state screenshots (`1440px`, `AppLayout`, `390px` drawer) verified.
+- **Performance Bisect & Optimization (`ad89ef4`)**:
+  - Bisected `754021f`..`bdecb51` in clean worktree (3-run medians).
+  - Post-fix `/?intro=0` (3-run median, `http://localhost:4173/?intro=0`, title `"SkillBridge | Campus Micro-Work Platform"`): Desktop **91 / TBT 196 ms / LCP 1147 ms / CLS 0.001**; Mobile **51 / TBT 2651 ms / LCP 5079 ms / CLS 0.002**.
+  - With intro enabled (`http://localhost:4173/`): Mobile **65 / TBT 2165 ms / LCP 2618 ms / CLS 0**; Desktop **83 / TBT 282 ms / LCP 1244 ms / CLS 0**.
+  - Verified `FlipText` off-screen pause (`animationPlayState: "paused"` at `y=1800`), `0` Google script requests on `/`, and `#sb-boot-preloader` frame-1 boot surface+bar.
+- **Closed Round 10 Test Gaps**:
+  - **Firefox & WebKit `@key-flow` (dev server, `--timeout=90000`)**: **44/44 passed** (`22/22` Firefox, `22/22` WebKit; `src/main.jsx` gates `VITE_USE_MOCKS=true` behind `import.meta.env.DEV`).
+  - **Live Backend Suite (`e2e-live/live-smoke.spec.js` on `5001` + `5003` rate-limit instance)**: Run 1 **21/21 passed (43.1s)**; Run 2 **21/21 passed (38.1s)** (Flow 20 included).
+  - **Authenticated Lighthouse (3-run Desktop medians against `5001` + `4173`)**:
+    - `/tasks` (`http://localhost:4173/tasks`, H1 `"Discover Micro-Tasks"`): Perf **99**, TBT **0 ms**, LCP **251 ms**, CLS **0.08**.
+    - `/premium` (`http://localhost:4173/premium`, H1 `"SkillBridge Premium"`): Perf **100**, TBT **0 ms**, LCP **477 ms**, CLS **0**.
+  - **Grep Audits**: `MOCK_LOGIN_DIST=0`, `MSW_DIST_SETUPWORKER=0`; `src/` matches only the negative assertion in `authFlow.test.jsx`.
+  - **Final Gates**: `npm run lint` (`0` errors, `0` warnings), `npm test` (`74/74` files, `525/525` tests passed), `npm run build` (`3325` modules, `16.70s`), `npm run assets:check` (`10 total | 4 passed | 6 placeholders | 0 failed`), and Chromium mock Playwright suite (**204/204 passed**, `25.2m`).

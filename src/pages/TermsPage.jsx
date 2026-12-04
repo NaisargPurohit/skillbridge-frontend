@@ -31,7 +31,7 @@ export function TermsPage() {
           SkillBridge is an educational micro-work platform for students and verified campus organisations.
           SkillCoins have zero cash value and cannot be bought. The platform does not process financial payments
           and does not host direct file uploads. Deliverables must be your own work. AI drafts must be verified by you.
-          Campus moderators may remove content that breaches community standards.
+          Campus admins may remove content that breaches community standards.
         </p>
       </Card>
 
@@ -131,8 +131,8 @@ export function TermsPage() {
             7. Moderation &amp; Content Removal
           </h2>
           <p>
-            Campus moderators and administrators retain the right to review listings, deliverables, and user profiles.
-            Moderators may remove content, cancel active tasks, or terminate accounts that violate university honor
+            Campus admins and administrators retain the right to review listings, deliverables, and user profiles.
+            Admins may remove content, cancel active tasks, or terminate accounts that violate university honor
             codes, safety standards, or copyright laws.
           </p>
         </section>

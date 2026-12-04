@@ -2228,6 +2228,94 @@ export function resetAllMocks(options = {}) {
 }
 
 export const handlers = [
+  // POST /api/auth/google (Mock Google Identity Services ID-token flow)
+  http.post('*/api/auth/google', async ({ request }) => {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+
+    const { credential, role, college } = body;
+    if (!credential || typeof credential !== 'string') {
+      return HttpResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'INVALID_GOOGLE_TOKEN',
+            message: 'Google sign-in token is missing or invalid.',
+          },
+        },
+        { status: 401 }
+      );
+    }
+
+    if (credential === 'mock-google-credential-new') {
+      if (!role || !college || !String(college).trim()) {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'NEEDS_PROFILE',
+              message: 'Please choose your role and college to finish your profile.',
+            },
+          },
+          { status: 422 }
+        );
+      }
+
+      if (role !== 'student' && role !== 'requester') {
+        return HttpResponse.json(
+          {
+            success: false,
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Role must be student or requester.',
+            },
+          },
+          { status: 422 }
+        );
+      }
+
+      const base = role === 'requester' ? MOCK_REQUESTER : MOCK_STUDENT;
+      const newUser = {
+        ...base,
+        id: `usr_google_${Date.now()}`,
+        name: 'Google New User',
+        email: 'new.google@campus.edu',
+        role,
+        college: String(college).trim(),
+        coinBalance: role === 'student' ? 100 : 0,
+      };
+      setMockUser(newUser);
+      return HttpResponse.json({
+        success: true,
+        data: { user: newUser },
+      });
+    }
+
+    if (credential === 'mock-google-credential-student') {
+      const existingUser = { ...MOCK_STUDENT, email: 'google.student@campus.edu' };
+      setMockUser(existingUser);
+      return HttpResponse.json({
+        success: true,
+        data: { user: existingUser },
+      });
+    }
+
+    return HttpResponse.json(
+      {
+        success: false,
+        error: {
+          code: 'INVALID_GOOGLE_TOKEN',
+          message: 'Google sign-in token could not be verified.',
+        },
+      },
+      { status: 401 }
+    );
+  }),
+
   // POST /api/auth/login
   http.post('*/api/auth/login', async ({ request }) => {
     let body = {};

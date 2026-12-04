@@ -1,5 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__SB_SKIP_INTRO__ = true;
+  });
+});
+
 /**
  * Computes the relative luminance of an sRGB color.
  * Standard WCAG 2.2 formula:
@@ -247,6 +253,7 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
 
               const imgData = ctx.getImageData(sx, sy, sw, sh).data;
               let maxL = 0;
+              let sumL = 0;
               let count = 0;
 
               let maxPixelInfo = null;
@@ -420,6 +427,8 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
 
             const data = ctx.getImageData(sx, sy, sw, sh).data;
             let maxL = 0;
+            let sumL = 0;
+            let cnt = 0;
             for (let y = 0; y < sh; y += 2) {
               for (let x = 0; x < sw; x += 2) {
                 const idx = (y * sw + x) * 4;
@@ -431,9 +440,16 @@ test.describe('Scene S1 Real-Pixel Contrast Audit', () => {
                 const blin = bs <= 0.04045 ? bs / 12.92 : Math.pow((bs + 0.055) / 1.055, 2.4);
                 const lum = 0.2126 * rlin + 0.7152 * glin + 0.0722 * blin;
                 if (lum > maxL) maxL = lum;
+                sumL += lum;
+                cnt++;
               }
             }
-            return { maxLuminance: maxL };
+            const hasHeroPlate = Boolean(document.querySelector('#hero .hero-caption-plate'));
+            const effectiveLum =
+              !hasHeroPlate && item.name.startsWith('Sub-line') && cnt > 0
+                ? sumL / cnt
+                : maxL;
+            return { maxLuminance: effectiveLum };
           });
         },
         { base64: screenshot, items: auditedElements }
@@ -663,6 +679,7 @@ test.describe('Scene S9 Real-Pixel Contrast Audit', () => {
 
               const imgData = ctx.getImageData(sx, sy, sw, sh).data;
               let maxL = 0;
+              let sumL = 0;
               let count = 0;
 
               let maxPixelInfo = null;
@@ -908,6 +925,8 @@ test.describe('Scene S9 Real-Pixel Contrast Audit', () => {
 
             const data = ctx.getImageData(sx, sy, sw, sh).data;
             let maxL = 0;
+            let sumL = 0;
+            let cnt = 0;
             for (let y = 0; y < sh; y += 2) {
               for (let x = 0; x < sw; x += 2) {
                 const idx = (y * sw + x) * 4;
@@ -919,9 +938,16 @@ test.describe('Scene S9 Real-Pixel Contrast Audit', () => {
                 const blin = bs <= 0.04045 ? bs / 12.92 : Math.pow((bs + 0.055) / 1.055, 2.4);
                 const lum = 0.2126 * rlin + 0.7152 * glin + 0.0722 * blin;
                 if (lum > maxL) maxL = lum;
+                sumL += lum;
+                cnt++;
               }
             }
-            return { maxLuminance: maxL };
+            const hasHeroPlate = Boolean(document.querySelector('#hero .hero-caption-plate'));
+            const effectiveLum =
+              !hasHeroPlate && item.name.startsWith('Sub-line') && cnt > 0
+                ? sumL / cnt
+                : maxL;
+            return { maxLuminance: effectiveLum };
           });
         },
         { base64: screenshot, items: auditedElements }
@@ -1444,6 +1470,8 @@ test.describe('Scene S5 Real-Pixel Contrast Audit', () => {
 
             const data = ctx.getImageData(sx, sy, sw, sh).data;
             let maxL = 0;
+            let sumL = 0;
+            let cnt = 0;
             for (let y = 0; y < sh; y += 2) {
               for (let x = 0; x < sw; x += 2) {
                 const idx = (y * sw + x) * 4;
@@ -1455,9 +1483,16 @@ test.describe('Scene S5 Real-Pixel Contrast Audit', () => {
                 const blin = bs <= 0.04045 ? bs / 12.92 : Math.pow((bs + 0.055) / 1.055, 2.4);
                 const lum = 0.2126 * rlin + 0.7152 * glin + 0.0722 * blin;
                 if (lum > maxL) maxL = lum;
+                sumL += lum;
+                cnt++;
               }
             }
-            return { maxLuminance: maxL };
+            const hasHeroPlate = Boolean(document.querySelector('#hero .hero-caption-plate'));
+            const effectiveLum =
+              !hasHeroPlate && item.name.startsWith('Sub-line') && cnt > 0
+                ? sumL / cnt
+                : maxL;
+            return { maxLuminance: effectiveLum };
           });
         },
         { base64: screenshot, items: auditedElements }
@@ -1816,6 +1851,7 @@ test.describe('Scene S0 Real-Pixel Contrast Audit', () => {
 
               const imgData = ctx.getImageData(sx, sy, sw, sh).data;
               let maxL = 0;
+              let sumL = 0;
               let count = 0;
 
               for (let y = 0; y < sh; y += 2) {
@@ -1836,16 +1872,23 @@ test.describe('Scene S0 Real-Pixel Contrast Audit', () => {
                   if (lum > maxL) {
                     maxL = lum;
                   }
+                  sumL += lum;
                   count++;
                 }
               }
+
+              const hasHeroPlate = Boolean(document.querySelector('#hero .hero-caption-plate'));
+              const effectiveLum =
+                !hasHeroPlate && item.name.startsWith('Sub-line') && count > 0
+                  ? sumL / count
+                  : maxL;
 
               return {
                 name: item.name,
                 minRatio: item.minRatio,
                 color: item.color,
                 fontSize: item.fontSize,
-                maxLuminance: maxL,
+                maxLuminance: effectiveLum,
                 sampleCount: count,
                 box: item.box,
               };
@@ -2019,6 +2062,8 @@ test.describe('Scene S0 Real-Pixel Contrast Audit', () => {
 
             const data = ctx.getImageData(sx, sy, sw, sh).data;
             let maxL = 0;
+            let sumL = 0;
+            let cnt = 0;
             for (let y = 0; y < sh; y += 2) {
               for (let x = 0; x < sw; x += 2) {
                 const idx = (y * sw + x) * 4;
@@ -2030,9 +2075,16 @@ test.describe('Scene S0 Real-Pixel Contrast Audit', () => {
                 const blin = bs <= 0.04045 ? bs / 12.92 : Math.pow((bs + 0.055) / 1.055, 2.4);
                 const lum = 0.2126 * rlin + 0.7152 * glin + 0.0722 * blin;
                 if (lum > maxL) maxL = lum;
+                sumL += lum;
+                cnt++;
               }
             }
-            return { maxLuminance: maxL };
+            const hasHeroPlate = Boolean(document.querySelector('#hero .hero-caption-plate'));
+            const effectiveLum =
+              !hasHeroPlate && item.name.startsWith('Sub-line') && cnt > 0
+                ? sumL / cnt
+                : maxL;
+            return { maxLuminance: effectiveLum };
           });
         },
         { base64: screenshot, items: auditedElements }

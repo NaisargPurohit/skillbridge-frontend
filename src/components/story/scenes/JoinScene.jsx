@@ -68,12 +68,12 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
         {/* Left Column: Heading, Context, and Small Note */}
         <div className="join-left flex flex-col justify-center lg:col-span-6">
-          <div className="mb-4 inline-flex items-center gap-2 self-start rounded-chip border border-teal/20 bg-teal-soft/80 px-3.5 py-1 text-xs font-semibold text-teal shadow-soft">
+          <div className="mb-4 inline-flex items-center gap-2 self-start rounded-chip border border-teal/20 bg-brand-soft px-3.5 py-1 text-xs font-semibold text-brand-text shadow-soft">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Welcome Grant</span>
           </div>
 
-          <h2 className="join-heading font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <h2 className="join-heading font-display text-4xl font-bold tracking-tight text-ink dark:text-surface-heading sm:text-5xl lg:text-6xl">
             Join and get {ECONOMY.INITIAL_WELCOME_COINS} SkillCoins.
           </h2>
 
@@ -83,10 +83,10 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
 
           {/* Small Note: 'SkillCoins are points, not money. They cannot be bought or sold.' */}
           <div
-            className="join-note mt-8 flex max-w-md items-start gap-2.5 rounded-xl border border-amber/30 bg-amber/10 p-3.5 text-xs text-ink/85 sm:text-sm"
+            className="join-note mt-8 flex max-w-md items-start gap-2.5 rounded-xl border border-amber/30 bg-amber/10 p-3.5 text-xs text-ink/85 dark:text-surface-text sm:text-sm"
             style={reduced ? { opacity: 1, transform: 'none' } : undefined}
           >
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#92400E] dark:text-[#FCD34D]" aria-hidden="true" />
             <span className="font-medium">
               SkillCoins are points, not money. They cannot be bought or sold.
             </span>
@@ -96,16 +96,16 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
         {/* Right Column: Mock Sign-Up Card */}
         <div className="join-right flex items-center justify-center lg:col-span-6">
           <div
-            className="join-card relative w-full max-w-md rounded-card border border-ink/10 bg-white p-6 shadow-card sm:p-8"
+            className="join-card relative w-full max-w-md rounded-card border border-ink/10 dark:border-surface-border bg-white dark:bg-surface-card p-6 shadow-card sm:p-8"
             style={reduced ? { opacity: 1, transform: 'none' } : undefined}
           >
             {/* Card Header & Wallet Chip */}
-            <div className="flex items-center justify-between gap-3 border-b border-ink/5 pb-5">
+            <div className="flex items-center justify-between gap-3 border-b border-ink/5 dark:border-surface-border pb-5">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-surface-muted">
                   Sign Up
                 </span>
-                <h3 className="font-display text-lg font-bold text-ink">
+                <h3 className="font-display text-lg font-bold text-ink dark:text-surface-heading">
                   Student Profile
                 </h3>
               </div>
@@ -113,7 +113,7 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
               {/* Wallet Chip in top-right */}
               <div className="relative shrink-0">
                 <div
-                  className="join-wallet-chip relative z-10 inline-flex min-w-[9.75rem] items-center justify-center rounded-chip border border-amber/40 bg-amber/15 px-3.5 py-1.5 font-bold text-[#B45309] shadow-soft whitespace-nowrap select-none"
+                  className="join-wallet-chip relative z-10 inline-flex min-w-[9.75rem] items-center justify-center rounded-chip border border-amber/40 bg-amber/15 px-3.5 py-1.5 font-bold text-[#92400E] dark:text-[#FCD34D] shadow-soft whitespace-nowrap select-none"
                   aria-label={`Wallet: ${ECONOMY.INITIAL_WELCOME_COINS} SkillCoins`}
                 >
                   {/* Final value exposed to screen readers once */}
@@ -122,10 +122,10 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
                   {/* Animated visual presentation, aria-hidden to prevent live announcements while rolling */}
                   <span aria-hidden="true" className="flex items-center gap-1.5 whitespace-nowrap">
                     <Coin size={18} className="shrink-0" />
-                    <span className="join-wallet-counter font-display tabular-nums text-base font-bold text-ink">
+                    <span className="join-wallet-counter font-display tabular-nums text-base font-bold text-ink dark:text-surface-heading">
                       {reduced ? 100 : 0}
                     </span>
-                    <span className="text-xs font-semibold text-amber-800 whitespace-nowrap">
+                    <span className="text-xs font-semibold text-[#92400E] dark:text-[#FCD34D] whitespace-nowrap">
                       SkillCoins
                     </span>
                   </span>
@@ -156,9 +156,9 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
                 <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-surface-muted">
                   Full Name
                 </span>
-                <div className="relative flex h-11 items-center rounded-xl border border-ink/15 bg-sand/30 px-3.5">
+                <div className="relative flex h-11 items-center rounded-xl border border-ink/15 dark:border-surface-border bg-sand/30 dark:bg-surface-mutedBg px-3.5">
                   <span
-                    className="join-val-name absolute font-body text-sm font-semibold text-ink"
+                    className="join-val-name absolute font-body text-sm font-semibold text-ink dark:text-surface-heading"
                     style={reduced ? { opacity: 1, transform: 'none' } : undefined}
                   >
                     Pragati Patel
@@ -171,9 +171,9 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
                 <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-surface-muted">
                   Campus Email
                 </span>
-                <div className="relative flex h-11 items-center rounded-xl border border-ink/15 bg-sand/30 px-3.5">
+                <div className="relative flex h-11 items-center rounded-xl border border-ink/15 dark:border-surface-border bg-sand/30 dark:bg-surface-mutedBg px-3.5">
                   <span
-                    className="join-val-email absolute font-body text-sm font-semibold text-ink"
+                    className="join-val-email absolute font-body text-sm font-semibold text-ink dark:text-surface-heading"
                     style={reduced ? { opacity: 1, transform: 'none' } : undefined}
                   >
                     pragati.patel@university.edu
@@ -188,20 +188,20 @@ export function JoinScene({ scene: _scene, isMobile = false, reduced = false }) 
                 </span>
                 <div className="flex flex-wrap gap-2">
                   <span
-                    className="join-role-chip join-role-student inline-flex items-center gap-1.5 rounded-chip border border-teal bg-teal-soft px-3 py-1 text-xs font-semibold text-teal shadow-soft"
+                    className="join-role-chip join-role-student inline-flex items-center gap-1.5 rounded-chip border border-teal dark:border-teal-soft bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-text shadow-soft"
                     style={reduced ? { opacity: 1, transform: 'none' } : undefined}
                   >
                     <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Student</span>
                   </span>
                   <span
-                    className="join-role-chip inline-flex items-center rounded-chip border border-ink/10 bg-sand/40 px-3 py-1 text-xs font-medium text-surface-muted"
+                    className="join-role-chip inline-flex items-center rounded-chip border border-ink/15 dark:border-surface-border bg-sand/40 dark:bg-surface-mutedBg px-3 py-1 text-xs font-medium text-surface-muted"
                     style={reduced ? { opacity: 1, transform: 'none' } : undefined}
                   >
                     <span>Campus Club</span>
                   </span>
                   <span
-                    className="join-role-chip inline-flex items-center rounded-chip border border-ink/10 bg-sand/40 px-3 py-1 text-xs font-medium text-surface-muted"
+                    className="join-role-chip inline-flex items-center rounded-chip border border-ink/15 dark:border-surface-border bg-sand/40 dark:bg-surface-mutedBg px-3 py-1 text-xs font-medium text-surface-muted"
                     style={reduced ? { opacity: 1, transform: 'none' } : undefined}
                   >
                     <span>Community Partner</span>

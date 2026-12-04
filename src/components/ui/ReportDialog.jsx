@@ -97,13 +97,13 @@ export function ReportDialog({
         onClose();
       }}
       title={`Report ${readableType}`}
-      description={`Submit a confidential report to campus moderators`}
+      description={`Submit a confidential report to campus admins`}
       size="md"
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {targetTitle && (
           <div className="rounded-md border border-teal/15 bg-surface-mutedBg p-3 text-xs text-[#4B5563] dark:text-surface-muted">
-            Reporting: <strong className="text-ink font-semibold">{targetTitle}</strong>
+            Reporting: <strong className="text-ink dark:text-surface-heading font-semibold">{targetTitle}</strong>
           </div>
         )}
 

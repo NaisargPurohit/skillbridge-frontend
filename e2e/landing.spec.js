@@ -14,6 +14,12 @@ const SCENE_IDS = [
 ];
 
 test.describe('Landing Page End-to-End Smoke Tests @key-flow', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__SB_SKIP_INTRO__ = true;
+    });
+  });
+
   test('scrolls to the bottom, verifies all 10 scenes exist, and rail reaches finish scene', async ({
     page,
   }) => {

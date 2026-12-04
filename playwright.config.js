@@ -1,5 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 
+if (!process.env.NO_PROXY) {
+  process.env.NO_PROXY = 'localhost,127.0.0.1';
+}
+if (!process.env.no_proxy) {
+  process.env.no_proxy = 'localhost,127.0.0.1';
+}
+
 /**
  * Playwright E2E configuration for SkillBridge
  */
@@ -11,7 +18,10 @@ export default defineConfig({
   workers: 1,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL:
+      process.env.PW_PREVIEW === '1'
+        ? 'http://localhost:4173'
+        : 'http://localhost:3000',
     trace: 'on-first-retry',
   },
   projects: [
@@ -31,8 +41,14 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
+    command:
+      process.env.PW_PREVIEW === '1'
+        ? 'npx vite preview --port 4173 --strictPort'
+        : 'npm run dev',
+    url:
+      process.env.PW_PREVIEW === '1'
+        ? 'http://localhost:4173'
+        : 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
     env: {
       VITE_USE_MOCKS: 'true',

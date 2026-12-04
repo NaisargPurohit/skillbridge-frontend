@@ -9,14 +9,15 @@ import styles from './ElegantButton.module.css';
  * Elegant radial-glow button for secondary landing CTAs ("See how it works").
  */
 export const ElegantButton = React.forwardRef(function ElegantButton(
-  { children, className = '', type = 'button', ...props },
+  { children, size = 'hero', className = '', type = 'button', ...props },
   ref
 ) {
+  const sizeClass = size === 'md' ? styles.buttonMd : '';
   return (
     <button
       ref={ref}
       type={type}
-      className={`${styles.button} ${className}`.trim()}
+      className={`${styles.button} ${sizeClass} ${className}`.trim()}
       {...props}
     >
       <span className={styles.label}>{children}</span>

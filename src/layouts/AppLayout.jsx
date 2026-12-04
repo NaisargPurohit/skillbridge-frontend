@@ -3,12 +3,14 @@ import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { SkipLink } from '../components/ui/SkipLink.jsx';
 import { PremiumBadge } from '../components/ui/PremiumBadge.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
+import { LogoutButton } from '../components/ui/LogoutButton.jsx';
 import { ThemeSwitch } from '../components/ui/ThemeSwitch.jsx';
 import { NavbarCoinChip } from '../features/wallet/index.js';
 import { NotificationBell } from '../features/notifications/index.js';
 import { useAuth } from '../features/auth/useAuth.js';
 import { useRole } from '../features/auth/useRole.js';
 import { canAccessAdmin } from '../features/auth/roles.js';
+import { roleLabel } from '../lib/roleLabel.js';
 import {
   Sparkles,
   Flame,
@@ -20,7 +22,6 @@ import {
   Briefcase,
   Building2,
   Shield,
-  LogOut,
   Menu,
   X,
   ChevronDown,
@@ -170,21 +171,21 @@ export function AppLayout() {
         className="hidden w-64 shrink-0 flex-col border-r border-surface-border bg-surface-card md:sticky md:top-0 md:flex md:h-screen md:overflow-y-auto"
       >
         {/* Brand header */}
-        <div className="flex h-16 items-center gap-2.5 border-b border-surface-border px-6">
+        <div className="flex h-16 items-center gap-2 border-b border-surface-border px-4 overflow-hidden">
           <Link
             to="/dashboard"
-            className="flex items-center gap-2.5 rounded-card text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+            className="flex min-w-0 items-center gap-2 rounded-card text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
           >
-            <div className="bg-teal flex h-8 w-8 items-center justify-center rounded-chip text-sand shadow-soft">
+            <div className="bg-teal flex h-8 w-8 shrink-0 items-center justify-center rounded-chip text-sand shadow-soft">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
             </div>
-            <span className="font-display text-lg font-bold tracking-tight text-surface-heading">
+            <span className="truncate font-display text-lg font-bold tracking-tight text-surface-heading">
               SkillBridge
             </span>
           </Link>
           {role && (
-            <Badge variant="teal" size="sm" className="ml-auto capitalize">
-              {role}
+            <Badge variant="teal" size="sm" className="ml-auto shrink-0">
+              {roleLabel(role)}
             </Badge>
           )}
         </div>
@@ -230,17 +231,13 @@ export function AppLayout() {
             )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-surface-heading">{user?.name || 'User'}</p>
-              <p className="truncate text-xs text-surface-muted capitalize">{role || 'Student'}</p>
+              <p className="truncate text-xs text-surface-muted">{roleLabel(role) || 'Student'}</p>
             </div>
-            <button
-              type="button"
+            <LogoutButton
               onClick={handleLogout}
-              aria-label="Sign out"
-              title="Sign out"
-              className="rounded-chip p-1.5 text-surface-muted hover:bg-surface-mutedBg hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
-            >
-              <LogOut className="h-4 w-4" />
-            </button>
+              label="Log out"
+              data-testid="sidebar-logout-btn"
+            />
           </div>
         </div>
       </aside>
@@ -294,7 +291,7 @@ export function AppLayout() {
                 aria-haspopup="menu"
                 aria-label="Open user menu"
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="flex items-center gap-2 rounded-chip p-1 hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="flex items-center gap-2 rounded-chip p-1 hover:bg-surface-mutedBg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 {user?.avatarUrl ? (
                   <img
@@ -321,8 +318,8 @@ export function AppLayout() {
                     <p className="truncate text-sm font-semibold text-surface-heading">{user?.name || 'User'}</p>
                     <p className="truncate text-xs text-surface-muted">{user?.email}</p>
                     <div className="mt-1 flex items-center gap-2">
-                      <span className="text-[11px] font-medium text-brand-text capitalize">
-                        {role || 'student'}
+                      <span className="text-[11px] font-medium text-brand-text">
+                        {roleLabel(role) || 'Student'}
                       </span>
                       {isPremium && !isRequester && !isAdmin && <PremiumBadge size="sm" />}
                     </div>
@@ -344,9 +341,9 @@ export function AppLayout() {
                         to="/premium"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-surface-mutedBg focus-visible:bg-surface-mutedBg focus-visible:outline-none"
                       >
-                        <Sparkles className="h-4 w-4 text-amber-600" />
+                        <Sparkles className="h-4 w-4 text-amber dark:text-amber-soft" />
                         <span>SkillBridge Premium</span>
                       </Link>
 
@@ -354,7 +351,7 @@ export function AppLayout() {
                         to="/profile/views"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-surface-mutedBg focus-visible:bg-surface-mutedBg focus-visible:outline-none"
                       >
                         <Eye className="h-4 w-4 text-surface-muted" />
                         <span>Profile Views</span>
@@ -364,7 +361,7 @@ export function AppLayout() {
                         to="/tasks/saved-searches"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-surface-mutedBg focus-visible:bg-surface-mutedBg focus-visible:outline-none"
                       >
                         <Bookmark className="h-4 w-4 text-surface-muted" />
                         <span>Saved Searches</span>
@@ -374,7 +371,7 @@ export function AppLayout() {
                         to="/tools/resume"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-surface-mutedBg focus-visible:bg-surface-mutedBg focus-visible:outline-none"
                       >
                         <FileText className="h-4 w-4 text-surface-muted" />
                         <span>Resume Generator</span>
@@ -384,7 +381,7 @@ export function AppLayout() {
                         to="/wallet"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-surface-mutedBg focus-visible:bg-surface-mutedBg focus-visible:outline-none"
                       >
                         <Wallet className="h-4 w-4 text-surface-muted" />
                         <span>SkillCoin Wallet</span>
@@ -392,18 +389,18 @@ export function AppLayout() {
                     </>
                   )}
 
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setUserMenuOpen(false);
-                      handleLogout();
-                    }}
-                    className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-danger hover:bg-danger/10"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    <span>Sign Out</span>
-                  </button>
+                  <div className="mt-1 pt-1 border-t border-surface-border">
+                    <LogoutButton
+                      role="menuitem"
+                      compact
+                      label="Log out"
+                      data-testid="menu-logout-btn"
+                      onClick={() => {
+                        setUserMenuOpen(false);
+                        handleLogout();
+                      }}
+                    />
+                  </div>
                 </div>
               )}
             </div>
@@ -440,17 +437,16 @@ export function AppLayout() {
                 <span className="text-sm font-medium text-surface-text">Dark mode</span>
                 <ThemeSwitch />
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleLogout();
-                }}
-                className="flex w-full items-center gap-3 rounded-card px-3 py-2 text-sm font-medium text-danger hover:bg-danger/10"
-              >
-                <LogOut className="h-4 w-4" />
-                <span>Sign Out</span>
-              </button>
+              <div className="pt-2">
+                <LogoutButton
+                  label="Log out"
+                  data-testid="mobile-logout-btn"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    handleLogout();
+                  }}
+                />
+              </div>
             </nav>
           </div>
         )}

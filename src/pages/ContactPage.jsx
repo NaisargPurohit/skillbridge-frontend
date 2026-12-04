@@ -82,7 +82,7 @@ export function ContactPage() {
                 <p>{siteConfig.contact.address.street}</p>
                 <p>{siteConfig.contact.address.city}</p>
                 {siteConfig.contact.address.roomNote ? (
-                  <p className="mt-1 text-[11px] font-semibold text-amber-700 bg-amber-50 p-1.5 rounded-sm border border-amber-200">
+                  <p className="mt-1 text-[11px] font-semibold text-[#92400E] dark:text-[#FCD34D] bg-amber/10 p-1.5 rounded-sm border border-amber/30">
                     {siteConfig.contact.address.roomNote}
                   </p>
                 ) : null}

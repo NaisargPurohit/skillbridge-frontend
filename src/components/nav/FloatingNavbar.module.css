@@ -1,0 +1,61 @@
+/*
+ * Ported from VengeanceUI glass-dock
+ * Source: https://raw.githubusercontent.com/Ashutoshx7/VengeanceUI/main/public/r/glass-dock.json
+ */
+
+.dockPill {
+  transition: box-shadow 250ms ease, border-color 250ms ease, background-color 250ms ease;
+}
+
+.dockItem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dockItem:hover,
+.dockItem:focus-within {
+  transform: translateY(-3px) scale(1.1);
+}
+
+.navLinkPill {
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 200ms ease;
+}
+
+.navLinkPill:hover,
+.navLinkPill:focus-visible {
+  transform: translateY(-2px);
+}
+
+.tooltipBubble {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 60;
+  transition: opacity 200ms ease, transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tooltipVisible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dockItem,
+  .navLinkPill,
+  .tooltipBubble {
+    transition-duration: 0.01ms !important;
+  }
+  .dockItem:hover,
+  .dockItem:focus-within,
+  .navLinkPill:hover,
+  .navLinkPill:focus-visible {
+    transform: none;
+  }
+}

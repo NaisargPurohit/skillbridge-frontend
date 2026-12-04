@@ -65,7 +65,7 @@ export function MatchScene({ scene: _scene, isMobile: _isMobile = false, reduced
             style={reduced ? { opacity: 1, transform: 'none' } : undefined}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 rounded-chip border border-leaf/40 bg-leaf/15 px-2.5 py-0.5 text-xs font-semibold text-leaf">
+              <span className="inline-flex items-center gap-1 rounded-chip border border-leaf/40 bg-leaf/15 px-2.5 py-0.5 text-xs font-semibold text-[#4ADE80]">
                 <Leaf className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>Green Task</span>
               </span>

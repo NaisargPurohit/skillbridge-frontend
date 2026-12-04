@@ -35,7 +35,7 @@ Verify all three test credentials on `/login`:
   - Email: `requester@skillbridge.edu` / Password: `Password123!` (Campus Partner).
   - Verify: Redirects to `/requester`; organization badge shows "Verified Campus Partner".
 - [ ] **Admin Account**:
-  - Email: `admin@skillbridge.edu` / Password: `Password123!` (Campus Moderator).
+  - Email: `admin@skillbridge.edu` / Password: `Password123!` (Campus Admin).
   - Verify: Accesses `/admin` with full moderation tabs.
 
 ---

@@ -48,12 +48,12 @@ export function ScopeCardScene({ scene: _scene, isMobile: _isMobile = false, red
       <div className="relative z-10 mx-auto w-full max-w-6xl">
         {/* Header: Eyebrow, Heading, and Context Subtitle */}
         <div className="scope-header mb-8 text-center sm:mb-12">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-chip border border-teal/30 bg-teal/10 px-3.5 py-1 text-xs font-semibold text-teal shadow-soft">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-chip border border-teal/30 bg-brand-soft px-3.5 py-1 text-xs font-semibold text-brand-text shadow-soft">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Scope Clarity Standard</span>
           </div>
 
-          <h2 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <h2 className="font-display text-4xl font-bold tracking-tight text-ink dark:text-surface-heading sm:text-5xl lg:text-6xl">
             A task that says exactly what it needs.
           </h2>
 
@@ -77,7 +77,7 @@ export function ScopeCardScene({ scene: _scene, isMobile: _isMobile = false, red
           <div className="flex w-full flex-col justify-start lg:pt-4">
             <aside
               data-testid="scope-side-note"
-              className="scope-side-note rounded-card border border-teal/20 bg-teal-soft/30 p-5 shadow-soft backdrop-blur-sm sm:p-6"
+              className="scope-side-note rounded-card border border-teal/20 dark:border-surface-border bg-brand-soft/60 dark:bg-surface-card p-5 shadow-soft backdrop-blur-sm sm:p-6"
               style={
                 reduced
                   ? { opacity: 1, transform: 'none' }
@@ -85,14 +85,14 @@ export function ScopeCardScene({ scene: _scene, isMobile: _isMobile = false, red
               }
             >
               <div className="flex items-start gap-3.5">
-                <div className="rounded-full bg-teal/15 p-2 text-teal shrink-0">
+                <div className="rounded-full bg-teal/15 p-2 text-brand-text shrink-0">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-teal">
+                  <div className="text-xs font-bold uppercase tracking-wider text-brand-text">
                     The SkillBridge Rule
                   </div>
-                  <p className="mt-1 font-display text-base font-bold text-ink sm:text-lg">
+                  <p className="mt-1 font-display text-base font-bold text-ink dark:text-surface-heading sm:text-lg">
                     &ldquo;No card, no task. Clear scope means fewer disputes.&rdquo;
                   </p>
                   <p className="mt-2 text-xs sm:text-sm text-surface-muted leading-relaxed">
@@ -216,11 +216,11 @@ export function build(ctx) {
             if (checkboxBox) {
               checkboxBox.setAttribute('aria-checked', isTicked ? 'true' : 'false');
               if (isTicked) {
-                checkboxBox.classList.add('border-teal', 'bg-teal-soft/40');
-                checkboxBox.classList.remove('border-ink/30', 'bg-white');
+                checkboxBox.classList.add('border-teal', 'dark:border-teal-soft', 'bg-brand-soft');
+                checkboxBox.classList.remove('border-ink/35', 'dark:border-teal-soft/50', 'bg-surface-card', 'dark:bg-surface-mutedBg');
               } else {
-                checkboxBox.classList.remove('border-teal', 'bg-teal-soft/40');
-                checkboxBox.classList.add('border-ink/30', 'bg-white');
+                checkboxBox.classList.remove('border-teal', 'dark:border-teal-soft', 'bg-brand-soft');
+                checkboxBox.classList.add('border-ink/35', 'dark:border-teal-soft/50', 'bg-surface-card', 'dark:bg-surface-mutedBg');
               }
             }
           },
@@ -322,8 +322,8 @@ export function buildStatic(ctx) {
   if (checkboxes && checkboxes.length) {
     checkboxes.forEach((cb) => {
       cb.setAttribute('aria-checked', 'true');
-      cb.classList.add('border-teal', 'bg-teal-soft/40');
-      cb.classList.remove('border-ink/30', 'bg-white');
+      cb.classList.add('border-teal', 'dark:border-teal-soft', 'bg-brand-soft');
+      cb.classList.remove('border-ink/35', 'dark:border-teal-soft/50', 'bg-surface-card', 'dark:bg-surface-mutedBg');
     });
   }
 

@@ -1,0 +1,36 @@
+/*
+ * CSS-only conic-gradient moving border fallback for MovingBorderButton
+ * (adopted after Lighthouse TBT audit showed +536ms mobile / +101ms desktop from framer-motion rAF)
+ */
+
+@keyframes sbMovingBorderSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  contain: layout style;
+  will-change: transform;
+  animation: sbMovingBorderSpin var(--mb-duration, 3200ms) linear infinite;
+}
+
+.paused .spinner {
+  animation-play-state: paused;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none !important;
+    transform: translate(-50%, -50%) rotate(0deg) !important;
+  }
+}

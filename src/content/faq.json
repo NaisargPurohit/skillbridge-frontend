@@ -69,7 +69,7 @@
         {
           "id": "trust-moderation",
           "question": "Who moderates task listings and reviews?",
-          "answer": "Campus administrators and moderators actively monitor the platform. Moderators may remove content, tasks, or accounts that violate campus standards or the academic honor code."
+          "answer": "Campus administrators actively monitor the platform. Admins may remove content, tasks, or accounts that violate campus standards or the academic honor code."
         }
       ]
     },

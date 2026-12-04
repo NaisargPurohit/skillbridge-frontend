@@ -6,6 +6,7 @@ import * as z from 'zod';
 import { useAuth } from '../features/auth/useAuth.js';
 import { applyServerValidationErrors } from '../features/auth/utils/validationErrors.js';
 import { CaptchaField } from '../features/auth/components/CaptchaField.jsx';
+import { GoogleSignInButton } from '../features/auth/components/GoogleSignInButton.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Input } from '../components/ui/Input.jsx';
 import { Coin } from '../components/story/Coin.jsx';
@@ -249,6 +250,15 @@ export function RegisterPage() {
             Create Account &amp; Receive {ECONOMY.INITIAL_WELCOME_COINS} Coins
           </Button>
         </form>
+
+        <GoogleSignInButton
+          mode="register"
+          defaultRole={initialRole}
+          onSuccess={(res) => {
+            const u = res?.user || res?.data?.user;
+            navigate(u?.role === 'requester' ? '/requester' : '/dashboard', { replace: true });
+          }}
+        />
 
         <div className="mt-6 text-center text-xs text-surface-muted">
           Already have an account?{' '}

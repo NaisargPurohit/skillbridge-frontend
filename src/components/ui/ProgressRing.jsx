@@ -67,7 +67,7 @@ export function ProgressRing({
 
       {showLabel && (
         <span
-          className="absolute font-display text-xs sm:text-sm font-bold tabular-nums text-ink select-none"
+          className="absolute font-display text-xs sm:text-sm font-bold tabular-nums text-ink dark:text-surface-heading select-none"
           aria-hidden="true"
         >
           {Math.round(clamped)}%

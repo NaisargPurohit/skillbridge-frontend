@@ -1,6 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { resetMockState, loginAs } from './test-helpers.js';
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__SB_SKIP_INTRO__ = true;
+  });
+});
+
 /**
  * Checks page layout and accessibility constraints:
  * - Exactly one visible h1
@@ -95,6 +101,7 @@ test.describe('Route Crawl: Visitor Role', () => {
   for (const { path, expectedH1 } of devRoutes) {
     test(`handles dev route ${path}`, async ({ page }) => {
       await page.goto(path);
+      await page.locator('h1:visible').first().waitFor({ state: 'visible', timeout: 10000 });
       const is404 = (await page.locator('h1:visible').filter({ hasText: /bridge not found|page not found/i }).count()) > 0;
       if (is404) {
         // In production builds, dev routes are tree-shaken and return 404

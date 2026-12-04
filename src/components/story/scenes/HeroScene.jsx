@@ -1,62 +1,135 @@
-import React, { useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useRef, useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../../ui/Button.jsx';
 import { GetStartedButton } from '../../ui/GetStartedButton.jsx';
 import { ElegantButton } from '../../ui/ElegantButton.jsx';
+import { FlipText } from '../../ui/FlipText.jsx';
 import { SkipLink } from '../../ui/SkipLink.jsx';
 import { ThemeSwitch } from '../../ui/ThemeSwitch.jsx';
 import { LoopVideo } from '../LoopVideo.jsx';
-import { SceneScrim, CaptionPlate } from '../SceneScrim.jsx';
+import { SceneScrim } from '../SceneScrim.jsx';
 import { splitText } from '../../../lib/gsap/splitText.js';
 import { useMotion } from '../../../lib/gsap/motionPrefs.js';
 import { useLenis } from '../../../lib/scroll/ScrollProvider.jsx';
 import { useSceneMedia } from '../../../lib/assets/useSceneMedia.js';
 import { BRAND_COLORS } from '../../../lib/assets/placeholders.js';
-import { Sparkles, ChevronDown } from 'lucide-react';
+import { TIMINGS } from '../Preloader.jsx';
+import { Sparkles, ChevronDown, Menu, X } from 'lucide-react';
+
+const HERO_NAV_LINKS = [
+  { label: 'About us', href: '/about' },
+  { label: 'FAQs', href: '/faq' },
+];
 
 /**
  * HeroNavbar provides accessible navigation on the dark ink hero background.
  */
 export function HeroNavbar({ className = '' }) {
-  return (
-    <nav
-      aria-label="Main Navigation"
-      className={`mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 ${className}`}
-    >
-      {/* Brand Logo */}
-      <Link
-        to="/"
-        className="flex items-center gap-2 rounded-card p-1 text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-      >
-        <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
-          <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-        </div>
-        <span className="font-display text-sm sm:text-xl font-bold tracking-tight text-sand">
-          SkillBridge
-        </span>
-      </Link>
+  const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-      {/* Auth Actions & Theme Switch */}
-      <div className="flex items-center gap-1 sm:gap-3">
-        <div className="w-[56px] sm:w-[68px] flex justify-end">
-          <ThemeSwitch className="scale-[0.82] sm:scale-100 origin-right" />
-        </div>
-        <Link to="/login">
-          <Button
-            variant="ghost-light"
-            size="sm"
-            className="px-2 sm:px-3 text-sand font-medium hover:text-white hover:bg-white/10 hover:border-sand/50"
+  return (
+    <>
+      <nav
+        aria-label="Main Navigation"
+        className={`mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 ${className}`}
+      >
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="rounded-card p-1.5 text-sand/85 hover:bg-white/10 hover:text-sand md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
           >
-            Login
-          </Button>
-        </Link>
-        <Link to="/register">
-          <Button variant="primary" size="sm" className="px-2 sm:px-3">
-            Sign up
-          </Button>
-        </Link>
-      </div>
-    </nav>
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+
+          {/* Brand Logo */}
+          <Link
+            to="/"
+            className="flex items-center gap-2 rounded-card p-1 text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          >
+            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
+              <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            </div>
+            <span className="font-display text-sm sm:text-xl font-bold tracking-tight text-sand">
+              SkillBridge
+            </span>
+          </Link>
+        </div>
+
+        {/* Center Info Links */}
+        <div className="hidden md:flex items-center gap-6">
+          {HERO_NAV_LINKS.map((item) => {
+            const isActive = location.pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`whitespace-nowrap text-sm font-medium transition-colors rounded-card px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
+                  isActive ? 'font-semibold text-teal-soft' : 'text-sand/90 hover:text-teal-soft'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Auth Actions & Theme Switch */}
+        <div className="flex items-center gap-1 sm:gap-3">
+          <div className="w-[56px] sm:w-[68px] flex justify-end">
+            <ThemeSwitch className="scale-[0.82] sm:scale-100 origin-right" />
+          </div>
+          <Link to="/login">
+            <Button
+              variant="ghost-light"
+              size="sm"
+              className="px-2 sm:px-3 text-sand font-medium hover:text-white hover:bg-white/10 hover:border-sand/50"
+            >
+              Login
+            </Button>
+          </Link>
+          <Link to="/register">
+            <Button variant="primary" size="sm" className="px-2 sm:px-3">
+              Sign up
+            </Button>
+          </Link>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile Navigation"
+          className="border-t border-sand/15 bg-ink/95 px-4 py-3 backdrop-blur-md md:hidden"
+        >
+          <div className="flex flex-col space-y-1">
+            {HERO_NAV_LINKS.map((item) => {
+              const isActive = location.pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-card px-3 py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-white/10 font-semibold text-teal-soft'
+                      : 'text-sand/90 hover:bg-white/10 hover:text-teal-soft'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
+    </>
   );
 }
 
@@ -77,39 +150,71 @@ export function HeroNavbar({ className = '' }) {
  * - Two CTA buttons ('Get started', 'See how it works') and a scroll hint.
  * - Navbar with logo, Login and Sign up.
  */
-export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = true }) {
+export function HeroScene({
+  scene,
+  _scene,
+  _isMobile,
+  reduced,
+  renderNavbar = true,
+  introRevealed = true,
+  introSkipped = false,
+}) {
   const headlineRef = useRef(null);
   const splitRef = useRef(null);
   const { reduced: systemReduced } = useMotion();
   const isReduced = reduced ?? systemReduced;
   const { scrollTo } = useLenis();
   const media = useSceneMedia(scene?.manifestId || 's0');
+  const [flipActive, setFlipActive] = useState(() => !isReduced && Boolean(introRevealed));
 
-  // Intro reveal with SplitText when not under reduced motion
+  // Activate FlipText after the headline mask reveal ends (or right away if intro was skipped)
   useEffect(() => {
-    if (isReduced) return;
+    if (isReduced || !introRevealed) {
+      setFlipActive(false);
+      return undefined;
+    }
+    const delayMs = introSkipped ? 250 : TIMINGS.headlineRevealSec * 1000;
+    const t = setTimeout(() => {
+      if (splitRef.current) {
+        try {
+          splitRef.current.revert();
+        } catch {
+          // ignore
+        }
+        splitRef.current = null;
+      }
+      setFlipActive(true);
+    }, delayMs);
+    return () => clearTimeout(t);
+  }, [isReduced, introRevealed, introSkipped]);
+
+  // Intro reveal with SplitText line-by-line mask when introRevealed triggers
+  useEffect(() => {
+    if (isReduced || introSkipped || !introRevealed || flipActive) return undefined;
     const headline = headlineRef.current;
-    if (!headline) return;
+    if (!headline) return undefined;
 
     try {
       const split = splitText(headline);
       splitRef.current = split;
 
-      // Animate line/word reveal
       if (split && split.words && split.words.length > 0) {
-        // Hide initial state before animating
+        const count = split.words.length;
+        const perWordDelay = Math.max(0.08, (TIMINGS.headlineRevealSec * 0.5) / count);
+        const wordDur = Math.max(0.5, TIMINGS.headlineRevealSec * 0.55);
+
         split.words.forEach((w) => {
           w.style.opacity = '0';
-          w.style.transform = 'translateY(30px)';
+          w.style.transform = 'translateY(28px)';
         });
 
         const timer = setTimeout(() => {
           split.words.forEach((w, i) => {
-            w.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${i * 0.08}s`;
+            w.style.transition = `opacity ${wordDur}s ease ${i * perWordDelay}s, transform ${wordDur}s cubic-bezier(0.16, 1, 0.3, 1) ${i * perWordDelay}s`;
             w.style.opacity = '1';
             w.style.transform = 'translateY(0)';
           });
-        }, 100);
+        }, 40);
 
         return () => {
           clearTimeout(timer);
@@ -120,7 +225,7 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
     } catch {
       // Graceful fallback to static DOM text
     }
-  }, [isReduced]);
+  }, [isReduced, introRevealed, introSkipped, flipActive]);
 
   const handleSeeHowItWorks = () => {
     scrollTo('#gap', { offset: 0, duration: 1.2 });
@@ -149,6 +254,16 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
       {/* Shared SceneScrim container */}
       <SceneScrim variant="hero" overlayTestId="hero-scene-overlay" reduced={isReduced} />
 
+      {/* Soft neutral radial vignette (<= 30% opacity) for hero text legibility without boxes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[5]"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 70% at 50% 48%, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.26) 62%, rgba(0, 0, 0, 0.10) 85%, rgba(0, 0, 0, 0) 100%)',
+        }}
+      />
+
       {/* Navbar with logo, Login and Sign up (or spacer when rendered by LandingPage) */}
       {renderNavbar ? (
         <header className="hero-navbar relative z-20 w-full border-b border-sand/10 bg-ink/85 backdrop-blur-md">
@@ -156,56 +271,84 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
           <HeroNavbar />
         </header>
       ) : (
-        <div className="h-16 shrink-0" aria-hidden="true" />
+        <div className="h-20 shrink-0" aria-hidden="true" />
       )}
 
       {/* Main Hero Content */}
-      <div className="hero-content relative z-10 mx-auto flex max-w-5xl flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
+      <div
+        className={`hero-content relative z-10 mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-8 lg:px-8 ${
+          introRevealed ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      >
         {/* Mandatory scene H2 (eyebrow badge) */}
         <h2
           data-testid="hero-eyebrow"
-          className="hero-eyebrow mb-6 inline-flex items-center gap-2 rounded-chip border border-teal-soft/30 bg-ink/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-soft shadow-soft backdrop-blur-sm"
+          className={`hero-eyebrow mb-3 sm:mb-4 inline-flex items-center gap-2 rounded-chip border border-teal-soft/30 bg-black/40 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-soft shadow-soft backdrop-blur-sm transition-opacity ${
+            introRevealed ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={
+            !introSkipped && introRevealed && !isReduced
+              ? {
+                  transitionDuration: `${TIMINGS.supportingFadeSec}s`,
+                  transitionDelay: `${TIMINGS.headlineRevealSec}s`,
+                }
+              : undefined
+          }
         >
           <Sparkles className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
-          <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)] text-teal-soft">Campus Micro-Work Platform</span>
+          <span className="[text-shadow:_0_1px_3px_rgba(0,0,0,0.9)] text-teal-soft">Campus Micro-Work Platform</span>
         </h2>
 
         {/* The ONLY <h1> on the page */}
-        <div className="relative inline-block w-fit isolate">
-          <CaptionPlate className="hero-caption-plate" />
-          <h1
-            ref={headlineRef}
-            data-testid="hero-heading"
-            className="hero-heading font-display text-4xl font-extrabold tracking-tight text-sand story-text-legible sm:text-6xl md:text-7xl"
-          >
+        <h1
+          ref={headlineRef}
+          data-testid="hero-heading"
+          aria-label="Skills meet real work."
+          className="hero-heading font-display text-[clamp(2.25rem,4.6vw,4rem)] font-extrabold leading-[1.08] tracking-tight text-sand [text-shadow:_0_2px_14px_rgba(0,0,0,0.85),_0_1px_3px_rgba(0,0,0,0.95)]"
+        >
+          <FlipText active={flipActive} reduced={isReduced}>
             Skills meet real work.
-          </h1>
-        </div>
+          </FlipText>
+        </h1>
 
         {/* One-line sub-headline */}
-        <div className="relative inline-block w-fit isolate mx-auto mt-6 max-w-2xl">
-          <CaptionPlate
-            className="hero-caption-plate"
-            insetX="-inset-x-4 sm:-inset-x-5"
-            insetY="-inset-y-1.5 sm:-inset-y-2"
-          />
-          <p
-            data-testid="hero-subline"
-            className="hero-subline font-body text-base font-medium leading-relaxed text-sand story-text-legible sm:text-xl"
-          >
-            Complete fixed-scope campus micro-tasks, earn virtual SkillCoins, and build your verified Impact Passport.
-          </p>
-        </div>
+        <p
+          data-testid="hero-subline"
+          className={`hero-subline mx-auto mt-3 sm:mt-4 max-w-xl font-body text-[clamp(1.05rem,1.4vw,1.2rem)] font-medium leading-relaxed text-sand [text-shadow:_0_2px_12px_rgba(0,0,0,0.92),_0_1px_4px_rgba(0,0,0,0.95),_0_0_24px_rgba(0,0,0,0.65)] transition-opacity ${
+            introRevealed ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={
+            !introSkipped && introRevealed && !isReduced
+              ? {
+                  transitionDuration: `${TIMINGS.supportingFadeSec}s`,
+                  transitionDelay: `${TIMINGS.headlineRevealSec}s`,
+                }
+              : undefined
+          }
+        >
+          Complete fixed-scope campus micro-tasks, earn virtual SkillCoins, and build your verified Impact Passport.
+        </p>
 
         {/* Two CTA Buttons */}
         <div
           data-testid="hero-buttons-group"
-          className="hero-buttons-group mt-8 relative inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 p-2 sm:p-2.5 rounded-[22px] bg-ink/85 border border-white/10 shadow-lg backdrop-blur-md"
+          className={`hero-buttons-group mt-5 sm:mt-6 relative inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 transition-opacity ${
+            introRevealed ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={
+            !introSkipped && introRevealed && !isReduced
+              ? {
+                  transitionDuration: `${TIMINGS.supportingFadeSec}s`,
+                  transitionDelay: `${TIMINGS.headlineRevealSec}s`,
+                }
+              : undefined
+          }
         >
-          <GetStartedButton to="/register" data-testid="hero-btn-get-started">
+          <GetStartedButton to="/register" size="md" data-testid="hero-btn-get-started">
             Get started
           </GetStartedButton>
           <ElegantButton
+            size="md"
             data-testid="hero-btn-see-how"
             onClick={handleSeeHowItWorks}
           >
@@ -216,23 +359,28 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
         {/* Scroll Hint */}
         <div
           data-testid="hero-scroll-hint"
-          className="hero-scroll-hint relative isolate mt-6 inline-flex flex-col items-center gap-1.5"
+          className={`hero-scroll-hint relative isolate mt-4 sm:mt-5 inline-flex flex-col items-center gap-1 transition-opacity ${
+            introRevealed ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={
+            !introSkipped && introRevealed && !isReduced
+              ? {
+                  transitionDuration: `${TIMINGS.supportingFadeSec}s`,
+                  transitionDelay: `${TIMINGS.headlineRevealSec}s`,
+                }
+              : undefined
+          }
           aria-hidden="true"
         >
-          <CaptionPlate
-            className="hero-caption-plate"
-            insetX="-inset-x-4"
-            insetY="-inset-y-1.5"
-          />
-          <span className="text-xs font-medium text-sand story-text-legible">
+          <span className="text-xs font-medium text-sand [text-shadow:_0_1px_6px_rgba(0,0,0,0.95)]">
             Scroll to explore
           </span>
-          <ChevronDown className="h-4 w-4 animate-bounce text-teal-soft" aria-hidden="true" />
+          <ChevronDown className="h-4 w-4 animate-bounce text-teal-soft drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]" aria-hidden="true" />
         </div>
       </div>
 
       {/* Bottom spacer for balance */}
-      <div className="relative z-10 h-8" aria-hidden="true" />
+      <div className="relative z-10 h-4" aria-hidden="true" />
     </div>
   );
 }

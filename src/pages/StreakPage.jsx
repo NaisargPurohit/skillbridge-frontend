@@ -248,7 +248,7 @@ export function StreakPage() {
               type="button"
               onClick={handlePrevMonth}
               aria-label="Previous month"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-card border border-surface-border text-[#4B5563] dark:text-surface-muted hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-card border border-surface-border text-surface-muted hover:bg-surface-mutedBg hover:text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -256,7 +256,7 @@ export function StreakPage() {
               type="button"
               onClick={handleNextMonth}
               aria-label="Next month"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-card border border-surface-border text-[#4B5563] dark:text-surface-muted hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-card border border-surface-border text-surface-muted hover:bg-surface-mutedBg hover:text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>

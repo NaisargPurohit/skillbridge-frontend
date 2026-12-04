@@ -5,9 +5,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useAuth } from '../features/auth/useAuth.js';
 import { applyServerValidationErrors } from '../features/auth/utils/validationErrors.js';
+import { GoogleSignInButton } from '../features/auth/components/GoogleSignInButton.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Input } from '../components/ui/Input.jsx';
-import { Sparkles, LogIn, Shield, Briefcase, GraduationCap, AlertCircle } from 'lucide-react';
+import { Sparkles, LogIn, AlertCircle } from 'lucide-react';
 
 const loginSchema = z.object({
   email: z
@@ -37,7 +38,6 @@ export function LoginPage() {
   const {
     register,
     handleSubmit,
-    setValue,
     setError,
     formState: { errors, isSubmitting },
   } = useForm({
@@ -53,29 +53,24 @@ export function LoginPage() {
     setFormError('');
 
     try {
-      await login({
+      const res = await login({
         email: values.email.trim(),
         password: values.password,
       });
-      navigate(returnTo, { replace: true });
+      const loggedInUser = res?.user || res?.data?.user;
+      const hasExplicitReturnTo = Boolean(statePath || searchParams.get('returnTo'));
+      let target = returnTo;
+      if (!hasExplicitReturnTo && loggedInUser) {
+        if (loggedInUser.role === 'moderator' || loggedInUser.role === 'admin') {
+          target = '/admin';
+        } else if (loggedInUser.role === 'requester') {
+          target = '/requester';
+        }
+      }
+      navigate(target, { replace: true });
     } catch (err) {
       applyServerValidationErrors(err, setError, setFormError, {
         defaultMessage: 'Unable to sign in. Please check your credentials.',
-      });
-    }
-  };
-
-  const handleQuickLogin = async (presetEmail) => {
-    setValue('email', presetEmail);
-    setValue('password', 'Password123!');
-    setFormError('');
-
-    try {
-      await login({ email: presetEmail, password: 'Password123!' });
-      navigate(returnTo, { replace: true });
-    } catch (err) {
-      applyServerValidationErrors(err, setError, setFormError, {
-        defaultMessage: 'Quick login failed.',
       });
     }
   };
@@ -151,41 +146,22 @@ export function LoginPage() {
           </Button>
         </form>
 
-        {/* Quick Test Demo Role Buttons - dev or demo mode */}
-        {(import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true') ||
-        import.meta.env.VITE_DEMO_MODE === 'true' ? (
-          <div className="mt-6 border-t border-surface-border pt-4" data-testid="quick-sign-in-section">
-            <p className="mb-2.5 text-center text-xs font-semibold uppercase tracking-wider text-surface-muted">
-              Quick Sign In ({import.meta.env.VITE_DEMO_MODE === 'true' ? 'Demo Mode' : 'Mock Mode'})
-            </p>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('student@skillbridge.edu')}
-                className="flex flex-col items-center rounded-card border border-surface-border bg-surface-page p-2 text-center text-xs font-medium text-surface-heading transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-              >
-                <GraduationCap className="mb-1 h-4 w-4 text-brand-text" aria-hidden="true" />
-                <span>Student</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('requester@skillbridge.edu')}
-                className="flex flex-col items-center rounded-card border border-surface-border bg-surface-page p-2 text-center text-xs font-medium text-surface-heading transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-              >
-                <Briefcase className="mb-1 h-4 w-4 text-[#92400E] dark:text-[#FCD34D]" aria-hidden="true" />
-                <span>Requester</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin@skillbridge.edu')}
-                className="flex flex-col items-center rounded-card border border-surface-border bg-surface-page p-2 text-center text-xs font-medium text-surface-heading transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-              >
-                <Shield className="mb-1 h-4 w-4 text-[#15803d] dark:text-green-400" aria-hidden="true" />
-                <span>Admin</span>
-              </button>
-            </div>
-          </div>
-        ) : null}
+        <GoogleSignInButton
+          mode="login"
+          onSuccess={(res) => {
+            const loggedInUser = res?.user || res?.data?.user;
+            const hasExplicitReturnTo = Boolean(statePath || searchParams.get('returnTo'));
+            let target = returnTo;
+            if (!hasExplicitReturnTo && loggedInUser) {
+              if (loggedInUser.role === 'moderator' || loggedInUser.role === 'admin') {
+                target = '/admin';
+              } else if (loggedInUser.role === 'requester') {
+                target = '/requester';
+              }
+            }
+            navigate(target, { replace: true });
+          }}
+        />
 
         <div className="mt-6 text-center text-xs text-surface-muted">
           Don&apos;t have an account yet?{' '}

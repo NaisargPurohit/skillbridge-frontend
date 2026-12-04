@@ -439,18 +439,20 @@ describe('Premium Flow & Screens (Prompt F25)', () => {
 
       // Fairness guarantee
       expect(await screen.findByText('The SkillBridge Fairness Guarantee')).toBeInTheDocument();
-      expect(screen.getByText(/No credit cards accepted/i)).toBeInTheDocument();
+      expect(screen.getByText(/No money or external payments/i)).toBeInTheDocument();
       expect(screen.getByText(/Points have zero monetary value/i)).toBeInTheDocument();
 
       // Benefits
-      expect(screen.getByText('Full Match Breakdown')).toBeInTheDocument();
-      expect(screen.getByText('Organisation Viewer Insights')).toBeInTheDocument();
-      expect(screen.getByText('AI Proposal Writing Assistant')).toBeInTheDocument();
-      expect(screen.getByText('Streak Freeze Protection')).toBeInTheDocument();
+      expect(screen.getByText(/Full match breakdown/i)).toBeInTheDocument();
+      expect(screen.getByText(/Organisation profile viewer insights/i)).toBeInTheDocument();
+      expect(screen.getByText(/AI proposal writing assistant/i)).toBeInTheDocument();
+      expect(screen.getByText(/Monthly streak freeze protection/i)).toBeInTheDocument();
 
-      // Pricing
-      expect(screen.getByText('7-Day Sprint Pass')).toBeInTheDocument();
-      expect(screen.getByText('30-Day Semester Pass')).toBeInTheDocument();
+      // Pricing duration toggle & two cards
+      expect(screen.getByTestId('duration-toggle-7d')).toBeInTheDocument();
+      expect(screen.getByTestId('duration-toggle-30d')).toBeInTheDocument();
+      expect(screen.getByTestId('pricing-card-free')).toBeInTheDocument();
+      expect(screen.getByTestId('pricing-card-premium')).toBeInTheDocument();
     });
 
     it('opens UpgradeDialog when clicking Get Premium Pass', async () => {

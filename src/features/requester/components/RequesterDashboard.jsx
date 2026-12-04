@@ -165,7 +165,7 @@ export function RequesterDashboard() {
             <div className="flex items-center justify-between rounded-chip border border-amber/35 bg-amber/15 px-4 py-2 text-xs">
               <div className="flex items-center gap-2 font-semibold text-amber-900">
                 <Clock className="h-4 w-4 shrink-0" />
-                <span>Verification Pending: {org?.name} is under moderator review.</span>
+                <span>Verification Pending: {org?.name} is under admin review.</span>
               </div>
               <Link to="/requester/organisation" className="font-semibold text-amber-900 hover:underline">
                 View Details &rarr;

@@ -71,7 +71,7 @@ test.describe('Auth Flow: Register, Login, and User Switching @key-flow', () => 
     await expect(page.getByText('Pragati Sharma').first()).toBeVisible();
 
     // 2. Log out
-    const signOutBtn = page.getByRole('button', { name: /sign out/i }).first();
+    const signOutBtn = page.getByRole('button', { name: /log out|sign out/i }).first();
     await signOutBtn.click();
 
     // Redirected to /login

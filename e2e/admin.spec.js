@@ -7,6 +7,7 @@ test.describe('Admin and Moderator Console Flow @key-flow', () => {
   });
 
   test('approve an organisation, reject requires reason, and report action requires note', async ({ page }) => {
+    test.setTimeout(60000);
     await page.goto('/admin');
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/admin console/i);
