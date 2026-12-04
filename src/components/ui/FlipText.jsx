@@ -23,6 +23,9 @@ export function FlipText({
   const text = typeof children === 'string' ? children : String(children ?? '');
   const wrapperRef = useRef(null);
   const [inView, setInView] = useState(true);
+  const [tabHidden, setTabHidden] = useState(
+    () => typeof document !== 'undefined' && document.visibilityState === 'hidden'
+  );
 
   useEffect(() => {
     const el = wrapperRef.current;
@@ -37,6 +40,13 @@ export function FlipText({
     );
     observer.observe(el);
     return () => observer.disconnect();
+  }, [active, reduced]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const onVis = () => setTabHidden(document.visibilityState === 'hidden');
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
   }, []);
 
   const words = useMemo(() => text.split(separator), [text, separator]);
@@ -51,14 +61,20 @@ export function FlipText({
   };
 
   if (reduced || !active) {
-    return <span className={className}>{text}</span>;
+    return (
+      <span className={`inline-block leading-[1.2] ${className}`.trim()}>
+        {text}
+      </span>
+    );
   }
+
+  const isPaused = !inView || tabHidden;
 
   return (
     <span
       ref={wrapperRef}
       aria-hidden="true"
-      className={`${styles.wrapper} leading-none ${!inView ? styles.paused : ''} ${className}`.trim()}
+      className={`${styles.wrapper} leading-none ${isPaused ? styles.paused : ''} ${className}`.trim()}
       style={{ perspective: '1000px' }}
     >
       {words.map((word, wordIndex) => {

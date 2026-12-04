@@ -18,12 +18,14 @@
   left: 50%;
   width: 220%;
   aspect-ratio: 1 / 1;
+  contain: layout style;
   will-change: transform;
   animation: sbMovingBorderSpin var(--mb-duration, 3200ms) linear infinite;
 }
 
 .paused .spinner {
   animation-play-state: paused;
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

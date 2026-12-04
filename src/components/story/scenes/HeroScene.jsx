@@ -165,7 +165,7 @@ export function HeroScene({
   const isReduced = reduced ?? systemReduced;
   const { scrollTo } = useLenis();
   const media = useSceneMedia(scene?.manifestId || 's0');
-  const [flipActive, setFlipActive] = useState(false);
+  const [flipActive, setFlipActive] = useState(() => !isReduced && Boolean(introRevealed));
 
   // Activate FlipText after the headline mask reveal ends (or right away if intro was skipped)
   useEffect(() => {

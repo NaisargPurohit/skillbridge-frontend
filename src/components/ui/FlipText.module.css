@@ -7,6 +7,7 @@
 .wrapper {
   display: inline-block;
   perspective: 1000px;
+  contain: layout style;
 }
 
 .word {
@@ -57,10 +58,20 @@
   --opacity: 1;
 }
 
+.wrapper:not(.paused) .flipChar {
+  will-change: transform;
+}
+
+.wrapper:not(.paused) .flipChar::before,
+.wrapper:not(.paused) .flipChar::after {
+  will-change: transform, opacity;
+}
+
 .paused .flipChar,
 .paused .flipChar::before,
 .paused .flipChar::after {
   animation-play-state: paused;
+  will-change: auto;
 }
 
 @keyframes vuiFlip {
