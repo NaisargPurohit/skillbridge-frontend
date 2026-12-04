@@ -599,3 +599,26 @@ Pragati's head sits roughly between 45% and 75% of the frame width ($X \in [614.
   - `/tasks` Desktop (live API): Perf **100**, TBT **0 ms**, LCP **296 ms**, CLS **0**.
 - **Mock-Login Removal**: `0` matches for `quick-sign-in|handleQuickLogin|mock-toggle-premium-btn|Quick Sign In|Mock Login` in production `dist/assets/*.js`.
 - **Firefox & WebKit `@key-flow` against `vite preview` without `VITE_DEMO_MODE`**: NOT RUN against non-demo preview because MSW is stripped from non-demo `dist/` (requires `VITE_DEMO_MODE=true` or dev server for MSW).
+
+---
+
+## 17. Round 11: Restored Lever Theme Switch, Perf Bisect & Fix, and Closed Test Gaps
+
+**Audit Date**: 2026-12-04
+**Branch**: `feat/ui-fixes-r11` (base `f32b68f`)
+
+### 17.1 Verification Summary
+- **ThemeSwitch Restoration (`bdecb51`)**: Restored Round 7 Uiverse 3D lever switch (`71x40px`) with SkillBridge light/dark glass bar tokens; `ThemeSwitch.test.jsx` (`5/5` passed), `theme-axe.spec.js` (`6/6` passed), `theme-pixel-sweep.spec.js` (`4/4` passed), and multi-state screenshots (`1440px`, `AppLayout`, `390px` drawer) verified.
+- **Performance Bisect & Optimization (`ad89ef4`)**:
+  - Bisected `754021f`..`bdecb51` in clean worktree (3-run medians).
+  - Post-fix `/?intro=0` (3-run median, `http://localhost:4173/?intro=0`, title `"SkillBridge | Campus Micro-Work Platform"`): Desktop **91 / TBT 196 ms / LCP 1147 ms / CLS 0.001**; Mobile **51 / TBT 2651 ms / LCP 5079 ms / CLS 0.002**.
+  - With intro enabled (`http://localhost:4173/`): Mobile **65 / TBT 2165 ms / LCP 2618 ms / CLS 0**; Desktop **83 / TBT 282 ms / LCP 1244 ms / CLS 0**.
+  - Verified `FlipText` off-screen pause (`animationPlayState: "paused"` at `y=1800`), `0` Google script requests on `/`, and `#sb-boot-preloader` frame-1 boot surface+bar.
+- **Closed Round 10 Test Gaps**:
+  - **Firefox & WebKit `@key-flow` (dev server, `--timeout=90000`)**: **44/44 passed** (`22/22` Firefox, `22/22` WebKit; `src/main.jsx` gates `VITE_USE_MOCKS=true` behind `import.meta.env.DEV`).
+  - **Live Backend Suite (`e2e-live/live-smoke.spec.js` on `5001` + `5003` rate-limit instance)**: Run 1 **21/21 passed (43.1s)**; Run 2 **21/21 passed (38.1s)** (Flow 20 included).
+  - **Authenticated Lighthouse (3-run Desktop medians against `5001` + `4173`)**:
+    - `/tasks` (`http://localhost:4173/tasks`, H1 `"Discover Micro-Tasks"`): Perf **99**, TBT **0 ms**, LCP **251 ms**, CLS **0.08**.
+    - `/premium` (`http://localhost:4173/premium`, H1 `"SkillBridge Premium"`): Perf **100**, TBT **0 ms**, LCP **477 ms**, CLS **0**.
+  - **Grep Audits**: `MOCK_LOGIN_DIST=0`, `MSW_DIST_SETUPWORKER=0`; `src/` matches only the negative assertion in `authFlow.test.jsx`.
+  - **Final Gates**: `npm run lint` (`0` errors, `0` warnings), `npm test` (`74/74` files, `525/525` tests passed), `npm run build` (`3325` modules, `16.70s`), `npm run assets:check` (`10 total | 4 passed | 6 placeholders | 0 failed`), and Chromium mock Playwright suite (**204/204 passed**, `25.2m`).
