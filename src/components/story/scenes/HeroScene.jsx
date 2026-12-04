@@ -6,7 +6,7 @@ import { ElegantButton } from '../../ui/ElegantButton.jsx';
 import { SkipLink } from '../../ui/SkipLink.jsx';
 import { ThemeSwitch } from '../../ui/ThemeSwitch.jsx';
 import { LoopVideo } from '../LoopVideo.jsx';
-import { SceneScrim, CaptionPlate } from '../SceneScrim.jsx';
+import { SceneScrim } from '../SceneScrim.jsx';
 import { splitText } from '../../../lib/gsap/splitText.js';
 import { useMotion } from '../../../lib/gsap/motionPrefs.js';
 import { useLenis } from '../../../lib/scroll/ScrollProvider.jsx';
@@ -149,6 +149,16 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
       {/* Shared SceneScrim container */}
       <SceneScrim variant="hero" overlayTestId="hero-scene-overlay" reduced={isReduced} />
 
+      {/* Soft neutral radial vignette (<= 30% opacity) for hero text legibility without boxes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[5]"
+        style={{
+          background:
+            'radial-gradient(ellipse 68% 58% at 50% 50%, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.14) 55%, rgba(0, 0, 0, 0) 80%)',
+        }}
+      />
+
       {/* Navbar with logo, Login and Sign up (or spacer when rendered by LandingPage) */}
       {renderNavbar ? (
         <header className="hero-navbar relative z-20 w-full border-b border-sand/10 bg-ink/85 backdrop-blur-md">
@@ -160,52 +170,43 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
       )}
 
       {/* Main Hero Content */}
-      <div className="hero-content relative z-10 mx-auto flex max-w-5xl flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
+      <div className="hero-content relative z-10 mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-8 lg:px-8">
         {/* Mandatory scene H2 (eyebrow badge) */}
         <h2
           data-testid="hero-eyebrow"
-          className="hero-eyebrow mb-6 inline-flex items-center gap-2 rounded-chip border border-teal-soft/30 bg-ink/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-soft shadow-soft backdrop-blur-sm"
+          className="hero-eyebrow mb-3 sm:mb-4 inline-flex items-center gap-2 rounded-chip border border-teal-soft/30 bg-black/40 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-soft shadow-soft backdrop-blur-sm"
         >
           <Sparkles className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
-          <span className="[text-shadow:_0_1px_2px_rgba(0,0,0,0.8)] text-teal-soft">Campus Micro-Work Platform</span>
+          <span className="[text-shadow:_0_1px_3px_rgba(0,0,0,0.9)] text-teal-soft">Campus Micro-Work Platform</span>
         </h2>
 
         {/* The ONLY <h1> on the page */}
-        <div className="relative inline-block w-fit isolate">
-          <CaptionPlate className="hero-caption-plate" />
-          <h1
-            ref={headlineRef}
-            data-testid="hero-heading"
-            className="hero-heading font-display text-4xl font-extrabold tracking-tight text-sand story-text-legible sm:text-6xl md:text-7xl"
-          >
-            Skills meet real work.
-          </h1>
-        </div>
+        <h1
+          ref={headlineRef}
+          data-testid="hero-heading"
+          className="hero-heading font-display text-[clamp(2.25rem,4.6vw,4rem)] font-extrabold leading-[1.08] tracking-tight text-sand [text-shadow:_0_2px_14px_rgba(0,0,0,0.85),_0_1px_3px_rgba(0,0,0,0.95)]"
+        >
+          Skills meet real work.
+        </h1>
 
         {/* One-line sub-headline */}
-        <div className="relative inline-block w-fit isolate mx-auto mt-6 max-w-2xl">
-          <CaptionPlate
-            className="hero-caption-plate"
-            insetX="-inset-x-4 sm:-inset-x-5"
-            insetY="-inset-y-1.5 sm:-inset-y-2"
-          />
-          <p
-            data-testid="hero-subline"
-            className="hero-subline font-body text-base font-medium leading-relaxed text-sand story-text-legible sm:text-xl"
-          >
-            Complete fixed-scope campus micro-tasks, earn virtual SkillCoins, and build your verified Impact Passport.
-          </p>
-        </div>
+        <p
+          data-testid="hero-subline"
+          className="hero-subline mx-auto mt-3 sm:mt-4 max-w-xl font-body text-[clamp(1.05rem,1.4vw,1.2rem)] font-medium leading-relaxed text-sand [text-shadow:_0_2px_12px_rgba(0,0,0,0.9),_0_1px_3px_rgba(0,0,0,0.95)]"
+        >
+          Complete fixed-scope campus micro-tasks, earn virtual SkillCoins, and build your verified Impact Passport.
+        </p>
 
         {/* Two CTA Buttons */}
         <div
           data-testid="hero-buttons-group"
-          className="hero-buttons-group mt-8 relative inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 p-2 sm:p-2.5 rounded-[22px] bg-ink/85 border border-white/10 shadow-lg backdrop-blur-md"
+          className="hero-buttons-group mt-5 sm:mt-6 relative inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
         >
-          <GetStartedButton to="/register" data-testid="hero-btn-get-started">
+          <GetStartedButton to="/register" size="md" data-testid="hero-btn-get-started">
             Get started
           </GetStartedButton>
           <ElegantButton
+            size="md"
             data-testid="hero-btn-see-how"
             onClick={handleSeeHowItWorks}
           >
@@ -216,23 +217,18 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
         {/* Scroll Hint */}
         <div
           data-testid="hero-scroll-hint"
-          className="hero-scroll-hint relative isolate mt-6 inline-flex flex-col items-center gap-1.5"
+          className="hero-scroll-hint relative isolate mt-4 sm:mt-5 inline-flex flex-col items-center gap-1"
           aria-hidden="true"
         >
-          <CaptionPlate
-            className="hero-caption-plate"
-            insetX="-inset-x-4"
-            insetY="-inset-y-1.5"
-          />
-          <span className="text-xs font-medium text-sand story-text-legible">
+          <span className="text-xs font-medium text-sand [text-shadow:_0_1px_6px_rgba(0,0,0,0.95)]">
             Scroll to explore
           </span>
-          <ChevronDown className="h-4 w-4 animate-bounce text-teal-soft" aria-hidden="true" />
+          <ChevronDown className="h-4 w-4 animate-bounce text-teal-soft drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]" aria-hidden="true" />
         </div>
       </div>
 
       {/* Bottom spacer for balance */}
-      <div className="relative z-10 h-8" aria-hidden="true" />
+      <div className="relative z-10 h-4" aria-hidden="true" />
     </div>
   );
 }

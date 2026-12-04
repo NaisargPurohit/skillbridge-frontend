@@ -19,6 +19,11 @@
   isolation: isolate;
 }
 
+.buttonMd {
+  padding: 11px 24px;
+  font-size: 1rem;
+}
+
 :global(html.dark) .button {
   border-color: #6b7280;
 }
