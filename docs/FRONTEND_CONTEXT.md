@@ -35,7 +35,8 @@ voice is warm, hopeful and plain-spoken. No jargon.
 src/features/<name> holds a feature's components, hooks and API functions.
 src/components/ui holds reusable primitives. src/components/story holds the
 landing-page scene system. src/lib holds the API client, GSAP and scroll
-setup, and the asset system. Pages are thin and compose features.
+setup, role display mapping (`roleLabel` maps backend `'moderator'` to `'Admin'`),
+and the asset system. Pages are thin and compose features.
 
 ## API rules (mirrors the backend)
 

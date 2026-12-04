@@ -532,3 +532,26 @@ Pragati's head sits roughly between 45% and 75% of the frame width ($X \in [614.
 - **Mock Playwright Suite**: 180/180 Chromium tests passed; 44 `@key-flow` tests on Firefox/WebKit timed out at 30s against local Vite dev server.
 - **Live Backend Suite (`e2e-live/live-smoke.spec.js`)**: Run 1: 20 passed, 1 skipped (42.7s); Run 2: 20 passed, 1 skipped (40.2s) against `skillbridge-backend` + `MongoMemoryReplSet` + `LLM_PROVIDER=mock`.
 - **Lighthouse (Production Preview `/`)**: Mobile Perf 46 -> 46 (0-point delta, LCP 4.8 s -> 5.5 s, TBT 2,020 ms -> 4,240 ms, CLS 0 -> 0); Desktop Perf 92 -> 82 (LCP 1.2 s -> 1.2 s, TBT 140 ms -> 280 ms, CLS 0 -> 0).
+
+---
+
+## 14. Round 8: Dark-Mode Remediation, Hero Compactness, Intro Bar, Cross-Browser & Perf Restoration
+
+**Audit Date**: 2026-12-04
+**Branch**: `feat/ui-fixes-r8` (base `e5b78e1`)
+
+### 14.1 Summary of Changes & Verification
+- **Role Label (`src/lib/roleLabel.js`)**: Mapped `'moderator'` -> `'Admin'` across all UI surfaces (`AppLayout`, `ReportDialog`, `faq.json`, `AuditLogTab`, `ReportsTab`, `OrganisationManager`, `RequesterDashboard`, `TermsPage`, docs) while keeping backend role `'moderator'` intact.
+- **Dark Mode D1–D8 & Pixel Contrast Sweep (`e2e/theme-pixel-sweep.spec.js`)**: Fixed all dark-mode contrast, hover, native `<select>`, checkbox, sidebar badge clipping, and badge contrast defects across all 34 routes in light & dark mode plus interactive states and 10 landing scroll positions.
+- **Hero Compactness & Plateless S0 (`e2e/hero-layout.spec.js`)**: Compacted S0 hero (`clamp(2.25rem, 4.6vw, 4rem)`, `size="md"` CTAs) to fit `1366x768`, `1440x900`, `1920x1080`, and `390x844`; removed `.hero-caption-plate` patches on S0 in favor of a `<=30%` neutral radial vignette and layered text-shadow.
+- **Public Navbar Links (`e2e/public-nav-links.spec.js`)**: Added `"About us"` (`/about`) and `"FAQs"` (`/faq`) with `aria-current="page"` and mobile drawer support to `HeroNavbar` and `PublicLayout`.
+- **Loading Intro Bar & 3D Reveal (`Preloader.jsx`, `e2e/intro.spec.js`)**: Rebuilt GSAP 55px bar (`LOADING` + `/0`–`/100`), vertical expand + 3D hero card zoom, Lenis scroll lock, `"Skip intro"` (first Tab stop) + `Escape`, `prefers-reduced-motion`, `?intro=0`, and memory-only once-per-load flag.
+- **Unit & Lint**: ESLint 0 errors / 0 warnings; Vitest 67/67 files, 509/509 tests passed; `npm run assets:check` passed (4 production, 6 placeholders, 0 failed).
+- **Playwright (Production Preview `PW_PREVIEW=1`)**: Chromium **195/195 passed**; Firefox & WebKit `@key-flow` **44/44 passed** (22 Firefox, 22 WebKit).
+- **Live Backend Suite (`e2e-live/live-smoke.spec.js`)**: Run 1: **21/21 passed** (46.5s); Run 2: **21/21 passed** (42.1s) including Flow 20 (`429 RATE_LIMITED`) on secondary port `5003` (`RATE_LIMIT_AUTH_MAX=10`).
+- **Lighthouse 3-Run Medians (Clean Prod Build)**:
+  - `/?intro=0` Mobile: Perf **53** (vs `1ad7e1b` 50), TBT **1818 ms** (vs `1ad7e1b` 2239 ms & Round 7 `5562f09` 3293 ms), LCP **4939 ms**.
+  - `/?intro=0` Desktop: Perf **81**, TBT **333 ms**, LCP **1114 ms**.
+  - `/` (with intro) Mobile: Perf **34**, TBT **2328 ms**, LCP **5007 ms**; Desktop: Perf **65**, TBT **374 ms**, LCP **1124 ms**.
+  - `/tasks` Desktop (`VITE_DEMO_MODE=true`): Perf **100**, TBT **0 ms**, LCP **304 ms**.
+  - `/dashboard` Desktop (`VITE_DEMO_MODE=true`): Perf **100**, TBT **0 ms**, LCP **311 ms**.
