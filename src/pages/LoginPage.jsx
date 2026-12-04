@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useAuth } from '../features/auth/useAuth.js';
 import { applyServerValidationErrors } from '../features/auth/utils/validationErrors.js';
+import { GoogleSignInButton } from '../features/auth/components/GoogleSignInButton.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Input } from '../components/ui/Input.jsx';
 import { Sparkles, LogIn, AlertCircle } from 'lucide-react';
@@ -144,6 +145,23 @@ export function LoginPage() {
             Sign In
           </Button>
         </form>
+
+        <GoogleSignInButton
+          mode="login"
+          onSuccess={(res) => {
+            const loggedInUser = res?.user || res?.data?.user;
+            const hasExplicitReturnTo = Boolean(statePath || searchParams.get('returnTo'));
+            let target = returnTo;
+            if (!hasExplicitReturnTo && loggedInUser) {
+              if (loggedInUser.role === 'moderator' || loggedInUser.role === 'admin') {
+                target = '/admin';
+              } else if (loggedInUser.role === 'requester') {
+                target = '/requester';
+              }
+            }
+            navigate(target, { replace: true });
+          }}
+        />
 
         <div className="mt-6 text-center text-xs text-surface-muted">
           Don&apos;t have an account yet?{' '}

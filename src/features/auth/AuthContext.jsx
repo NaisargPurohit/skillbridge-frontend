@@ -111,6 +111,26 @@ export function AuthProvider({ children }) {
     return res;
   }, [queryClient]);
 
+  const googleAuth = useCallback(async ({ credential, role, college }) => {
+    const payload = { credential };
+    if (role) payload.role = role;
+    if (college) payload.college = college;
+    const res = await apiClient.post('/api/auth/google', payload, {
+      skipErrorToast: true,
+      skipAuthRedirect: true,
+    });
+    const authedUser = res?.user || res?.data?.user;
+    if (authedUser) {
+      queryClient.setQueryData(queryKeys.auth.me, authedUser);
+      setAuthOverride('authenticated');
+      setTimeout(() => {
+        queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
+        queryClient.invalidateQueries({ queryKey: queryKeys.wallet.root });
+      }, 350);
+    }
+    return res;
+  }, [queryClient]);
+
   const forgotPassword = useCallback(async ({ email }) => {
     return await apiClient.post(
       '/api/auth/forgot-password',
@@ -149,6 +169,7 @@ export function AuthProvider({ children }) {
     error,
     login,
     register,
+    googleAuth,
     forgotPassword,
     resetPassword,
     logout,
