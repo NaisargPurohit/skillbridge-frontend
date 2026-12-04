@@ -393,4 +393,46 @@ test.describe('Round 8 Pixel Contrast & Interactive State Sweep', () => {
     }
     await page.screenshot({ path: path.join(sweepDir, 'landing-bottom-dark.png') });
   });
+
+  test('Round 9: /faq (open/closed/hover/focus), /premium (hover/focus), and floating navbar pass pixel contrast in light & dark', async ({
+    page,
+  }) => {
+    test.setTimeout(150000);
+    for (const theme of ['light', 'dark']) {
+      // 1. /faq open/closed, hover & focus
+      await setThemeAndVisit(page, '/faq', theme);
+      const firstQ = page.locator('button[data-faq-id]').first();
+      const secondQ = page.locator('button[data-faq-id]').nth(1);
+      await secondQ.hover();
+      await page.waitForTimeout(150);
+      await sampleViewportContrast(page, `faq-hover-${theme}`);
+      await secondQ.focus();
+      await secondQ.click();
+      await page.waitForTimeout(350);
+      await sampleViewportContrast(page, `faq-open-focus-${theme}`);
+      // Ensure firstQ is closed and secondQ is open
+      await expect(firstQ).toHaveAttribute('aria-expanded', 'false');
+      await expect(secondQ).toHaveAttribute('aria-expanded', 'true');
+
+      // 2. /premium hover & focus (logged-in student)
+      await loginAs(page, 'student');
+      await setThemeAndVisit(page, '/premium', theme);
+      const toggle7d = page.getByTestId('duration-toggle-7d');
+      await toggle7d.hover();
+      await toggle7d.focus();
+      await toggle7d.click();
+      await page.waitForTimeout(250);
+      const premiumCta = page.getByTestId('premium-plan-cta');
+      await premiumCta.hover();
+      await premiumCta.focus();
+      await page.waitForTimeout(150);
+      await sampleViewportContrast(page, `premium-hover-focus-${theme}`);
+
+      // 3. Public floating navbar over sand page background after scrolling
+      await setThemeAndVisit(page, '/about', theme);
+      await page.evaluate(() => window.scrollTo(0, 400));
+      await page.waitForTimeout(200);
+      await sampleViewportContrast(page, `public-floating-navbar-scrolled-${theme}`);
+    }
+  });
 });

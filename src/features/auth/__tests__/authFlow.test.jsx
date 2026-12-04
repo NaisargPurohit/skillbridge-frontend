@@ -263,7 +263,7 @@ describe('Auth Flow: Register, Login, and Logout', () => {
       expect(queryClient.getQueryData(['test-key'])).toBeDefined();
 
       // Click sign out button
-      const signOutButton = screen.getByRole('button', { name: /sign out/i });
+      const signOutButton = screen.getByRole('button', { name: /log out|sign out/i });
       await user.click(signOutButton);
 
       // Verify redirect back to /login

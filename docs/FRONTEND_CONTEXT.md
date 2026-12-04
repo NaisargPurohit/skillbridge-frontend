@@ -108,3 +108,15 @@ Never assert on animation timing.
 ## Out of scope
 
 Payments, file uploads (links only), websockets, translations (later).
+
+## Round 9 UI & Intro Architecture
+
+- **Preloader `TIMINGS` (`src/components/story/Preloader.jsx`)**:
+  `loadingMinSec: 4.5`, `loadingMaxSec: 7.0`, `holdAt100Sec: 0.35`, `labelFadeSec: 0.35`, `barOpenSec: 1.1`, `cardGrowSec: 1.0`, `cardHoldSec: 0.4`, `cardFullSec: 0.9`, `headlineRevealSec: 1.4`, `supportingFadeSec: 0.6`, `reducedFadeSec: 0.3`. First-paint boot overlay `#sb-boot-preloader` in `index.html` prevents flash of hero or dark screen before React hydrates.
+- **New UI Components & Credits** (full notices in `THIRD_PARTY_NOTICES.md`):
+  - `LogoutButton` (`src/components/ui/LogoutButton.jsx` + CSS module) — Uiverse `thin-duck-22` (MIT).
+  - `FlipText` (`src/components/ui/FlipText.jsx` + CSS module) — VengeanceUI `flip-text`.
+  - `FloatingNavbar` (`src/components/nav/FloatingNavbar.jsx` + CSS module) — VengeanceUI `glass-dock` (MorphSVGPlugin omitted; paid Club GSAP licence not present).
+  - `FaqButton` (`src/components/nav/FaqButton.jsx` + CSS module) — Uiverse `funny-panther-79` (MIT).
+  - `FaqAccordion` (`src/components/ui/FaqAccordion.jsx`) — VengeanceUI `faq-accordion`.
+  - `PricingSection` (`src/features/premium/components/PricingSection.jsx`) — VengeanceUI `pricing-section` (with `framer-motion` isolated into `vendor-motion` lazy chunk).

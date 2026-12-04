@@ -125,11 +125,11 @@ export function Preloader({
     unlockScroll();
     ScrollTrigger.refresh();
     onRevealStart?.();
-    onComplete?.();
+    onComplete?.({ skipped: Boolean(reduced) });
     React.startTransition(() => {
       setIsDone(true);
     });
-  }, [onComplete, onRevealStart, unlockScroll]);
+  }, [onComplete, onRevealStart, unlockScroll, reduced]);
 
   // Handle Escape key to skip intro
   useEffect(() => {
@@ -327,10 +327,9 @@ export function Preloader({
         });
       }
 
-      // Bar opens vertically (1.1s)
+      // Bar opens vertically (1.1s) via clip-path so layout never shifts (CLS = 0)
       tl.to(bar, {
-        height: '100vh',
-        y: 0,
+        clipPath: 'inset(0% 0% 0% 0%)',
         duration: isTestEnv ? 0 : TIMINGS.barOpenSec,
         ease: 'power3.inOut',
       });
@@ -438,24 +437,28 @@ export function Preloader({
       {/* Brand name for screen readers & unit test parity */}
       <span className="sr-only">SkillBridge — Preparing interactive story scenes</span>
 
-      {/* 55px horizontal dark brand bar slightly above vertical center, expands vertically on ready */}
+      {/* 55px horizontal dark brand bar slightly above vertical center, expands vertically via clip-path */}
       <div
         ref={barRef}
         data-testid="intro-bar"
-        className="relative flex h-[55px] w-full items-center justify-center overflow-hidden bg-ink text-sand shadow-ink"
-        style={{ perspective: '1200px', transform: 'translateY(-6vh)' }}
+        className="relative flex h-screen w-full items-center justify-center overflow-hidden bg-ink text-sand shadow-ink"
+        style={{
+          perspective: '1200px',
+          clipPath: 'inset(calc(44vh - 27.5px) 0% calc(56vh - 27.5px) 0%)',
+        }}
       >
         {/* Growing progress fill from left */}
         <div
           ref={barFillRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-0 w-full origin-left bg-teal/35"
-          style={{ transform: 'scaleX(0)' }}
+          className="pointer-events-none absolute inset-x-0 z-0 h-[55px] origin-left bg-teal/35"
+          style={{ top: 'calc(44vh - 27.5px)', transform: 'scaleX(0)' }}
         />
 
         <div
           ref={barTextRef}
           className="relative z-20 flex w-full max-w-6xl items-center justify-between px-6 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#FCD34D]"
+          style={{ transform: 'translateY(-6vh)' }}
         >
           <span className="flex items-center gap-3">
             <span>LOADING</span>

@@ -52,6 +52,9 @@ export default defineConfig({
             ) {
               return 'vendor-utils';
             }
+            if (id.includes('framer-motion') || id.includes('motion-dom') || id.includes('motion-utils')) {
+              return 'vendor-motion';
+            }
             return 'vendor-common';
           }
           if (id.includes('preload') || id.includes('vite/')) {

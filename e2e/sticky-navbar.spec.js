@@ -29,7 +29,7 @@ test.describe('Sticky Navbar across all layouts @sticky-navbar', () => {
     const box = await header.boundingBox();
     expect(box).not.toBeNull();
     expect(box.y).toBeGreaterThanOrEqual(-1);
-    expect(box.y).toBeLessThanOrEqual(4);
+    expect(box.y).toBeLessThanOrEqual(20);
 
     // Verify navbar link/button is clickable while scrolled
     const loginBtn = header.getByRole('button', { name: /login/i });
@@ -53,7 +53,7 @@ test.describe('Sticky Navbar across all layouts @sticky-navbar', () => {
     const box = await header.boundingBox();
     expect(box).not.toBeNull();
     expect(box.y).toBeGreaterThanOrEqual(-1);
-    expect(box.y).toBeLessThanOrEqual(4);
+    expect(box.y).toBeLessThanOrEqual(20);
   });
 
   test('stays pinned at top after 1500px scroll on /dashboard and skip link works', async ({
@@ -80,7 +80,7 @@ test.describe('Sticky Navbar across all layouts @sticky-navbar', () => {
     const box = await header.boundingBox();
     expect(box).not.toBeNull();
     expect(box.y).toBeGreaterThanOrEqual(-1);
-    expect(box.y).toBeLessThanOrEqual(4);
+    expect(box.y).toBeLessThanOrEqual(20);
 
     const bell = header.getByRole('button', { name: /notifications/i });
     await expect(bell).toBeVisible();
@@ -102,7 +102,7 @@ test.describe('Sticky Navbar across all layouts @sticky-navbar', () => {
     const box = await header.boundingBox();
     expect(box).not.toBeNull();
     expect(box.y).toBeGreaterThanOrEqual(-1);
-    expect(box.y).toBeLessThanOrEqual(4);
+    expect(box.y).toBeLessThanOrEqual(20);
   });
 
   test('stays pinned at top after 1500px scroll on /admin', async ({ page }) => {
@@ -120,6 +120,6 @@ test.describe('Sticky Navbar across all layouts @sticky-navbar', () => {
     const box = await header.boundingBox();
     expect(box).not.toBeNull();
     expect(box.y).toBeGreaterThanOrEqual(-1);
-    expect(box.y).toBeLessThanOrEqual(4);
+    expect(box.y).toBeLessThanOrEqual(20);
   });
 });

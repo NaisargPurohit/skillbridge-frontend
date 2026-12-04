@@ -555,3 +555,27 @@ Pragati's head sits roughly between 45% and 75% of the frame width ($X \in [614.
   - `/` (with intro) Mobile: Perf **34**, TBT **2328 ms**, LCP **5007 ms**; Desktop: Perf **65**, TBT **374 ms**, LCP **1124 ms**.
   - `/tasks` Desktop (`VITE_DEMO_MODE=true`): Perf **100**, TBT **0 ms**, LCP **304 ms**.
   - `/dashboard` Desktop (`VITE_DEMO_MODE=true`): Perf **100**, TBT **0 ms**, LCP **311 ms**.
+
+---
+
+## 15. Round 9: Slower Intro, Animated Logout, FlipText Hero, Floating Navbar, FAQ & Premium Pricing
+
+**Audit Date**: 2026-12-04
+**Branch**: `feat/ui-fixes-r9` (base `652dbc3`)
+
+### 15.1 Summary of Changes & Verification
+- **Unit & Integration (`npm test`)**: **72/72 files, 520/520 tests passed** (includes `LogoutButton.test.jsx`, `FlipText.test.jsx`, `FaqButton.test.jsx`, `FaqAccordion.test.jsx`, `PricingSection.test.jsx`).
+- **ESLint (`npm run lint`)**: 0 errors, 0 warnings.
+- **Assets (`npm run assets:check`)**: 10 total, 4 passed, 6 placeholders, 0 failed.
+- **Production Build (`npm run build`)**: 3322 modules transformed; `framer-motion` isolated into lazy `vendor-motion` chunk (`145.86 kB` / `49.97 kB` gzip); `vendor-common` unchanged at `91.15 kB` (`31.25 kB` gzip); zero MSW references in `dist/`.
+- **Playwright (Mock & Preview)**:
+  - `e2e/round9-ui.spec.js`: 4/4 passed (LogoutButton, FaqButton, `/faq` keyboard + 390/1440 screenshots, `/premium` purchase flow).
+  - `e2e/theme-pixel-sweep.spec.js`: 4/4 passed (all routes + `/faq` open/closed/hover/focus, `/premium` hover/focus, scrolled floating navbar).
+  - Firefox & WebKit `@key-flow` (`PW_PREVIEW=1` with `VITE_DEMO_MODE=true`): **22/22 Firefox, 22/22 WebKit**.
+- **Lighthouse 3-Run Medians**:
+  - `/?intro=0` Mobile: Perf **54**, TBT **1620 ms**, LCP **5048 ms**, CLS **0**.
+  - `/?intro=0` Desktop: Perf **90**, TBT **218 ms**, LCP **1112 ms**, CLS **0**.
+  - `/` (with intro) Mobile: Perf **64**, TBT **1367 ms**, LCP **3793 ms**, CLS **0**.
+  - `/` (with intro) Desktop (after `clip-path` CLS fix): Perf **72**, TBT **376 ms**, LCP **1174 ms**, CLS **0**.
+  - `/premium` Desktop: Perf **100**, TBT **0 ms**, LCP **297 ms**, CLS **0**.
+- **Live Backend Suite (`e2e-live/`)**: NOT RUN (backend not listening on port 5001; backend repo untouched per scope rules).

@@ -663,3 +663,15 @@ List of remaining placeholders and pre-launch checkpoints:
    - **Likely Cause**: Multi-query hydration waterfall on mobile. The dashboard dispatches multiple concurrent TanStack queries (`/api/me`, `/api/dashboard/student`, `/api/notifications/unread-count`, `/api/streak`) across client-side MSW, causing main-thread execution delays before mounting cards and stats.
    - **What Was Tried**: Decoupled Recharts into an independent chunk (`vendor-recharts`); optimistic query population from the authenticated session.
    - **What to Try Next**: Consolidate dashboard bootstrap queries into a single composite endpoint (`/api/dashboard/student-bootstrap`); render dimensionally stable skeleton placeholders immediately; pre-seed user summary data directly into initial document payload.
+
+---
+
+## Round 9: Slower Intro, Animated Logout, FlipText Hero, Floating Glass Navbar, FAQ & Premium Pricing (2026-12-04)
+
+- **Status**: Done (unit/mock/preview E2E & Lighthouse verified; live backend suite NOT RUN — port 5001 not running).
+- **Intro Pacing (`index.html`, `Preloader.jsx`, `HeroScene.jsx`, `LandingPage.jsx`)**: Added first-paint `#sb-boot-preloader` in `index.html`, configurable `TIMINGS` constant (`4.5s` min loading / `7.0s` max, `clip-path` vertical bar expand for `CLS = 0`, 3D tilted card grow/hold/full-bleed, `1.4s` headline mask reveal, `0.6s` supporting + navbar fade).
+- **Logout Button (`LogoutButton.jsx`)**: Ported Uiverse `thin-duck-22` with `--color-danger` (`#b91c1c`), `aria-label="Log out"`, compact variant for avatar dropdown, touch fallback, and reduced-motion support across all 3 `AppLayout` logout controls.
+- **Hero FlipText (`FlipText.jsx`)**: Ported VengeanceUI `flip-text` for `"Skills meet real work."` only, starting after headline mask reveal, `2.2s` flip + `2.8s` calm pause, `IntersectionObserver` off-screen pause, `aria-label` + `aria-hidden` spans, static under reduced motion.
+- **Floating Glass Navbar (`FloatingNavbar.jsx`) & FAQ Button (`FaqButton.jsx`)**: Detached `max-w-[1100px]` `rounded-2xl` floating pill with spring hover/focus dock tooltips on public pages, `backdrop-blur-md` verified within Lighthouse TBT budget, and Uiverse `funny-panther-79` `?` FAQ button on desktop.
+- **FAQ Accordion (`FaqAccordion.jsx`, `FaqPage.jsx`)**: Ported VengeanceUI `faq-accordion` with semantic tokens, `inert` collapsed panels, `ArrowUp`/`ArrowDown`/`Home`/`End` navigation, and single-open state.
+- **Premium Pricing (`PricingSection.jsx`, `PremiumPage.jsx`)**: Ported VengeanceUI `pricing-section` with 2-card Free vs Premium virtual SkillCoin grid (`60 SC` / 7d, `150 SC` / 30d, `Save 42%` computed per-day savings), `framer-motion` isolated into `vendor-motion` lazy chunk, `aria-live="polite"` price announcements, and existing `UpgradeDialog` purchase flow.
