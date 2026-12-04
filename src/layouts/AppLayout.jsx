@@ -171,15 +171,15 @@ export function AppLayout() {
         className="hidden w-64 shrink-0 flex-col border-r border-surface-border bg-surface-card md:sticky md:top-0 md:flex md:h-screen md:overflow-y-auto"
       >
         {/* Brand header */}
-        <div className="flex h-16 items-center gap-2.5 border-b border-surface-border px-6">
+        <div className="flex h-16 items-center gap-2 border-b border-surface-border px-4 overflow-hidden">
           <Link
             to="/dashboard"
-            className="flex items-center gap-2.5 rounded-card text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+            className="flex min-w-0 items-center gap-2 rounded-card text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
           >
-            <div className="bg-teal flex h-8 w-8 items-center justify-center rounded-chip text-sand shadow-soft">
+            <div className="bg-teal flex h-8 w-8 shrink-0 items-center justify-center rounded-chip text-sand shadow-soft">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
             </div>
-            <span className="font-display text-lg font-bold tracking-tight text-surface-heading">
+            <span className="truncate font-display text-lg font-bold tracking-tight text-surface-heading">
               SkillBridge
             </span>
           </Link>
@@ -295,7 +295,7 @@ export function AppLayout() {
                 aria-haspopup="menu"
                 aria-label="Open user menu"
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="flex items-center gap-2 rounded-chip p-1 hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="flex items-center gap-2 rounded-chip p-1 hover:bg-surface-mutedBg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 {user?.avatarUrl ? (
                   <img
@@ -345,9 +345,9 @@ export function AppLayout() {
                         to="/premium"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-surface-mutedBg focus-visible:bg-surface-mutedBg focus-visible:outline-none"
                       >
-                        <Sparkles className="h-4 w-4 text-amber-600" />
+                        <Sparkles className="h-4 w-4 text-amber dark:text-amber-soft" />
                         <span>SkillBridge Premium</span>
                       </Link>
 
@@ -355,7 +355,7 @@ export function AppLayout() {
                         to="/profile/views"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-surface-mutedBg focus-visible:bg-surface-mutedBg focus-visible:outline-none"
                       >
                         <Eye className="h-4 w-4 text-surface-muted" />
                         <span>Profile Views</span>
@@ -365,7 +365,7 @@ export function AppLayout() {
                         to="/tasks/saved-searches"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-surface-mutedBg focus-visible:bg-surface-mutedBg focus-visible:outline-none"
                       >
                         <Bookmark className="h-4 w-4 text-surface-muted" />
                         <span>Saved Searches</span>
@@ -375,7 +375,7 @@ export function AppLayout() {
                         to="/tools/resume"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-surface-mutedBg focus-visible:bg-surface-mutedBg focus-visible:outline-none"
                       >
                         <FileText className="h-4 w-4 text-surface-muted" />
                         <span>Resume Generator</span>
@@ -385,7 +385,7 @@ export function AppLayout() {
                         to="/wallet"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-sand"
+                        className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-surface-text hover:bg-surface-mutedBg focus-visible:bg-surface-mutedBg focus-visible:outline-none"
                       >
                         <Wallet className="h-4 w-4 text-surface-muted" />
                         <span>SkillCoin Wallet</span>
@@ -400,7 +400,7 @@ export function AppLayout() {
                       setUserMenuOpen(false);
                       handleLogout();
                     }}
-                    className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-danger hover:bg-danger/10"
+                    className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-danger dark:text-red-400 hover:bg-danger/10 focus-visible:bg-danger/10 focus-visible:outline-none"
                   >
                     <LogOut className="h-4 w-4" />
                     <span>Sign Out</span>

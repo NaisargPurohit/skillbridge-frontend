@@ -426,7 +426,7 @@ export function SubmissionReviewManager() {
                             className={`rounded-chip border px-3 py-1 text-xs font-semibold transition-colors ${
                               isSelected
                                 ? 'border-teal bg-teal text-white shadow-soft'
-                                : 'border-surface-border bg-surface-card text-surface-heading hover:bg-sand'
+                                : 'border-surface-border bg-surface-card text-surface-heading hover:bg-surface-mutedBg'
                             }`}
                           >
                             {tag}

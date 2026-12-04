@@ -311,7 +311,7 @@ export function ChatWidget() {
                 onClick={handleClearChat}
                 title="Clear chat"
                 aria-label="Clear chat history"
-                className="flex h-7 w-7 items-center justify-center rounded-chip text-surface-muted transition-colors hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="flex h-7 w-7 items-center justify-center rounded-chip text-surface-muted transition-colors hover:bg-surface-mutedBg hover:text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -319,7 +319,7 @@ export function ChatWidget() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close chat"
-                className="flex h-7 w-7 items-center justify-center rounded-chip text-surface-muted transition-colors hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="flex h-7 w-7 items-center justify-center rounded-chip text-surface-muted transition-colors hover:bg-surface-mutedBg hover:text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

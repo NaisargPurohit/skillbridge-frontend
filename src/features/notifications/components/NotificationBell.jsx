@@ -193,7 +193,7 @@ export function NotificationBell() {
         aria-expanded={isOpen}
         aria-haspopup="menu"
         onClick={handleToggle}
-        className="relative rounded-full p-2 text-[#4B5563] dark:text-surface-muted transition-colors hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+        className="relative rounded-full p-2 text-surface-muted transition-colors hover:bg-surface-mutedBg hover:text-surface-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
       >
         <Bell className="h-5 w-5" aria-hidden="true" />
       </button>

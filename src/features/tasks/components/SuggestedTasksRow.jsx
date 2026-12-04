@@ -70,7 +70,7 @@ export function SuggestedTasksRow() {
                 key={match.id}
                 to={`/tasks/${match.id}`}
                 data-testid={`suggested-task-${match.id}`}
-                className="group relative flex flex-col justify-between rounded-card border border-surface-border bg-gradient-to-br from-white to-teal-soft/10 p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-teal hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="group relative flex flex-col justify-between rounded-card border border-surface-border bg-surface-card bg-gradient-to-br from-surface-card to-teal-soft/10 dark:to-teal/15 p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-teal dark:hover:border-teal-soft hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 <div>
                   <div className="flex items-start gap-3">

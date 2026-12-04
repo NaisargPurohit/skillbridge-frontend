@@ -345,7 +345,7 @@ export function StudentDashboard() {
             {activeTasks.map((task) => (
               <div
                 key={task.id}
-                className="flex flex-col gap-3 rounded-card border border-surface-border bg-surface-mutedBg p-4 transition-all hover:border-teal/30 hover:bg-sand/70 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-card border border-surface-border bg-surface-mutedBg p-4 transition-all hover:border-teal/30 dark:hover:border-teal-soft/40 hover:bg-surface-card sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">

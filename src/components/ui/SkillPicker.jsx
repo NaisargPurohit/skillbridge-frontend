@@ -189,9 +189,9 @@ export function SkillPicker({
                     onMouseEnter={() => setHighlightedIndex(idx)}
                     className={`flex cursor-pointer items-center justify-between px-3.5 py-2 text-sm ${
                       isHighlighted
-                        ? 'bg-brand-soft text-[#0B5C55] dark:text-teal-soft font-semibold'
+                        ? 'bg-brand-soft text-brand-text font-semibold'
                         : isLight
-                        ? 'text-surface-heading hover:bg-sand'
+                        ? 'text-surface-heading hover:bg-surface-mutedBg'
                         : 'text-sand hover:bg-teal-soft/10'
                     }`}
                   >

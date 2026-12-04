@@ -42,6 +42,12 @@
   h6 {
     font-family: var(--font-display);
   }
+
+  html.dark select option,
+  html.dark select optgroup {
+    background-color: var(--surface-card);
+    color: var(--surface-text);
+  }
 }
 
 @layer utilities {

@@ -140,7 +140,7 @@ export function TaskFilterBar() {
                     setSearchTerm('');
                     updateFilter('q', '');
                   }}
-                  className="rounded p-1 text-[#4B5563] dark:text-surface-muted hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                  className="rounded p-1 text-[#4B5563] dark:text-surface-muted hover:text-ink dark:hover:text-surface-heading focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
                   aria-label="Clear search query"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -179,7 +179,7 @@ export function TaskFilterBar() {
             className={`rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               !compParam
                 ? 'bg-teal text-white shadow-soft'
-                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted hover:bg-teal-soft/40 hover:text-ink border border-surface-border'
+                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted hover:bg-teal-soft/40 dark:hover:bg-teal/20 hover:text-ink dark:hover:text-surface-heading border border-surface-border'
             }`}
           >
             All
@@ -193,7 +193,7 @@ export function TaskFilterBar() {
             className={`inline-flex items-center gap-1 rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               compParam === 'volunteer'
                 ? 'bg-teal text-white shadow-soft'
-                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted hover:bg-teal-soft/40 hover:text-ink border border-surface-border'
+                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted hover:bg-teal-soft/40 dark:hover:bg-teal/20 hover:text-ink dark:hover:text-surface-heading border border-surface-border'
             }`}
           >
             <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
@@ -207,8 +207,8 @@ export function TaskFilterBar() {
             aria-pressed={compParam === 'paid'}
             className={`inline-flex items-center gap-1 rounded-chip px-3 py-1 text-xs font-semibold transition-all ${
               compParam === 'paid'
-                ? 'bg-amber-600 text-white shadow-soft'
-                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted hover:bg-amber/15 hover:text-amber-900 border border-surface-border'
+                ? 'bg-[#B45309] text-white shadow-soft'
+                : 'bg-surface-page text-[#4B5563] dark:text-surface-muted hover:bg-amber/15 hover:text-[#92400E] dark:hover:text-[#FCD34D] border border-surface-border'
             }`}
           >
             <DollarSign className="h-3.5 w-3.5" aria-hidden="true" />
@@ -244,7 +244,7 @@ export function TaskFilterBar() {
             className={`inline-flex items-center gap-1.5 rounded-card px-3 py-1.5 text-xs font-bold transition-colors border ${
               isExpanded
                 ? 'border-teal bg-brand-soft text-brand-text'
-                : 'border-surface-border bg-surface-page text-[#4B5563] dark:text-surface-muted hover:text-ink hover:bg-teal-soft/20'
+                : 'border-surface-border bg-surface-page text-[#4B5563] dark:text-surface-muted hover:text-ink dark:hover:text-surface-heading hover:bg-teal-soft/20 dark:hover:bg-teal/15'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />

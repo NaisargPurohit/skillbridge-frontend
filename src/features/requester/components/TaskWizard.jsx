@@ -568,7 +568,7 @@ export function TaskWizard({ initialTask = null }) {
                   </div>
 
                   {needsInputFields.includes('criteria') && (
-                    <div className="rounded-chip border border-amber/30 bg-amber/10 px-3 py-1 text-xs font-semibold text-amber-900 flex items-center gap-1.5">
+                    <div className="rounded-chip border border-amber/30 bg-amber/10 px-3 py-1 text-xs font-semibold text-[#92400E] dark:text-[#FCD34D] flex items-center gap-1.5">
                       <AlertCircle className="h-3.5 w-3.5" /> Please review and verify the criteria suggested by AI.
                     </div>
                   )}
@@ -587,7 +587,7 @@ export function TaskWizard({ initialTask = null }) {
                           value={criterion.text}
                           onChange={(e) => handleUpdateCriterion(idx, e.target.value)}
                           placeholder="e.g. Date formats standardized to ISO 8601"
-                          className="w-full rounded-chip border border-surface-border bg-surface-card px-3.5 py-2 text-xs text-surface-heading placeholder:text-[#4B5563] dark:text-surface-muted focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
+                          className="w-full rounded-chip border border-surface-border bg-surface-card px-3.5 py-2 text-xs text-surface-heading placeholder:text-[#4B5563] dark:placeholder:text-surface-muted focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
                         />
                         {formData.criteria.length > 1 && (
                           <button
@@ -790,7 +790,7 @@ export function TaskWizard({ initialTask = null }) {
                       className={`flex flex-col rounded-card border p-4 text-left transition-all duration-micro ${
                         formData.compensationType === 'Volunteer'
                           ? 'border-teal bg-brand-soft shadow-soft'
-                          : 'border-surface-border bg-surface-card hover:bg-sand'
+                          : 'border-surface-border bg-surface-card hover:bg-surface-mutedBg'
                       }`}
                     >
                       <span className="font-display text-sm font-bold text-surface-heading">Volunteer Micro-Task</span>
@@ -805,7 +805,7 @@ export function TaskWizard({ initialTask = null }) {
                       className={`flex flex-col rounded-card border p-4 text-left transition-all duration-micro ${
                         formData.compensationType === 'Paid'
                           ? 'border-teal bg-brand-soft shadow-soft'
-                          : 'border-surface-border bg-surface-card hover:bg-sand'
+                          : 'border-surface-border bg-surface-card hover:bg-surface-mutedBg'
                       }`}
                     >
                       <span className="font-display text-sm font-bold text-surface-heading">Paid Task Stipend</span>

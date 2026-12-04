@@ -216,11 +216,11 @@ export function build(ctx) {
             if (checkboxBox) {
               checkboxBox.setAttribute('aria-checked', isTicked ? 'true' : 'false');
               if (isTicked) {
-                checkboxBox.classList.add('border-teal', 'bg-teal-soft/40');
-                checkboxBox.classList.remove('border-ink/30', 'bg-white');
+                checkboxBox.classList.add('border-teal', 'dark:border-teal-soft', 'bg-brand-soft');
+                checkboxBox.classList.remove('border-ink/35', 'dark:border-teal-soft/50', 'bg-surface-card', 'dark:bg-surface-mutedBg');
               } else {
-                checkboxBox.classList.remove('border-teal', 'bg-teal-soft/40');
-                checkboxBox.classList.add('border-ink/30', 'bg-white');
+                checkboxBox.classList.remove('border-teal', 'dark:border-teal-soft', 'bg-brand-soft');
+                checkboxBox.classList.add('border-ink/35', 'dark:border-teal-soft/50', 'bg-surface-card', 'dark:bg-surface-mutedBg');
               }
             }
           },
@@ -322,8 +322,8 @@ export function buildStatic(ctx) {
   if (checkboxes && checkboxes.length) {
     checkboxes.forEach((cb) => {
       cb.setAttribute('aria-checked', 'true');
-      cb.classList.add('border-teal', 'bg-teal-soft/40');
-      cb.classList.remove('border-ink/30', 'bg-white');
+      cb.classList.add('border-teal', 'dark:border-teal-soft', 'bg-brand-soft');
+      cb.classList.remove('border-ink/35', 'dark:border-teal-soft/50', 'bg-surface-card', 'dark:bg-surface-mutedBg');
     });
   }
 
