@@ -89,9 +89,9 @@ export function ScopeCardPreview({
           {/* Green Task Leaf Badge */}
           <span
             data-testid="green-task-badge"
-            className="scope-badge-green inline-flex items-center gap-1.5 rounded-chip border border-leaf/40 bg-leaf/10 px-2.5 py-1 text-xs font-semibold text-[#166534] dark:text-[#15803d] dark:text-green-400"
+            className="scope-badge-green inline-flex items-center gap-1.5 rounded-chip border border-leaf/40 bg-leaf/10 px-2.5 py-1 text-xs font-semibold text-[#166534] dark:text-[#4ADE80]"
           >
-            <Leaf className="h-3.5 w-3.5 shrink-0 text-[#166534] dark:text-[#15803d] dark:text-green-400" aria-hidden="true" />
+            <Leaf className="h-3.5 w-3.5 shrink-0 text-[#166534] dark:text-[#4ADE80]" aria-hidden="true" />
             <span>Green Task</span>
           </span>
 

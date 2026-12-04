@@ -167,7 +167,7 @@ export function PassportCard({
               <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-soft">
                 Verified Record
               </span>
-              <span className="inline-flex items-center rounded-full bg-brand-soft px-1.5 py-0.25 text-[9px] font-semibold text-teal-soft border border-teal-soft/20">
+              <span className="inline-flex items-center rounded-full bg-teal-soft/15 px-1.5 py-0.25 text-[9px] font-semibold text-teal-soft border border-teal-soft/20">
                 Official
               </span>
             </div>
@@ -296,7 +296,7 @@ export function PassportCard({
                 <span className="inline-flex items-center rounded-chip border border-amber/30 bg-amber/15 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-amber shadow-soft">
                   {task.sdg}
                 </span>
-                <span className="inline-flex items-center gap-0.5 rounded-chip border border-teal-soft/20 bg-brand-soft px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-teal-soft">
+                <span className="inline-flex items-center gap-0.5 rounded-chip border border-teal-soft/20 bg-teal-soft/15 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-teal-soft">
                   <Clock className="h-2.5 w-2.5 text-teal-soft" aria-hidden="true" />
                   <span>{task.estimatedHours}h est.</span>
                 </span>
