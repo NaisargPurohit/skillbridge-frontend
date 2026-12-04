@@ -22,21 +22,32 @@ if (typeof window !== 'undefined') {
   window.cancelAnimationFrame = globalThis.cancelAnimationFrame;
 }
 
-// Polyfill window.matchMedia for JSDOM / GSAP ScrollTrigger
+// Polyfill window.matchMedia for JSDOM / GSAP ScrollTrigger / framer-motion
 if (typeof window !== 'undefined' && !window.matchMedia) {
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
-    value: vi.fn().mockImplementation((query) => ({
+    value: (query) => ({
       matches: false,
       media: query,
       onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    })),
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
   });
+}
+
+// Polyfill IntersectionObserver for JSDOM / framer-motion whileInView
+if (typeof window !== 'undefined' && !window.IntersectionObserver) {
+  class IntersectionObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  window.IntersectionObserver = IntersectionObserver;
+  globalThis.IntersectionObserver = IntersectionObserver;
 }
 
 // Polyfill document.fonts for JSDOM
