@@ -34,8 +34,8 @@ export function PublicLayout() {
 
   const navLinks = [
     { label: 'Explore Tasks', href: '/tasks' },
-    { label: 'About', href: '/about' },
-    { label: 'FAQ', href: '/faq' },
+    { label: 'About us', href: '/about' },
+    { label: 'FAQs', href: '/faq' },
     { label: 'Contact', href: '/contact' },
   ];
 
@@ -92,7 +92,8 @@ export function PublicLayout() {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-brand-text ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`whitespace-nowrap text-sm font-medium transition-colors hover:text-brand-text ${
                     isActive ? 'font-semibold text-brand-text' : 'text-surface-muted'
                   }`}
                 >
@@ -144,6 +145,7 @@ export function PublicLayout() {
                   <Link
                     key={link.href}
                     to={link.href}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => setMobileMenuOpen(false)}
                     className={`rounded-card px-3 py-2 text-sm font-medium transition-colors ${
                       isActive

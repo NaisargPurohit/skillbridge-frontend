@@ -1,0 +1,54 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('Public Navbar About us and FAQs Links', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__SB_SKIP_INTRO__ = true;
+    });
+  });
+
+  test('desktop 1024px shows About us and FAQs without wrapping on landing and public pages', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto('/', { waitUntil: 'load' });
+
+    const nav = page.getByRole('navigation', { name: 'Main Navigation' });
+    const aboutLink = nav.getByRole('link', { name: 'About us' });
+    const faqLink = nav.getByRole('link', { name: 'FAQs' });
+
+    await expect(aboutLink).toBeVisible();
+    await expect(faqLink).toBeVisible();
+
+    const aboutBox = await aboutLink.boundingBox();
+    const faqBox = await faqLink.boundingBox();
+    expect(aboutBox.height).toBeLessThanOrEqual(36);
+    expect(faqBox.height).toBeLessThanOrEqual(36);
+
+    await aboutLink.click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(nav.getByRole('link', { name: 'About us' })).toHaveAttribute('aria-current', 'page');
+
+    await nav.getByRole('link', { name: 'FAQs' }).click();
+    await expect(page).toHaveURL(/\/faq$/);
+    await expect(nav.getByRole('link', { name: 'FAQs' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('mobile 390px menu exposes About us and FAQs on landing and public pages', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/', { waitUntil: 'load' });
+
+    await page.getByRole('button', { name: 'Open navigation' }).click();
+    const mobileNav = page.getByRole('navigation', { name: 'Mobile Navigation' });
+    await expect(mobileNav.getByRole('link', { name: 'About us' })).toBeVisible();
+    await expect(mobileNav.getByRole('link', { name: 'FAQs' })).toBeVisible();
+
+    await mobileNav.getByRole('link', { name: 'FAQs' }).click();
+    await expect(page).toHaveURL(/\/faq$/);
+
+    await page.getByRole('button', { name: 'Open navigation' }).click();
+    const pubMobileNav = page.getByRole('navigation', { name: 'Mobile Navigation' });
+    await expect(pubMobileNav.getByRole('link', { name: 'About us' })).toBeVisible();
+    await expect(pubMobileNav.getByRole('link', { name: 'FAQs' })).toHaveAttribute('aria-current', 'page');
+  });
+});

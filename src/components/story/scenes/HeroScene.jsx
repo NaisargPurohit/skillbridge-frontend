@@ -1,5 +1,5 @@
-import React, { useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useRef, useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../../ui/Button.jsx';
 import { GetStartedButton } from '../../ui/GetStartedButton.jsx';
 import { ElegantButton } from '../../ui/ElegantButton.jsx';
@@ -12,51 +12,122 @@ import { useMotion } from '../../../lib/gsap/motionPrefs.js';
 import { useLenis } from '../../../lib/scroll/ScrollProvider.jsx';
 import { useSceneMedia } from '../../../lib/assets/useSceneMedia.js';
 import { BRAND_COLORS } from '../../../lib/assets/placeholders.js';
-import { Sparkles, ChevronDown } from 'lucide-react';
+import { Sparkles, ChevronDown, Menu, X } from 'lucide-react';
+
+const HERO_NAV_LINKS = [
+  { label: 'About us', href: '/about' },
+  { label: 'FAQs', href: '/faq' },
+];
 
 /**
  * HeroNavbar provides accessible navigation on the dark ink hero background.
  */
 export function HeroNavbar({ className = '' }) {
-  return (
-    <nav
-      aria-label="Main Navigation"
-      className={`mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 ${className}`}
-    >
-      {/* Brand Logo */}
-      <Link
-        to="/"
-        className="flex items-center gap-2 rounded-card p-1 text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-      >
-        <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
-          <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-        </div>
-        <span className="font-display text-sm sm:text-xl font-bold tracking-tight text-sand">
-          SkillBridge
-        </span>
-      </Link>
+  const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-      {/* Auth Actions & Theme Switch */}
-      <div className="flex items-center gap-1 sm:gap-3">
-        <div className="w-[56px] sm:w-[68px] flex justify-end">
-          <ThemeSwitch className="scale-[0.82] sm:scale-100 origin-right" />
-        </div>
-        <Link to="/login">
-          <Button
-            variant="ghost-light"
-            size="sm"
-            className="px-2 sm:px-3 text-sand font-medium hover:text-white hover:bg-white/10 hover:border-sand/50"
+  return (
+    <>
+      <nav
+        aria-label="Main Navigation"
+        className={`mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 ${className}`}
+      >
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="rounded-card p-1.5 text-sand/85 hover:bg-white/10 hover:text-sand md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
           >
-            Login
-          </Button>
-        </Link>
-        <Link to="/register">
-          <Button variant="primary" size="sm" className="px-2 sm:px-3">
-            Sign up
-          </Button>
-        </Link>
-      </div>
-    </nav>
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+
+          {/* Brand Logo */}
+          <Link
+            to="/"
+            className="flex items-center gap-2 rounded-card p-1 text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          >
+            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
+              <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            </div>
+            <span className="font-display text-sm sm:text-xl font-bold tracking-tight text-sand">
+              SkillBridge
+            </span>
+          </Link>
+        </div>
+
+        {/* Center Info Links */}
+        <div className="hidden md:flex items-center gap-6">
+          {HERO_NAV_LINKS.map((item) => {
+            const isActive = location.pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`whitespace-nowrap text-sm font-medium transition-colors rounded-card px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
+                  isActive ? 'font-semibold text-teal-soft' : 'text-sand/90 hover:text-teal-soft'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Auth Actions & Theme Switch */}
+        <div className="flex items-center gap-1 sm:gap-3">
+          <div className="w-[56px] sm:w-[68px] flex justify-end">
+            <ThemeSwitch className="scale-[0.82] sm:scale-100 origin-right" />
+          </div>
+          <Link to="/login">
+            <Button
+              variant="ghost-light"
+              size="sm"
+              className="px-2 sm:px-3 text-sand font-medium hover:text-white hover:bg-white/10 hover:border-sand/50"
+            >
+              Login
+            </Button>
+          </Link>
+          <Link to="/register">
+            <Button variant="primary" size="sm" className="px-2 sm:px-3">
+              Sign up
+            </Button>
+          </Link>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile Navigation"
+          className="border-t border-sand/15 bg-ink/95 px-4 py-3 backdrop-blur-md md:hidden"
+        >
+          <div className="flex flex-col space-y-1">
+            {HERO_NAV_LINKS.map((item) => {
+              const isActive = location.pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-card px-3 py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-white/10 font-semibold text-teal-soft'
+                      : 'text-sand/90 hover:bg-white/10 hover:text-teal-soft'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
+    </>
   );
 }
 
