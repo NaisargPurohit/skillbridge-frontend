@@ -313,26 +313,13 @@ describe('Auth Flow: Register, Login, and Logout', () => {
       const { unmount } = render(<RouterProvider router={router} />);
       await screen.findByRole('heading', { name: /welcome back to skillbridge/i }, { timeout: 8000 });
 
-      // In dev mode with mock mode enabled:
-      expect(screen.getByTestId('quick-sign-in-section')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /student/i })).toBeInTheDocument();
+      // Quick sign-in buttons are completely removed in all modes
+      expect(screen.queryByTestId('quick-sign-in-section')).toBeNull();
+      expect(screen.queryByRole('button', { name: /^student$/i })).toBeNull();
+      expect(screen.queryByRole('button', { name: /^requester$/i })).toBeNull();
+      expect(screen.queryByRole('button', { name: /^admin$/i })).toBeNull();
 
       unmount();
-
-      // When DEV is false (production build):
-      const originalDev = import.meta.env.DEV;
-      try {
-        import.meta.env.DEV = false;
-        const routerProd = createMemoryRouter(routes, {
-          initialEntries: ['/login'],
-        });
-        render(<RouterProvider router={routerProd} />);
-        await screen.findByRole('heading', { name: /welcome back to skillbridge/i }, { timeout: 8000 });
-        expect(screen.queryByTestId('quick-sign-in-section')).toBeNull();
-        expect(screen.queryByRole('button', { name: /^student$/i })).toBeNull();
-      } finally {
-        import.meta.env.DEV = originalDev;
-      }
     });
   });
 });

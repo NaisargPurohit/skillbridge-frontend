@@ -6,15 +6,15 @@ This document provides a timed demonstration script for faculty evaluators, deta
 
 ## 1. Demo Prerequisites & Accounts
 
-Ensure the application is running in **Mock Mode** (`npm run dev` with `VITE_USE_MOCKS=true` or preview with `VITE_DEMO_MODE=true`):
+Create the **Student** and **Requester** demo accounts via `/register` against the running backend, and create the **Admin** (`moderator`) account using the backend seed script (with password from your environment, never hardcoded in the repo):
 
-| Role | Email | Password | Persona | Primary Routes |
-| :--- | :--- | :--- | :--- | :--- |
-| **Student** | `student@skillbridge.edu` | `Password123!` | **Pragati Patel** (Computer Science, BMS College of Engineering) | `/`, `/dashboard`, `/tasks`, `/work/proj_01`, `/passport/me`, `/premium` |
-| **Requester** | `requester@skillbridge.edu` | `Password123!` | **Campus Partner** (Eco-Club & Sustainability Office) | `/requester`, `/requester/tasks/new`, `/requester/tasks/proj_02/applicants` |
-| **Admin** | `admin@skillbridge.edu` | `Password123!` | **Campus Admin** (BMSCE Academic Administration) | `/admin` |
+| Role | How to Provision | Persona | Primary Routes |
+| :--- | :--- | :--- | :--- |
+| **Student** | Register on `/register` (role: Student) | **Pragati Patel** (BMS College of Engineering) | `/`, `/dashboard`, `/tasks`, `/work/proj_01`, `/passport/me`, `/premium` |
+| **Requester** | Register on `/register?role=requester` | **Campus Partner** (Eco-Club & Sustainability Office) | `/requester`, `/requester/tasks/new`, `/requester/tasks/proj_02/applicants` |
+| **Admin** (`moderator`) | Backend seed script (`ADMIN_EMAIL` / `ADMIN_PASSWORD` env) | **Campus Admin** | `/admin` |
 
-*Tip: In mock and demo mode, clicking the role buttons on `/login` automatically populates credentials and signs in instantly.*
+Sign in on `/login` with each account's email and password (admin accounts redirect automatically to `/admin`).
 
 ---
 
@@ -29,7 +29,7 @@ Ensure the application is running in **Mock Mode** (`npm run dev` with `VITE_USE
 
 ### Step 2: Sign In as Pragati
 - **URL**: `http://localhost:5173/login`
-- **Action**: Click the **Student** quick sign-in button.
+- **Action**: Sign in with Pragati's registered email and password.
 - **Say**: *"Students sign in with their campus credentials. Upon registration, Pragati receives a 100-SkillCoin welcome grant displayed in the live navbar wallet."*
 
 ### Step 3: Task Discovery & Match Breakdown
@@ -70,7 +70,7 @@ Ensure the application is running in **Mock Mode** (`npm run dev` with `VITE_USE
 
 ### Part A: Campus Requester Portal
 1. **Switch Role**:
-   - Log out or navigate to `/login` and click **Requester** (`requester@skillbridge.edu`).
+   - Log out and sign in on `/login` with your registered **Requester** credentials.
 2. **Requester Dashboard (`/requester`)**:
    - Point to active task metrics, organization verification badge ("Verified Campus Partner"), and the incoming review queue.
    - **Say**: *"Campus clubs and faculty manage tasks, review incoming deliverables, and track community impact from a single hub."*

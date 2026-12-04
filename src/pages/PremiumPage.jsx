@@ -6,11 +6,10 @@ import { usePremiumPricing } from '../features/premium/hooks/usePremiumPricing.j
 import { UpgradeDialog } from '../features/premium/components/UpgradeDialog.jsx';
 import { PricingSection } from '../features/premium/components/PricingSection.jsx';
 import { premiumApi } from '../features/premium/api/premiumApi.js';
-import { queryClient, queryKeys } from '../lib/api/query.js';
+import { queryKeys } from '../lib/api/query.js';
 import { ECONOMY } from '../config/economy.js';
 import { Button } from '../components/ui/Button.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
-import { useToast } from '../components/ui/Toast.jsx';
 import {
   Sparkles,
   Coins,
@@ -41,12 +40,10 @@ export function PremiumPage() {
   const daysRemaining = premiumStatus?.daysRemaining;
   const currentCoins = user?.coinBalance ?? user?.coins ?? 0;
   const { plans } = usePremiumPricing();
-  const toast = useToast();
 
   const [duration, setDuration] = useState('30d');
   const [isUpgradeOpen, setIsUpgradeOpen] = useState(false);
   const [selectedPlanForUpgrade, setSelectedPlanForUpgrade] = useState('30_days');
-  const [isTogglingMock, setIsTogglingMock] = useState(false);
 
   const plan7d = plans.find((p) => p.plan === '7d' || p.id === '7_days') || {
     id: '7_days',
@@ -79,23 +76,6 @@ export function PremiumPage() {
     },
     [duration]
   );
-
-  const handleToggleMock = async () => {
-    try {
-      setIsTogglingMock(true);
-      await premiumApi.toggleMockPremium();
-      await queryClient.invalidateQueries({ queryKey: queryKeys.auth.me });
-      await queryClient.invalidateQueries({ queryKey: ['premium'] });
-      toast.success(
-        `Switched mock status: you are now ${!isPremium ? 'Premium' : 'Free'}.`,
-        'Mock State Toggled'
-      );
-    } catch {
-      toast.error('Failed to toggle mock premium state.');
-    } finally {
-      setIsTogglingMock(false);
-    }
-  };
 
   const pricingCards = useMemo(() => {
     const formattedExpiry = expiresAt ? new Date(expiresAt).toLocaleDateString() : null;
@@ -286,21 +266,6 @@ export function PremiumPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              {(import.meta.env.VITE_DEMO_MODE === 'true' ||
-                (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MSW !== 'false')) && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleToggleMock}
-                  isLoading={isTogglingMock}
-                  data-testid="mock-toggle-premium-btn"
-                  className="text-xs border-dashed"
-                  title="Development helper to toggle premium state without spending coins"
-                >
-                  Mock Toggle ({isPremium ? 'to Free' : 'to Premium'})
-                </Button>
-              )}
-
               <Button
                 variant="primary"
                 onClick={() => handleOpenUpgrade(activePlan.id)}
