@@ -1,6 +1,15 @@
 import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+
+const navShotDir = path.join(os.tmpdir(), 'sb-r10-nav');
 
 test.describe('Public Navbar About us and FAQs Links', () => {
+  test.beforeAll(() => {
+    fs.mkdirSync(navShotDir, { recursive: true });
+  });
+
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.__SB_SKIP_INTRO__ = true;
@@ -14,6 +23,7 @@ test.describe('Public Navbar About us and FAQs Links', () => {
     await page.goto('/', { waitUntil: 'load' });
 
     const nav = page.getByRole('navigation', { name: 'Main Navigation' });
+    await expect(page.getByRole('button', { name: 'Open navigation' })).toBeHidden();
     const aboutLink = nav.getByRole('link', { name: 'About us' });
     const faqLink = nav.getByRole('link', { name: 'FAQs' });
 
@@ -46,6 +56,8 @@ test.describe('Public Navbar About us and FAQs Links', () => {
     const mobileNav = page.getByRole('navigation', { name: 'Mobile Navigation' });
     await expect(mobileNav.getByRole('link', { name: 'About us' })).toBeVisible();
     await expect(mobileNav.getByRole('link', { name: 'FAQs' })).toBeVisible();
+    await expect(mobileNav.getByRole('link', { name: 'Login' })).toBeVisible();
+    await expect(mobileNav.getByRole('link', { name: 'Sign up' })).toBeVisible();
 
     await mobileNav.getByRole('link', { name: 'FAQs' }).click();
     await expect(page).toHaveURL(/\/faq$/);
@@ -54,5 +66,26 @@ test.describe('Public Navbar About us and FAQs Links', () => {
     const pubMobileNav = page.getByRole('navigation', { name: 'Mobile Navigation' });
     await expect(pubMobileNav.getByRole('link', { name: 'About us' })).toBeVisible();
     await expect(pubMobileNav.getByRole('link', { name: 'FAQs' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('screenshots across 1440, 1280, 1024, 768, 390 px in light and dark themes', async ({ page }) => {
+    test.setTimeout(90000);
+    const widths = [1440, 1280, 1024, 768, 390];
+    for (const theme of ['light', 'dark']) {
+      await page.addInitScript((t) => {
+        localStorage.setItem('sb_theme', t);
+      }, theme);
+      for (const w of widths) {
+        await page.setViewportSize({ width: w, height: 844 });
+        await page.goto('/', { waitUntil: 'load' });
+        await page.waitForTimeout(250);
+        if (w >= 768) {
+          await expect(page.getByRole('button', { name: 'Open navigation' })).toBeHidden();
+        } else {
+          await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible();
+        }
+        await page.screenshot({ path: path.join(navShotDir, `nav-${w}-${theme}.png`) });
+      }
+    }
   });
 });

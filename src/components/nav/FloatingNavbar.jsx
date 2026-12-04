@@ -81,36 +81,38 @@ export function FloatingNavbar({
         >
           {/* Left: Mobile toggle + Brand Logo */}
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
-            <div
-              className={`${styles.dockItem} md:hidden`}
-              onMouseEnter={() => setActiveTooltip('menu')}
-              onMouseLeave={() => setActiveTooltip(null)}
-              onFocus={() => setActiveTooltip('menu')}
-              onBlur={() => setActiveTooltip(null)}
-            >
-              <button
-                type="button"
-                aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
-                aria-expanded={mobileOpen}
-                aria-describedby={activeTooltip === 'menu' ? menuTooltipId : undefined}
-                onClick={() => setMobileOpen((prev) => !prev)}
-                className={`rounded-xl p-1.5 sm:p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
-                  isHero
-                    ? 'text-sand/90 hover:bg-white/10 hover:text-sand'
-                    : 'text-surface-muted hover:bg-surface-mutedBg hover:text-surface-heading'
-                }`}
+            <div className="md:hidden">
+              <div
+                className={styles.dockItem}
+                onMouseEnter={() => setActiveTooltip('menu')}
+                onMouseLeave={() => setActiveTooltip(null)}
+                onFocus={() => setActiveTooltip('menu')}
+                onBlur={() => setActiveTooltip(null)}
               >
-                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
-              <span
-                id={menuTooltipId}
-                role="tooltip"
-                className={`${styles.tooltipBubble} ${
-                  activeTooltip === 'menu' ? styles.tooltipVisible : ''
-                } rounded-lg border border-surface-border bg-ink px-2.5 py-1 text-xs font-medium text-sand shadow-soft`}
-              >
-                {mobileOpen ? 'Close menu' : 'Menu'}
-              </span>
+                <button
+                  type="button"
+                  aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+                  aria-expanded={mobileOpen}
+                  aria-describedby={activeTooltip === 'menu' ? menuTooltipId : undefined}
+                  onClick={() => setMobileOpen((prev) => !prev)}
+                  className={`rounded-xl p-1.5 sm:p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
+                    isHero
+                      ? 'text-sand/90 hover:bg-white/10 hover:text-sand'
+                      : 'text-surface-muted hover:bg-surface-mutedBg hover:text-surface-heading'
+                  }`}
+                >
+                  {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
+                <span
+                  id={menuTooltipId}
+                  role="tooltip"
+                  className={`${styles.tooltipBubble} ${
+                    activeTooltip === 'menu' ? styles.tooltipVisible : ''
+                  } rounded-lg border border-surface-border bg-ink px-2.5 py-1 text-xs font-medium text-sand shadow-soft`}
+                >
+                  {mobileOpen ? 'Close menu' : 'Menu'}
+                </span>
+              </div>
             </div>
 
             <Link
@@ -161,25 +163,27 @@ export function FloatingNavbar({
           <div className="flex items-center gap-1.5 sm:gap-2.5">
             {faqSlot && <div className="hidden md:inline-flex items-center">{faqSlot}</div>}
 
-            <div
-              className={`${styles.dockItem} hidden sm:inline-flex`}
-              onMouseEnter={() => setActiveTooltip('theme')}
-              onMouseLeave={() => setActiveTooltip(null)}
-              onFocus={() => setActiveTooltip('theme')}
-              onBlur={() => setActiveTooltip(null)}
-            >
-              <div aria-describedby={activeTooltip === 'theme' ? themeTooltipId : undefined}>
-                <ThemeSwitch className="scale-[0.86] sm:scale-100 origin-center" />
-              </div>
-              <span
-                id={themeTooltipId}
-                role="tooltip"
-                className={`${styles.tooltipBubble} ${
-                  activeTooltip === 'theme' ? styles.tooltipVisible : ''
-                } rounded-lg border border-surface-border bg-ink px-2.5 py-1 text-xs font-medium text-sand shadow-soft`}
+            <div className="hidden sm:inline-flex">
+              <div
+                className={styles.dockItem}
+                onMouseEnter={() => setActiveTooltip('theme')}
+                onMouseLeave={() => setActiveTooltip(null)}
+                onFocus={() => setActiveTooltip('theme')}
+                onBlur={() => setActiveTooltip(null)}
               >
-                Switch theme
-              </span>
+                <div aria-describedby={activeTooltip === 'theme' ? themeTooltipId : undefined}>
+                  <ThemeSwitch />
+                </div>
+                <span
+                  id={themeTooltipId}
+                  role="tooltip"
+                  className={`${styles.tooltipBubble} ${
+                    activeTooltip === 'theme' ? styles.tooltipVisible : ''
+                  } rounded-lg border border-surface-border bg-ink px-2.5 py-1 text-xs font-medium text-sand shadow-soft`}
+                >
+                  Switch theme
+                </span>
+              </div>
             </div>
 
             {isAuthenticated && !isHero ? (
@@ -270,6 +274,28 @@ export function FloatingNavbar({
                 <span className="text-sm font-medium">Dark mode</span>
                 <ThemeSwitch />
               </div>
+              {!isAuthenticated && (
+                <div className="mt-2 flex items-center gap-2 border-t border-surface-border/40 pt-3">
+                  <Link
+                    to="/login"
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex-1 rounded-xl border px-3 py-2 text-center text-sm font-medium ${
+                      isHero
+                        ? 'border-sand/25 text-sand hover:bg-white/10'
+                        : 'border-surface-border text-surface-heading hover:bg-surface-mutedBg'
+                    }`}
+                  >
+                    {isHero ? 'Login' : 'Sign In'}
+                  </Link>
+                  <Link
+                    to="/register"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex-1 rounded-xl bg-teal px-3 py-2 text-center text-sm font-semibold text-sand hover:bg-teal/90"
+                  >
+                    {isHero ? 'Sign up' : 'Get Started'}
+                  </Link>
+                </div>
+              )}
             </div>
           </nav>
         )}
