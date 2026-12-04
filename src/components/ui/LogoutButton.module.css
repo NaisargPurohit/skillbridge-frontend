@@ -1,0 +1,142 @@
+/*
+ * From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/thin-duck-22
+ * MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 45px;
+  height: 45px;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition-property: width, border-radius, transform, background-color;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+  background-color: var(--color-danger, #b91c1c);
+  color: #ffffff;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  width: 125px;
+  border-radius: 40px;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus, #0f766e);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+}
+
+.sign {
+  width: 100%;
+  transition-property: width, padding-left;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sign svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sign svg path {
+  fill: #ffffff;
+}
+
+.btn:hover .sign,
+.btn:focus-visible .sign {
+  width: 30%;
+  padding-left: 16px;
+}
+
+.text {
+  position: absolute;
+  right: 0;
+  width: 0;
+  opacity: 0;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition-property: opacity, width, padding-right;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+  text-align: center;
+}
+
+.btn:hover .text,
+.btn:focus-visible .text {
+  opacity: 1;
+  width: 70%;
+  padding-right: 10px;
+}
+
+/* Compact pill variant for narrow dropdown menu rows */
+.compact {
+  height: 44px;
+  width: 44px;
+  border-radius: 9999px;
+}
+
+.compact:hover,
+.compact:focus-visible {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.compact:hover .sign,
+.compact:focus-visible .sign {
+  width: 44px;
+  padding-left: 12px;
+}
+
+.compact:hover .text,
+.compact:focus-visible .text {
+  width: calc(100% - 44px);
+  padding-right: 12px;
+  text-align: left;
+}
+
+@media (hover: none) {
+  .btn:hover {
+    width: 45px;
+    border-radius: 50%;
+  }
+  .btn:hover .sign {
+    width: 100%;
+    padding-left: 0;
+  }
+  .btn:hover .text {
+    opacity: 0;
+    width: 0;
+    padding-right: 0;
+  }
+  .compact:hover {
+    width: 44px;
+    border-radius: 9999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .sign,
+  .text {
+    transition-duration: 0.01ms !important;
+  }
+}

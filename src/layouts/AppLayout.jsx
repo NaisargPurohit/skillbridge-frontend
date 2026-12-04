@@ -3,6 +3,7 @@ import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { SkipLink } from '../components/ui/SkipLink.jsx';
 import { PremiumBadge } from '../components/ui/PremiumBadge.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
+import { LogoutButton } from '../components/ui/LogoutButton.jsx';
 import { ThemeSwitch } from '../components/ui/ThemeSwitch.jsx';
 import { NavbarCoinChip } from '../features/wallet/index.js';
 import { NotificationBell } from '../features/notifications/index.js';
@@ -21,7 +22,6 @@ import {
   Briefcase,
   Building2,
   Shield,
-  LogOut,
   Menu,
   X,
   ChevronDown,
@@ -233,15 +233,11 @@ export function AppLayout() {
               <p className="truncate text-sm font-medium text-surface-heading">{user?.name || 'User'}</p>
               <p className="truncate text-xs text-surface-muted">{roleLabel(role) || 'Student'}</p>
             </div>
-            <button
-              type="button"
+            <LogoutButton
               onClick={handleLogout}
-              aria-label="Sign out"
-              title="Sign out"
-              className="rounded-chip p-1.5 text-surface-muted hover:bg-surface-mutedBg hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
-            >
-              <LogOut className="h-4 w-4" />
-            </button>
+              label="Log out"
+              data-testid="sidebar-logout-btn"
+            />
           </div>
         </div>
       </aside>
@@ -393,18 +389,18 @@ export function AppLayout() {
                     </>
                   )}
 
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setUserMenuOpen(false);
-                      handleLogout();
-                    }}
-                    className="flex w-full items-center gap-2 rounded-card px-3 py-2 text-sm text-danger dark:text-red-400 hover:bg-danger/10 focus-visible:bg-danger/10 focus-visible:outline-none"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    <span>Sign Out</span>
-                  </button>
+                  <div className="mt-1 pt-1 border-t border-surface-border">
+                    <LogoutButton
+                      role="menuitem"
+                      compact
+                      label="Log out"
+                      data-testid="menu-logout-btn"
+                      onClick={() => {
+                        setUserMenuOpen(false);
+                        handleLogout();
+                      }}
+                    />
+                  </div>
                 </div>
               )}
             </div>
@@ -441,17 +437,16 @@ export function AppLayout() {
                 <span className="text-sm font-medium text-surface-text">Dark mode</span>
                 <ThemeSwitch />
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleLogout();
-                }}
-                className="flex w-full items-center gap-3 rounded-card px-3 py-2 text-sm font-medium text-danger hover:bg-danger/10"
-              >
-                <LogOut className="h-4 w-4" />
-                <span>Sign Out</span>
-              </button>
+              <div className="pt-2">
+                <LogoutButton
+                  label="Log out"
+                  data-testid="mobile-logout-btn"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    handleLogout();
+                  }}
+                />
+              </div>
             </nav>
           </div>
         )}
