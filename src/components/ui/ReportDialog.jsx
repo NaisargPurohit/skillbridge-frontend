@@ -97,7 +97,7 @@ export function ReportDialog({
         onClose();
       }}
       title={`Report ${readableType}`}
-      description={`Submit a confidential report to campus moderators`}
+      description={`Submit a confidential report to campus admins`}
       size="md"
     >
       <form onSubmit={handleSubmit} className="space-y-4">

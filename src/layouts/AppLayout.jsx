@@ -9,6 +9,7 @@ import { NotificationBell } from '../features/notifications/index.js';
 import { useAuth } from '../features/auth/useAuth.js';
 import { useRole } from '../features/auth/useRole.js';
 import { canAccessAdmin } from '../features/auth/roles.js';
+import { roleLabel } from '../lib/roleLabel.js';
 import {
   Sparkles,
   Flame,
@@ -183,8 +184,8 @@ export function AppLayout() {
             </span>
           </Link>
           {role && (
-            <Badge variant="teal" size="sm" className="ml-auto capitalize">
-              {role}
+            <Badge variant="teal" size="sm" className="ml-auto shrink-0">
+              {roleLabel(role)}
             </Badge>
           )}
         </div>
@@ -230,7 +231,7 @@ export function AppLayout() {
             )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-surface-heading">{user?.name || 'User'}</p>
-              <p className="truncate text-xs text-surface-muted capitalize">{role || 'Student'}</p>
+              <p className="truncate text-xs text-surface-muted">{roleLabel(role) || 'Student'}</p>
             </div>
             <button
               type="button"
@@ -321,8 +322,8 @@ export function AppLayout() {
                     <p className="truncate text-sm font-semibold text-surface-heading">{user?.name || 'User'}</p>
                     <p className="truncate text-xs text-surface-muted">{user?.email}</p>
                     <div className="mt-1 flex items-center gap-2">
-                      <span className="text-[11px] font-medium text-brand-text capitalize">
-                        {role || 'student'}
+                      <span className="text-[11px] font-medium text-brand-text">
+                        {roleLabel(role) || 'Student'}
                       </span>
                       {isPremium && !isRequester && !isAdmin && <PremiumBadge size="sm" />}
                     </div>

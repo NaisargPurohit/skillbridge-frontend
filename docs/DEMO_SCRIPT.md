@@ -12,7 +12,7 @@ Ensure the application is running in **Mock Mode** (`npm run dev` with `VITE_USE
 | :--- | :--- | :--- | :--- | :--- |
 | **Student** | `student@skillbridge.edu` | `Password123!` | **Pragati Patel** (Computer Science, BMS College of Engineering) | `/`, `/dashboard`, `/tasks`, `/work/proj_01`, `/passport/me`, `/premium` |
 | **Requester** | `requester@skillbridge.edu` | `Password123!` | **Campus Partner** (Eco-Club & Sustainability Office) | `/requester`, `/requester/tasks/new`, `/requester/tasks/proj_02/applicants` |
-| **Admin** | `admin@skillbridge.edu` | `Password123!` | **Campus Moderator** (BMSCE Academic Administration) | `/admin` |
+| **Admin** | `admin@skillbridge.edu` | `Password123!` | **Campus Admin** (BMSCE Academic Administration) | `/admin` |
 
 *Tip: In mock and demo mode, clicking the role buttons on `/login` automatically populates credentials and signs in instantly.*
 

@@ -251,7 +251,7 @@ export function OrganisationManager() {
               </Badge>
             </div>
             <p className="font-body text-sm text-[#4B5563] dark:text-surface-muted">
-              Your organisation application is currently under review by campus moderators. You can
+              Your organisation application is currently under review by campus admins. You can
               draft and preview tasks; once verified, they will publish live to students.
             </p>
           </div>
@@ -282,7 +282,7 @@ export function OrganisationManager() {
             </p>
             {rejectionReason && (
               <div className="rounded-card border border-danger/20 bg-surface-card/80 p-3 text-xs text-surface-heading font-medium">
-                <span className="font-bold text-danger dark:text-red-400">Moderator Reason: </span>
+                <span className="font-bold text-danger dark:text-red-400">Admin Reason: </span>
                 {rejectionReason}
               </div>
             )}

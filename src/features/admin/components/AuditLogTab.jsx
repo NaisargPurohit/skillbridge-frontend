@@ -103,7 +103,7 @@ export function AuditLogTab() {
                     Target
                   </th>
                   <th scope="col" className="px-4 py-3">
-                    Moderator
+                    Admin
                   </th>
                   <th scope="col" className="px-4 py-3">
                     Details
@@ -224,7 +224,7 @@ export function AuditLogTab() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
-                  Moderator
+                  Admin
                 </span>
                 <span className="text-xs font-medium">
                   {selectedEntry.actorName} ({selectedEntry.actorEmail})

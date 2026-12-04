@@ -293,7 +293,7 @@ export function ReportsTab() {
             {/* Moderation Actions */}
             <div className="border-t border-surface-border pt-4">
               <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-surface-muted">
-                Moderator Decisions
+                Admin Decisions
               </h4>
               <div className="flex flex-wrap items-center gap-2">
                 <Button
@@ -339,7 +339,7 @@ export function ReportsTab() {
         </Dialog>
       )}
 
-      {/* Confirmation Dialog for All Moderator Actions */}
+      {/* Confirmation Dialog for All Admin Actions */}
       {activeActionConfig && (
         <ActionConfirmDialog
           isOpen={Boolean(activeActionConfig)}
