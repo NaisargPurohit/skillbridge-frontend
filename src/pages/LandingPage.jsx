@@ -3,8 +3,7 @@ import { Preloader, TIMINGS } from '../components/story/Preloader.jsx';
 import { ProgressRail } from '../components/story/ProgressRail.jsx';
 import { Scene } from '../components/story/Scene.jsx';
 import { StoryFooter } from '../components/story/StoryFooter.jsx';
-import { HeroNavbar } from '../components/story/scenes/HeroScene.jsx';
-import { SkipLink } from '../components/ui/SkipLink.jsx';
+import { FloatingNavbar } from '../components/nav/FloatingNavbar.jsx';
 import { sceneRegistry } from '../components/story/sceneRegistry.js';
 import { useRefreshOnReady } from '../lib/scroll/useRefreshOnReady.js';
 import { ScrollProvider } from '../lib/scroll/ScrollProvider.jsx';
@@ -53,13 +52,17 @@ function LandingContent() {
       {/* Preloader overlay (skipped under prefers-reduced-motion) */}
       <Preloader onRevealStart={handleIntroRevealStart} onComplete={handleIntroComplete} />
 
-      {/* Sticky / Fixed Landing Navbar across all story scenes */}
-      <header
-        data-testid="landing-navbar"
-        className={`hero-navbar fixed top-0 left-0 right-0 z-40 w-full border-b bg-ink/85 backdrop-blur-md transition-all ${
-          scrolled ? 'border-sand/20 shadow-ink' : 'border-sand/10'
-        } ${heroRevealed ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
-        style={
+      {/* Floating Glass-Dock Navbar across all story scenes */}
+      <FloatingNavbar
+        variant="hero"
+        testId="landing-navbar"
+        navLinks={[
+          { label: 'About us', href: '/about' },
+          { label: 'FAQs', href: '/faq' },
+        ]}
+        scrolled={scrolled}
+        visible={heroRevealed}
+        revealStyle={
           !introSkipped && heroRevealed
             ? {
                 transitionDuration: `${TIMINGS.supportingFadeSec}s`,
@@ -67,10 +70,7 @@ function LandingContent() {
               }
             : undefined
         }
-      >
-        <SkipLink targetId="main-content" />
-        <HeroNavbar />
-      </header>
+      />
 
       {/* Story Progress Rail */}
       <ProgressRail scenes={sceneRegistry} />

@@ -33,11 +33,15 @@ test.describe('S0 Hero Compact Layout & Contrast Without Caption Patches', () =>
       const plateCount = await page.locator('#scene-hero .caption-plate, #scene-hero .hero-caption-plate').count();
       expect(plateCount).toBe(0);
 
+      const navBox = await page.getByTestId('landing-navbar').boundingBox();
+      expect(navBox, `landing-navbar missing in ${vp.name}`).not.toBeNull();
+      expect(navBox.y, `landing-navbar should float below top edge in ${vp.name}`).toBeGreaterThanOrEqual(8);
+
       const ids = ['hero-eyebrow', 'hero-heading', 'hero-subline', 'hero-buttons-group', 'hero-scroll-hint'];
       for (const id of ids) {
         const box = await page.getByTestId(id).boundingBox();
         expect(box, `${id} missing in ${vp.name}`).not.toBeNull();
-        expect(box.y, `${id} top above viewport in ${vp.name}`).toBeGreaterThanOrEqual(60);
+        expect(box.y, `${id} overlapped by floating navbar in ${vp.name}`).toBeGreaterThanOrEqual(navBox.y + navBox.height);
         expect(box.y + box.height, `${id} clipped below ${vp.name} (${box.y + box.height} > ${vp.height})`).toBeLessThanOrEqual(vp.height);
       }
 

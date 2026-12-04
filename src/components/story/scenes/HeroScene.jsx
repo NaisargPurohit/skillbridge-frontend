@@ -271,7 +271,7 @@ export function HeroScene({
           <HeroNavbar />
         </header>
       ) : (
-        <div className="h-16 shrink-0" aria-hidden="true" />
+        <div className="h-20 shrink-0" aria-hidden="true" />
       )}
 
       {/* Main Hero Content */}
