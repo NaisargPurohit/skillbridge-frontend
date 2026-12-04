@@ -1,6 +1,7 @@
 /*
- * Ported from VengeanceUI flip-text
- * Source: https://raw.githubusercontent.com/Ashutoshx7/VengeanceUI/main/public/r/flip-text.json
+ * Ported verbatim from VengeanceUI flip-text
+ * Component: https://raw.githubusercontent.com/Ashutoshx7/VengeanceUI/main/public/r/flip-text.json
+ * Styles: https://raw.githubusercontent.com/Ashutoshx7/VengeanceUI/main/src/app/globals.css
  */
 
 .wrapper {
@@ -18,44 +19,84 @@
   display: inline-block;
   position: relative;
   transform-style: preserve-3d;
-  animation-name: sbFlipChar;
-  animation-duration: var(--flip-duration, 5s);
-  animation-delay: var(--flip-delay, 0s);
-  animation-iteration-count: var(--flip-iteration, infinite);
-  animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
-  animation-fill-mode: both;
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+  height: 1.2em;
+  line-height: 1.2em;
+  vertical-align: middle;
+  animation: vuiFlip var(--flip-duration, 2.2s) var(--flip-delay, 0s) var(--flip-iteration, infinite) ease;
 }
 
-.paused .flipChar {
+.flipChar::before,
+.flipChar::after {
+  color: inherit;
+  text-shadow: inherit;
+  -webkit-text-fill-color: currentColor;
+  content: attr(data-char);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  animation: vuiFade var(--flip-duration, 2.2s) var(--flip-delay, 0s) var(--flip-iteration, infinite) ease;
+}
+
+/* Front Face (Initial) */
+.flipChar::after {
+  transform: translate(-50%, -50%) translateZ(0.6em);
+}
+
+/* Bottom Face (Rotates in) */
+.flipChar::before {
+  transform: translate(-50%, -50%) rotateX(-90deg) translateZ(0.6em);
+  opacity: 0;
+  --opacity: 1;
+}
+
+.paused .flipChar,
+.paused .flipChar::before,
+.paused .flipChar::after {
   animation-play-state: paused;
 }
 
-/*
- * Active flip takes ~44% of the 5s cycle (~2.2s), followed by ~2.8s calm pause at rest.
- * Gentle 3D tilt/flip keeps characters legible and >= 3:1 contrast throughout.
- */
-@keyframes sbFlipChar {
+@keyframes vuiFlip {
   0% {
-    transform: rotateX(0deg) translateY(0);
+    transform: rotateX(0deg);
   }
-  12% {
-    transform: rotateX(-55deg) translateY(-2px);
-  }
-  24% {
-    transform: rotateX(25deg) translateY(1px);
-  }
-  36% {
-    transform: rotateX(-8deg) translateY(0);
-  }
-  44%,
+
+  25%,
   100% {
-    transform: rotateX(0deg) translateY(0);
+    transform: rotateX(90deg);
+  }
+}
+
+@keyframes vuiFade {
+  0% {
+    opacity: 1;
+  }
+
+  30%,
+  100% {
+    opacity: var(--opacity, 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flipChar {
+  .flipChar,
+  .flipChar::before,
+  .flipChar::after {
     animation: none !important;
     transform: none !important;
+  }
+  .flipChar {
+    -webkit-text-fill-color: currentColor;
+  }
+  .flipChar::before,
+  .flipChar::after {
+    display: none;
   }
 }

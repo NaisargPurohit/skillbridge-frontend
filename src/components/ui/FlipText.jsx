@@ -5,14 +5,14 @@ import React, { useMemo, useRef, useState, useEffect } from 'react';
 import styles from './FlipText.module.css';
 
 /**
- * FlipText animates characters with a 3D flip and a calm pause between loops.
+ * FlipText animates characters with a 3D slot/odometer roll using dual pseudo-element faces
+ * (::after front face rotating up/out, ::before bottom face rolling in).
  * Respects prefers-reduced-motion and pauses via IntersectionObserver when off-screen.
  */
 export function FlipText({
   className = '',
   children,
   duration = 2.2,
-  pauseDuration = 2.8,
   delay = 0,
   loop = true,
   separator = ' ',
@@ -41,7 +41,6 @@ export function FlipText({
 
   const words = useMemo(() => text.split(separator), [text, separator]);
   const totalChars = text.length || 1;
-  const totalCycle = duration + pauseDuration;
 
   const getCharIndex = (wordIndex, charIndex) => {
     let index = 0;
@@ -59,13 +58,14 @@ export function FlipText({
     <span
       ref={wrapperRef}
       aria-hidden="true"
-      className={`${styles.wrapper} ${!inView ? styles.paused : ''} ${className}`.trim()}
+      className={`${styles.wrapper} leading-none ${!inView ? styles.paused : ''} ${className}`.trim()}
+      style={{ perspective: '1000px' }}
     >
       {words.map((word, wordIndex) => {
         const chars = word.split('');
         return (
           <React.Fragment key={`${word}-${wordIndex}`}>
-            <span className={styles.word}>
+            <span className={styles.word} style={{ transformStyle: 'preserve-3d' }}>
               {chars.map((char, charIndex) => {
                 const currentGlobalIndex = getCharIndex(wordIndex, charIndex);
                 let calculatedDelay = delay;
@@ -81,9 +81,10 @@ export function FlipText({
                     className={styles.flipChar}
                     data-char={char}
                     style={{
-                      '--flip-duration': `${totalCycle}s`,
+                      '--flip-duration': `${duration}s`,
                       '--flip-delay': `${calculatedDelay}s`,
                       '--flip-iteration': loop ? 'infinite' : '1',
+                      transformStyle: 'preserve-3d',
                     }}
                   >
                     {char}

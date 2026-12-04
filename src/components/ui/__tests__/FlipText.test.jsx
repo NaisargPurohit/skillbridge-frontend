@@ -5,7 +5,7 @@ import { axe } from 'jest-axe';
 import { FlipText } from '../FlipText.jsx';
 
 describe('FlipText', () => {
-  it('splits characters into aria-hidden animated spans while preserving full heading text', async () => {
+  it('splits characters with data-char and --flip-* variables while preserving full heading text', async () => {
     const { container } = render(
       <h1 aria-label="Skills meet real work.">
         <FlipText>Skills meet real work.</FlipText>
@@ -18,6 +18,11 @@ describe('FlipText', () => {
 
     const chars = container.querySelectorAll('[data-char]');
     expect(chars.length).toBe('Skillsmeetrealwork.'.length);
+    expect(chars[0]).toHaveAttribute('data-char', 'S');
+    expect(chars[0].style.getPropertyValue('--flip-duration')).toBe('2.2s');
+    expect(chars[0].style.getPropertyValue('--flip-delay')).toBe('0s');
+    expect(chars[0].style.getPropertyValue('--flip-iteration')).toBe('infinite');
+    expect(chars[1].style.getPropertyValue('--flip-delay')).not.toBe('0s');
 
     const visualWrapper = container.querySelector('[aria-hidden="true"]');
     expect(visualWrapper).toBeInTheDocument();
