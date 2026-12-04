@@ -82,7 +82,7 @@ export function ScopeCardPreview({
       {/* Top Header: Chips Bar with reserved right space so stamp never overlaps text */}
       <div
         className={`scope-field-header mb-4 flex flex-wrap items-center justify-between gap-2.5 ${
-          showStamp ? 'pr-28 sm:pr-36' : 'pr-0'
+          showStamp ? 'pr-44 sm:pr-52' : 'pr-0'
         }`}
       >
         <div className="flex flex-wrap items-center gap-2">
@@ -98,7 +98,7 @@ export function ScopeCardPreview({
           {/* SDG 12 Chip */}
           <span
             data-testid="sdg-chip"
-            className="scope-badge-sdg inline-flex items-center gap-1.5 rounded-chip border border-amber/35 bg-amber/15 px-2.5 py-1 text-xs font-semibold text-amber-900"
+            className="scope-badge-sdg inline-flex items-center gap-1.5 rounded-chip border border-amber/35 bg-amber/15 px-2.5 py-1 text-xs font-semibold text-[#92400E] dark:text-[#FCD34D]"
           >
             <span className="h-2 w-2 rounded-full bg-amber shrink-0" aria-hidden="true" />
             <span>{sdg.label || `SDG ${sdg.number}: ${sdg.name}`}</span>
@@ -159,8 +159,8 @@ export function ScopeCardPreview({
                     data-criterion-index={idx}
                     className={`scope-checkbox mt-0.5 relative flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors ${
                       reduced
-                        ? 'border-teal bg-brand-soft'
-                        : 'border-ink/30 bg-surface-card'
+                        ? 'border-teal dark:border-teal-soft bg-brand-soft'
+                        : 'border-ink/35 dark:border-teal-soft/50 bg-surface-card dark:bg-surface-mutedBg'
                     }`}
                   >
                     <svg
@@ -259,7 +259,7 @@ export function ScopeCardPreview({
       {showStamp && (
         <div
           data-testid="ready-to-publish-stamp"
-          className="scope-stamp pointer-events-none absolute -top-3.5 right-2 sm:-top-5 sm:right-5 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-teal bg-surface-card/95 px-3 py-1.5 text-brand-text shadow-card backdrop-blur-sm sm:px-4 sm:py-2"
+          className="scope-stamp pointer-events-none absolute -top-3.5 right-2 sm:-top-5 sm:right-5 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-teal dark:border-teal-soft bg-surface-card/95 px-3 py-1.5 text-brand-text shadow-card backdrop-blur-sm sm:px-4 sm:py-2"
           style={
             reduced
               ? { opacity: 1, transform: 'rotate(-8deg) scale(1)' }
@@ -270,7 +270,7 @@ export function ScopeCardPreview({
             <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-text stroke-[2.5]" aria-hidden="true" />
             <span>Ready to publish</span>
           </div>
-          <span className="text-[9px] font-semibold uppercase tracking-widest text-teal/80 sm:text-[10px]">
+          <span className="text-[9px] font-semibold uppercase tracking-widest text-brand-text/90 sm:text-[10px]">
             Verified Scope Standard
           </span>
         </div>

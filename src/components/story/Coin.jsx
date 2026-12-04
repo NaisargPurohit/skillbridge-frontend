@@ -83,19 +83,20 @@ export function Coin({
       {/* Soft top highlight */}
       <ellipse cx="16" cy="10" rx="9" ry="4.5" fill={`url(#${id}-highlight)`} />
 
-      {/* Simple bridge emblem */}
-      <g className="coin-bridge-emblem" stroke="#78350F" strokeLinecap="round" strokeLinejoin="round">
-        {/* Road deck across */}
-        <line x1="8" y1="18" x2="24" y2="18" strokeWidth="1.5" />
-        {/* Subtle deck highlight line */}
-        <line x1="8.5" y1="17.25" x2="23.5" y2="17.25" stroke="#FEF3C7" strokeWidth="0.5" />
-        {/* Arch beneath the deck */}
-        <path d="M 9.5 21.5 C 11.5 16 20.5 16 22.5 21.5" strokeWidth="1.5" fill="none" />
-        {/* Left and right bridge support posts */}
-        <line x1="9.5" y1="18" x2="9.5" y2="21.5" strokeWidth="1.25" />
-        <line x1="22.5" y1="18" x2="22.5" y2="21.5" strokeWidth="1.25" />
-        {/* Keystone / center accent */}
-        <circle cx="16" cy="14" r="1" fill="#78350F" stroke="none" />
+      {/* Clean SkillCoin emblem (SC monogram) */}
+      <g className="coin-bridge-emblem" fill="#78350F" stroke="#78350F" strokeLinecap="round" strokeLinejoin="round">
+        <text
+          x="16"
+          y="20"
+          textAnchor="middle"
+          fontSize="12"
+          fontWeight="800"
+          fontFamily="system-ui, -apple-system, sans-serif"
+          stroke="none"
+          letterSpacing="-0.5"
+        >
+          SC
+        </text>
       </g>
     </svg>
   );
