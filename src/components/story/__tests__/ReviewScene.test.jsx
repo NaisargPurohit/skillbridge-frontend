@@ -30,15 +30,15 @@ describe('ReviewScene (S6: Both sides review, neither sees first)', () => {
     expect(sceneEl).toHaveClass('text-sand');
   });
 
-  it('renders two review cards: "Asha reviews the club" and "The club reviews Asha"', () => {
+  it('renders two review cards: "Pragati reviews the club" and "The club reviews Pragati"', () => {
     render(
       <ScrollProvider forceReduced={true}>
         <ReviewScene scene={{ id: 'review', manifestId: 's6' }} />
       </ScrollProvider>
     );
 
-    expect(screen.getAllByText('Asha reviews the club').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('The club reviews Asha').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Pragati reviews the club').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('The club reviews Pragati').length).toBeGreaterThanOrEqual(1);
   });
 
   it('both cards begin face down showing a lock and "Hidden until both are in"', () => {
@@ -51,9 +51,9 @@ describe('ReviewScene (S6: Both sides review, neither sees first)', () => {
     const hiddenTexts = screen.getAllByText('Hidden until both are in');
     expect(hiddenTexts).toHaveLength(2);
 
-    const backAsha = screen.getByTestId('review-card-back-0');
+    const backPragati = screen.getByTestId('review-card-back-0');
     const backClub = screen.getByTestId('review-card-back-1');
-    expect(backAsha).toBeInTheDocument();
+    expect(backPragati).toBeInTheDocument();
     expect(backClub).toBeInTheDocument();
   });
 
@@ -71,25 +71,25 @@ describe('ReviewScene (S6: Both sides review, neither sees first)', () => {
     // Progress 0.4 (before flip at 0.6)
     tl.progress(0.4);
 
-    const backAsha = screen.getByTestId('review-card-back-0');
+    const backPragati = screen.getByTestId('review-card-back-0');
     const backClub = screen.getByTestId('review-card-back-1');
 
     // The back MUST NOT contain real criteria names
-    expect(backAsha.textContent).not.toMatch(/Clarity|Responsiveness|Fairness/i);
+    expect(backPragati.textContent).not.toMatch(/Clarity|Responsiveness|Fairness/i);
     expect(backClub.textContent).not.toMatch(/Quality|Communication|Timeliness/i);
 
     // The back MUST NOT contain numerical rating scores
-    expect(backAsha.textContent).not.toMatch(/5\.0|4\.\d|\b5\b/);
+    expect(backPragati.textContent).not.toMatch(/5\.0|4\.\d|\b5\b/);
     expect(backClub.textContent).not.toMatch(/5\.0|4\.\d|\b5\b/);
 
     // Placeholder dashes are present
-    expect(backAsha.textContent).toContain('——— ————');
+    expect(backPragati.textContent).toContain('——— ————');
     expect(backClub.textContent).toContain('——— ————');
 
     // Front ratings are not visible before progress 0.6
-    const frontAsha = screen.getByTestId('review-card-front-0');
+    const frontPragati = screen.getByTestId('review-card-front-0');
     const frontClub = screen.getByTestId('review-card-front-1');
-    expect(frontAsha).not.toBeVisible();
+    expect(frontPragati).not.toBeVisible();
     expect(frontClub).not.toBeVisible();
   });
 
@@ -107,12 +107,12 @@ describe('ReviewScene (S6: Both sides review, neither sees first)', () => {
     // Scrub to progress 1.0
     tl.progress(1);
 
-    const frontAsha = screen.getByTestId('review-card-front-0');
+    const frontPragati = screen.getByTestId('review-card-front-0');
     const frontClub = screen.getByTestId('review-card-front-1');
-    expect(frontAsha).toBeVisible();
+    expect(frontPragati).toBeVisible();
     expect(frontClub).toBeVisible();
 
-    // Asha's criteria visible
+    // Pragati's criteria visible
     expect(screen.getByText('Clarity')).toBeVisible();
     expect(screen.getByText('Responsiveness')).toBeVisible();
     expect(screen.getByText('Fairness')).toBeVisible();
@@ -125,7 +125,7 @@ describe('ReviewScene (S6: Both sides review, neither sees first)', () => {
     expect(screen.getByText('High quality & ahead of deadline')).toBeVisible();
 
     // Both overall ratings 5.0 are visible
-    expect(screen.getByTestId('overall-rating-asha')).toHaveTextContent('5.0');
+    expect(screen.getByTestId('overall-rating-pragati')).toHaveTextContent('5.0');
     expect(screen.getByTestId('overall-rating-club')).toHaveTextContent('5.0');
   });
 
@@ -142,13 +142,13 @@ describe('ReviewScene (S6: Both sides review, neither sees first)', () => {
 
     // Progress 0: 0 filled stars
     tl.progress(0);
-    const starsAshaStart = container.querySelectorAll('.back-stars-asha .back-star-icon.fill-amber');
-    expect(starsAshaStart).toHaveLength(0);
+    const starsPragatiStart = container.querySelectorAll('.back-stars-pragati .back-star-icon.fill-amber');
+    expect(starsPragatiStart).toHaveLength(0);
 
     // Progress 0.45: all 5 stars filled on back
     tl.progress(0.45);
-    const starsAshaFilled = container.querySelectorAll('.back-stars-asha .back-star-icon.fill-amber');
-    expect(starsAshaFilled).toHaveLength(5);
+    const starsPragatiFilled = container.querySelectorAll('.back-stars-pragati .back-star-icon.fill-amber');
+    expect(starsPragatiFilled).toHaveLength(5);
   });
 
   it('small "Both submitted" badge appears during timeline scrub', () => {
@@ -212,9 +212,9 @@ describe('ReviewScene (S6: Both sides review, neither sees first)', () => {
     const q = gsap.utils.selector(container);
     ReviewScene.buildStatic({ q, root: container, isMobile: false, gsap });
 
-    const frontAsha = screen.getByTestId('review-card-front-0');
+    const frontPragati = screen.getByTestId('review-card-front-0');
     const frontClub = screen.getByTestId('review-card-front-1');
-    expect(frontAsha).toBeVisible();
+    expect(frontPragati).toBeVisible();
     expect(frontClub).toBeVisible();
 
     const coinPop = screen.getByTestId('review-coin-pop');

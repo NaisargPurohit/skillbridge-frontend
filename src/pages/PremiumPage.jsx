@@ -141,23 +141,23 @@ export function PremiumPage() {
           <span>Earned Through Campus Work &bull; Never Bought With Money</span>
         </div>
 
-        <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-surface-heading sm:text-4xl">
           SkillBridge Premium
         </h1>
 
-        <p className="font-body text-sm text-[#4B5563] sm:text-base leading-relaxed">
+        <p className="font-body text-sm text-[#4B5563] dark:text-surface-muted sm:text-base leading-relaxed">
           Unlock advanced match intelligence, career roadmaps, and telemetry to accelerate your
           learning journey and verified Impact Passport credentials.
         </p>
       </div>
 
       {/* Current Membership Status & Action Banner */}
-      <div className="rounded-card border border-teal/20 bg-white p-6 shadow-soft">
+      <div className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <div
               className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
-                isPremium ? 'bg-amber/20 text-amber-700' : 'bg-sand text-surface-muted'
+                isPremium ? 'bg-amber/20 text-amber-700' : 'bg-surface-page text-surface-muted'
               }`}
             >
               <Sparkles className="h-6 w-6" aria-hidden="true" />
@@ -174,14 +174,14 @@ export function PremiumPage() {
                   <Badge variant="muted">Free Student Plan</Badge>
                 )}
               </div>
-              <p className="font-display text-lg font-bold text-ink">
+              <p className="font-display text-lg font-bold text-surface-heading">
                 {isPremium
                   ? `All Premium Features Unlocked${expiresAt ? ` • Valid until ${new Date(expiresAt).toLocaleDateString()}` : ''}${daysRemaining !== undefined ? ` (${daysRemaining}d left)` : ''}`
                   : 'Upgrade with your earned SkillCoins'}
               </p>
               <p className="text-xs text-surface-muted">
                 Available Wallet Balance:{' '}
-                <span className="font-bold text-ink">{currentCoins} SkillCoins</span> (Zero cash
+                <span className="font-bold text-surface-heading">{currentCoins} SkillCoins</span> (Zero cash
                 value)
               </p>
             </div>
@@ -217,7 +217,7 @@ export function PremiumPage() {
       {/* Pricing Cards Section */}
       <div>
         <div className="mb-4 text-center">
-          <h2 className="font-display text-xl font-bold text-ink">Choose Your Pass Duration</h2>
+          <h2 className="font-display text-xl font-bold text-surface-heading">Choose Your Pass Duration</h2>
           <p className="text-xs text-surface-muted">
             All passes include complete access to every premium feature.
           </p>
@@ -230,11 +230,11 @@ export function PremiumPage() {
             return (
               <div
                 key={plan.id}
-                className="flex flex-col justify-between rounded-card border border-surface-border bg-white p-6 shadow-soft transition-all hover:border-amber/50 hover:shadow-soft-lg"
+                className="flex flex-col justify-between rounded-card border border-surface-border bg-surface-card p-6 shadow-soft transition-all hover:border-amber/50 hover:shadow-soft-lg"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-base font-bold text-ink">{plan.name}</span>
+                    <span className="font-display text-base font-bold text-surface-heading">{plan.name}</span>
                     {plan.badge && <Badge variant="warning">{plan.badge}</Badge>}
                   </div>
 
@@ -243,7 +243,7 @@ export function PremiumPage() {
                   </p>
 
                   <div className="flex items-baseline gap-1 pt-2">
-                    <span className="font-display text-3xl font-extrabold text-ink">
+                    <span className="font-display text-3xl font-extrabold text-surface-heading">
                       {plan.cost}
                     </span>
                     <span className="text-xs text-surface-muted font-medium">SkillCoins</span>
@@ -272,7 +272,7 @@ export function PremiumPage() {
       {/* Complete Benefits Grid */}
       <div className="space-y-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-ink">Everything in Premium</h2>
+          <h2 className="font-display text-xl font-bold text-surface-heading">Everything in Premium</h2>
           <p className="text-xs text-surface-muted">
             Designed to help you stand out to campus organisations and build verified skills.
           </p>
@@ -284,20 +284,20 @@ export function PremiumPage() {
             return (
               <div
                 key={b.title}
-                className="flex flex-col justify-between rounded-card border border-surface-border bg-white p-4 shadow-soft"
+                className="flex flex-col justify-between rounded-card border border-surface-border bg-surface-card p-4 shadow-soft"
               >
                 <div>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-chip bg-teal-soft/80 text-teal mb-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-chip bg-brand-soft text-brand-text mb-3">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="font-display text-sm font-bold text-ink">{b.title}</h3>
-                  <p className="mt-1 text-xs text-[#4B5563] leading-relaxed">{b.description}</p>
+                  <h3 className="font-display text-sm font-bold text-surface-heading">{b.title}</h3>
+                  <p className="mt-1 text-xs text-[#4B5563] dark:text-surface-muted leading-relaxed">{b.description}</p>
                 </div>
 
                 <div className="mt-4 pt-2 border-t border-surface-border/60">
                   <Link
                     to={b.link}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-teal hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-text hover:underline"
                   >
                     <span>{b.linkLabel}</span>
                     <ArrowRight className="h-3 w-3" />
@@ -310,30 +310,30 @@ export function PremiumPage() {
       </div>
 
       {/* The Fairness Rule Callout */}
-      <div className="rounded-card border border-teal/20 bg-sand/60 p-6 shadow-soft">
+      <div className="rounded-card border border-surface-border bg-surface-mutedBg p-6 shadow-soft">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-teal text-sand">
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           </div>
 
           <div className="space-y-2">
-            <h2 className="font-display text-base font-bold text-ink">
+            <h2 className="font-display text-base font-bold text-surface-heading">
               The SkillBridge Fairness Guarantee
             </h2>
-            <p className="font-body text-xs text-[#4B5563] sm:text-sm leading-relaxed">
+            <p className="font-body text-xs text-[#4B5563] dark:text-surface-muted sm:text-sm leading-relaxed">
               SkillBridge is committed to equal campus opportunity. Premium passes are strictly
               earned through your contributions on campus micro-work tasks. They cannot be purchased,
               sold, or transferred with fiat currency, credit cards, or cash.
             </p>
-            <div className="flex flex-wrap gap-4 pt-1 text-xs font-semibold text-teal">
+            <div className="flex flex-wrap gap-4 pt-1 text-xs font-semibold text-brand-text">
               <span className="flex items-center gap-1">
-                <Check className="h-3.5 w-3.5 text-leaf" /> No credit cards accepted
+                <Check className="h-3.5 w-3.5 text-[#15803d] dark:text-green-400" /> No credit cards accepted
               </span>
               <span className="flex items-center gap-1">
-                <Check className="h-3.5 w-3.5 text-leaf" /> Zero pay-to-win advantages
+                <Check className="h-3.5 w-3.5 text-[#15803d] dark:text-green-400" /> Zero pay-to-win advantages
               </span>
               <span className="flex items-center gap-1">
-                <Check className="h-3.5 w-3.5 text-leaf" /> Points have zero monetary value
+                <Check className="h-3.5 w-3.5 text-[#15803d] dark:text-green-400" /> Points have zero monetary value
               </span>
             </div>
           </div>

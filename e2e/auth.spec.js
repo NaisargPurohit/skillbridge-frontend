@@ -61,14 +61,14 @@ test.describe('Auth Flow: Register, Login, and User Switching @key-flow', () => 
   });
 
   test('logout then login as another user shows no previous user data', async ({ page }) => {
-    // 1. Sign in as first student (Asha Sharma)
+    // 1. Sign in as first student (Pragati Sharma)
     await page.goto('/login');
-    await page.getByLabel(/campus email address/i).fill('asha.sharma@skillbridge.edu');
+    await page.getByLabel(/campus email address/i).fill('pragati.sharma@skillbridge.edu');
     await page.getByLabel(/^password/i).fill('Password123!');
     await page.locator('form').getByRole('button', { name: /sign in/i }).click();
 
     await expect(page).toHaveURL(/\/dashboard/, { timeout: 10000 });
-    await expect(page.getByText('Asha Sharma').first()).toBeVisible();
+    await expect(page.getByText('Pragati Sharma').first()).toBeVisible();
 
     // 2. Log out
     const signOutBtn = page.getByRole('button', { name: /sign out/i }).first();
@@ -85,7 +85,7 @@ test.describe('Auth Flow: Register, Login, and User Switching @key-flow', () => 
     await expect(page).toHaveURL(/\/dashboard/, { timeout: 10000 });
 
     // 4. Verify previous user's name is completely absent, new user is present
-    await expect(page.getByText('Asha Sharma')).toHaveCount(0);
+    await expect(page.getByText('Pragati Sharma')).toHaveCount(0);
     await expect(page.getByText('Rohan Verma').first()).toBeVisible();
   });
 });

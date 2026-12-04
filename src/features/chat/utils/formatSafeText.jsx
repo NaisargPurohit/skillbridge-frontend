@@ -37,7 +37,7 @@ export function formatSafeText(text) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-teal/80 font-medium text-teal underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+            className="hover:text-teal/80 font-medium text-brand-text underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
           >
             {label}
           </a>
@@ -47,7 +47,7 @@ export function formatSafeText(text) {
         <Link
           key={index}
           to={url}
-          className="hover:text-teal/80 font-medium text-teal underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+          className="hover:text-teal/80 font-medium text-brand-text underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
         >
           {label}
         </Link>
@@ -61,7 +61,7 @@ export function formatSafeText(text) {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-teal/80 font-medium text-teal underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+          className="hover:text-teal/80 font-medium text-brand-text underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
         >
           {part}
         </a>
@@ -77,7 +77,7 @@ export function formatSafeText(text) {
         <Link
           key={index}
           to={part}
-          className="hover:text-teal/80 font-medium text-teal underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+          className="hover:text-teal/80 font-medium text-brand-text underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
         >
           {part}
         </Link>

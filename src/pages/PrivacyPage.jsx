@@ -156,7 +156,7 @@ export function PrivacyPage() {
         <Badge variant="teal" size="sm" className="font-semibold uppercase tracking-wider">
           Privacy Policy
         </Badge>
-        <h1 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
+        <h1 className="font-display text-3xl font-extrabold text-surface-heading sm:text-4xl">
           Your Privacy &amp; Data Protection
         </h1>
         <p className="text-xs text-surface-muted">
@@ -166,21 +166,21 @@ export function PrivacyPage() {
 
       {/* Highlights */}
       <div className="grid gap-6 sm:grid-cols-2">
-        <Card className="border-teal/15 bg-white p-6 shadow-soft space-y-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-chip bg-teal-soft text-teal">
+        <Card className="border-surface-border bg-surface-card p-6 shadow-soft space-y-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-chip bg-brand-soft text-brand-text">
             <Lock className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h2 className="font-display text-lg font-bold text-ink">Single Secure Session Cookie</h2>
+          <h2 className="font-display text-lg font-bold text-surface-heading">Single Secure Session Cookie</h2>
           <p className="text-sm leading-relaxed text-surface-muted">
-            We use one essential httpOnly token session cookie for authentication and one preference cookie (sb_cookie_consent) that remembers you dismissed the notice. No tokens are stored in browser local storage. We set zero tracking or advertising cookies.
+            We use one essential httpOnly token session cookie for authentication and one preference cookie (sb_cookie_consent) that remembers you dismissed the notice. No tokens or personal data are stored in browser local storage; we only store your non-identifying light/dark theme preference (sb_theme) in browser local storage so your visual choice persists across visits (never a cookie, and never sent to a server). We set zero tracking or advertising cookies.
           </p>
         </Card>
 
-        <Card className="border-teal/15 bg-white p-6 shadow-soft space-y-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-chip bg-teal-soft text-teal">
+        <Card className="border-surface-border bg-surface-card p-6 shadow-soft space-y-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-chip bg-brand-soft text-brand-text">
             <UserCheck className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h2 className="font-display text-lg font-bold text-ink">Profile-View Behaviour</h2>
+          <h2 className="font-display text-lg font-bold text-surface-heading">Profile-View Behaviour</h2>
           <p className="text-sm leading-relaxed text-surface-muted">
             Your Impact Passport is public only when you share its link. Your personal dashboard,
             wallet history, email address, and task drafts are private to your session.
@@ -192,7 +192,7 @@ export function PrivacyPage() {
       <div className="space-y-8 text-sm leading-relaxed text-surface-muted">
         {/* Section 1: What is collected and why */}
         <section aria-labelledby="privacy-section-1" className="space-y-3">
-          <h2 id="privacy-section-1" className="font-display text-xl font-bold text-ink">
+          <h2 id="privacy-section-1" className="font-display text-xl font-bold text-surface-heading">
             1. What We Collect and Why
           </h2>
           <p>
@@ -223,8 +223,8 @@ export function PrivacyPage() {
         {/* Section 2: Data Retention Numbers */}
         <section aria-labelledby="privacy-section-2" className="space-y-4">
           <div className="flex items-center gap-2">
-            <Clock className="h-5 w-5 text-teal" aria-hidden="true" />
-            <h2 id="privacy-section-2" className="font-display text-xl font-bold text-ink">
+            <Clock className="h-5 w-5 text-brand-text" aria-hidden="true" />
+            <h2 id="privacy-section-2" className="font-display text-xl font-bold text-surface-heading">
               2. Data Retention Schedule
             </h2>
           </div>
@@ -233,29 +233,29 @@ export function PrivacyPage() {
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-              <span className="text-xs font-semibold uppercase text-teal">Profile Views</span>
-              <p className="mt-1 font-semibold text-ink">{retention.profileViews || '30 days before automatic deletion'}</p>
+            <div className="rounded-card border border-surface-border bg-surface-card p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-brand-text">Profile Views</span>
+              <p className="mt-1 font-semibold text-surface-heading">{retention.profileViews || '30 days before automatic deletion'}</p>
             </div>
-            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-              <span className="text-xs font-semibold uppercase text-teal">Chat Sessions</span>
-              <p className="mt-1 font-semibold text-ink">{retention.chatSessions || '90 days for temporary support sessions'}</p>
+            <div className="rounded-card border border-surface-border bg-surface-card p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-brand-text">Chat Sessions</span>
+              <p className="mt-1 font-semibold text-surface-heading">{retention.chatSessions || '90 days for temporary support sessions'}</p>
             </div>
-            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-              <span className="text-xs font-semibold uppercase text-teal">Notifications</span>
-              <p className="mt-1 font-semibold text-ink">{retention.notifications || '60 days in user notification inbox'}</p>
+            <div className="rounded-card border border-surface-border bg-surface-card p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-brand-text">Notifications</span>
+              <p className="mt-1 font-semibold text-surface-heading">{retention.notifications || '60 days in user notification inbox'}</p>
             </div>
-            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-              <span className="text-xs font-semibold uppercase text-teal">Active Accounts</span>
-              <p className="mt-1 font-semibold text-ink">{retention.activeAccounts}</p>
+            <div className="rounded-card border border-surface-border bg-surface-card p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-brand-text">Active Accounts</span>
+              <p className="mt-1 font-semibold text-surface-heading">{retention.activeAccounts}</p>
             </div>
-            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-              <span className="text-xs font-semibold uppercase text-teal">Security &amp; Audit Logs</span>
-              <p className="mt-1 font-semibold text-ink">{retention.auditLogs}</p>
+            <div className="rounded-card border border-surface-border bg-surface-card p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-brand-text">Security &amp; Audit Logs</span>
+              <p className="mt-1 font-semibold text-surface-heading">{retention.auditLogs}</p>
             </div>
-            <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-              <span className="text-xs font-semibold uppercase text-teal">Impact Passport Records</span>
-              <p className="mt-1 font-semibold text-ink">{retention.passportRecords}</p>
+            <div className="rounded-card border border-surface-border bg-surface-card p-4 shadow-soft">
+              <span className="text-xs font-semibold uppercase text-brand-text">Impact Passport Records</span>
+              <p className="mt-1 font-semibold text-surface-heading">{retention.passportRecords}</p>
             </div>
           </div>
         </section>
@@ -263,8 +263,8 @@ export function PrivacyPage() {
         {/* Section 3: Profile Visibility & Organisation Disclosures */}
         <section aria-labelledby="privacy-section-3" className="space-y-4">
           <div className="flex items-center gap-2">
-            <Eye className="h-5 w-5 text-teal" aria-hidden="true" />
-            <h2 id="privacy-section-3" className="font-display text-xl font-bold text-ink">
+            <Eye className="h-5 w-5 text-brand-text" aria-hidden="true" />
+            <h2 id="privacy-section-3" className="font-display text-xl font-bold text-surface-heading">
               3. Profile-View Behaviour &amp; Visibility Controls
             </h2>
           </div>
@@ -276,16 +276,16 @@ export function PrivacyPage() {
           {/* Plain Language Organisation Disclosure Box */}
           <div
             data-testid="privacy-disclosure-box"
-            className="rounded-card border border-teal/20 bg-teal-soft/30 p-4 space-y-2 text-ink"
+            className="rounded-card border border-surface-border bg-brand-soft p-4 space-y-2 text-surface-heading"
           >
-            <div className="flex items-center gap-2 font-display text-sm font-bold text-teal">
+            <div className="flex items-center gap-2 font-display text-sm font-bold text-brand-text">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <span>Campus Organisation Visibility Transparency</span>
             </div>
-            <p className="text-xs text-[#4B5563] leading-relaxed">
+            <p className="text-xs text-[#4B5563] dark:text-surface-muted leading-relaxed">
               {disclosureText}
             </p>
-            <div className="pt-1 text-[11px] text-[#4B5563] italic">
+            <div className="pt-1 text-[11px] text-[#4B5563] dark:text-surface-muted italic">
               Matching algorithms strictly exclude protected attributes (gender, caste, religion, college year, grades) by design.
             </div>
           </div>
@@ -293,7 +293,7 @@ export function PrivacyPage() {
 
         {/* Section 4: Export and Deletion */}
         <section aria-labelledby="privacy-section-4" className="space-y-4">
-          <h2 id="privacy-section-4" className="font-display text-xl font-bold text-ink">
+          <h2 id="privacy-section-4" className="font-display text-xl font-bold text-surface-heading">
             4. How to Export or Delete Your Data
           </h2>
           <p>
@@ -301,10 +301,10 @@ export function PrivacyPage() {
           </p>
           <div className="grid gap-6 sm:grid-cols-2">
             {/* Export Card */}
-            <Card className="border-teal/15 bg-white p-5 space-y-3 shadow-soft flex flex-col justify-between">
+            <Card className="border-surface-border bg-surface-card p-5 space-y-3 shadow-soft flex flex-col justify-between">
               <div className="space-y-2">
-                <div className="flex items-center gap-2 font-display text-base font-bold text-ink">
-                  <Download className="h-4 w-4 text-teal" aria-hidden="true" />
+                <div className="flex items-center gap-2 font-display text-base font-bold text-surface-heading">
+                  <Download className="h-4 w-4 text-brand-text" aria-hidden="true" />
                   <span>Download My Data (JSON)</span>
                 </div>
                 <p className="text-xs text-surface-muted leading-relaxed">
@@ -326,7 +326,7 @@ export function PrivacyPage() {
                     Export My Data
                   </Button>
                 ) : (
-                  <Link to="/login" className="text-xs font-semibold text-teal hover:underline">
+                  <Link to="/login" className="text-xs font-semibold text-brand-text hover:underline">
                     Log in to download your data &rarr;
                   </Link>
                 )}
@@ -334,9 +334,9 @@ export function PrivacyPage() {
             </Card>
 
             {/* Deletion Card */}
-            <Card className="border-danger/20 bg-white p-5 space-y-3 shadow-soft flex flex-col justify-between">
+            <Card className="border-danger/20 bg-surface-card p-5 space-y-3 shadow-soft flex flex-col justify-between">
               <div className="space-y-2">
-                <div className="flex items-center gap-2 font-display text-base font-bold text-danger">
+                <div className="flex items-center gap-2 font-display text-base font-bold text-danger dark:text-red-400">
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                   <span>Delete My Account</span>
                 </div>
@@ -361,7 +361,7 @@ export function PrivacyPage() {
                     Delete Account
                   </Button>
                 ) : (
-                  <Link to="/login" className="text-xs font-semibold text-danger hover:underline">
+                  <Link to="/login" className="text-xs font-semibold text-danger dark:text-red-400 hover:underline">
                     Log in to manage account &rarr;
                   </Link>
                 )}
@@ -373,14 +373,14 @@ export function PrivacyPage() {
             Questions regarding data privacy? Contact our Data Protection Officer at{' '}
             <a
               href={`mailto:${siteConfig.contact.privacyEmail}`}
-              className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               {siteConfig.contact.privacyEmail}
             </a>{' '}
             or visit our{' '}
             <a
               href="/contact"
-              className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               Contact page
             </a>
@@ -401,7 +401,7 @@ export function PrivacyPage() {
         size="md"
       >
         <form onSubmit={handleDeleteSubmit} className="space-y-4">
-          <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger space-y-1">
+          <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger dark:text-red-400 space-y-1">
             <p className="font-bold">Warning: This action is permanent and cannot be undone.</p>
             <p>
               Your personal profile, contact information, and active application records will be deleted.
@@ -433,20 +433,20 @@ export function PrivacyPage() {
               required
               disabled={deleteAccountMutation.isPending}
             />
-            <p className="text-[11px] text-[#4B5563]">Must be capitalized &quot;DELETE&quot; to proceed.</p>
+            <p className="text-[11px] text-[#4B5563] dark:text-surface-muted">Must be capitalized &quot;DELETE&quot; to proceed.</p>
           </div>
 
           {deleteError && (
             <div
               role="alert"
-              className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center gap-2"
+              className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger dark:text-red-400 flex items-center gap-2"
             >
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{deleteError}</span>
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-teal/10">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-surface-border">
             <Button
               type="button"
               variant="outline"

@@ -34,7 +34,7 @@ export function StatCard({
         </span>
         {icon && (
           <div
-            className="bg-teal-soft/60 dark:bg-teal-soft/10 flex h-9 w-9 items-center justify-center rounded-chip text-teal dark:text-teal-soft"
+            className="bg-brand-soft dark:bg-teal-soft/10 flex h-9 w-9 items-center justify-center rounded-chip text-teal dark:text-teal-soft"
             aria-hidden="true"
           >
             {icon}
@@ -51,12 +51,12 @@ export function StatCard({
       {trend && (
         <div className="mt-2.5 flex items-center gap-1.5 text-xs">
           {trend.isPositive ? (
-            <span className="inline-flex items-center font-semibold text-leaf">
+            <span className="inline-flex items-center font-semibold text-[#15803d] dark:text-green-400">
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               <span>+{trend.value}</span>
             </span>
           ) : (
-            <span className="inline-flex items-center font-semibold text-danger">
+            <span className="inline-flex items-center font-semibold text-danger dark:text-red-400">
               <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
               <span>-{trend.value}</span>
             </span>

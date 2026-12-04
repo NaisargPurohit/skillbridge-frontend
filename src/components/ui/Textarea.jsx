@@ -44,11 +44,11 @@ export const Textarea = React.forwardRef(function Textarea(
   const isLight = variant === 'light';
 
   const labelClasses = isLight
-    ? 'text-sm font-medium text-ink'
+    ? 'text-sm font-medium text-ink dark:text-surface-heading'
     : 'text-sm font-medium text-sand';
 
   const textareaBaseClasses = isLight
-    ? 'w-full rounded-md border bg-white p-3 text-sm text-ink transition-colors duration-micro placeholder:text-[#52525B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 focus-visible:border-teal disabled:cursor-not-allowed disabled:bg-surface-border/40 disabled:text-surface-muted [color-scheme:light]'
+    ? 'w-full rounded-md border bg-white dark:bg-surface-card p-3 text-sm text-ink dark:text-surface-text transition-colors duration-micro placeholder:text-[#52525B] dark:placeholder:text-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 focus-visible:border-teal disabled:cursor-not-allowed disabled:bg-surface-border/40 disabled:text-surface-muted [color-scheme:light] dark:[color-scheme:dark]'
     : 'w-full rounded-md border bg-[#132B29] p-3 text-sm text-sand transition-colors duration-micro placeholder:text-sand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-soft focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-surface-border/40 disabled:text-sand/40 border-teal-soft/20 [color-scheme:dark]';
 
   const borderClasses = error
@@ -66,7 +66,7 @@ export const Textarea = React.forwardRef(function Textarea(
           <label htmlFor={id} className={`mb-1.5 block ${labelClasses}`}>
             {label}
             {required && (
-              <span className="ml-1 font-bold text-danger" aria-hidden="true">
+              <span className="ml-1 font-bold text-danger dark:text-red-400" aria-hidden="true">
                 *
               </span>
             )}
@@ -95,7 +95,7 @@ export const Textarea = React.forwardRef(function Textarea(
       />
 
       {error && (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-danger">
+        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-danger dark:text-red-400">
           {error}
         </p>
       )}

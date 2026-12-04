@@ -14,7 +14,7 @@ import { useSceneMedia } from '../../lib/assets/useSceneMedia.js';
  * - Under prefers-reduced-motion: calls buildStatic(ctx) (or leaves final layout) and does NOT pin.
  * - Does not trap focus.
  */
-export function Scene({ scene, children }) {
+export function Scene({ scene, children, ...componentProps }) {
   const rootRef = useRef(null);
   const { reduced, isMobile } = useMotion();
   const media = useSceneMedia(scene.manifestId || scene.id);
@@ -99,7 +99,7 @@ export function Scene({ scene, children }) {
       className="scene-wrapper relative w-full"
     >
       {Component ? (
-        <Component scene={scene} isMobile={isMobile} reduced={reduced} />
+        <Component scene={scene} isMobile={isMobile} reduced={reduced} {...componentProps} />
       ) : (
         children
       )}

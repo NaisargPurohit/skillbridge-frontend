@@ -30,7 +30,7 @@ export function updateBackStarsDOM(container, count) {
  * ReviewScene (S6) - Both sides review. Neither sees first.
  *
  * Implements the double-blind two-way feedback reveal:
- * - Left & Right review cards ('Asha reviews the club' & 'The club reviews Asha').
+ * - Left & Right review cards ('Pragati reviews the club' & 'The club reviews Pragati').
  * - Face down initially with lock icon, 'Hidden until both are in', and placeholder dashes.
  * - Progress indication stars fill on hidden backs.
  * - 'Both submitted' badge confirms mutual completion.
@@ -123,7 +123,7 @@ export function ReviewScene({ scene }) {
 
         {/* 3. Two Review Cards Container (Side by side on desktop, stacked on mobile) */}
         <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-          {/* Card 1: Asha reviews the club */}
+          {/* Card 1: Pragati reviews the club */}
           <div
             data-testid="review-card-container-0"
             className="review-card-container-left [perspective:1000px] relative w-full h-[400px] sm:h-[420px]"
@@ -156,7 +156,7 @@ export function ReviewScene({ scene }) {
                     </span>
                   </div>
                   <h3 className="font-display mt-3 text-xl font-bold text-sand">
-                    Asha reviews the club
+                    Pragati reviews the club
                   </h3>
                   <p className="text-xs text-sand/70">Campus Organisation: Eco-Club Lead</p>
                 </div>
@@ -176,9 +176,9 @@ export function ReviewScene({ scene }) {
                   {/* Submission Progress Stars (Visual indication only, no readable content) */}
                   <div
                     role="img"
-                    data-testid="back-stars-asha"
+                    data-testid="back-stars-pragati"
                     aria-label="Submission progress: 0 of 5 steps completed"
-                    className="back-stars-asha mt-3 inline-flex items-center gap-1.5"
+                    className="back-stars-pragati mt-3 inline-flex items-center gap-1.5"
                   >
                     {[1, 2, 3, 4, 5].map((s) => (
                       <svg
@@ -229,18 +229,18 @@ export function ReviewScene({ scene }) {
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
                       <span className="text-amber">★</span>
-                      <span data-testid="overall-rating-asha">5.0</span>
+                      <span data-testid="overall-rating-pragati">5.0</span>
                     </span>
                   </div>
                   <h3 className="font-display mt-3 text-xl font-bold text-sand">
-                    Asha reviews the club
+                    Pragati reviews the club
                   </h3>
                   <p className="text-xs text-sand/70">Campus Organisation: Eco-Club</p>
                 </div>
 
                 {/* Criteria Breakdown */}
                 <div
-                  data-testid="ratings-asha"
+                  data-testid="ratings-pragati"
                   className="my-auto space-y-3 py-2"
                 >
                   <div className="flex items-center justify-between">
@@ -291,7 +291,7 @@ export function ReviewScene({ scene }) {
             </div>
           </div>
 
-          {/* Card 2: The club reviews Asha */}
+          {/* Card 2: The club reviews Pragati */}
           <div
             data-testid="review-card-container-1"
             className="review-card-container-right [perspective:1000px] relative w-full h-[400px] sm:h-[420px]"
@@ -324,7 +324,7 @@ export function ReviewScene({ scene }) {
                     </span>
                   </div>
                   <h3 className="font-display mt-3 text-xl font-bold text-sand">
-                    The club reviews Asha
+                    The club reviews Pragati
                   </h3>
                   <p className="text-xs text-sand/70">Verified Student: Designer</p>
                 </div>
@@ -401,9 +401,9 @@ export function ReviewScene({ scene }) {
                     </span>
                   </div>
                   <h3 className="font-display mt-3 text-xl font-bold text-sand">
-                    The club reviews Asha
+                    The club reviews Pragati
                   </h3>
-                  <p className="text-xs text-sand/70">Student Contributor: Asha Patel</p>
+                  <p className="text-xs text-sand/70">Student Contributor: Pragati Patel</p>
                 </div>
 
                 {/* Criteria Breakdown */}
@@ -508,7 +508,7 @@ export function build(ctx) {
   const frontFaces = q('.review-card-front');
   const bothSubmittedBadge = q('.both-submitted-badge')[0];
   const coinPop = q('.review-coin-pop')[0];
-  const backStarsAshaEl = q('.back-stars-asha')[0];
+  const backStarsPragatiEl = q('.back-stars-pragati')[0];
   const backStarsClubEl = q('.back-stars-club')[0];
 
   // Set initial states via GSAP
@@ -546,15 +546,15 @@ export function build(ctx) {
   }
 
   // 2. Stars fill in on each hidden back (0.20 -> 0.45)
-  const starProxy = { asha: 0, club: 0 };
+  const starProxy = { pragati: 0, club: 0 };
   timeline.to(
     starProxy,
     {
-      asha: 5,
+      pragati: 5,
       duration: 0.20,
       ease: 'none',
       onUpdate: () => {
-        updateBackStarsDOM(backStarsAshaEl, Math.min(5, Math.floor(starProxy.asha + 0.1)));
+        updateBackStarsDOM(backStarsPragatiEl, Math.min(5, Math.floor(starProxy.pragati + 0.1)));
       },
     },
     0.20
@@ -672,7 +672,7 @@ export function buildStatic(ctx) {
   const frontFaces = q('.review-card-front');
   const bothSubmittedBadge = q('.both-submitted-badge')[0];
   const coinPop = q('.review-coin-pop')[0];
-  const backStarsAshaEl = q('.back-stars-asha')[0];
+  const backStarsPragatiEl = q('.back-stars-pragati')[0];
   const backStarsClubEl = q('.back-stars-club')[0];
 
   // Cards positioned at normal coordinates and full opacity
@@ -707,7 +707,7 @@ export function buildStatic(ctx) {
   }
 
   // Submission progress stars complete
-  updateBackStarsDOM(backStarsAshaEl, 5);
+  updateBackStarsDOM(backStarsPragatiEl, 5);
   updateBackStarsDOM(backStarsClubEl, 5);
 }
 

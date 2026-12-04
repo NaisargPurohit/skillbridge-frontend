@@ -45,11 +45,11 @@ export const Select = React.forwardRef(function Select(
   const isLight = variant === 'light';
 
   const labelClasses = isLight
-    ? 'text-sm font-medium text-ink'
+    ? 'text-sm font-medium text-ink dark:text-surface-heading'
     : 'text-sm font-medium text-sand';
 
   const selectBaseClasses = isLight
-    ? 'min-h-[44px] w-full appearance-none rounded-md border bg-white px-3.5 py-2 pr-10 text-sm text-ink transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 focus-visible:border-teal disabled:cursor-not-allowed disabled:bg-surface-border/40 disabled:text-surface-muted [color-scheme:light]'
+    ? 'min-h-[44px] w-full appearance-none rounded-md border bg-white dark:bg-surface-card px-3.5 py-2 pr-10 text-sm text-ink dark:text-surface-text transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 focus-visible:border-teal disabled:cursor-not-allowed disabled:bg-surface-border/40 disabled:text-surface-muted [color-scheme:light] dark:[color-scheme:dark]'
     : 'min-h-[44px] w-full appearance-none rounded-md border bg-[#132B29] px-3.5 py-2 pr-10 text-sm text-sand transition-colors duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-soft focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-surface-border/40 disabled:text-sand/40 border-teal-soft/20 [color-scheme:dark]';
 
   const borderClasses = error
@@ -67,7 +67,7 @@ export const Select = React.forwardRef(function Select(
         <label htmlFor={id} className={`mb-1.5 block ${labelClasses}`}>
           {label}
           {required && (
-            <span className="ml-1 font-bold text-danger" aria-hidden="true">
+            <span className="ml-1 font-bold text-danger dark:text-red-400" aria-hidden="true">
               *
             </span>
           )}
@@ -105,7 +105,7 @@ export const Select = React.forwardRef(function Select(
       </div>
 
       {error && (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-danger">
+        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-danger dark:text-red-400">
           {error}
         </p>
       )}

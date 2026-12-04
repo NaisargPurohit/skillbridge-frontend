@@ -4,7 +4,8 @@ import { ChatMessage } from './ChatMessage.jsx';
 import { sendChatMessage, clearChatSession, getChatSession } from '../api/chatApi.js';
 import { getChatSessionId, setChatSessionId, resetChatSessionId } from '../utils/session.js';
 import { AuthContext } from '../../auth/AuthContext.jsx';
-import { MessageSquare, X, Send, RotateCcw, Sparkles, Bot } from 'lucide-react';
+import { X, Send, RotateCcw, Sparkles, Bot } from 'lucide-react';
+import styles from './ChatLauncher.module.css';
 
 const SUGGESTED_QUESTIONS = [
   'How do SkillCoins work?',
@@ -250,7 +251,7 @@ export function ChatWidget() {
 
   return (
     <>
-      {/* Floating Trigger Button */}
+      {/* Floating Trigger Button (From Uiverse.io by vinodjangid07) */}
       <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
         <button
           ref={floatingBtnRef}
@@ -259,12 +260,25 @@ export function ChatWidget() {
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((prev) => !prev)}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-teal text-white shadow-soft transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-95 sm:h-14 sm:w-14"
+          className={styles.launcher}
         >
           {isOpen ? (
-            <X className="h-6 w-6" aria-hidden="true" />
+            <X className={`h-6 w-6 text-white ${styles.icon}`} aria-hidden="true" />
           ) : (
-            <MessageSquare className="h-6 w-6" aria-hidden="true" />
+            <svg
+              height="1.6em"
+              fill="white"
+              viewBox="0 0 1000 1000"
+              aria-hidden="true"
+              className={styles.icon}
+            >
+              <path d="M881.1,720.5H434.7L173.3,941V720.5h-54.4C58.8,720.5,10,671.1,10,610.2v-441C10,108.4,58.8,59,118.9,59h762.2C941.2,59,990,108.4,990,169.3v441C990,671.1,941.2,720.5,881.1,720.5L881.1,720.5z M935.6,169.3c0-30.4-24.4-55.2-54.5-55.2H118.9c-30.1,0-54.5,24.7-54.5,55.2v441c0,30.4,24.4,55.1,54.5,55.1h54.4h54.4v110.3l163.3-110.2H500h381.1c30.1,0,54.5-24.7,54.5-55.1V169.3L935.6,169.3z M717.8,444.8c-30.1,0-54.4-24.7-54.4-55.1c0-30.4,24.3-55.2,54.4-55.2c30.1,0,54.5,24.7,54.5,55.2C772.2,420.2,747.8,444.8,717.8,444.8L717.8,444.8z M500,444.8c-30.1,0-54.4-24.7-54.4-55.1c0-30.4,24.3-55.2,54.4-55.2c30.1,0,54.4,24.7,54.4,55.2C554.4,420.2,530.1,444.8,500,444.8L500,444.8z M282.2,444.8c-30.1,0-54.5-24.7-54.5-55.1c0-30.4,24.4-55.2,54.5-55.2c30.1,0,54.4,24.7,54.4,55.2C336.7,420.2,312.3,444.8,282.2,444.8L282.2,444.8z" />
+            </svg>
+          )}
+          {!isOpen && (
+            <span className={styles.tooltip} aria-hidden="true">
+              Chat
+            </span>
           )}
         </button>
       </div>
@@ -275,16 +289,16 @@ export function ChatWidget() {
           aria-labelledby="chat-widget-title"
           aria-label="SkillBridge Help Chat"
           data-testid="chat-panel"
-          className="border-teal/20 shadow-elevated animate-fade-in fixed bottom-20 right-12 z-40 flex h-[min(480px,calc(100dvh-6rem))] max-h-[calc(100dvh-5.5rem)] w-[320px] max-w-[calc(100vw-3.75rem)] flex-col overflow-hidden rounded-card border bg-sand text-ink sm:bottom-24 sm:right-6 sm:h-[min(540px,calc(100dvh-7rem))] sm:w-[380px]"
+          className="border-surface-border shadow-elevated animate-fade-in fixed bottom-20 right-12 z-40 flex h-[min(480px,calc(100dvh-6rem))] max-h-[calc(100dvh-5.5rem)] w-[320px] max-w-[calc(100vw-3.75rem)] flex-col overflow-hidden rounded-card border bg-surface-page text-surface-text sm:bottom-24 sm:right-6 sm:h-[min(540px,calc(100dvh-7rem))] sm:w-[380px]"
         >
           {/* Header */}
-          <header className="border-teal/15 flex shrink-0 items-center justify-between border-b bg-white px-4 py-3">
+          <header className="border-surface-border flex shrink-0 items-center justify-between border-b bg-surface-card px-4 py-3">
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-chip bg-teal-soft text-teal">
+              <div className="flex h-8 w-8 items-center justify-center rounded-chip bg-brand-soft text-brand-text">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
               </div>
               <div>
-                <h2 id="chat-widget-title" className="font-display text-sm font-bold text-ink">
+                <h2 id="chat-widget-title" className="font-display text-sm font-bold text-surface-heading">
                   SkillBridge Help
                 </h2>
                 <span className="text-[10px] text-surface-muted">Instant campus answers</span>
@@ -314,7 +328,7 @@ export function ChatWidget() {
 
           {/* Suggested Questions (only if short message list) */}
           {messages.length <= 2 && (
-            <div className="border-teal/10 shrink-0 border-b bg-white/50 px-3 py-2">
+            <div className="border-surface-border shrink-0 border-b bg-surface-card/50 px-3 py-2">
               <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-surface-muted">
                 Suggested Questions
               </span>
@@ -325,7 +339,7 @@ export function ChatWidget() {
                     type="button"
                     onClick={() => handleSendMessage(q)}
                     disabled={isSending}
-                    className="border-teal/20 rounded-chip border bg-white px-2.5 py-1 text-[11px] font-medium text-ink transition-colors hover:bg-teal-soft hover:text-teal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal disabled:opacity-50"
+                    className="border-surface-border rounded-chip border bg-surface-card px-2.5 py-1 text-[11px] font-medium text-surface-heading transition-colors hover:bg-teal-soft hover:text-teal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal disabled:opacity-50"
                   >
                     {q}
                   </button>
@@ -358,7 +372,7 @@ export function ChatWidget() {
                 <div className="flex h-4 w-4 items-center justify-center rounded-full bg-teal text-white">
                   <Bot className="h-2.5 w-2.5" aria-hidden="true" />
                 </div>
-                <div className="border-teal/15 flex items-center gap-1 rounded-card border bg-white px-3 py-2 shadow-soft">
+                <div className="border-surface-border flex items-center gap-1 rounded-card border bg-surface-card px-3 py-2 shadow-soft">
                   <span
                     className="h-1.5 w-1.5 animate-bounce rounded-full bg-teal"
                     style={{ animationDelay: '0ms' }}
@@ -379,11 +393,11 @@ export function ChatWidget() {
           </div>
 
           {/* Disclaimer Note */}
-          <div className="border-teal/10 shrink-0 border-t bg-white/70 px-3 py-1.5 text-center text-[10px] leading-tight text-surface-muted">
+          <div className="border-surface-border shrink-0 border-t bg-surface-card/70 px-3 py-1.5 text-center text-[10px] leading-tight text-surface-muted">
             <span>AI can make mistakes. Check important details in the </span>
             <Link
               to="/faq"
-              className="hover:text-teal/80 font-semibold text-teal underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+              className="hover:text-teal/80 font-semibold text-brand-text underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
             >
               FAQ
             </Link>
@@ -396,7 +410,7 @@ export function ChatWidget() {
               e.preventDefault();
               handleSendMessage();
             }}
-            className="border-teal/15 shrink-0 space-y-2 border-t bg-white p-3"
+            className="border-surface-border shrink-0 space-y-2 border-t bg-surface-card p-3"
           >
             <div className="relative">
               <label htmlFor="chat-message-input" className="sr-only">
@@ -417,7 +431,7 @@ export function ChatWidget() {
                 maxLength={500}
                 placeholder="Ask about tasks, SkillCoins, or verification..."
                 rows={2}
-                className="border-teal/20 bg-sand/30 w-full resize-none rounded-card border p-2.5 text-xs text-ink placeholder:text-surface-muted focus:border-teal focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal disabled:opacity-50 sm:text-sm"
+                className="border-surface-border bg-surface-mutedBg w-full resize-none rounded-card border p-2.5 text-xs text-surface-heading placeholder:text-surface-muted focus:border-teal focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal disabled:opacity-50 sm:text-sm"
               />
             </div>
 

@@ -148,17 +148,17 @@ export function PassportPage() {
           <Skeleton className="h-6 w-36" />
           <Skeleton className="h-9 w-32" />
         </div>
-        <div className="rounded-card border border-teal/15 bg-ink p-6 space-y-6">
+        <div className="rounded-card border border-surface-border bg-ink p-6 space-y-6">
           <div className="flex items-center gap-4">
-            <Skeleton className="h-16 w-16 rounded-chip bg-sand/20" />
+            <Skeleton className="h-16 w-16 rounded-chip bg-surface-mutedBg" />
             <div className="space-y-2 flex-1">
-              <Skeleton className="h-6 w-48 bg-sand/20" />
+              <Skeleton className="h-6 w-48 bg-surface-mutedBg" />
               <Skeleton className="h-4 w-64 bg-sand/15" />
             </div>
           </div>
-          <Skeleton className="h-20 w-full rounded-md bg-sand/10" />
-          <Skeleton className="h-32 w-full rounded-md bg-sand/10" />
-          <Skeleton className="h-20 w-full rounded-md bg-sand/10" />
+          <Skeleton className="h-20 w-full rounded-md bg-surface-mutedBg" />
+          <Skeleton className="h-32 w-full rounded-md bg-surface-mutedBg" />
+          <Skeleton className="h-20 w-full rounded-md bg-surface-mutedBg" />
         </div>
       </div>
     );
@@ -171,11 +171,11 @@ export function PassportPage() {
         data-testid="passport-private-visitor"
         className="mx-auto max-w-lg py-16 px-4 text-center space-y-5"
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sand/60 text-surface-muted border border-teal/15">
-          <Lock className="h-7 w-7 text-ink" aria-hidden="true" />
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-surface-mutedBg text-surface-muted border border-surface-border">
+          <Lock className="h-7 w-7 text-surface-heading" aria-hidden="true" />
         </div>
         <div>
-          <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold text-surface-heading sm:text-3xl">
             This Passport is Private
           </h1>
           <p className="font-body text-sm text-surface-muted mt-2 leading-relaxed">
@@ -200,11 +200,11 @@ export function PassportPage() {
         data-testid="passport-not-found"
         className="mx-auto max-w-lg py-16 px-4 text-center space-y-5"
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-danger/10 text-danger border border-danger/20">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-danger/10 text-danger dark:text-red-400 border border-danger/20">
           <AlertTriangle className="h-7 w-7" aria-hidden="true" />
         </div>
         <div>
-          <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold text-surface-heading sm:text-3xl">
             Impact Passport Not Found
           </h1>
           <p className="font-body text-sm text-surface-muted mt-2 leading-relaxed">
@@ -249,12 +249,12 @@ export function PassportPage() {
         <div>
           <Link
             to={isOwner ? '/dashboard' : '/tasks'}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline mb-1"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline mb-1"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{isOwner ? 'Back to Dashboard' : 'Explore Tasks'}</span>
           </Link>
-          <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold text-surface-heading sm:text-3xl">
             {isOwner ? 'My Impact Passport' : `${passport.student?.name}'s Impact Passport`}
           </h1>
           <p className="font-body text-xs text-surface-muted mt-0.5">
@@ -275,7 +275,7 @@ export function PassportPage() {
                 isCopied ? (
                   <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                 ) : (
-                  <Share2 className="h-4 w-4 text-teal" aria-hidden="true" />
+                  <Share2 className="h-4 w-4 text-brand-text" aria-hidden="true" />
                 )
               }
               aria-label={isCopied ? 'Link Copied - public passport URL' : 'Copy Link - public passport URL'}
@@ -291,7 +291,7 @@ export function PassportPage() {
             size="sm"
             onClick={handleDownloadPdf}
             disabled={isDownloading}
-            leftIcon={<Download className="h-4 w-4 text-teal" aria-hidden="true" />}
+            leftIcon={<Download className="h-4 w-4 text-brand-text" aria-hidden="true" />}
             aria-label={isDownloading ? 'Downloading - verified Impact Passport PDF' : 'Download PDF - verified Impact Passport'}
           >
             {isDownloading ? 'Downloading...' : 'Download PDF'}
@@ -315,20 +315,20 @@ export function PassportPage() {
       {!passport.isPublic && isOwner && (
         <div
           data-testid="passport-private-banner"
-          className="passport-private-alert no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-card border border-amber/30 bg-amber/10 p-4 text-xs text-ink"
+          className="passport-private-alert no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-card border border-amber/30 bg-amber/10 p-4 text-xs text-surface-heading"
         >
           <div className="flex items-start gap-2.5">
             <Lock className="h-4 w-4 text-amber shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <p className="font-bold text-[#92400E]">Your Impact Passport is Private</p>
-              <p className="text-[#92400E] mt-0.5">
+              <p className="font-bold text-[#92400E] dark:text-[#FCD34D]">Your Impact Passport is Private</p>
+              <p className="text-[#92400E] dark:text-[#FCD34D] mt-0.5">
                 Only you can view this certificate. External visitors cannot access this link unless made public.
               </p>
             </div>
           </div>
           <Link
             to="/profile#privacy"
-            className="inline-flex items-center gap-1.5 font-semibold text-teal hover:underline shrink-0"
+            className="inline-flex items-center gap-1.5 font-semibold text-brand-text hover:underline shrink-0"
           >
             <span>Change Privacy in Profile</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

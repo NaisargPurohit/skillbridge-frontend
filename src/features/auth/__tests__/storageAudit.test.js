@@ -34,6 +34,10 @@ describe('Storage Audit (Security Architecture Rule)', () => {
       .normalize('src/features/chat/utils/session.js')
       .replace(/\\/g, '/');
 
+    const allowedThemeFile = path
+      .normalize('src/lib/theme/ThemeContext.jsx')
+      .replace(/\\/g, '/');
+
     for (const filePath of sourceFiles) {
       const relativePath = path.relative(srcDir, filePath).replace(/\\/g, '/');
       const normalizedPath = `src/${relativePath}`;
@@ -60,14 +64,21 @@ describe('Storage Audit (Security Architecture Rule)', () => {
         // Strip line comments (handling both CRLF and LF)
         const cleanLine = line.replace(/\r/g, '').replace(/\/\/.*$/, '').trim();
 
-        // Check for localStorage in any file
+        // Check for localStorage in any file other than the allowlisted non-identifying theme preference file
         if (/\b(?:window\.)?localStorage\b/.test(cleanLine)) {
-          violations.push({
-            file: normalizedPath,
-            line: index + 1,
-            snippet: cleanLine,
-            type: 'localStorage (strictly forbidden across entire application)',
-          });
+          const isAllowedThemeStorage =
+            normalizedPath === allowedThemeFile &&
+            (!cleanLine.includes('getItem') && !cleanLine.includes('setItem')
+              ? true
+              : cleanLine.includes('THEME_STORAGE_KEY'));
+          if (!isAllowedThemeStorage) {
+            violations.push({
+              file: normalizedPath,
+              line: index + 1,
+              snippet: cleanLine,
+              type: 'localStorage (only permitted for non-identifying sb_theme in ThemeContext.jsx)',
+            });
+          }
         }
 
         // Check for sessionStorage in any file other than allowed chat session utility

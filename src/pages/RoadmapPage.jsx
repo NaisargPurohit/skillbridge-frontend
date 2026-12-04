@@ -108,7 +108,7 @@ export function RoadmapPage() {
       {/* Page Header with single visible h1 */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
             Skill-Gap Roadmap &amp; Career Milestones
           </h1>
           <p className="font-body text-xs text-surface-muted sm:text-sm">
@@ -120,7 +120,7 @@ export function RoadmapPage() {
         <div>
           {isPremium ? (
             <Badge variant="teal" size="lg">
-              <Sparkles className="mr-1 h-3.5 w-3.5 text-teal" />
+              <Sparkles className="mr-1 h-3.5 w-3.5 text-brand-text" />
               Full Roadmap Active
             </Badge>
           ) : (
@@ -132,7 +132,7 @@ export function RoadmapPage() {
       </div>
 
       {/* Role Selector Card */}
-      <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft space-y-4">
+      <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="w-full sm:w-80">
             <Select
@@ -145,12 +145,12 @@ export function RoadmapPage() {
             />
           </div>
 
-          <div className="flex items-center gap-3 rounded-card border border-teal/20 bg-sand/60 px-4 py-2.5">
+          <div className="flex items-center gap-3 rounded-card border border-surface-border bg-surface-mutedBg px-4 py-2.5">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-surface-muted">
                 Role Readiness Score
               </span>
-              <p className="font-display text-xl font-bold text-ink">
+              <p className="font-display text-xl font-bold text-surface-heading">
                 {isLoading ? '...' : `${roadmap.readinessScore}% Match`}
               </p>
             </div>
@@ -172,7 +172,7 @@ export function RoadmapPage() {
           role="alert"
           className="border-danger/25 bg-danger/5 rounded-card border p-6 text-center"
         >
-          <p className="font-body text-sm font-medium text-danger">
+          <p className="font-body text-sm font-medium text-danger dark:text-red-400">
             {error?.message || 'Failed to load skill-gap roadmap.'}
           </p>
           <Button
@@ -200,10 +200,10 @@ export function RoadmapPage() {
             {/* Skills Comparison: Acquired vs Gap */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {/* Acquired Skills Card */}
-              <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft space-y-3">
+              <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-3">
                 <div className="flex items-center gap-2 border-b border-surface-border/60 pb-2">
-                  <CheckCircle2 className="h-4 w-4 text-leaf" />
-                  <h2 className="font-display text-sm font-bold text-ink">
+                  <CheckCircle2 className="h-4 w-4 text-[#15803d] dark:text-green-400" />
+                  <h2 className="font-display text-sm font-bold text-surface-heading">
                     Verified Acquired Skills ({roadmap.acquiredSkills.length})
                   </h2>
                 </div>
@@ -211,9 +211,9 @@ export function RoadmapPage() {
                   {roadmap.acquiredSkills.map((s) => (
                     <li
                       key={s.name}
-                      className="flex items-center justify-between rounded-lg bg-sand/50 p-2.5"
+                      className="flex items-center justify-between rounded-lg bg-surface-mutedBg p-2.5"
                     >
-                      <span className="font-semibold text-ink">{s.name}</span>
+                      <span className="font-semibold text-surface-heading">{s.name}</span>
                       <Badge variant="leaf" size="sm">
                         Level {s.currentLevel} (Ready)
                       </Badge>
@@ -223,10 +223,10 @@ export function RoadmapPage() {
               </div>
 
               {/* Identified Gap Skills Card */}
-              <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft space-y-3">
+              <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-3">
                 <div className="flex items-center gap-2 border-b border-surface-border/60 pb-2">
                   <AlertTriangle className="h-4 w-4 text-amber-600" />
-                  <h2 className="font-display text-sm font-bold text-ink">
+                  <h2 className="font-display text-sm font-bold text-surface-heading">
                     Target Gap Skills ({roadmap.gapSkills.length})
                   </h2>
                 </div>
@@ -237,7 +237,7 @@ export function RoadmapPage() {
                       className="flex items-center justify-between rounded-lg bg-amber/5 border border-amber/20 p-2.5"
                     >
                       <div>
-                        <span className="font-semibold text-ink">{s.name}</span>
+                        <span className="font-semibold text-surface-heading">{s.name}</span>
                         <p className="text-[11px] text-surface-muted">
                           Needs Level {s.targetLevel} &bull; Priority: {s.priority}
                         </p>
@@ -252,10 +252,10 @@ export function RoadmapPage() {
             </div>
 
             {/* Career Milestone Steps */}
-            <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft space-y-4">
+            <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-4">
               <div className="flex items-center gap-2 border-b border-surface-border/60 pb-2">
-                <Milestone className="h-4 w-4 text-teal" />
-                <h2 className="font-display text-base font-bold text-ink">
+                <Milestone className="h-4 w-4 text-brand-text" />
+                <h2 className="font-display text-base font-bold text-surface-heading">
                   Actionable Milestone Steps
                 </h2>
               </div>
@@ -264,13 +264,13 @@ export function RoadmapPage() {
                 {roadmap.milestones.map((m) => (
                   <div
                     key={m.step}
-                    className="flex items-start gap-3 rounded-lg border border-surface-border/80 p-3.5 transition-colors hover:bg-sand/30"
+                    className="flex items-start gap-3 rounded-lg border border-surface-border/80 p-3.5 transition-colors hover:bg-surface-mutedBg"
                   >
                     <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal text-sand text-xs font-bold">
                       {m.step}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-sm font-bold text-ink">{m.title}</h3>
+                      <h3 className="text-sm font-bold text-surface-heading">{m.title}</h3>
                       <p className="mt-0.5 text-xs text-surface-muted leading-relaxed">
                         {m.description}
                       </p>
@@ -281,15 +281,15 @@ export function RoadmapPage() {
             </div>
 
             {/* Recommended Campus Tasks to Close Gaps */}
-            <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft space-y-4">
+            <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-4">
               <div className="flex items-center justify-between border-b border-surface-border/60 pb-2">
                 <div className="flex items-center gap-2">
                   <Award className="h-4 w-4 text-amber-600" />
-                  <h2 className="font-display text-base font-bold text-ink">
+                  <h2 className="font-display text-base font-bold text-surface-heading">
                     Recommended Campus Tasks to Close Gaps
                   </h2>
                 </div>
-                <Link to="/tasks" className="text-xs font-semibold text-teal hover:underline">
+                <Link to="/tasks" className="text-xs font-semibold text-brand-text hover:underline">
                   Browse all tasks &rarr;
                 </Link>
               </div>
@@ -298,7 +298,7 @@ export function RoadmapPage() {
                 {roadmap.recommendedTasks.map((t) => (
                   <div
                     key={t.id}
-                    className="flex flex-col justify-between rounded-lg border border-teal/20 bg-sand/30 p-4 transition-all hover:border-teal hover:shadow-soft"
+                    className="flex flex-col justify-between rounded-lg border border-surface-border bg-surface-mutedBg p-4 transition-all hover:border-teal hover:shadow-soft"
                   >
                     <div>
                       <div className="flex items-center justify-between text-xs text-surface-muted">
@@ -307,16 +307,16 @@ export function RoadmapPage() {
                           +{t.reward} coins
                         </Badge>
                       </div>
-                      <h3 className="mt-1.5 font-display text-sm font-bold text-ink leading-snug">
+                      <h3 className="mt-1.5 font-display text-sm font-bold text-surface-heading leading-snug">
                         {t.title}
                       </h3>
-                      <p className="mt-1 text-xs text-teal font-medium">
+                      <p className="mt-1 text-xs text-brand-text font-medium">
                         Targeting: {t.missingSkillTargeted}
                       </p>
                     </div>
 
                     <div className="mt-3 pt-2 border-t border-surface-border/60">
-                      <Link to="/tasks" className="inline-flex items-center gap-1 text-xs font-bold text-teal hover:underline">
+                      <Link to="/tasks" className="inline-flex items-center gap-1 text-xs font-bold text-brand-text hover:underline">
                         <span>View task requirements</span>
                         <ArrowRight className="h-3 w-3" />
                       </Link>

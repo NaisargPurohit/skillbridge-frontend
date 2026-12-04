@@ -82,12 +82,12 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-8 sm:py-12">
-      <div className="w-full max-w-md rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
+      <div className="w-full max-w-md rounded-card border border-surface-border bg-surface-card p-6 shadow-soft sm:p-8">
         <div className="mb-6 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-chip bg-teal text-sand shadow-soft">
             <Sparkles className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading">
             Welcome back to SkillBridge
           </h1>
           <p className="mt-1.5 font-body text-sm text-surface-muted">
@@ -98,7 +98,7 @@ export function LoginPage() {
         {formError && (
           <div
             role="alert"
-            className="mb-4 flex items-center gap-2 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger"
+            className="mb-4 flex items-center gap-2 rounded-card border border-danger/30 bg-danger/10 p-3 text-xs font-medium text-danger dark:text-red-400"
           >
             <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{formError}</span>
@@ -129,7 +129,7 @@ export function LoginPage() {
             rightLabel={
               <Link
                 to="/forgot-password"
-                className="text-xs font-medium text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                className="text-xs font-medium text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
               >
                 Forgot password?
               </Link>
@@ -154,7 +154,7 @@ export function LoginPage() {
         {/* Quick Test Demo Role Buttons - dev or demo mode */}
         {(import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true') ||
         import.meta.env.VITE_DEMO_MODE === 'true' ? (
-          <div className="mt-6 border-t border-teal/10 pt-4" data-testid="quick-sign-in-section">
+          <div className="mt-6 border-t border-surface-border pt-4" data-testid="quick-sign-in-section">
             <p className="mb-2.5 text-center text-xs font-semibold uppercase tracking-wider text-surface-muted">
               Quick Sign In ({import.meta.env.VITE_DEMO_MODE === 'true' ? 'Demo Mode' : 'Mock Mode'})
             </p>
@@ -162,25 +162,25 @@ export function LoginPage() {
               <button
                 type="button"
                 onClick={() => handleQuickLogin('student@skillbridge.edu')}
-                className="flex flex-col items-center rounded-card border border-teal/20 bg-sand p-2 text-center text-xs font-medium text-ink transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="flex flex-col items-center rounded-card border border-surface-border bg-surface-page p-2 text-center text-xs font-medium text-surface-heading transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
-                <GraduationCap className="mb-1 h-4 w-4 text-teal" aria-hidden="true" />
+                <GraduationCap className="mb-1 h-4 w-4 text-brand-text" aria-hidden="true" />
                 <span>Student</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickLogin('requester@skillbridge.edu')}
-                className="flex flex-col items-center rounded-card border border-teal/20 bg-sand p-2 text-center text-xs font-medium text-ink transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="flex flex-col items-center rounded-card border border-surface-border bg-surface-page p-2 text-center text-xs font-medium text-surface-heading transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
-                <Briefcase className="mb-1 h-4 w-4 text-[#B45309]" aria-hidden="true" />
+                <Briefcase className="mb-1 h-4 w-4 text-[#92400E] dark:text-[#FCD34D]" aria-hidden="true" />
                 <span>Requester</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickLogin('admin@skillbridge.edu')}
-                className="flex flex-col items-center rounded-card border border-teal/20 bg-sand p-2 text-center text-xs font-medium text-ink transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="flex flex-col items-center rounded-card border border-surface-border bg-surface-page p-2 text-center text-xs font-medium text-surface-heading transition-colors hover:border-teal hover:bg-teal-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
-                <Shield className="mb-1 h-4 w-4 text-leaf" aria-hidden="true" />
+                <Shield className="mb-1 h-4 w-4 text-[#15803d] dark:text-green-400" aria-hidden="true" />
                 <span>Admin</span>
               </button>
             </div>
@@ -191,7 +191,7 @@ export function LoginPage() {
           Don&apos;t have an account yet?{' '}
           <Link
             to="/register"
-            className="font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+            className="font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
           >
             Register here
           </Link>

@@ -113,7 +113,7 @@ export function SavedSearchesPage() {
       <div>
         <Link
           to="/tasks"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to task discovery</span>
@@ -123,7 +123,7 @@ export function SavedSearchesPage() {
       {/* Header with single visible h1 */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
             Saved Searches &amp; Opportunity Alerts
           </h1>
           <p className="font-body text-xs text-surface-muted sm:text-sm">
@@ -135,7 +135,7 @@ export function SavedSearchesPage() {
         <div>
           {isPremium ? (
             <Badge variant="teal" size="lg">
-              <Sparkles className="mr-1 h-3.5 w-3.5 text-teal" />
+              <Sparkles className="mr-1 h-3.5 w-3.5 text-brand-text" />
               Unlimited Searches
             </Badge>
           ) : (
@@ -147,9 +147,9 @@ export function SavedSearchesPage() {
       </div>
 
       {/* Create New Search Card */}
-      <div className="rounded-card border border-surface-border bg-white p-5 shadow-soft space-y-4">
+      <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-4">
         <div className="flex items-center justify-between border-b border-surface-border/60 pb-2.5">
-          <h2 className="font-display text-sm font-bold text-ink">Save New Task Filter</h2>
+          <h2 className="font-display text-sm font-bold text-surface-heading">Save New Task Filter</h2>
           {!isCreating && (
             <Button
               variant="outline"
@@ -186,7 +186,7 @@ export function SavedSearchesPage() {
             </div>
 
             <div className="flex items-center justify-between pt-1">
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-ink">
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-surface-heading">
                 <input
                   type="checkbox"
                   checked={newAlerts}
@@ -197,7 +197,7 @@ export function SavedSearchesPage() {
                     }
                     setNewAlerts(e.target.checked);
                   }}
-                  className="h-4 w-4 rounded border-surface-border text-teal focus:ring-teal"
+                  className="h-4 w-4 rounded border-surface-border text-brand-text focus:ring-teal"
                 />
                 <span>Enable instant notifications when matching tasks drop (Premium)</span>
               </label>
@@ -227,7 +227,7 @@ export function SavedSearchesPage() {
 
       {/* Saved Searches List */}
       <div className="space-y-3">
-        <h2 className="font-display text-lg font-bold text-ink">Active Saved Searches</h2>
+        <h2 className="font-display text-lg font-bold text-surface-heading">Active Saved Searches</h2>
 
         {isLoading ? (
           <div className="space-y-3" role="status" aria-label="Loading saved searches...">
@@ -239,7 +239,7 @@ export function SavedSearchesPage() {
             role="alert"
             className="border-danger/25 bg-danger/5 rounded-card border p-6 text-center"
           >
-            <p className="font-body text-sm font-medium text-danger">
+            <p className="font-body text-sm font-medium text-danger dark:text-red-400">
               {error?.message || 'Failed to load saved searches.'}
             </p>
             <Button
@@ -280,9 +280,9 @@ export function SavedSearchesPage() {
                     description="Save multiple customized search filters with automated email and notification alerts."
                     onUnlock={handleUnlock}
                   >
-                    <div className="flex items-center justify-between rounded-card border border-surface-border bg-white p-4">
+                    <div className="flex items-center justify-between rounded-card border border-surface-border bg-surface-card p-4">
                       <div>
-                        <h3 className="font-bold text-ink">{s.name}</h3>
+                        <h3 className="font-bold text-surface-heading">{s.name}</h3>
                         <p className="text-xs text-surface-muted">Query: &quot;{s.query}&quot;</p>
                       </div>
                     </div>
@@ -293,12 +293,12 @@ export function SavedSearchesPage() {
               return (
                 <div
                   key={s.id}
-                  className="flex flex-col gap-3 rounded-card border border-surface-border bg-white p-4 shadow-soft transition-all hover:border-teal/30 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-card border border-surface-border bg-surface-card p-4 shadow-soft transition-all hover:border-teal/30 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <Bookmark className="h-4 w-4 text-teal shrink-0" aria-hidden="true" />
-                      <h3 className="font-display text-sm font-bold text-ink truncate">
+                      <Bookmark className="h-4 w-4 text-brand-text shrink-0" aria-hidden="true" />
+                      <h3 className="font-display text-sm font-bold text-surface-heading truncate">
                         {s.name}
                       </h3>
                       {s.alerts && (
@@ -328,7 +328,7 @@ export function SavedSearchesPage() {
                       onClick={() => deleteMutation.mutate(s.id)}
                       isLoading={deleteMutation.isPending}
                       aria-label={`Delete saved search ${s.name}`}
-                      className="text-danger hover:bg-danger/10"
+                      className="text-danger dark:text-red-400 hover:bg-danger/10"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>

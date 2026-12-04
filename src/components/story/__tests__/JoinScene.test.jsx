@@ -54,8 +54,8 @@ describe('JoinScene (S2: Join and 100 SkillCoins)', () => {
     expect(card).toBeInTheDocument();
 
     // Name and email mock values
-    expect(screen.getByText('Asha Patel')).toBeInTheDocument();
-    expect(screen.getByText('asha.patel@university.edu')).toBeInTheDocument();
+    expect(screen.getByText('Pragati Patel')).toBeInTheDocument();
+    expect(screen.getByText('pragati.patel@university.edu')).toBeInTheDocument();
 
     // Role chips
     expect(screen.getByText('Student')).toBeInTheDocument();
@@ -155,8 +155,8 @@ describe('JoinScene (S2: Join and 100 SkillCoins)', () => {
     // Card and filled fields are visible
     const card = container.querySelector('.join-card');
     expect(card).toBeVisible();
-    expect(screen.getByText('Asha Patel')).toBeVisible();
-    expect(screen.getByText('asha.patel@university.edu')).toBeVisible();
+    expect(screen.getByText('Pragati Patel')).toBeVisible();
+    expect(screen.getByText('pragati.patel@university.edu')).toBeVisible();
     expect(screen.getByText('Student')).toBeVisible();
   });
 
@@ -171,10 +171,10 @@ describe('JoinScene (S2: Join and 100 SkillCoins)', () => {
     expect(container.querySelectorAll('.join-placeholder')).toHaveLength(0);
 
     // Name and email exist exactly once in the card
-    const nameMatches = screen.getAllByText('Asha Patel');
+    const nameMatches = screen.getAllByText('Pragati Patel');
     expect(nameMatches).toHaveLength(1);
 
-    const emailMatches = screen.getAllByText('asha.patel@university.edu');
+    const emailMatches = screen.getAllByText('pragati.patel@university.edu');
     expect(emailMatches).toHaveLength(1);
   });
 

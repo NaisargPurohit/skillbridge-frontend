@@ -102,7 +102,7 @@ export function ReportDialog({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {targetTitle && (
-          <div className="rounded-md border border-teal/15 bg-sand/60 p-3 text-xs text-[#4B5563]">
+          <div className="rounded-md border border-teal/15 bg-surface-mutedBg p-3 text-xs text-[#4B5563] dark:text-surface-muted">
             Reporting: <strong className="text-ink font-semibold">{targetTitle}</strong>
           </div>
         )}
@@ -147,7 +147,7 @@ export function ReportDialog({
         {formError && (
           <div
             role="alert"
-            className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center gap-2"
+            className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger dark:text-red-400 flex items-center gap-2"
           >
             <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{formError}</span>

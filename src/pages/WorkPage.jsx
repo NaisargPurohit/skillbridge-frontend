@@ -124,7 +124,7 @@ export function WorkPage() {
       <div className="mx-auto max-w-4xl space-y-6" data-testid="work-page-error">
         <Link
           to="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Dashboard</span>
@@ -135,10 +135,10 @@ export function WorkPage() {
           className="rounded-card border border-danger/30 bg-danger/10 p-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-3">
-            <AlertCircle className="h-6 w-6 text-danger shrink-0 mt-0.5" aria-hidden="true" />
+            <AlertCircle className="h-6 w-6 text-danger dark:text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <h2 className="text-sm font-bold text-danger">Failed to load work workspace</h2>
-              <p className="text-xs text-ink mt-0.5">
+              <h2 className="text-sm font-bold text-danger dark:text-red-400">Failed to load work workspace</h2>
+              <p className="text-xs text-surface-heading mt-0.5">
                 {error?.message || 'Could not retrieve workspace information.'}
               </p>
             </div>
@@ -239,7 +239,7 @@ export function WorkPage() {
       <div className="flex items-center justify-between">
         <Link
           to="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to Dashboard</span>
@@ -251,7 +251,7 @@ export function WorkPage() {
           </Badge>
           <Link
             to={`/tasks/${resolvedProjectId}`}
-            className="text-xs text-[#4B5563] hover:text-teal hover:underline hidden sm:inline"
+            className="text-xs text-[#4B5563] dark:text-surface-muted hover:text-teal hover:underline hidden sm:inline"
           >
             View Public Listing
           </Link>
@@ -259,24 +259,24 @@ export function WorkPage() {
       </div>
 
       {/* 1. Header & Single H1 */}
-      <div className="rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8 space-y-4">
+      <div className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft sm:p-8 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-teal">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-text">
               Student Workspace
             </span>
-            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
               Work Workspace: {getTaskTitle(project)}
             </h1>
-            <p className="mt-1 text-sm text-[#4B5563]">
-              Organised by <strong className="text-ink">{project.organization}</strong>
+            <p className="mt-1 text-sm text-[#4B5563] dark:text-surface-muted">
+              Organised by <strong className="text-surface-heading">{project.organization}</strong>
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {project.dueDate && (
-              <span className="inline-flex items-center gap-1.5 rounded-chip border border-teal/20 bg-sand/60 px-3 py-1 text-xs font-medium text-[#4B5563]">
-                <Clock className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-chip border border-surface-border bg-surface-mutedBg px-3 py-1 text-xs font-medium text-[#4B5563] dark:text-surface-muted">
+                <Clock className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
                 <span>
                   Due {new Date(project.dueDate).toLocaleDateString(undefined, {
                     month: 'short',
@@ -289,7 +289,7 @@ export function WorkPage() {
         </div>
 
         {/* Stepper: Progress Tracker */}
-        <div className="border-t border-teal/10 pt-4" data-testid="work-status-stepper">
+        <div className="border-t border-surface-border pt-4" data-testid="work-status-stepper">
           <Stepper
             steps={WORKFLOW_STEPS}
             currentStep={currentStep}
@@ -340,10 +340,10 @@ export function WorkPage() {
         <div className="space-y-6">
           <div className="sticky top-6 space-y-4">
             <div>
-              <h2 className="font-display text-base font-bold text-ink mb-1">
+              <h2 className="font-display text-base font-bold text-surface-heading mb-1">
                 Scope Clarity Card
               </h2>
-              <p className="text-xs text-[#4B5563]">
+              <p className="text-xs text-[#4B5563] dark:text-surface-muted">
                 Locked baseline agreed upon by you and the organisation.
               </p>
             </div>

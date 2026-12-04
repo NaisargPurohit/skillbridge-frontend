@@ -36,14 +36,14 @@ export function AuditLogTab() {
     <div className="space-y-4">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-display text-lg font-bold text-ink">Administrative Audit Trail</h2>
+          <h2 className="font-display text-lg font-bold text-surface-heading">Administrative Audit Trail</h2>
           <p className="font-body text-xs text-surface-muted">
             Immutable log of all moderation interventions, organisation verifications, and platform
             governance actions.
           </p>
         </div>
         <div className="text-xs text-surface-muted">
-          Total actions logged: <span className="font-semibold text-ink">{pagination.total}</span>
+          Total actions logged: <span className="font-semibold text-surface-heading">{pagination.total}</span>
         </div>
       </div>
 
@@ -61,7 +61,7 @@ export function AuditLogTab() {
           role="alert"
           className="border-danger/20 bg-danger/5 rounded-card border p-6 text-center"
         >
-          <p className="font-body text-sm font-medium text-danger">
+          <p className="font-body text-sm font-medium text-danger dark:text-red-400">
             {error?.message || 'Failed to load audit logs.'}
           </p>
           <Button
@@ -86,12 +86,12 @@ export function AuditLogTab() {
 
       {!isLoading && !isError && logs.length > 0 && (
         <>
-          <div className="w-full overflow-x-auto rounded-card border border-surface-border bg-white shadow-soft">
-            <table className="w-full text-left text-sm text-ink">
+          <div className="w-full overflow-x-auto rounded-card border border-surface-border bg-surface-card shadow-soft">
+            <table className="w-full text-left text-sm text-surface-heading">
               <caption className="sr-only">
                 Platform moderation and administrative audit log
               </caption>
-              <thead className="bg-sand/50 border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
+              <thead className="bg-surface-mutedBg border-b border-surface-border text-xs font-semibold uppercase tracking-wider text-surface-muted">
                 <tr>
                   <th scope="col" className="px-4 py-3 sm:px-6">
                     Timestamp
@@ -123,7 +123,7 @@ export function AuditLogTab() {
                   });
 
                   return (
-                    <tr key={entry.id} className="hover:bg-sand/30 transition-colors">
+                    <tr key={entry.id} className="hover:bg-surface-mutedBg transition-colors">
                       <td className="whitespace-nowrap px-4 py-3.5 text-xs text-surface-muted sm:px-6">
                         {formattedTime}
                       </td>
@@ -131,7 +131,7 @@ export function AuditLogTab() {
                         {getActionBadge(entry.action)}
                       </td>
                       <td className="px-4 py-3.5">
-                        <div className="font-semibold text-ink">
+                        <div className="font-semibold text-surface-heading">
                           {entry.targetName || entry.targetId}
                         </div>
                         <div className="text-xs uppercase tracking-wider text-surface-muted">
@@ -139,10 +139,10 @@ export function AuditLogTab() {
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5">
-                        <div className="font-medium text-ink">{entry.actorName}</div>
+                        <div className="font-medium text-surface-heading">{entry.actorName}</div>
                         <div className="text-xs text-surface-muted">{entry.actorEmail}</div>
                       </td>
-                      <td className="max-w-xs truncate px-4 py-3.5 text-xs text-[#4B5563]">
+                      <td className="max-w-xs truncate px-4 py-3.5 text-xs text-[#4B5563] dark:text-surface-muted">
                         {entry.details}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5 text-right">
@@ -168,8 +168,8 @@ export function AuditLogTab() {
             className="border-surface-border/60 flex flex-col items-center justify-between gap-3 border-t pt-3 sm:flex-row"
           >
             <p className="text-xs text-surface-muted">
-              Showing page <span className="font-semibold text-ink">{pagination.page}</span> of{' '}
-              <span className="font-semibold text-ink">{pagination.totalPages}</span> (
+              Showing page <span className="font-semibold text-surface-heading">{pagination.page}</span> of{' '}
+              <span className="font-semibold text-surface-heading">{pagination.totalPages}</span> (
               {pagination.total} entries)
             </p>
 
@@ -208,8 +208,8 @@ export function AuditLogTab() {
           description="Detailed metadata for recorded platform action."
           size="md"
         >
-          <div className="space-y-4 font-body text-sm text-ink">
-            <div className="bg-sand/50 space-y-2 rounded-lg border border-surface-border p-4">
+          <div className="space-y-4 font-body text-sm text-surface-heading">
+            <div className="bg-surface-mutedBg space-y-2 rounded-lg border border-surface-border p-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-surface-muted">
                   Action
@@ -241,8 +241,8 @@ export function AuditLogTab() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-ink">Action Rationale &amp; Description</h3>
-              <p className="mt-1 rounded-md border border-surface-border bg-white p-3 text-xs leading-relaxed text-[#1F2937]">
+              <h3 className="font-semibold text-surface-heading">Action Rationale &amp; Description</h3>
+              <p className="mt-1 rounded-md border border-surface-border bg-surface-card p-3 text-xs leading-relaxed text-[#1F2937]">
                 {selectedEntry.details}
               </p>
             </div>

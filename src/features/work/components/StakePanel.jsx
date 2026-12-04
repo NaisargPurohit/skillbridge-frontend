@@ -25,18 +25,18 @@ export function StakePanel({ stake = null, compensation = 'Volunteer' }) {
   return (
     <div
       data-testid="stake-panel"
-      className="rounded-card border border-teal/15 bg-white p-5 shadow-soft space-y-3"
+      className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft space-y-3"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-surface-border pb-3">
         <div className="flex items-center gap-2">
           <div className="rounded-full bg-amber/15 p-1.5 ring-1 ring-amber/30">
             <Coins className="h-4 w-4 text-amber" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="font-display text-sm font-bold text-ink">
+            <h3 className="font-display text-sm font-bold text-surface-heading">
               Paid Task Commitment Stake
             </h3>
-            <p className="text-[11px] text-[#4B5563]">
+            <p className="text-[11px] text-[#4B5563] dark:text-surface-muted">
               Security stake for college-funded paid assignments
             </p>
           </div>
@@ -46,7 +46,7 @@ export function StakePanel({ stake = null, compensation = 'Volunteer' }) {
           {isHeld && (
             <span
               data-testid="stake-status-badge"
-              className="inline-flex items-center gap-1.5 rounded-chip border border-amber/30 bg-amber/15 px-2.5 py-0.5 text-xs font-bold text-[#B45309]"
+              className="inline-flex items-center gap-1.5 rounded-chip border border-amber/30 bg-amber/15 px-2.5 py-0.5 text-xs font-bold text-[#92400E] dark:text-[#FCD34D]"
             >
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Held in Escrow</span>
@@ -56,7 +56,7 @@ export function StakePanel({ stake = null, compensation = 'Volunteer' }) {
           {isReleased && (
             <span
               data-testid="stake-status-badge"
-              className="inline-flex items-center gap-1.5 rounded-chip border border-teal/30 bg-teal-soft text-xs font-bold text-[#0B5C55]"
+              className="inline-flex items-center gap-1.5 rounded-chip border border-teal/30 bg-brand-soft text-xs font-bold text-[#0B5C55] dark:text-teal-soft"
             >
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Stake Released</span>
@@ -66,7 +66,7 @@ export function StakePanel({ stake = null, compensation = 'Volunteer' }) {
           {isForfeited && (
             <span
               data-testid="stake-status-badge"
-              className="inline-flex items-center gap-1.5 rounded-chip border border-danger/30 bg-danger/10 text-xs font-bold text-danger"
+              className="inline-flex items-center gap-1.5 rounded-chip border border-danger/30 bg-danger/10 text-xs font-bold text-danger dark:text-red-400"
             >
               <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Stake Forfeited</span>
@@ -78,12 +78,12 @@ export function StakePanel({ stake = null, compensation = 'Volunteer' }) {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs">
         <div className="space-y-0.5">
           <div className="flex items-baseline gap-1.5">
-            <span className="font-display text-lg font-bold text-ink tabular-nums">
+            <span className="font-display text-lg font-bold text-surface-heading tabular-nums">
               {amount}
             </span>
-            <span className="font-semibold text-ink">SkillCoins commitment stake</span>
+            <span className="font-semibold text-surface-heading">SkillCoins commitment stake</span>
           </div>
-          <p className="text-[#4B5563]">
+          <p className="text-[#4B5563] dark:text-surface-muted">
             {isHeld &&
               'Currently locked while you complete deliverables. Returned in full to your wallet once task is Accepted.'}
             {isReleased &&
@@ -93,7 +93,7 @@ export function StakePanel({ stake = null, compensation = 'Volunteer' }) {
           </p>
         </div>
 
-        <div className="text-[11px] text-[#4B5563] sm:text-right">
+        <div className="text-[11px] text-[#4B5563] dark:text-surface-muted sm:text-right">
           <p className="italic">
             SkillCoins are virtual tokens with no cash value.
           </p>

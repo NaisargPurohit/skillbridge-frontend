@@ -6,9 +6,9 @@ const VARIANTS = {
   primary:
     'bg-teal text-sand hover:bg-teal/90 active:bg-teal/95 shadow-soft focus-visible:ring-teal',
   secondary:
-    'bg-teal-soft text-teal hover:bg-teal-soft/80 active:bg-teal-soft/90 focus-visible:ring-teal border border-teal/20',
+    'bg-brand-soft text-brand-text hover:opacity-90 active:opacity-95 focus-visible:ring-teal border border-teal/20 dark:border-teal-soft/20',
   outline:
-    'bg-transparent text-teal border border-teal/30 hover:bg-teal-soft/50 hover:border-teal active:bg-teal-soft/80 focus-visible:ring-teal',
+    'bg-transparent text-brand-text border border-teal/30 dark:border-teal-soft/30 hover:bg-teal-soft/50 dark:hover:bg-teal-soft/10 hover:border-teal active:bg-teal-soft/80 focus-visible:ring-teal',
   ghost:
     'bg-transparent text-surface-text hover:bg-black/5 active:bg-black/10 focus-visible:ring-teal dark:text-sand dark:hover:bg-white/10',
   'ghost-light':

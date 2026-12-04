@@ -47,11 +47,11 @@ export const Input = React.forwardRef(function Input(
   const isLight = variant === 'light';
 
   const labelClasses = isLight
-    ? 'text-sm font-medium text-ink'
+    ? 'text-sm font-medium text-ink dark:text-surface-heading'
     : 'text-sm font-medium text-sand';
 
   const inputBaseClasses = isLight
-    ? 'min-h-[44px] w-full rounded-md border bg-white px-3.5 py-2 text-sm text-ink transition-colors duration-micro placeholder:text-[#52525B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 focus-visible:border-teal disabled:cursor-not-allowed disabled:bg-surface-border/40 disabled:text-surface-muted [color-scheme:light]'
+    ? 'min-h-[44px] w-full rounded-md border bg-white dark:bg-surface-card px-3.5 py-2 text-sm text-ink dark:text-surface-text transition-colors duration-micro placeholder:text-[#52525B] dark:placeholder:text-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-1 focus-visible:border-teal disabled:cursor-not-allowed disabled:bg-surface-border/40 disabled:text-surface-muted [color-scheme:light] dark:[color-scheme:dark]'
     : 'min-h-[44px] w-full rounded-md border bg-[#132B29] px-3.5 py-2 text-sm text-sand transition-colors duration-micro placeholder:text-sand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-soft focus-visible:ring-offset-1 focus-visible:border-teal-soft/40 disabled:cursor-not-allowed disabled:bg-surface-border/40 disabled:text-sand/40 [color-scheme:dark]';
 
   const borderClasses = error
@@ -71,7 +71,7 @@ export const Input = React.forwardRef(function Input(
             <label htmlFor={id} className={`block ${labelClasses}`}>
               {label}
               {required && (
-                <span className="ml-1 font-bold text-danger" aria-hidden="true">
+                <span className="ml-1 font-bold text-danger dark:text-red-400" aria-hidden="true">
                   *
                 </span>
               )}
@@ -106,7 +106,7 @@ export const Input = React.forwardRef(function Input(
         />
 
         {error ? (
-          <span className="pointer-events-none absolute right-3.5 text-danger" aria-hidden="true">
+          <span className="pointer-events-none absolute right-3.5 text-danger dark:text-red-400" aria-hidden="true">
             <AlertCircle className="h-4 w-4" />
           </span>
         ) : (
@@ -125,7 +125,7 @@ export const Input = React.forwardRef(function Input(
         <p
           id={errorId}
           role="alert"
-          className="mt-1.5 flex items-center gap-1 text-xs font-medium text-danger"
+          className="mt-1.5 flex items-center gap-1 text-xs font-medium text-danger dark:text-red-400"
         >
           <span>{error}</span>
         </p>

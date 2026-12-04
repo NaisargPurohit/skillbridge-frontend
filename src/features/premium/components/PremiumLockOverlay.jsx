@@ -37,7 +37,7 @@ export function PremiumLockOverlay({
       data-testid="premium-lock-container"
       className={`premium-lock-container relative overflow-hidden rounded-2xl min-h-[200px] flex flex-col justify-center border ${
         isLight
-          ? 'border-amber/40 bg-sand/60 shadow-soft'
+          ? 'border-amber/40 bg-surface-mutedBg shadow-soft'
           : 'border-amber/30 bg-[#091D1B] shadow-2xl'
       } ${className}`.trim()}
     >
@@ -48,6 +48,7 @@ export function PremiumLockOverlay({
           isLocked ? 'pointer-events-none select-none filter blur-[4px] opacity-40' : 'opacity-100 filter-none'
         }`}
         aria-hidden={isLocked}
+        inert={isLocked ? '' : undefined}
       >
         {children}
       </div>
@@ -59,7 +60,7 @@ export function PremiumLockOverlay({
         className={`premium-lock-overlay absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300 ${
           isLocked
             ? isLight
-              ? 'bg-white/85 backdrop-blur-[3px] opacity-100 pointer-events-auto'
+              ? 'bg-surface-card/85 backdrop-blur-[3px] opacity-100 pointer-events-auto'
               : 'bg-ink/75 backdrop-blur-[2px] opacity-100 pointer-events-auto'
             : 'opacity-0 pointer-events-none invisible hidden'
         }`}
@@ -109,7 +110,7 @@ export function PremiumLockOverlay({
           <h3
             data-testid="premium-lock-title"
             className={`font-display text-base font-bold tracking-tight ${
-              isLight ? 'text-ink' : 'text-sand'
+              isLight ? 'text-surface-heading' : 'text-sand'
             }`}
           >
             {title}
@@ -121,7 +122,7 @@ export function PremiumLockOverlay({
           <p
             data-testid="premium-lock-description"
             className={`font-body mb-3 max-w-sm text-xs leading-relaxed ${
-              isLight ? 'text-[#4B5563]' : 'text-sand/80'
+              isLight ? 'text-[#4B5563] dark:text-surface-muted' : 'text-sand/80'
             }`}
           >
             {description}

@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 /**
- * Default verified tasks featured on Asha's Impact Passport.
+ * Default verified tasks featured on Pragati's Impact Passport.
  */
 export const DEFAULT_PASSPORT_TASKS = [
   {
@@ -88,8 +88,8 @@ export const DEFAULT_PASSPORT_BADGES = [
  * Reusable PassportCard component representing a verified student Impact Passport.
  *
  * @param {Object} props
- * @param {string} [props.name='Asha Patel'] - Student holder name.
- * @param {string} [props.passportId='pass_asha_01'] - Passport unique reference ID.
+ * @param {string} [props.name='Pragati Patel'] - Student holder name.
+ * @param {string} [props.passportId='pass_pragati_01'] - Passport unique reference ID.
  * @param {string} [props.university='State University'] - Institution name.
  * @param {string} [props.avatarUrl] - Optional avatar photo URL.
  * @param {string} [props.joinedDate] - Human-formatted membership date (e.g. 'Sep 2026').
@@ -106,8 +106,8 @@ export const DEFAULT_PASSPORT_BADGES = [
  * @param {string} [props.className=''] - Additional CSS classes.
  */
 export function PassportCard({
-  name = 'Asha Patel',
-  passportId = 'pass_asha_01',
+  name = 'Pragati Patel',
+  passportId = 'pass_pragati_01',
   university = 'State University',
   avatarUrl,
   joinedDate,
@@ -167,7 +167,7 @@ export function PassportCard({
               <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-soft">
                 Verified Record
               </span>
-              <span className="inline-flex items-center rounded-full bg-teal-soft/10 px-1.5 py-0.25 text-[9px] font-semibold text-teal-soft border border-teal-soft/20">
+              <span className="inline-flex items-center rounded-full bg-brand-soft px-1.5 py-0.25 text-[9px] font-semibold text-teal-soft border border-teal-soft/20">
                 Official
               </span>
             </div>
@@ -296,7 +296,7 @@ export function PassportCard({
                 <span className="inline-flex items-center rounded-chip border border-amber/30 bg-amber/15 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-amber shadow-soft">
                   {task.sdg}
                 </span>
-                <span className="inline-flex items-center gap-0.5 rounded-chip border border-teal-soft/20 bg-teal-soft/10 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-teal-soft">
+                <span className="inline-flex items-center gap-0.5 rounded-chip border border-teal-soft/20 bg-brand-soft px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-teal-soft">
                   <Clock className="h-2.5 w-2.5 text-teal-soft" aria-hidden="true" />
                   <span>{task.estimatedHours}h est.</span>
                 </span>

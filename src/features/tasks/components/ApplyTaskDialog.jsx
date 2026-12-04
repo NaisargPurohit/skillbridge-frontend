@@ -173,7 +173,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <label htmlFor="apply-note-input" className="text-xs font-semibold text-ink">
+              <label htmlFor="apply-note-input" className="text-xs font-semibold text-surface-heading">
                 Application note
               </label>
               {isAiDrafted && (
@@ -188,13 +188,13 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
                 <button
                   type="button"
                   onClick={handleCopyDraft}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-teal hover:underline focus-visible:outline-none"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-text hover:underline focus-visible:outline-none"
                   aria-label="Copy draft to clipboard"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3 w-3 text-leaf" aria-hidden="true" />
-                      <span className="text-leaf">Copied!</span>
+                      <Check className="h-3 w-3 text-[#15803d] dark:text-green-400" aria-hidden="true" />
+                      <span className="text-[#15803d] dark:text-green-400">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -233,7 +233,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
             placeholder="Briefly describe your relevant coursework, tools you use, and when you can complete this task..."
             hint="Explain your background and why you are interested (max 500 characters)."
           />
-          <div className="flex justify-between items-center text-xs text-[#4B5563] pr-1">
+          <div className="flex justify-between items-center text-xs text-[#4B5563] dark:text-surface-muted pr-1">
             <span className="text-[11px] text-surface-muted">
               {isAiDrafted ? 'You can freely edit this AI-generated draft before submitting.' : ''}
             </span>
@@ -248,10 +248,10 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
 
         {/* Team Application: Teammate invitations */}
         {isTeamTask && (
-          <div className="rounded-card border border-teal/20 bg-teal-soft/20 p-3 space-y-1.5 text-xs">
-            <label htmlFor="team-members-input" className="font-semibold text-ink flex items-center justify-between">
+          <div className="rounded-card border border-surface-border bg-brand-soft p-3 space-y-1.5 text-xs">
+            <label htmlFor="team-members-input" className="font-semibold text-surface-heading flex items-center justify-between">
               <span>Team Application (Team Size: {teamSize})</span>
-              <span className="text-[#4B5563] font-normal">Max {teamSize - 1} teammate(s)</span>
+              <span className="text-[#4B5563] dark:text-surface-muted font-normal">Max {teamSize - 1} teammate(s)</span>
             </label>
             <input
               id="team-members-input"
@@ -259,9 +259,9 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
               placeholder="Teammate student IDs or usernames (comma-separated)"
               value={teamMembersInput}
               onChange={(e) => setTeamMembersInput(e.target.value)}
-              className="w-full rounded-md border border-teal/20 bg-white px-3 py-1.5 text-xs text-ink focus:border-teal focus:outline-none"
+              className="w-full rounded-md border border-surface-border bg-surface-card px-3 py-1.5 text-xs text-surface-heading focus:border-teal focus:outline-none"
             />
-            <p className="text-[11px] text-[#4B5563]">
+            <p className="text-[11px] text-[#4B5563] dark:text-surface-muted">
               Invited teammates will receive an invitation on their dashboard with 48 hours to confirm participation.
             </p>
           </div>
@@ -272,7 +272,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
           <div
             role="alert"
             data-testid={`apply-error-${apiError.code.toLowerCase()}`}
-            className="rounded-card border border-danger/25 bg-danger/10 p-3 text-xs text-danger flex items-start gap-2"
+            className="rounded-card border border-danger/25 bg-danger/10 p-3 text-xs text-danger dark:text-red-400 flex items-start gap-2"
           >
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
             <div className="space-y-1 text-left flex-1">
@@ -291,7 +291,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
                   <Link
                     to="/wallet"
                     onClick={onClose}
-                    className="inline-flex items-center gap-1 font-bold text-[#0B5C55] hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
+                    className="inline-flex items-center gap-1 font-bold text-[#0B5C55] dark:text-teal-soft hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal"
                   >
                     <span>Ways to earn coins</span>
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -303,7 +303,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
         )}
 
         {/* Dialog Action Buttons inside the form */}
-        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-teal/10">
+        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-surface-border">
           <Button
             variant="outline"
             size="sm"

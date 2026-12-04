@@ -89,7 +89,7 @@ export function RequesterDashboard() {
         role="alert"
         className="rounded-card border border-danger/20 bg-danger/5 p-6 text-center"
       >
-        <p className="font-body text-sm font-medium text-danger">
+        <p className="font-body text-sm font-medium text-danger dark:text-red-400">
           {error?.message || 'Failed to load requester dashboard.'}
         </p>
         <Button variant="outline" size="sm" onClick={() => refetch()} className="mt-4">
@@ -116,18 +116,18 @@ export function RequesterDashboard() {
   return (
     <div className="space-y-8" data-testid="requester-dashboard">
       {/* 1. Header Banner with Actions */}
-      <div className="rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
+      <div className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
                 Requester Hub
               </h1>
               <Badge variant="teal" size="sm">
                 Organisation Host
               </Badge>
             </div>
-            <p className="font-body text-sm text-[#4B5563] mt-1.5">
+            <p className="font-body text-sm text-[#4B5563] dark:text-surface-muted mt-1.5">
               Manage {org?.name || 'your campus organisation'}&apos;s micro-tasks, review student deliverables, and evaluate applicants.
             </p>
           </div>
@@ -148,14 +148,14 @@ export function RequesterDashboard() {
         </div>
 
         {/* Organisation Verification Banner */}
-        <div className="mt-6 border-t border-teal/10 pt-4">
+        <div className="mt-6 border-t border-surface-border pt-4">
           {orgStatus === 'verified' && (
             <div className="flex items-center justify-between rounded-chip border border-leaf/30 bg-leaf/10 px-4 py-2 text-xs">
-              <div className="flex items-center gap-2 font-semibold text-[#166534] dark:text-leaf">
+              <div className="flex items-center gap-2 font-semibold text-[#166534] dark:text-[#15803d] dark:text-green-400">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>Verified Organisation: {org?.name}</span>
               </div>
-              <Link to="/requester/organisation" className="font-semibold text-teal hover:underline">
+              <Link to="/requester/organisation" className="font-semibold text-brand-text hover:underline">
                 View Profile &rarr;
               </Link>
             </div>
@@ -175,11 +175,11 @@ export function RequesterDashboard() {
 
           {orgStatus === 'rejected' && (
             <div className="flex items-center justify-between rounded-chip border border-danger/30 bg-danger/10 px-4 py-2 text-xs">
-              <div className="flex items-center gap-2 font-semibold text-danger">
+              <div className="flex items-center gap-2 font-semibold text-danger dark:text-red-400">
                 <AlertTriangle className="h-4 w-4 shrink-0" />
                 <span>Verification Rejected: {org?.rejectionReason || 'Requires revisions.'}</span>
               </div>
-              <Link to="/requester/organisation" className="font-bold text-danger hover:underline">
+              <Link to="/requester/organisation" className="font-bold text-danger dark:text-red-400 hover:underline">
                 Update &amp; Resubmit &rarr;
               </Link>
             </div>
@@ -192,14 +192,14 @@ export function RequesterDashboard() {
         <StatCard
           label="Active Tasks"
           value={metrics.activeTasks}
-          icon={<Briefcase className="h-5 w-5 text-teal" />}
+          icon={<Briefcase className="h-5 w-5 text-brand-text" />}
           description="Open or in progress"
         />
 
         <StatCard
           label="Pending Applicants"
           value={metrics.totalApplicants}
-          icon={<Users className="h-5 w-5 text-teal" />}
+          icon={<Users className="h-5 w-5 text-brand-text" />}
           description="Awaiting review"
         />
 
@@ -213,7 +213,7 @@ export function RequesterDashboard() {
         <StatCard
           label="Approved Impact"
           value={metrics.completedTasks}
-          icon={<CheckCircle2 className="h-5 w-5 text-leaf" />}
+          icon={<CheckCircle2 className="h-5 w-5 text-[#15803d] dark:text-green-400" />}
           description="Completed tasks"
         />
       </div>
@@ -225,7 +225,7 @@ export function RequesterDashboard() {
           {reviewQueue.length > 0 && (
             <Card className="border border-amber/30 bg-amber/5 p-5 shadow-soft">
               <div className="flex items-center justify-between border-b border-amber/20 pb-3 mb-3">
-                <h2 className="font-display text-sm font-bold text-ink flex items-center gap-2">
+                <h2 className="font-display text-sm font-bold text-surface-heading flex items-center gap-2">
                   <Clock className="h-4 w-4 text-amber-900" />
                   Submissions Awaiting Your Review ({reviewQueue.length})
                 </h2>
@@ -235,10 +235,10 @@ export function RequesterDashboard() {
                 {reviewQueue.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between rounded-card border border-amber/20 bg-white p-3.5 text-xs shadow-soft"
+                    className="flex items-center justify-between rounded-card border border-amber/20 bg-surface-card p-3.5 text-xs shadow-soft"
                   >
                     <div>
-                      <h3 className="font-display font-bold text-ink">{item.taskTitle}</h3>
+                      <h3 className="font-display font-bold text-surface-heading">{item.taskTitle}</h3>
                       <p className="text-surface-muted mt-0.5">
                         Submitted by {item.student?.name} &bull; Revision {item.revisionsUsed} of {item.revisionLimit}
                       </p>
@@ -257,10 +257,10 @@ export function RequesterDashboard() {
 
           {/* Feedback to Give */}
           {feedbackToGive.length > 0 && (
-            <Card className="border border-teal/25 bg-teal-soft/40 p-5 shadow-soft">
-              <div className="flex items-center justify-between border-b border-teal/20 pb-3 mb-3">
-                <h2 className="font-display text-sm font-bold text-ink flex items-center gap-2">
-                  <MessageSquare className="h-4 w-4 text-teal" />
+            <Card className="border border-teal/25 bg-brand-soft p-5 shadow-soft">
+              <div className="flex items-center justify-between border-b border-surface-border pb-3 mb-3">
+                <h2 className="font-display text-sm font-bold text-surface-heading flex items-center gap-2">
+                  <MessageSquare className="h-4 w-4 text-brand-text" />
                   Leave Student Feedback ({feedbackToGive.length})
                 </h2>
               </div>
@@ -269,10 +269,10 @@ export function RequesterDashboard() {
                 {feedbackToGive.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between rounded-card border border-teal/20 bg-white p-3.5 text-xs shadow-soft"
+                    className="flex items-center justify-between rounded-card border border-surface-border bg-surface-card p-3.5 text-xs shadow-soft"
                   >
                     <div>
-                      <h3 className="font-display font-bold text-ink">{item.taskTitle}</h3>
+                      <h3 className="font-display font-bold text-surface-heading">{item.taskTitle}</h3>
                       <p className="text-surface-muted mt-0.5">
                         Accepted for {item.student?.name} &bull; Double-blind review pending
                       </p>
@@ -292,10 +292,10 @@ export function RequesterDashboard() {
       )}
 
       {/* 4. Active Task Postings List */}
-      <Card className="border border-teal/15 bg-white p-6 shadow-soft sm:p-7 space-y-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-teal/10 pb-4">
+      <Card className="border border-surface-border bg-surface-card p-6 shadow-soft sm:p-7 space-y-6">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-surface-border pb-4">
           <div>
-            <h2 className="font-display text-lg font-bold text-ink">Active Task Postings</h2>
+            <h2 className="font-display text-lg font-bold text-surface-heading">Active Task Postings</h2>
             <p className="font-body text-xs text-surface-muted mt-0.5">
               Tasks created by your team, applicant status, and workflow links.
             </p>
@@ -306,9 +306,9 @@ export function RequesterDashboard() {
             {tasksByStatus.map((t) => (
               <span
                 key={t.status}
-                className="rounded-chip bg-sand px-2.5 py-1 text-[11px] font-semibold text-ink"
+                className="rounded-chip bg-surface-page px-2.5 py-1 text-[11px] font-semibold text-surface-heading"
               >
-                {t.label}: <strong className="text-teal font-bold">{t.count}</strong>
+                {t.label}: <strong className="text-brand-text font-bold">{t.count}</strong>
               </span>
             ))}
           </div>
@@ -344,12 +344,12 @@ export function RequesterDashboard() {
               return (
                 <div
                   key={task.id}
-                  className="flex flex-col gap-3 rounded-card border border-teal/10 bg-sand/20 p-4 transition-all duration-micro hover:border-teal/30 hover:bg-sand/40 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-card border border-surface-border bg-surface-mutedBg p-4 transition-all duration-micro hover:border-teal/30 hover:bg-surface-mutedBg sm:flex-row sm:items-center sm:justify-between"
                   data-testid={`task-row-${task.id}`}
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-sm font-bold text-ink">{getTaskTitle(task)}</h3>
+                      <h3 className="font-display text-sm font-bold text-surface-heading">{getTaskTitle(task)}</h3>
                       <Badge variant={statusBadgeVariant} size="sm" className="capitalize">
                         {String(normStatus || task.status || '').replace('_', ' ')}
                       </Badge>
@@ -358,12 +358,12 @@ export function RequesterDashboard() {
                     <div className="flex flex-wrap items-center gap-3 text-xs text-surface-muted">
                       {task.assignedStudent ? (
                         <span>
-                          Assigned to: <strong className="text-ink">{task.assignedStudent.name}</strong>
+                          Assigned to: <strong className="text-surface-heading">{task.assignedStudent.name}</strong>
                         </span>
                       ) : (
                         <span>
                           Applicants:{' '}
-                          <strong className="text-teal">{task.applicantsCount}</strong>
+                          <strong className="text-brand-text">{task.applicantsCount}</strong>
                         </span>
                       )}
                       <span>&bull;</span>
@@ -446,16 +446,16 @@ export function RequesterDashboard() {
         size="sm"
       >
         <div className="space-y-4">
-          <p className="text-sm text-[#4B5563]">
+          <p className="text-sm text-[#4B5563] dark:text-surface-muted">
             Are you sure you want to permanently delete draft project{' '}
-            <strong className="text-ink">{deleteDraftTarget?.title}</strong>?
+            <strong className="text-surface-heading">{deleteDraftTarget?.title}</strong>?
           </p>
-          <p className="text-xs text-[#4B5563]">
+          <p className="text-xs text-[#4B5563] dark:text-surface-muted">
             This action cannot be undone. All draft Scope Clarity Card details will be removed.
           </p>
 
           {deleteError && (
-            <div role="alert" className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center gap-2">
+            <div role="alert" className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger dark:text-red-400 flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{deleteError}</span>
             </div>

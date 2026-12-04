@@ -1,7 +1,8 @@
 import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowRight, PlusCircle } from 'lucide-react';
+import { Sparkles, PlusCircle } from 'lucide-react';
 import { Button } from '../../ui/Button.jsx';
+import { GetStartedButton } from '../../ui/GetStartedButton.jsx';
 import { SceneMedia } from '../SceneMedia.jsx';
 import { StoryFooter } from '../StoryFooter.jsx';
 import { SceneScrim, CaptionPlate } from '../SceneScrim.jsx';
@@ -45,7 +46,7 @@ export function FinishScene({ scene, isMobile: _isMobile = false, reduced = fals
       <div
         ref={rootRef}
         data-testid="finish-scene"
-        className="finish-scene relative flex min-h-screen w-full flex-col justify-start overflow-hidden bg-sand pl-4 pr-14 pt-10 sm:pt-14 lg:pt-18 text-ink selection:bg-teal-soft selection:text-teal sm:px-6 lg:px-8"
+        className="finish-scene relative flex min-h-screen w-full flex-col justify-start overflow-hidden bg-sand dark:bg-surface-page pl-4 pr-14 pt-20 sm:pt-24 text-ink dark:text-surface-heading selection:bg-teal-soft selection:text-teal sm:px-6 lg:px-8"
       >
         {/* Background: SceneMedia for scene s9 at full strength */}
         <div className="absolute inset-0 z-0 h-full w-full pointer-events-none">
@@ -170,24 +171,16 @@ export function FinishScene({ scene, isMobile: _isMobile = false, reduced = fals
             className="finish-buttons-group mt-5 sm:mt-7 relative inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 p-2 sm:p-2.5 rounded-[22px] bg-ink/80 border border-white/10 shadow-lg backdrop-blur-md"
             aria-hidden={reduced ? 'false' : 'true'}
           >
-            <Link
+            <GetStartedButton
               to="/register"
+              size="md"
+              data-testid="finish-btn-create-account"
               tabIndex={reduced ? 0 : -1}
               aria-hidden={reduced ? 'false' : 'true'}
-              className="finish-btn-link focus:outline-none"
+              className="finish-btn-primary finish-btn-link shadow-md hover:shadow-lg"
             >
-              <Button
-                variant="primary"
-                size="lg"
-                data-testid="finish-btn-create-account"
-                tabIndex={reduced ? 0 : -1}
-                aria-hidden={reduced ? 'false' : 'true'}
-                className="finish-btn-primary shadow-md hover:shadow-lg transition-transform focus-visible:ring-2 focus-visible:ring-teal border border-teal-soft/30"
-                rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-              >
-                Create your account
-              </Button>
-            </Link>
+              Create your account
+            </GetStartedButton>
 
             <Link
               to="/register?role=requester"

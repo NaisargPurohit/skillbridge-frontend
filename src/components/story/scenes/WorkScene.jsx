@@ -175,7 +175,7 @@ export function updateHeatmapDOM(heatmapRoot, litCount) {
  * Real footage layout:
  * - SceneMedia plays real video footage (public/story/s5) at full strength.
  * - No full-frame dark wash, gradient, or vignette; footage stays at full strength outside plates.
- * - Heading and glass panel sit in a left column (~38-42% width) so Asha stays clear on the right.
+ * - Heading and glass panel sit in a left column (~38-42% width) so Pragati stays clear on the right.
  * - Solid dark frosted glass panel gives every element >= 4.5:1 contrast (3:1 for large text/icons).
  * - Discrete caption plates behind heading and description lines.
  * - Fits within 1366x650 desktop viewport without page scrolling while pinned.
@@ -205,7 +205,7 @@ export function WorkScene({ scene, isMobile: _isMobile = false, reduced = false 
           ref={mediaRef}
           sceneId={scene?.manifestId || 's5'}
           className="h-full w-full object-cover"
-          altOverride="Asha writing at a library table next to a large window from afternoon gold to blue evening."
+          altOverride="Pragati writing at a library table next to a large window from afternoon gold to blue evening."
         />
         {/* Transparent test contract hooks preserving test compatibility without darkening footage */}
         <div

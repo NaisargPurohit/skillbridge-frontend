@@ -13,7 +13,7 @@ function AccordionItem({ item, isOpen, onToggle, index, onKeyDown }) {
   const panelId = `faq-panel-${item.id}`;
 
   return (
-    <div className="border-b border-teal/10 last:border-b-0">
+    <div className="border-b border-surface-border last:border-b-0">
       <h3>
         <button
           type="button"
@@ -22,11 +22,11 @@ function AccordionItem({ item, isOpen, onToggle, index, onKeyDown }) {
           aria-controls={panelId}
           onClick={onToggle}
           onKeyDown={(e) => onKeyDown(e, index)}
-          className="flex w-full items-center justify-between py-4 px-5 text-left font-display text-base font-bold text-ink transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
+          className="flex w-full items-center justify-between py-4 px-5 text-left font-display text-base font-bold text-surface-heading transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
         >
           <span className="pr-4">{item.question}</span>
           <ChevronDown
-            className={`h-5 w-5 shrink-0 text-teal transition-transform duration-200 ${
+            className={`h-5 w-5 shrink-0 text-brand-text transition-transform duration-200 ${
               isOpen ? 'rotate-180' : ''
             }`}
             aria-hidden="true"
@@ -107,7 +107,7 @@ export function FaqPage() {
         <Badge variant="teal" size="sm" className="font-semibold uppercase tracking-wider">
           Knowledge Base
         </Badge>
-        <h1 className="font-display text-3xl font-extrabold text-ink sm:text-4xl lg:text-5xl">
+        <h1 className="font-display text-3xl font-extrabold text-surface-heading sm:text-4xl lg:text-5xl">
           Frequently Asked Questions
         </h1>
         <p className="font-body mx-auto max-w-2xl text-base text-surface-muted leading-relaxed">
@@ -140,7 +140,7 @@ export function FaqPage() {
             className={`rounded-chip px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
               selectedCategory === 'all'
                 ? 'bg-teal text-white shadow-soft'
-                : 'bg-white text-ink border border-teal/15 hover:border-teal/30'
+                : 'bg-surface-card text-surface-heading border border-surface-border hover:border-teal/30'
             }`}
           >
             All Questions
@@ -155,7 +155,7 @@ export function FaqPage() {
               className={`rounded-chip px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
                 selectedCategory === cat.id
                   ? 'bg-teal text-white shadow-soft'
-                  : 'bg-white text-ink border border-teal/15 hover:border-teal/30'
+                  : 'bg-surface-card text-surface-heading border border-surface-border hover:border-teal/30'
               }`}
             >
               {cat.name}
@@ -167,9 +167,9 @@ export function FaqPage() {
       {/* Accordion Categories */}
       <section className="space-y-8" aria-label="FAQ List">
         {filteredCategories.length === 0 ? (
-          <Card className="p-8 text-center border-teal/15 bg-white">
+          <Card className="p-8 text-center border-surface-border bg-surface-card">
             <HelpCircle className="mx-auto h-8 w-8 text-surface-muted" aria-hidden="true" />
-            <h2 className="mt-3 font-display text-lg font-bold text-ink">No matching questions found</h2>
+            <h2 className="mt-3 font-display text-lg font-bold text-surface-heading">No matching questions found</h2>
             <p className="mt-1 text-sm text-surface-muted">
               Try adjusting your search terms or view all categories.
             </p>
@@ -179,13 +179,13 @@ export function FaqPage() {
             return (
               <div key={cat.id} className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <h2 className="font-display text-xl font-bold text-ink">{cat.name}</h2>
+                  <h2 className="font-display text-xl font-bold text-surface-heading">{cat.name}</h2>
                   <Badge variant="neutral" size="sm">
                     {cat.items.length}
                   </Badge>
                 </div>
 
-                <div className="overflow-hidden rounded-card border border-teal/15 bg-white shadow-soft">
+                <div className="overflow-hidden rounded-card border border-surface-border bg-surface-card shadow-soft">
                   {cat.items.map((item) => {
                     const globalIndex = allFilteredItems.findIndex((i) => i.id === item.id);
                     const isOpen = Boolean(openItems[item.id]);
@@ -222,15 +222,15 @@ export function FaqPage() {
       </section>
 
       {/* Still have questions card */}
-      <section className="rounded-card border border-teal/15 bg-sand/60 p-6 text-center space-y-2">
-        <h2 className="font-display text-lg font-bold text-ink">Have a question not answered here?</h2>
+      <section className="rounded-card border border-surface-border bg-surface-mutedBg p-6 text-center space-y-2">
+        <h2 className="font-display text-lg font-bold text-surface-heading">Have a question not answered here?</h2>
         <p className="text-sm text-surface-muted max-w-lg mx-auto">
           Reach out to our campus community team or your department liaison for assistance.
         </p>
         <div className="pt-2">
           <a
             href="/contact"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
           >
             Contact Campus Support &rarr;
           </a>

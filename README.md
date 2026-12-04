@@ -55,7 +55,7 @@ To run the full application with the Mock Service Worker (MSW) handling all `/ap
    ```
 3. Open `http://localhost:5173`.
 4. Navigate to `/login` and use the **Quick Sign In** buttons to test any persona:
-   - **Student**: `student@skillbridge.edu` / `Password123!` (Asha Patel)
+   - **Student**: `student@skillbridge.edu` / `Password123!` (Pragati Patel)
    - **Requester**: `requester@skillbridge.edu` / `Password123!` (Campus Partner)
    - **Admin**: `admin@skillbridge.edu` / `Password123!` (Campus Moderator)
 

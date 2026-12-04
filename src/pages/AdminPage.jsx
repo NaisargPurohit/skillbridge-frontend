@@ -65,16 +65,16 @@ export function AdminPage() {
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-4 sm:px-6 lg:px-8">
       {/* Exactly one visible h1 */}
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
           Admin Console
         </h1>
-        <p className="mt-1 font-body text-sm text-[#4B5563]">
+        <p className="mt-1 font-body text-sm text-[#4B5563] dark:text-surface-muted">
           Campus network controls, organisation verification, reports moderation, and platform
           integrity.
         </p>
       </div>
 
-      <div className="bg-sand/30 rounded-card border border-surface-border p-1 shadow-soft sm:p-2">
+      <div className="bg-surface-mutedBg rounded-card border border-surface-border p-1 shadow-soft sm:p-2">
         <Tabs
           tabs={tabs}
           activeTab={currentTab}

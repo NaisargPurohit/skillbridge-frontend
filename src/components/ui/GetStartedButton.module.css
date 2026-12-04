@@ -1,0 +1,135 @@
+/* From Uiverse.io by vinodjangid07
+ * Colour tokens — switch to the original Uiverse blue by changing these four values:
+ *   --gs-bg: #006aff;
+ *   --gs-bg-hover: #1b7aff;
+ *   --gs-ring: #c0dfff;
+ *   --gs-ring-hover: #b1d8ff;
+ */
+.button {
+  --gs-bg: #0f766e;
+  --gs-bg-hover: #0d665f;
+  --gs-ring: #99f6e4;
+  --gs-ring-hover: #5eead4;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  background-color: var(--gs-bg);
+  border: 8px solid var(--gs-ring);
+  color: #ffffff;
+  gap: 8px;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.buttonSm {
+  padding: 10px 20px;
+  border-width: 5px;
+  gap: 6px;
+}
+
+.buttonMd {
+  padding: 12px 26px;
+  border-width: 6px;
+  gap: 8px;
+}
+
+.text {
+  font-size: clamp(1.15rem, 3.5vw, 1.7em);
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.buttonSm .text {
+  font-size: 0.95rem;
+  letter-spacing: 0.4px;
+}
+
+.buttonMd .text {
+  font-size: 1.15rem;
+  letter-spacing: 0.6px;
+}
+
+.svg {
+  padding-top: 5px;
+  height: 100%;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+}
+
+.svg svg {
+  width: 50px;
+  height: 30px;
+}
+
+.buttonSm .svg svg {
+  width: 28px;
+  height: 18px;
+}
+
+.buttonMd .svg svg {
+  width: 38px;
+  height: 24px;
+}
+
+.button:hover {
+  border-color: var(--gs-ring-hover);
+  background-color: var(--gs-bg-hover);
+}
+
+.button:active {
+  border-width: 5px;
+  border-color: var(--gs-ring);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-focus, #5eead4);
+  outline-offset: 4px;
+}
+
+.button:hover .svg svg,
+.button:focus-visible .svg svg {
+  animation: sb-gs-jello-vertical 0.9s both;
+  transform-origin: left;
+}
+
+@keyframes sb-gs-jello-vertical {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  30% {
+    transform: scale3d(0.75, 1.25, 1);
+  }
+  40% {
+    transform: scale3d(1.25, 0.75, 1);
+  }
+  50% {
+    transform: scale3d(0.85, 1.15, 1);
+  }
+  65% {
+    transform: scale3d(1.05, 0.95, 1);
+  }
+  75% {
+    transform: scale3d(0.95, 1.05, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .button:hover .svg svg,
+  .button:focus-visible .svg svg {
+    animation: none;
+  }
+}

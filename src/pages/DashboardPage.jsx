@@ -23,11 +23,11 @@ export function DashboardPage() {
   return (
     <div className="space-y-8" data-testid="dashboard-page">
       {/* Welcome Banner */}
-      <div className="rounded-card border border-teal/20 bg-white p-6 shadow-soft sm:p-8">
+      <div className="rounded-card border border-surface-border bg-surface-card p-6 shadow-soft sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
                 Welcome back, {user?.name || 'Explorer'}!
               </h1>
               {role && (
@@ -36,7 +36,7 @@ export function DashboardPage() {
                 </Badge>
               )}
             </div>
-            <p className="font-body mt-1.5 text-sm text-[#4B5563]">
+            <p className="font-body mt-1.5 text-sm text-[#4B5563] dark:text-surface-muted">
               {isRequester
                 ? 'Manage active organization tasks and review student submissions.'
                 : 'System administration, moderation, and role management.'}
@@ -49,79 +49,79 @@ export function DashboardPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         {isRequester ? (
           <>
-            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+            <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
                   Active Tasks
                 </span>
-                <Briefcase className="h-5 w-5 text-teal" />
+                <Briefcase className="h-5 w-5 text-brand-text" />
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-display text-3xl font-extrabold text-ink">3</span>
-                <span className="text-xs text-[#4B5563]">open listings</span>
+                <span className="font-display text-3xl font-extrabold text-surface-heading">3</span>
+                <span className="text-xs text-[#4B5563] dark:text-surface-muted">open listings</span>
               </div>
             </div>
-            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+            <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
                   Pending Submissions
                 </span>
                 <Clock className="h-5 w-5 text-amber" />
               </div>
               <div className="mt-3 flex items-baseline gap-2">
                 <span className="font-display text-3xl font-extrabold text-[#92400E] dark:text-amber">2</span>
-                <span className="text-xs text-[#4B5563]">awaiting review</span>
+                <span className="text-xs text-[#4B5563] dark:text-surface-muted">awaiting review</span>
               </div>
             </div>
-            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+            <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
                   Approved Impact
                 </span>
-                <CheckCircle2 className="h-5 w-5 text-leaf" />
+                <CheckCircle2 className="h-5 w-5 text-[#15803d] dark:text-green-400" />
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-display text-3xl font-extrabold text-leaf">14</span>
-                <span className="text-xs text-[#4B5563]">tasks completed</span>
+                <span className="font-display text-3xl font-extrabold text-[#15803d] dark:text-green-400">14</span>
+                <span className="text-xs text-[#4B5563] dark:text-surface-muted">tasks completed</span>
               </div>
             </div>
           </>
         ) : (
           <>
-            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+            <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
                   Platform Oversight
                 </span>
-                <Shield className="h-5 w-5 text-teal" />
+                <Shield className="h-5 w-5 text-brand-text" />
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-display text-3xl font-extrabold text-ink">Active</span>
-                <span className="text-xs text-[#4B5563]">campus network</span>
+                <span className="font-display text-3xl font-extrabold text-surface-heading">Active</span>
+                <span className="text-xs text-[#4B5563] dark:text-surface-muted">campus network</span>
               </div>
             </div>
-            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+            <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
                   Open Tasks
                 </span>
-                <Briefcase className="h-5 w-5 text-teal" />
+                <Briefcase className="h-5 w-5 text-brand-text" />
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-display text-3xl font-extrabold text-ink">3</span>
-                <span className="text-xs text-[#4B5563]">verified listings</span>
+                <span className="font-display text-3xl font-extrabold text-surface-heading">3</span>
+                <span className="text-xs text-[#4B5563] dark:text-surface-muted">verified listings</span>
               </div>
             </div>
-            <div className="rounded-card border border-teal/15 bg-white p-5 shadow-soft">
+            <div className="rounded-card border border-surface-border bg-surface-card p-5 shadow-soft">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] dark:text-surface-muted">
                   System Health
                 </span>
-                <CheckCircle2 className="h-5 w-5 text-leaf" />
+                <CheckCircle2 className="h-5 w-5 text-[#15803d] dark:text-green-400" />
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-display text-3xl font-extrabold text-leaf">100%</span>
-                <span className="text-xs text-[#4B5563]">all systems normal</span>
+                <span className="font-display text-3xl font-extrabold text-[#15803d] dark:text-green-400">100%</span>
+                <span className="text-xs text-[#4B5563] dark:text-surface-muted">all systems normal</span>
               </div>
             </div>
           </>

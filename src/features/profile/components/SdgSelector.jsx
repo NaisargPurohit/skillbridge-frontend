@@ -45,14 +45,14 @@ export function SdgSelector({ value = [], onChange, error }) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-ink">
+          <h3 className="text-sm font-semibold text-surface-heading">
             SDG Focus Areas
           </h3>
-          <p className="text-xs text-[#4B5563]">
+          <p className="text-xs text-[#4B5563] dark:text-surface-muted">
             Select the UN Sustainable Development Goals you are interested in contributing towards.
           </p>
         </div>
-        <span className="text-xs font-semibold tabular-nums text-[#0B5C55]">
+        <span className="text-xs font-semibold tabular-nums text-[#0B5C55] dark:text-teal-soft">
           {selectedSet.size} selected
         </span>
       </div>
@@ -73,14 +73,14 @@ export function SdgSelector({ value = [], onChange, error }) {
               className={`inline-flex items-center gap-1.5 rounded-chip px-3 py-1.5 text-xs font-medium transition-all duration-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
                 isSelected
                   ? 'bg-teal text-white shadow-soft font-semibold'
-                  : 'border border-surface-border bg-white text-ink hover:border-teal/40'
+                  : 'border border-surface-border bg-surface-card text-surface-heading hover:border-teal/40'
               }`}
             >
               <span
                 className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
                   isSelected
-                    ? 'bg-white text-[#0B5C55]'
-                    : 'bg-sand text-[#0B5C55]'
+                    ? 'bg-surface-card text-[#0B5C55] dark:text-teal-soft'
+                    : 'bg-surface-page text-[#0B5C55] dark:text-teal-soft'
                 }`}
               >
                 {sdg.number}
@@ -92,7 +92,7 @@ export function SdgSelector({ value = [], onChange, error }) {
       </div>
 
       {error && (
-        <p role="alert" className="text-xs font-medium text-danger">
+        <p role="alert" className="text-xs font-medium text-danger dark:text-red-400">
           {error}
         </p>
       )}

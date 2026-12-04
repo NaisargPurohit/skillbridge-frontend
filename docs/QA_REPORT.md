@@ -122,22 +122,22 @@
 | Progress | Element | Font Size | Required Contrast | Worst-Case Measured | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 0.15 | Eyebrow Chip ("The Real-World Disconnect") | 12px | 4.5:1 | **13.10:1** | **PASS** |
-| 0.15 | Line 1 ("Asha has skills.") | 60px | 3.5:1 | **3.69:1** | **PASS** |
+| 0.15 | Line 1 ("Pragati has skills.") | 60px | 3.5:1 | **3.69:1** | **PASS** |
 | 0.40 | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
 | 0.40 | Line 2 ("A campus club has tasks.") | 48px | 3.5:1 | **3.70:1** | **PASS** |
-| 0.40 | Marker "Asha" | 12px | 4.5:1 | **4.82:1** | **PASS** |
+| 0.40 | Marker "Pragati" | 12px | 4.5:1 | **4.82:1** | **PASS** |
 | 0.40 | Marker "Campus club" | 12px | 4.5:1 | **15.45:1** | **PASS** |
 | 0.60 | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
 | 0.60 | Line 3 ("Between them, a gap.") | 48px | 3.5:1 | **3.69:1** | **PASS** |
-| 0.60 | Marker "Asha" | 12px | 4.5:1 | **4.82:1** | **PASS** |
+| 0.60 | Marker "Pragati" | 12px | 4.5:1 | **4.82:1** | **PASS** |
 | 0.60 | Marker "Campus club" | 12px | 4.5:1 | **15.21:1** | **PASS** |
 | 0.85 | Eyebrow Chip | 12px | 4.5:1 | **12.78:1** | **PASS** |
 | 0.85 | Line 4 ("SkillBridge builds the bridge.") | 60px | 3.5:1 | **3.69:1** | **PASS** |
-| 0.85 | Marker "Asha" | 12px | 4.5:1 | **4.77:1** | **PASS** |
+| 0.85 | Marker "Pragati" | 12px | 4.5:1 | **4.77:1** | **PASS** |
 | 0.85 | Marker "Campus club" | 12px | 4.5:1 | **14.91:1** | **PASS** |
 | 1.00 | Eyebrow Chip | 12px | 4.5:1 | **12.74:1** | **PASS** |
 | 1.00 | Line 4 ("SkillBridge builds the bridge.") | 60px | 3.5:1 | **3.69:1** | **PASS** |
-| 1.00 | Marker "Asha" | 12px | 4.5:1 | **4.81:1** | **PASS** |
+| 1.00 | Marker "Pragati" | 12px | 4.5:1 | **4.81:1** | **PASS** |
 | 1.00 | Marker "Campus club" | 12px | 4.5:1 | **14.91:1** | **PASS** |
 
 ### 5.2 Mobile Viewport (390x700) Across Progress Points
@@ -145,22 +145,22 @@
 | Progress | Element | Font Size | Required Contrast | Worst-Case Measured | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 0.15 | Eyebrow Chip ("The Real-World Disconnect") | 12px | 4.5:1 | **12.75:1** | **PASS** |
-| 0.15 | Line 1 ("Asha has skills.") | 30px | 3.5:1 | **3.69:1** | **PASS** |
+| 0.15 | Line 1 ("Pragati has skills.") | 30px | 3.5:1 | **3.69:1** | **PASS** |
 | 0.40 | Eyebrow Chip | 12px | 4.5:1 | **12.77:1** | **PASS** |
 | 0.40 | Line 2 ("A campus club has tasks.") | 24px | 3.5:1 | **3.69:1** | **PASS** |
-| 0.40 | Marker "Asha" | 12px | 4.5:1 | **5.08:1** | **PASS** |
+| 0.40 | Marker "Pragati" | 12px | 4.5:1 | **5.08:1** | **PASS** |
 | 0.40 | Marker "Campus club" | 12px | 4.5:1 | **16.00:1** | **PASS** |
 | 0.60 | Eyebrow Chip | 12px | 4.5:1 | **12.79:1** | **PASS** |
 | 0.60 | Line 3 ("Between them, a gap.") | 24px | 3.5:1 | **3.70:1** | **PASS** |
-| 0.60 | Marker "Asha" | 12px | 4.5:1 | **5.09:1** | **PASS** |
+| 0.60 | Marker "Pragati" | 12px | 4.5:1 | **5.09:1** | **PASS** |
 | 0.60 | Marker "Campus club" | 12px | 4.5:1 | **16.00:1** | **PASS** |
 | 0.85 | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
 | 0.85 | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.5:1 | **3.69:1** | **PASS** |
-| 0.85 | Marker "Asha" | 12px | 4.5:1 | **5.09:1** | **PASS** |
+| 0.85 | Marker "Pragati" | 12px | 4.5:1 | **5.09:1** | **PASS** |
 | 0.85 | Marker "Campus club" | 12px | 4.5:1 | **16.00:1** | **PASS** |
 | 1.00 | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
 | 1.00 | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.5:1 | **3.69:1** | **PASS** |
-| 1.00 | Marker "Asha" | 12px | 4.5:1 | **5.09:1** | **PASS** |
+| 1.00 | Marker "Pragati" | 12px | 4.5:1 | **5.09:1** | **PASS** |
 | 1.00 | Marker "Campus club" | 12px | 4.5:1 | **16.00:1** | **PASS** |
 
 ### 5.3 Prefers-Reduced-Motion (Static Poster Layout)
@@ -168,18 +168,18 @@
 | Viewport | Element | Font Size | Required Contrast | Measured Contrast | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 1366x650 (Desktop) | Eyebrow Chip | 12px | 4.5:1 | **12.95:1** | **PASS** |
-| 1366x650 (Desktop) | Line 1 ("Asha has skills.") | 36px | 3.0:1 | **3.70:1** | **PASS** |
+| 1366x650 (Desktop) | Line 1 ("Pragati has skills.") | 36px | 3.0:1 | **3.70:1** | **PASS** |
 | 1366x650 (Desktop) | Line 2 ("A campus club has tasks.") | 30px | 3.0:1 | **3.69:1** | **PASS** |
 | 1366x650 (Desktop) | Line 3 ("Between them, a gap.") | 30px | 3.0:1 | **3.70:1** | **PASS** |
 | 1366x650 (Desktop) | Line 4 ("SkillBridge builds the bridge.") | 30px | 3.0:1 | **3.70:1** | **PASS** |
-| 1366x650 (Desktop) | Marker "Asha" | 12px | 4.5:1 | **4.90:1** | **PASS** |
+| 1366x650 (Desktop) | Marker "Pragati" | 12px | 4.5:1 | **4.90:1** | **PASS** |
 | 1366x650 (Desktop) | Marker "Campus club" | 12px | 4.5:1 | **15.21:1** | **PASS** |
 | 390x700 (Mobile) | Eyebrow Chip | 12px | 4.5:1 | **12.77:1** | **PASS** |
-| 390x700 (Mobile) | Line 1 ("Asha has skills.") | 24px | 3.0:1 | **5.22:1** | **PASS** |
+| 390x700 (Mobile) | Line 1 ("Pragati has skills.") | 24px | 3.0:1 | **5.22:1** | **PASS** |
 | 390x700 (Mobile) | Line 2 ("A campus club has tasks.") | 20px | 3.0:1 | **3.70:1** | **PASS** |
 | 390x700 (Mobile) | Line 3 ("Between them, a gap.") | 20px | 3.0:1 | **3.74:1** | **PASS** |
 | 390x700 (Mobile) | Line 4 ("SkillBridge builds the bridge.") | 24px | 3.0:1 | **3.70:1** | **PASS** |
-| 390x700 (Mobile) | Marker "Asha" | 12px | 4.5:1 | **5.08:1** | **PASS** |
+| 390x700 (Mobile) | Marker "Pragati" | 12px | 4.5:1 | **5.08:1** | **PASS** |
 | 390x700 (Mobile) | Marker "Campus club" | 12px | 4.5:1 | **15.86:1** | **PASS** |
 
 ### 5.4 Frame Luminance Comparison Outside Plates (vs Original 9bc196f)
@@ -293,7 +293,7 @@ Comparison of average frame pixel luminance outside the caption plates (grown by
 - **Audit Tool**: Playwright real-pixel audit test suite (`e2e/scene-contrast.spec.js`).
 - **Viewports Tested**: Desktop (1366x650), Mobile (390x700), Prefers-Reduced-Motion.
 - **Scrub Points Tested**: $p = 0.20, 0.50, 0.80, 1.00$ on desktop, and static layout under `prefers-reduced-motion: reduce`.
-- **Asha Face Overlap Tested**: $p = 0, 0.25, 0.50, 0.75, 1.00$ at 1366x650. Target: 0.00% overlap.
+- **Pragati Face Overlap Tested**: $p = 0, 0.25, 0.50, 0.75, 1.00$ at 1366x650. Target: 0.00% overlap.
 
 ### 5.7.2 Worst-Case Desktop Real-Pixel Contrast Summary (1366x650)
 
@@ -356,11 +356,11 @@ Comparison of average frame pixel luminance outside the caption plates and frost
 | 0.80 | 1366x650 (Desktop) | 0.1296 | 0.1296 | **0.00%** | < 2% | **PASS** |
 | 1.00 | 1366x650 (Desktop) | 0.1515 | 0.1515 | **0.00%** | < 2% | **PASS** |
 
-### 5.7.5 Asha Face Region Overlap Audit (1366x650 Desktop)
+### 5.7.5 Pragati Face Region Overlap Audit (1366x650 Desktop)
 
-Asha's head sits roughly between 45% and 75% of the frame width ($X \in [614.7, 1024.5]$) and between 8% and 50% of the frame height ($Y \in [52.0, 325.0]$). The left column layout pins all caption plates and interactive panels to $X \le 561\text{px}$.
+Pragati's head sits roughly between 45% and 75% of the frame width ($X \in [614.7, 1024.5]$) and between 8% and 50% of the frame height ($Y \in [52.0, 325.0]$). The left column layout pins all caption plates and interactive panels to $X \le 561\text{px}$.
 
-| Progress | Asha Head Bounding Box | UI Max X Extent | Overlap Fraction | Target | Status |
+| Progress | Pragati Head Bounding Box | UI Max X Extent | Overlap Fraction | Target | Status |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | 0.00 | `[614.7 - 1024.5, 52.0 - 325.0]` | 0.0px (hidden) | **0.00%** | 0.00% | **PASS** |
 | 0.25 | `[614.7 - 1024.5, 52.0 - 325.0]` | 557.5px | **0.00%** | 0.00% | **PASS** |
@@ -516,3 +516,19 @@ Asha's head sits roughly between 45% and 75% of the frame width ($X \in [614.7, 
 2. **Mock LLM Mode**: Live E2E runs with `LLM_PROVIDER=mock`; AI response text and token metrics are deterministic mock values rather than live Gemini/OpenAI outputs.
 3. **Story Scene Placeholders**: `npm run assets:check` reports 4 production scenes (`S0`, `S1`, `S5`, `S9`) and 6 procedural placeholder scenes (`S2`, `S3`, `S4`, `S6`, `S7`, `S8`).
 4. **Cross-Origin `Idempotency-Key` CORS Header**: Backend `src/middleware/security.js:48` omits `Idempotency-Key` from CORS `allowedHeaders`, so cross-origin `POST /api/premium/purchase` in live Flow 12 forwards the request via Playwright `page.route` (same-origin production deployments are unaffected).
+
+---
+
+## 13. Round 7: UI Polish, Dark Mode Audit, Particle Footer & Live Verification
+
+**Audit Date**: 2026-12-04
+**Branch**: `feat/ui-polish` (base `1ad7e1b`)
+
+### 13.1 Summary of Changes & Verification
+- **Sticky Navbar (`e2e/sticky-navbar.spec.js`)**: Verified across `/`, `/tasks`, `/dashboard`, `/requester`, and `/admin` after 1500px scroll, plus SkipLink focus and `scroll-padding-top: 4rem` (5/5 passed).
+- **Dark Mode & Axe Contrast (`e2e/theme-axe.spec.js`, `e2e/scene-contrast.spec.js`)**: All 34 routes verified in both `light` and `dark` modes (68 route checks, 0 serious/critical axe violations). `ThemeSwitch` unit tests (`src/lib/theme/__tests__/ThemeSwitch.test.jsx`: 5/5 passed) and `storageAudit.test.js` (allowlisting `sb_theme` only) passed.
+- **Unit & Integration Suite**: 66/66 test files passed, 506/506 tests passed. ESLint: 0 errors, 0 warnings.
+- **Production Build & Assets**: 2882 modules built; `ParticleText` isolated in lazy chunk `ParticleText-BQKojHtd.js` (`13.07 kB` / `5.60 kB` gzip); `npm run assets:check` passed (4 production, 6 placeholders, 0 failed).
+- **Mock Playwright Suite**: 180/180 Chromium tests passed; 44 `@key-flow` tests on Firefox/WebKit timed out at 30s against local Vite dev server.
+- **Live Backend Suite (`e2e-live/live-smoke.spec.js`)**: Run 1: 20 passed, 1 skipped (42.7s); Run 2: 20 passed, 1 skipped (40.2s) against `skillbridge-backend` + `MongoMemoryReplSet` + `LLM_PROVIDER=mock`.
+- **Lighthouse (Production Preview `/`)**: Mobile Perf 46 -> 46 (0-point delta, LCP 4.8 s -> 5.5 s, TBT 2,020 ms -> 4,240 ms, CLS 0 -> 0); Desktop Perf 92 -> 82 (LCP 1.2 s -> 1.2 s, TBT 140 ms -> 280 ms, CLS 0 -> 0).

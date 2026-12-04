@@ -29,7 +29,7 @@ Run through this one-page checklist 15 minutes before presenting to faculty or e
 Verify all three test credentials on `/login`:
 
 - [ ] **Student Account**:
-  - Email: `student@skillbridge.edu` / Password: `Password123!` (Asha Patel).
+  - Email: `student@skillbridge.edu` / Password: `Password123!` (Pragati Patel).
   - Verify: Redirects to `/dashboard`; wallet shows 100+ SkillCoins.
 - [ ] **Requester Account**:
   - Email: `requester@skillbridge.edu` / Password: `Password123!` (Campus Partner).
@@ -46,7 +46,7 @@ Pre-open these URLs in clean browser tabs:
 
 1. **Tab 1 — Landing Page**: `http://localhost:5173/` (Demonstrate 10-scene scroll story).
 2. **Tab 2 — Login**: `http://localhost:5173/login` (Show quick sign-in demo accounts).
-3. **Tab 3 — Student Dashboard**: `http://localhost:5173/dashboard` (Asha's active tasks and wallet).
+3. **Tab 3 — Student Dashboard**: `http://localhost:5173/dashboard` (Pragati's active tasks and wallet).
 4. **Tab 4 — Task Discovery**: `http://localhost:5173/tasks` (Match rings, filters, Scope Clarity Cards).
 5. **Tab 5 — Student Work Workspace**: `http://localhost:5173/work/proj_01` (Workflow stepper and deliverables).
 6. **Tab 6 — Impact Passport**: `http://localhost:5173/passport/me` (Verified credentials, SDG badges, PDF download).

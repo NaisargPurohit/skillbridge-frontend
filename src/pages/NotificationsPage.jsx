@@ -99,19 +99,19 @@ export function NotificationsPage() {
       case 'streak':
         return <Flame className="h-5 w-5 text-amber" aria-hidden="true" />;
       case 'task':
-        return <Briefcase className="h-5 w-5 text-teal" aria-hidden="true" />;
+        return <Briefcase className="h-5 w-5 text-brand-text" aria-hidden="true" />;
       default:
-        return <Info className="h-5 w-5 text-teal" aria-hidden="true" />;
+        return <Info className="h-5 w-5 text-brand-text" aria-hidden="true" />;
     }
   };
 
   return (
     <div className="mx-auto max-w-4xl space-y-6" data-testid="notifications-page">
       {/* Header with single H1 and Mark All Read */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-teal/15 pb-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-surface-border pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-surface-heading sm:text-3xl">
               Notification Centre
             </h1>
             {unreadCount > 0 && (
@@ -120,7 +120,7 @@ export function NotificationsPage() {
               </Badge>
             )}
           </div>
-          <p className="mt-1 font-body text-sm text-[#4B5563]">
+          <p className="mt-1 font-body text-sm text-[#4B5563] dark:text-surface-muted">
             Platform updates, task status changes, streak milestones, and mutual reviews.
           </p>
         </div>
@@ -142,7 +142,7 @@ export function NotificationsPage() {
       {isError && (
         <div
           role="alert"
-          className="rounded-card border border-danger/30 bg-danger/10 p-4 text-sm text-danger flex items-center justify-between gap-3"
+          className="rounded-card border border-danger/30 bg-danger/10 p-4 text-sm text-danger dark:text-red-400 flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-2">
             <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -155,7 +155,7 @@ export function NotificationsPage() {
       )}
 
       {/* Notifications List */}
-      <div className="rounded-card border border-teal/15 bg-white p-4 sm:p-6 shadow-soft space-y-3">
+      <div className="rounded-card border border-surface-border bg-surface-card p-4 sm:p-6 shadow-soft space-y-3">
         {isLoading ? (
           <div className="space-y-3" data-testid="notifications-loading">
             {[1, 2, 3, 4].map((i) => (
@@ -169,25 +169,25 @@ export function NotificationsPage() {
                 key={item.id}
                 className={`flex flex-col gap-3 rounded-card border p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${
                   item.read
-                    ? 'border-teal/10 bg-white hover:bg-sand/30'
-                    : 'border-teal/20 bg-teal-soft/15 hover:bg-teal-soft/25'
+                    ? 'border-surface-border bg-surface-card hover:bg-surface-mutedBg'
+                    : 'border-surface-border bg-brand-soft hover:bg-teal-soft/25'
                 }`}
               >
                 <div className="flex items-start gap-3 min-w-0">
-                  <div className="mt-0.5 rounded-chip border border-teal/15 bg-white p-2 shrink-0 shadow-xs">
+                  <div className="mt-0.5 rounded-chip border border-surface-border bg-surface-card p-2 shrink-0 shadow-xs">
                     {getTypeIcon(item.type)}
                   </div>
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-sm font-bold text-ink">{item.title}</h2>
+                      <h2 className="text-sm font-bold text-surface-heading">{item.title}</h2>
                       {!item.read && (
                         <span className="rounded-chip bg-teal px-2 py-0.2 text-[10px] font-bold text-white uppercase tracking-wider">
                           New
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#4B5563] leading-relaxed">{item.message}</p>
-                    <p className="text-[11px] text-[#4B5563]">
+                    <p className="text-xs text-[#4B5563] dark:text-surface-muted leading-relaxed">{item.message}</p>
+                    <p className="text-[11px] text-[#4B5563] dark:text-surface-muted">
                       {new Date(item.createdAt).toLocaleDateString(undefined, {
                         month: 'short',
                         day: 'numeric',
@@ -232,7 +232,7 @@ export function NotificationsPage() {
         {!isLoading && notifications.length > 0 && (
           <div
             data-testid="notifications-pagination"
-            className="flex items-center justify-between border-t border-teal/10 pt-4 text-xs font-medium text-[#4B5563]"
+            className="flex items-center justify-between border-t border-surface-border pt-4 text-xs font-medium text-[#4B5563] dark:text-surface-muted"
           >
             <Button
               variant="outline"
@@ -244,7 +244,7 @@ export function NotificationsPage() {
               Previous
             </Button>
             <span>
-              Page <strong className="text-ink">{page}</strong> of <strong className="text-ink">{totalPages}</strong>
+              Page <strong className="text-surface-heading">{page}</strong> of <strong className="text-surface-heading">{totalPages}</strong>
             </span>
             <Button
               variant="outline"

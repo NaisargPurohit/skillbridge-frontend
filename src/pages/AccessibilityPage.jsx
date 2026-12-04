@@ -14,7 +14,7 @@ export function AccessibilityPage() {
         <Badge variant="teal" size="sm" className="font-semibold uppercase tracking-wider">
           Accessibility Statement
         </Badge>
-        <h1 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
+        <h1 className="font-display text-3xl font-extrabold text-surface-heading sm:text-4xl">
           Commitment to Inclusive Digital Access
         </h1>
         <p className="text-xs text-surface-muted">
@@ -23,8 +23,8 @@ export function AccessibilityPage() {
       </section>
 
       {/* Overview */}
-      <Card className="border-teal/20 bg-white p-6 shadow-soft space-y-3">
-        <h2 className="font-display text-lg font-bold text-ink">Our Commitment</h2>
+      <Card className="border-surface-border bg-surface-card p-6 shadow-soft space-y-3">
+        <h2 className="font-display text-lg font-bold text-surface-heading">Our Commitment</h2>
         <p className="text-sm leading-relaxed text-surface-muted">
           SkillBridge is dedicated to ensuring campus micro-work is accessible to students, faculty, and
           community partners of all abilities. We design, test, and audit all interfaces against the
@@ -35,7 +35,7 @@ export function AccessibilityPage() {
       {/* Implemented Features */}
       <section aria-labelledby="features-heading" className="space-y-6">
         <div>
-          <h2 id="features-heading" className="font-display text-xl font-bold text-ink">
+          <h2 id="features-heading" className="font-display text-xl font-bold text-surface-heading">
             Key Accessibility Features
           </h2>
           <p className="mt-1 text-sm text-surface-muted">
@@ -44,9 +44,9 @@ export function AccessibilityPage() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2">
-          <Card className="border-teal/15 bg-white p-5 space-y-2">
-            <div className="flex items-center gap-2 font-display text-base font-bold text-ink">
-              <Keyboard className="h-5 w-5 text-teal" aria-hidden="true" />
+          <Card className="border-surface-border bg-surface-card p-5 space-y-2">
+            <div className="flex items-center gap-2 font-display text-base font-bold text-surface-heading">
+              <Keyboard className="h-5 w-5 text-brand-text" aria-hidden="true" />
               <span>Full Keyboard Navigation</span>
             </div>
             <p className="text-xs text-surface-muted leading-relaxed">
@@ -55,20 +55,20 @@ export function AccessibilityPage() {
             </p>
           </Card>
 
-          <Card className="border-teal/15 bg-white p-5 space-y-2">
-            <div className="flex items-center gap-2 font-display text-base font-bold text-ink">
-              <Eye className="h-5 w-5 text-teal" aria-hidden="true" />
+          <Card className="border-surface-border bg-surface-card p-5 space-y-2">
+            <div className="flex items-center gap-2 font-display text-base font-bold text-surface-heading">
+              <Eye className="h-5 w-5 text-brand-text" aria-hidden="true" />
               <span>High Color Contrast &amp; Non-Color Cues</span>
             </div>
             <p className="text-xs text-surface-muted leading-relaxed">
-              We aim for text contrast of at least 4.5:1 against all backgrounds and test every release with
-              automated audits. Statuses use icons and text labels in addition to color.
+              We aim for text contrast of at least 4.5:1 against all backgrounds in both light and dark modes
+              and test every release with automated audits. Statuses use icons and text labels in addition to color.
             </p>
           </Card>
 
-          <Card className="border-teal/15 bg-white p-5 space-y-2">
-            <div className="flex items-center gap-2 font-display text-base font-bold text-ink">
-              <Monitor className="h-5 w-5 text-teal" aria-hidden="true" />
+          <Card className="border-surface-border bg-surface-card p-5 space-y-2">
+            <div className="flex items-center gap-2 font-display text-base font-bold text-surface-heading">
+              <Monitor className="h-5 w-5 text-brand-text" aria-hidden="true" />
               <span>Reduced Motion Support</span>
             </div>
             <p className="text-xs text-surface-muted leading-relaxed">
@@ -77,13 +77,14 @@ export function AccessibilityPage() {
             </p>
           </Card>
 
-          <Card className="border-teal/15 bg-white p-5 space-y-2">
-            <div className="flex items-center gap-2 font-display text-base font-bold text-ink">
-              <CheckCircle2 className="h-5 w-5 text-teal" aria-hidden="true" />
+          <Card className="border-surface-border bg-surface-card p-5 space-y-2">
+            <div className="flex items-center gap-2 font-display text-base font-bold text-surface-heading">
+              <CheckCircle2 className="h-5 w-5 text-brand-text" aria-hidden="true" />
               <span>Semantic Landmarks &amp; Skip Link</span>
             </div>
             <p className="text-xs text-surface-muted leading-relaxed">
               A skip link is provided at the very top of each page. Semantic landmarks (header, nav, main, footer)
+              and sticky navigation with scroll-padding-top keep focused elements unobscured (WCAG 2.2) and
               facilitate rapid screen reader navigation.
             </p>
           </Card>
@@ -94,7 +95,7 @@ export function AccessibilityPage() {
       <section aria-labelledby="gaps-heading" className="space-y-4">
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-5 w-5 text-amber" aria-hidden="true" />
-          <h2 id="gaps-heading" className="font-display text-xl font-bold text-ink">
+          <h2 id="gaps-heading" className="font-display text-xl font-bold text-surface-heading">
             Known Gaps &amp; Workarounds
           </h2>
         </div>
@@ -103,16 +104,16 @@ export function AccessibilityPage() {
         </p>
 
         <div className="space-y-3">
-          <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-            <h3 className="font-display text-sm font-bold text-ink">Interactive Canvas Sequences</h3>
+          <div className="rounded-card border border-surface-border bg-surface-card p-4 shadow-soft">
+            <h3 className="font-display text-sm font-bold text-surface-heading">Interactive Canvas Sequences</h3>
             <p className="mt-1 text-xs text-surface-muted leading-relaxed">
               The landing story features procedural canvas graphics. While canvas elements are aria-hidden,
               complete narrative equivalents are provided directly as semantic headings and text in the DOM.
             </p>
           </div>
 
-          <div className="rounded-card border border-teal/15 bg-white p-4 shadow-soft">
-            <h3 className="font-display text-sm font-bold text-ink">External Deliverable Links</h3>
+          <div className="rounded-card border border-surface-border bg-surface-card p-4 shadow-soft">
+            <h3 className="font-display text-sm font-bold text-surface-heading">External Deliverable Links</h3>
             <p className="mt-1 text-xs text-surface-muted leading-relaxed">
               Deliverables submitted by students are hosted on third-party platforms (Google Docs, Figma, GitHub).
               We encourage requesters and students to ensure linked documents adhere to accessibility standards.
@@ -122,11 +123,11 @@ export function AccessibilityPage() {
       </section>
 
       {/* Feedback & Contact */}
-      <section aria-labelledby="contact-heading" className="rounded-card border border-teal/20 bg-teal-soft/40 p-6 sm:p-8 space-y-4">
-        <h2 id="contact-heading" className="font-display text-xl font-bold text-ink">
+      <section aria-labelledby="contact-heading" className="rounded-card border border-surface-border bg-brand-soft p-6 sm:p-8 space-y-4">
+        <h2 id="contact-heading" className="font-display text-xl font-bold text-surface-heading">
           Accessibility Feedback &amp; Assistance
         </h2>
-        <p className="text-sm text-ink/80 leading-relaxed font-normal">
+        <p className="text-sm text-surface-text leading-relaxed font-normal">
           If you encounter an accessibility barrier or require an accommodation on SkillBridge, please contact us.
           We welcome your feedback and aim to respond within two business days.
         </p>

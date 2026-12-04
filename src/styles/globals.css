@@ -6,9 +6,25 @@
 
 @layer base {
   html {
-    background-color: var(--color-sand);
-    color: var(--color-text);
+    background-color: var(--surface-page);
+    color: var(--surface-text);
     scroll-behavior: auto;
+    scroll-padding-top: 4rem;
+  }
+
+  /* Smooth theme switch transition (only active briefly during manual toggle) */
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition-property: background-color, color, border-color, fill, stroke !important;
+    transition-duration: 300ms !important;
+    transition-timing-function: ease-in-out !important;
+  }
+
+  html.theme-transitioning video,
+  html.theme-transitioning canvas {
+    transition: none !important;
   }
 
   body {

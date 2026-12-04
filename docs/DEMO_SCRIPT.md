@@ -10,7 +10,7 @@ Ensure the application is running in **Mock Mode** (`npm run dev` with `VITE_USE
 
 | Role | Email | Password | Persona | Primary Routes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Student** | `student@skillbridge.edu` | `Password123!` | **Asha Patel** (Computer Science, BMS College of Engineering) | `/`, `/dashboard`, `/tasks`, `/work/proj_01`, `/passport/me`, `/premium` |
+| **Student** | `student@skillbridge.edu` | `Password123!` | **Pragati Patel** (Computer Science, BMS College of Engineering) | `/`, `/dashboard`, `/tasks`, `/work/proj_01`, `/passport/me`, `/premium` |
 | **Requester** | `requester@skillbridge.edu` | `Password123!` | **Campus Partner** (Eco-Club & Sustainability Office) | `/requester`, `/requester/tasks/new`, `/requester/tasks/proj_02/applicants` |
 | **Admin** | `admin@skillbridge.edu` | `Password123!` | **Campus Moderator** (BMSCE Academic Administration) | `/admin` |
 
@@ -18,7 +18,7 @@ Ensure the application is running in **Mock Mode** (`npm run dev` with `VITE_USE
 
 ---
 
-## 2. Three-Minute Core Walkthrough (Following Asha)
+## 2. Three-Minute Core Walkthrough (Following Pragati)
 
 > **Goal**: Demonstrate how a student discovers bounded tasks, completes verified work, earns educational tokens, and builds an Impact Passport.
 
@@ -27,10 +27,10 @@ Ensure the application is running in **Mock Mode** (`npm run dev` with `VITE_USE
 - **Action**: Scroll smoothly through the story scenes. Pause briefly at Scene S1 (The Gap), S2 (100 Coins), S4 (Scope Clarity Card), and S7 (Impact Passport).
 - **Say**: *"SkillBridge bridges the gap between student skills and verified campus work. Every task requires a Scope Clarity Card with bounded deliverables, and students earn virtual SkillCoins with zero cash value."*
 
-### Step 2: Sign In as Asha
+### Step 2: Sign In as Pragati
 - **URL**: `http://localhost:5173/login`
 - **Action**: Click the **Student** quick sign-in button.
-- **Say**: *"Students sign in with their campus credentials. Upon registration, Asha receives a 100-SkillCoin welcome grant displayed in the live navbar wallet."*
+- **Say**: *"Students sign in with their campus credentials. Upon registration, Pragati receives a 100-SkillCoin welcome grant displayed in the live navbar wallet."*
 
 ### Step 3: Task Discovery & Match Breakdown
 - **URL**: `http://localhost:5173/tasks`
@@ -108,7 +108,7 @@ Ensure the application is running in **Mock Mode** (`npm run dev` with `VITE_USE
 | :--- | :--- | :--- |
 | **Page appears blank or data fails to load** | Browser extension or network interceptor blocked the service worker. | Press `Ctrl + Shift + R` (or `Cmd + Shift + R`) to force a hard reload. Check DevTools console for `[SkillBridge Mock] MSW active`. |
 | **Signed in as wrong role / balance out of sync** | Previous demo session left cached query state in browser memory. | Click the avatar dropdown &rarr; **Sign Out** (or navigate to `/login`). Logging out automatically clears the TanStack query cache via `queryClient.clear()`. |
-| **"Insufficient Coins" error during demo** | Balance was spent on stakes or premium during earlier steps. | Re-login with the **Student** quick-sign-in button on `/login` to reset Asha's active wallet balance. |
+| **"Insufficient Coins" error during demo** | Balance was spent on stakes or premium during earlier steps. | Re-login with the **Student** quick-sign-in button on `/login` to reset Pragati's active wallet balance. |
 | **Pages NOT to hard-refresh in Mock Mode** | In mock mode, state updates (such as newly submitted applications or drafted tasks) live in browser memory. | **Avoid hard refreshing mid-wizard** at `/requester/tasks/new` before clicking Save Draft or Publish. In mock mode, refreshing reloads the baseline mock state. |
 | **Scroll is too fast / jerky on projector** | High-refresh-rate external display or touchpad calibration. | Use keyboard arrow keys or click the dots on the **Progress Rail** at the right edge of the screen to jump directly to any scene. |
 

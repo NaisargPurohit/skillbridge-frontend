@@ -114,7 +114,7 @@ export function UpgradeDialog({
         )}
 
         {/* Current Coin Balance Card */}
-        <div className="bg-sand/60 flex items-center justify-between rounded-card border border-surface-border p-3.5">
+        <div className="bg-surface-mutedBg flex items-center justify-between rounded-card border border-surface-border p-3.5">
           <div className="flex items-center gap-2">
             <div className="border-amber/30 bg-amber/20 flex h-8 w-8 items-center justify-center rounded-chip">
               <Coins className="h-4 w-4 text-amber-700" aria-hidden="true" />
@@ -123,7 +123,7 @@ export function UpgradeDialog({
               <span className="text-[11px] font-semibold uppercase tracking-wider text-surface-muted">
                 Your Available Balance
               </span>
-              <p className="font-display text-base font-bold text-ink">
+              <p className="font-display text-base font-bold text-surface-heading">
                 {currentCoins} SkillCoins
               </p>
             </div>
@@ -166,11 +166,11 @@ export function UpgradeDialog({
                   className={`relative flex cursor-pointer flex-col justify-between rounded-card border p-3.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
                     isSelected
                       ? 'border-amber bg-amber/5 shadow-soft ring-1 ring-amber'
-                      : 'border-surface-border bg-white hover:border-amber/40 hover:bg-sand/30'
+                      : 'border-surface-border bg-surface-card hover:border-amber/40 hover:bg-surface-mutedBg'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-1">
-                    <span className="font-display text-sm font-bold text-ink">{plan.name}</span>
+                    <span className="font-display text-sm font-bold text-surface-heading">{plan.name}</span>
                     {plan.badge && (
                       <Badge variant="warning" size="sm">
                         {plan.badge}
@@ -183,12 +183,12 @@ export function UpgradeDialog({
                   </p>
 
                   <div className="mt-3 flex items-baseline justify-between border-t border-surface-border/60 pt-2">
-                    <span className="font-display text-lg font-extrabold text-ink">
+                    <span className="font-display text-lg font-extrabold text-surface-heading">
                       {plan.cost} <span className="text-xs font-normal text-surface-muted">coins</span>
                     </span>
                     <span
                       className={`text-[11px] font-semibold ${
-                        canAfford ? 'text-leaf' : 'text-danger'
+                        canAfford ? 'text-[#15803d] dark:text-green-400' : 'text-danger dark:text-red-400'
                       }`}
                     >
                       {canAfford ? 'Affordable' : 'Need more coins'}
@@ -201,27 +201,27 @@ export function UpgradeDialog({
         </div>
 
         {/* Benefits Summary List */}
-        <div className="space-y-1.5 rounded-card border border-surface-border bg-white p-3 text-xs text-surface-text">
-          <p className="font-semibold text-ink">Included in every pass:</p>
-          <ul className="space-y-1 text-[#4B5563]">
+        <div className="space-y-1.5 rounded-card border border-surface-border bg-surface-card p-3 text-xs text-surface-text">
+          <p className="font-semibold text-surface-heading">Included in every pass:</p>
+          <ul className="space-y-1 text-[#4B5563] dark:text-surface-muted">
             <li className="flex items-center gap-2">
-              <Check className="h-3.5 w-3.5 text-teal shrink-0" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-brand-text shrink-0" aria-hidden="true" />
               <span>Full match breakdown with missing skills &amp; improvement tips</span>
             </li>
             <li className="flex items-center gap-2">
-              <Check className="h-3.5 w-3.5 text-teal shrink-0" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-brand-text shrink-0" aria-hidden="true" />
               <span>AI proposal assistant for application briefs</span>
             </li>
             <li className="flex items-center gap-2">
-              <Check className="h-3.5 w-3.5 text-teal shrink-0" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-brand-text shrink-0" aria-hidden="true" />
               <span>Personalized skill-gap roadmap &amp; campus task recommendations</span>
             </li>
             <li className="flex items-center gap-2">
-              <Check className="h-3.5 w-3.5 text-teal shrink-0" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-brand-text shrink-0" aria-hidden="true" />
               <span>Impact resume bullets &amp; LinkedIn summary generator</span>
             </li>
             <li className="flex items-center gap-2">
-              <Check className="h-3.5 w-3.5 text-teal shrink-0" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-brand-text shrink-0" aria-hidden="true" />
               <span>Organisation viewer telemetry &amp; full conversion analytics</span>
             </li>
           </ul>
@@ -232,9 +232,9 @@ export function UpgradeDialog({
           <div
             role="alert"
             data-testid="insufficient-coins-banner"
-            className="border-danger/25 bg-danger/5 flex items-start gap-2.5 rounded-card border p-3 text-xs text-danger"
+            className="border-danger/25 bg-danger/5 flex items-start gap-2.5 rounded-card border p-3 text-xs text-danger dark:text-red-400"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger dark:text-red-400" aria-hidden="true" />
             <div className="space-y-1">
               <p className="font-semibold">Insufficient SkillCoins</p>
               <p className="text-danger/90 leading-tight">
@@ -245,7 +245,7 @@ export function UpgradeDialog({
                 <Link
                   to="/tasks"
                   onClick={handleClose}
-                  className="inline-flex items-center gap-1 font-bold text-teal hover:underline focus-visible:outline-none"
+                  className="inline-flex items-center gap-1 font-bold text-brand-text hover:underline focus-visible:outline-none"
                 >
                   <span>Browse campus tasks to earn coins</span>
                   <ArrowRight className="h-3 w-3" />
@@ -254,7 +254,7 @@ export function UpgradeDialog({
                 <Link
                   to="/wallet"
                   onClick={handleClose}
-                  className="font-bold text-teal hover:underline focus-visible:outline-none"
+                  className="font-bold text-brand-text hover:underline focus-visible:outline-none"
                 >
                   View ways to earn in Wallet
                 </Link>
@@ -267,7 +267,7 @@ export function UpgradeDialog({
         {error && !isInsufficientCoinsError && (
           <div
             role="alert"
-            className="border-danger/25 bg-danger/5 flex items-start justify-between gap-2 rounded-card border p-3 text-xs text-danger"
+            className="border-danger/25 bg-danger/5 flex items-start justify-between gap-2 rounded-card border p-3 text-xs text-danger dark:text-red-400"
           >
             <div className="flex items-start gap-2">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -287,7 +287,7 @@ export function UpgradeDialog({
 
         {/* Fairness Guarantee Note */}
         <div className="flex items-center gap-1.5 text-[11px] text-surface-muted">
-          <ShieldCheck className="h-3.5 w-3.5 text-teal shrink-0" aria-hidden="true" />
+          <ShieldCheck className="h-3.5 w-3.5 text-brand-text shrink-0" aria-hidden="true" />
           <span>Fairness rule: SkillBridge passes are never bought with real money.</span>
         </div>
 

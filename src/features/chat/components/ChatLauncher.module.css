@@ -1,0 +1,78 @@
+/* From Uiverse.io by vinodjangid07 */
+.launcher {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background-color: #ffe53b;
+  background-image: linear-gradient(147deg, #ffe53b, #ff2525, #ffe53b);
+  cursor: pointer;
+  padding-top: 3px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.164);
+  position: relative;
+  background-size: 300%;
+  background-position: left;
+  transition-duration: 1s;
+  transition-property: background-position, transform, box-shadow;
+}
+
+.launcher:hover,
+.launcher:focus-visible {
+  background-position: right;
+  transition-duration: 1s;
+}
+
+.launcher:focus-visible {
+  outline: 2px solid var(--color-focus, #0f766e);
+  outline-offset: 3px;
+}
+
+.launcher:active {
+  transform: scale(0.95);
+}
+
+.icon {
+  filter: drop-shadow(0 1px 2px rgba(11, 31, 29, 0.72));
+}
+
+.tooltip {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  opacity: 0;
+  background-color: rgb(255, 180, 82);
+  color: #0b1f1d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition-duration: 0.5s;
+  pointer-events: none;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.launcher:hover .tooltip,
+.launcher:focus-visible .tooltip {
+  opacity: 1;
+  transition-duration: 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launcher,
+  .launcher:hover,
+  .launcher:focus-visible,
+  .tooltip,
+  .launcher:hover .tooltip,
+  .launcher:focus-visible .tooltip {
+    transition-duration: 0.01ms;
+    transition-property: opacity;
+  }
+}
