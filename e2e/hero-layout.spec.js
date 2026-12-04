@@ -110,4 +110,20 @@ test.describe('S0 Hero Compact Layout & Contrast Without Caption Patches', () =>
       await page.screenshot({ path: path.join(heroDir, `hero-1440x900-${theme}.png`) });
     }
   });
+
+  test('FlipText preserves exact h1 textContent and renders static under reduced motion', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/', { waitUntil: 'load' });
+    await page.waitForTimeout(400);
+
+    const h1 = page.getByTestId('hero-heading');
+    await expect(h1).toHaveText('Skills meet real work.');
+    expect(await h1.textContent()).toBe('Skills meet real work.');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload({ waitUntil: 'load' });
+    await expect(h1).toHaveText('Skills meet real work.');
+    const charCount = await h1.locator('[data-char]').count();
+    expect(charCount).toBe(0);
+  });
 });

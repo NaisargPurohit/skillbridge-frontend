@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../../ui/Button.jsx';
 import { GetStartedButton } from '../../ui/GetStartedButton.jsx';
 import { ElegantButton } from '../../ui/ElegantButton.jsx';
+import { FlipText } from '../../ui/FlipText.jsx';
 import { SkipLink } from '../../ui/SkipLink.jsx';
 import { ThemeSwitch } from '../../ui/ThemeSwitch.jsx';
 import { LoopVideo } from '../LoopVideo.jsx';
@@ -164,12 +165,34 @@ export function HeroScene({
   const isReduced = reduced ?? systemReduced;
   const { scrollTo } = useLenis();
   const media = useSceneMedia(scene?.manifestId || 's0');
+  const [flipActive, setFlipActive] = useState(false);
+
+  // Activate FlipText after the headline mask reveal ends (or right away if intro was skipped)
+  useEffect(() => {
+    if (isReduced || !introRevealed) {
+      setFlipActive(false);
+      return undefined;
+    }
+    const delayMs = introSkipped ? 250 : TIMINGS.headlineRevealSec * 1000;
+    const t = setTimeout(() => {
+      if (splitRef.current) {
+        try {
+          splitRef.current.revert();
+        } catch {
+          // ignore
+        }
+        splitRef.current = null;
+      }
+      setFlipActive(true);
+    }, delayMs);
+    return () => clearTimeout(t);
+  }, [isReduced, introRevealed, introSkipped]);
 
   // Intro reveal with SplitText line-by-line mask when introRevealed triggers
   useEffect(() => {
-    if (isReduced || introSkipped || !introRevealed) return;
+    if (isReduced || introSkipped || !introRevealed || flipActive) return undefined;
     const headline = headlineRef.current;
-    if (!headline) return;
+    if (!headline) return undefined;
 
     try {
       const split = splitText(headline);
@@ -202,7 +225,7 @@ export function HeroScene({
     } catch {
       // Graceful fallback to static DOM text
     }
-  }, [isReduced, introRevealed, introSkipped]);
+  }, [isReduced, introRevealed, introSkipped, flipActive]);
 
   const handleSeeHowItWorks = () => {
     scrollTo('#gap', { offset: 0, duration: 1.2 });
@@ -280,9 +303,12 @@ export function HeroScene({
         <h1
           ref={headlineRef}
           data-testid="hero-heading"
+          aria-label="Skills meet real work."
           className="hero-heading font-display text-[clamp(2.25rem,4.6vw,4rem)] font-extrabold leading-[1.08] tracking-tight text-sand [text-shadow:_0_2px_14px_rgba(0,0,0,0.85),_0_1px_3px_rgba(0,0,0,0.95)]"
         >
-          Skills meet real work.
+          <FlipText active={flipActive} reduced={isReduced}>
+            Skills meet real work.
+          </FlipText>
         </h1>
 
         {/* One-line sub-headline */}
