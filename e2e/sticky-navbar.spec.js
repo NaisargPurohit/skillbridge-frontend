@@ -2,6 +2,12 @@ import { test, expect } from '@playwright/test';
 import { loginAs } from './test-helpers.js';
 
 test.describe('Sticky Navbar across all layouts @sticky-navbar', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__SB_SKIP_INTRO__ = true;
+    });
+  });
+
   test('stays pinned at top after 1500px scroll on / and skip link works', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#main-content')).toBeVisible({ timeout: 15000 });

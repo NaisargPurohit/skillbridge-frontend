@@ -1,5 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__SB_SKIP_INTRO__ = true;
+  });
+});
+
 /**
  * Computes the relative luminance of an sRGB color.
  * Standard WCAG 2.2 formula:

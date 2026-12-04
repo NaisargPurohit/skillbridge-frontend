@@ -1,6 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { resetMockState, loginAs } from './test-helpers.js';
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__SB_SKIP_INTRO__ = true;
+  });
+});
+
 /**
  * Checks page layout and accessibility constraints:
  * - Exactly one visible h1
