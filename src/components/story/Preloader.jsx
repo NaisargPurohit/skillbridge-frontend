@@ -1,13 +1,38 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { gsap, ScrollTrigger } from '../../lib/gsap/register.js';
 import { useMotion } from '../../lib/gsap/motionPrefs.js';
 import { useLenis } from '../../lib/scroll/ScrollProvider.jsx';
+
+/**
+ * Configurable phase durations for the landing intro sequence (total ~8.6s overlay + 2.0s hero reveal).
+ */
+export const TIMINGS = {
+  loadingMinSec: 4.5,
+  loadingMaxSec: 7.0,
+  holdAt100Sec: 0.35,
+  labelFadeSec: 0.35,
+  barOpenSec: 1.1,
+  cardGrowSec: 1.0,
+  cardHoldSec: 0.4,
+  cardFullSec: 0.9,
+  headlineRevealSec: 1.4,
+  supportingFadeSec: 0.6,
+  reducedFadeSec: 0.3,
+};
 
 // Memory-only flag so the intro plays at most once per page load (no web storage).
 let introPlayedThisLoad = false;
 
 export function resetIntroPlayedForTests() {
   introPlayedThisLoad = false;
+}
+
+function removeBootPreloader() {
+  if (typeof document === 'undefined') return;
+  const bootEl = document.getElementById('sb-boot-preloader');
+  if (bootEl && bootEl.parentNode) {
+    bootEl.parentNode.removeChild(bootEl);
+  }
 }
 
 function shouldSkipIntro() {
@@ -28,17 +53,22 @@ function shouldSkipIntro() {
 /**
  * Preloader / Loading Intro Overlay
  *
- * - 55px dark brand bar centered on page surface with "LOADING" + monotonic "/0"–"/100" counter.
- * - Driven by real readiness (document.fonts.ready, hero poster/video canplay, 2.5s cap).
- * - Expands bar vertically + 3D tilted hero card zoom -> reveals hero & navbar.
- * - Locks scroll via Lenis.stop() & body overflow hidden while active.
- * - "Skip intro" button (first Tab stop) + Escape key dismiss immediately.
- * - Respects prefers-reduced-motion (quick 300ms fade, no 3D zoom; immediate skip in unit tests).
+ * - First paint handled by #sb-boot-preloader in index.html (light sand / dark base + 55px bar).
+ * - Loading phase >= 4.5s (0 to 100, power2.inOut, holds at 90 if readiness > 4.5s, max 7s).
+ * - Hold at 100 (0.35s) -> label/counter fade (0.35s) -> bar opens vertically (1.1s)
+ *   -> 3D tilted video card grows to ~78% viewport (1.0s) -> hold tilted card (0.4s)
+ *   -> straighten & scale to full-bleed (0.9s) -> handoff to HeroScene headline reveal (1.4s)
+ *   -> supporting items & navbar fade in (0.6s).
+ * - No hero video frame is visible before the card phase.
+ * - "Skip intro" button (first Tab stop) + Escape key dismiss immediately; clicking backdrop does NOT skip.
+ * - Respects prefers-reduced-motion (300ms fade; immediate skip in unit tests).
  */
 export function Preloader({
   onComplete,
+  onRevealStart,
   heroPosterUrl = '/story/s0/poster.webp',
-  maxWaitMs = 2500,
+  heroVideoUrl = '/story/s0/loop.mp4',
+  maxWaitMs = TIMINGS.loadingMaxSec * 1000,
   forceReduced,
   forceShow = false,
 }) {
@@ -47,17 +77,26 @@ export function Preloader({
   const reduced = forceReduced ?? lenisCtx?.reduced ?? systemReduced;
   const isTestEnv = typeof process !== 'undefined' && process.env?.NODE_ENV === 'test';
 
-  const initialSkip = !forceShow && ((reduced && (isTestEnv || forceReduced !== undefined)) || shouldSkipIntro());
+  const initialSkip =
+    !forceShow && ((reduced && (isTestEnv || forceReduced !== undefined)) || shouldSkipIntro());
 
   const [isDone, setIsDone] = useState(initialSkip);
   const [percent, setPercent] = useState(0);
+  const [videoReady, setVideoReady] = useState(false);
 
   const containerRef = useRef(null);
   const barRef = useRef(null);
+  const barFillRef = useRef(null);
   const barTextRef = useRef(null);
   const cardRef = useRef(null);
   const tlRef = useRef(null);
+  const rampTweenRef = useRef(null);
   const completedRef = useRef(false);
+
+  // Synchronously remove the static boot preloader once React's overlay is in the DOM
+  useLayoutEffect(() => {
+    removeBootPreloader();
+  }, []);
 
   const unlockScroll = useCallback(() => {
     if (typeof document !== 'undefined') {
@@ -74,17 +113,23 @@ export function Preloader({
     if (completedRef.current) return;
     completedRef.current = true;
     introPlayedThisLoad = true;
+    removeBootPreloader();
+    if (rampTweenRef.current) {
+      rampTweenRef.current.kill();
+      rampTweenRef.current = null;
+    }
     if (tlRef.current) {
       tlRef.current.kill();
       tlRef.current = null;
     }
     unlockScroll();
     ScrollTrigger.refresh();
+    onRevealStart?.();
     onComplete?.();
     React.startTransition(() => {
       setIsDone(true);
     });
-  }, [onComplete, unlockScroll]);
+  }, [onComplete, onRevealStart, unlockScroll]);
 
   // Handle Escape key to skip intro
   useEffect(() => {
@@ -100,8 +145,10 @@ export function Preloader({
 
   useEffect(() => {
     if (initialSkip) {
+      removeBootPreloader();
       ScrollTrigger.refresh();
-      onComplete?.();
+      onRevealStart?.();
+      onComplete?.({ skipped: true });
       return undefined;
     }
 
@@ -129,11 +176,11 @@ export function Preloader({
         }
         gsap.to(container, {
           opacity: 0,
-          duration: 0.3,
+          duration: TIMINGS.reducedFadeSec,
           ease: 'power2.out',
           onComplete: finishIntro,
         });
-      }, 80);
+      }, 60);
       return () => {
         isCancelled = true;
         clearTimeout(timer);
@@ -141,55 +188,99 @@ export function Preloader({
       };
     }
 
-    const progressObj = { val: 0 };
-    const setProgress = (next) => {
-      const clamped = Math.max(progressObj.val, Math.min(100, Math.round(next)));
-      progressObj.val = clamped;
-      if (!isCancelled) {
-        setPercent(clamped);
-      }
-    };
+    const readiness = { ready: isTestEnv };
 
     const fontsPromise =
       typeof document !== 'undefined' && document.fonts?.ready
-        ? document.fonts.ready.then(() => setProgress(Math.max(progressObj.val, 45)))
+        ? document.fonts.ready
         : Promise.resolve();
 
     const posterPromise = new Promise((resolve) => {
       if (typeof window === 'undefined' || isTestEnv) {
-        setProgress(Math.max(progressObj.val, 85));
         resolve();
         return;
       }
       const img = new Image();
       img.src = heroPosterUrl;
-      const done = () => {
-        setProgress(Math.max(progressObj.val, 85));
+      img.onload = resolve;
+      img.onerror = resolve;
+    });
+
+    const videoCanPlayPromise = new Promise((resolve) => {
+      if (typeof document === 'undefined' || isTestEnv || !heroVideoUrl) {
+        resolve();
+        return;
+      }
+      const vid = document.createElement('video');
+      vid.preload = 'auto';
+      vid.muted = true;
+      vid.playsInline = true;
+      const done = (ok) => {
+        if (ok && !isCancelled) {
+          setVideoReady(true);
+        }
+        vid.oncanplay = null;
+        vid.onerror = null;
         resolve();
       };
-      img.onload = done;
-      img.onerror = done;
+      vid.oncanplay = () => done(true);
+      vid.onerror = () => done(false);
+      vid.src = heroVideoUrl;
+      try {
+        vid.load();
+      } catch {
+        done(false);
+      }
     });
 
-    // Smooth monotonic ramp while waiting for real readiness
-    const rampTween = gsap.to(progressObj, {
-      val: 82,
-      duration: isTestEnv ? 0.02 : 1.1,
-      ease: 'power1.out',
-      onUpdate: () => {
-        if (!isCancelled) {
-          setPercent((prev) => Math.max(prev, Math.round(progressObj.val)));
-        }
-      },
-    });
-
-    const timeoutPromise = new Promise((resolve) => {
+    const maxTimeoutPromise = new Promise((resolve) => {
       setTimeout(resolve, isTestEnv ? 40 : maxWaitMs);
     });
 
-    Promise.race([Promise.all([fontsPromise, posterPromise]), timeoutPromise]).then(() => {
+    const minLoadingDuration = isTestEnv ? 0.02 : TIMINGS.loadingMinSec;
+    const minLoadingPromise = new Promise((resolve) => {
+      setTimeout(resolve, isTestEnv ? 20 : minLoadingDuration * 1000);
+    });
+
+    Promise.race([
+      Promise.all([fontsPromise, posterPromise, videoCanPlayPromise]),
+      maxTimeoutPromise,
+    ]).then(() => {
+      readiness.ready = true;
+    });
+
+    const progressObj = { val: 0 };
+    let displayedVal = 0;
+
+    const syncBarAndCounter = (rawVal) => {
+      const targetCap = readiness.ready ? 100 : 90;
+      const next = Math.max(displayedVal, Math.min(targetCap, Math.round(rawVal)));
+      displayedVal = next;
+      if (!isCancelled) {
+        setPercent(next);
+        if (barFillRef.current) {
+          barFillRef.current.style.transform = `scaleX(${next / 100})`;
+        }
+      }
+    };
+
+    const rampTween = gsap.to(progressObj, {
+      val: 100,
+      duration: minLoadingDuration,
+      ease: 'power2.inOut',
+      onUpdate: () => syncBarAndCounter(progressObj.val),
+    });
+    rampTweenRef.current = rampTween;
+
+    const readinessGate = Promise.race([
+      Promise.all([fontsPromise, posterPromise, videoCanPlayPromise]),
+      maxTimeoutPromise,
+    ]);
+
+    Promise.all([minLoadingPromise, readinessGate]).then(() => {
       if (isCancelled || completedRef.current) return;
       rampTween.kill();
+      readiness.ready = true;
 
       const container = containerRef.current;
       const bar = barRef.current;
@@ -204,59 +295,97 @@ export function Preloader({
       const tl = gsap.timeline({ onComplete: finishIntro });
       tlRef.current = tl;
 
-      // 1. Finish counter to 100
-      tl.to(progressObj, {
-        val: 100,
-        duration: isTestEnv ? 0 : 0.25,
-        ease: 'power2.out',
-        onUpdate: () => {
-          if (!isCancelled) setPercent(Math.round(progressObj.val));
-        },
+      // Finish 90->100 if readiness arrived after 4.5s
+      if (displayedVal < 100) {
+        const catchup = { val: displayedVal };
+        tl.to(catchup, {
+          val: 100,
+          duration: isTestEnv ? 0 : 0.25,
+          ease: 'power2.out',
+          onUpdate: () => {
+            const v = Math.max(displayedVal, Math.min(100, Math.round(catchup.val)));
+            displayedVal = v;
+            if (!isCancelled) {
+              setPercent(v);
+              if (barFillRef.current) {
+                barFillRef.current.style.transform = `scaleX(${v / 100})`;
+              }
+            }
+          },
+        });
+      }
+
+      // Hold at 100 (0.35s)
+      tl.to({}, { duration: isTestEnv ? 0 : TIMINGS.holdAt100Sec });
+
+      // Label and counter fade (0.35s)
+      if (barText) {
+        tl.to(barText, {
+          opacity: 0,
+          duration: isTestEnv ? 0 : TIMINGS.labelFadeSec,
+          ease: 'power1.out',
+        });
+      }
+
+      // Bar opens vertically (1.1s)
+      tl.to(bar, {
+        height: '100vh',
+        y: 0,
+        duration: isTestEnv ? 0 : TIMINGS.barOpenSec,
+        ease: 'power3.inOut',
       });
 
-      // 2. Fade bar labels and expand 55px bar vertically to fill viewport
-      if (barText) {
-        tl.to(barText, { opacity: 0, duration: isTestEnv ? 0 : 0.18, ease: 'power1.out' });
-      }
-      tl.to(
-        bar,
-        {
-          height: '100vh',
-          duration: isTestEnv ? 0 : 0.55,
-          ease: 'power3.inOut',
-        },
-        isTestEnv ? 0 : '-=0.08'
-      );
-
-      // 3. 3D tilted hero preview card zoom into full viewport
+      // Tilted video card appears inside open bar and grows to ~78% viewport (1.0s)
       if (card && !isTestEnv) {
         tl.fromTo(
           card,
           {
             opacity: 0,
-            scale: 0.22,
-            rotateX: 18,
-            rotateY: -12,
-            rotateZ: -3,
+            scale: 0.24,
+            rotateX: 16,
+            rotateY: -10,
+            rotateZ: -2.5,
+            borderRadius: '24px',
           },
           {
             opacity: 1,
-            scale: 1,
-            rotateX: 0,
-            rotateY: 0,
-            rotateZ: 0,
-            duration: 0.65,
+            scale: 0.78,
+            rotateX: 14,
+            rotateY: -9,
+            rotateZ: -2,
+            borderRadius: '20px',
+            duration: TIMINGS.cardGrowSec,
             ease: 'power3.out',
-          },
-          '-=0.32'
+          }
         );
+
+        // Hold the tilted card (0.4s)
+        tl.to({}, { duration: TIMINGS.cardHoldSec });
+
+        // Straighten and scale to full-bleed (0.9s)
+        tl.to(card, {
+          scale: 1,
+          rotateX: 0,
+          rotateY: 0,
+          rotateZ: 0,
+          borderRadius: '0px',
+          duration: TIMINGS.cardFullSec,
+          ease: 'power3.inOut',
+        });
       }
 
-      // 4. Fade overlay away to reveal live hero + navbar
+      // Signal HeroScene to begin headline mask reveal (1.4s) + supporting/nav fade (0.6s)
+      tl.call(() => {
+        if (!isCancelled) {
+          onRevealStart?.();
+        }
+      });
+
+      // Fade overlay cleanly after full-bleed handoff
       tl.to(container, {
         opacity: 0,
-        duration: isTestEnv ? 0 : 0.35,
-        ease: 'power2.inOut',
+        duration: isTestEnv ? 0 : 0.2,
+        ease: 'power2.out',
       });
     });
 
@@ -269,7 +398,19 @@ export function Preloader({
       }
       unlockScroll();
     };
-  }, [initialSkip, reduced, isTestEnv, heroPosterUrl, maxWaitMs, lenisCtx, finishIntro, unlockScroll, onComplete]);
+  }, [
+    initialSkip,
+    reduced,
+    isTestEnv,
+    heroPosterUrl,
+    heroVideoUrl,
+    maxWaitMs,
+    lenisCtx,
+    finishIntro,
+    unlockScroll,
+    onComplete,
+    onRevealStart,
+  ]);
 
   if (isDone) {
     return null;
@@ -282,9 +423,9 @@ export function Preloader({
       role="status"
       aria-live="polite"
       aria-label="Loading SkillBridge story..."
-      className="fixed inset-0 z-50 flex items-center justify-center bg-surface-page text-surface-text selection:bg-teal selection:text-sand"
+      className="fixed inset-0 z-[55] flex items-center justify-center bg-surface-page text-surface-text selection:bg-teal selection:text-sand"
     >
-      {/* First Tab stop: Skip intro */}
+      {/* First Tab stop: Skip intro (only Skip intro button and Escape skip; clicking backdrop does not) */}
       <button
         type="button"
         data-testid="skip-intro-button"
@@ -297,13 +438,21 @@ export function Preloader({
       {/* Brand name for screen readers & unit test parity */}
       <span className="sr-only">SkillBridge — Preparing interactive story scenes</span>
 
-      {/* 55px horizontal dark brand bar that expands vertically on ready */}
+      {/* 55px horizontal dark brand bar slightly above vertical center, expands vertically on ready */}
       <div
         ref={barRef}
         data-testid="intro-bar"
         className="relative flex h-[55px] w-full items-center justify-center overflow-hidden bg-ink text-sand shadow-ink"
-        style={{ perspective: '1200px' }}
+        style={{ perspective: '1200px', transform: 'translateY(-6vh)' }}
       >
+        {/* Growing progress fill from left */}
+        <div
+          ref={barFillRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-0 w-full origin-left bg-teal/35"
+          style={{ transform: 'scaleX(0)' }}
+        />
+
         <div
           ref={barTextRef}
           className="relative z-20 flex w-full max-w-6xl items-center justify-between px-6 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#FCD34D]"
@@ -322,15 +471,24 @@ export function Preloader({
         {/* 3D tilted hero preview card zoomed during transition */}
         <div
           ref={cardRef}
+          data-testid="intro-card"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center opacity-0"
+          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden opacity-0 shadow-2xl"
           style={{ transformStyle: 'preserve-3d' }}
         >
-          <img
-            src={heroPosterUrl}
-            alt=""
-            className="h-full w-full object-cover"
-          />
+          {videoReady && heroVideoUrl ? (
+            <video
+              src={heroVideoUrl}
+              poster={heroPosterUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <img src={heroPosterUrl} alt="" className="h-full w-full object-cover" />
+          )}
           <div className="absolute inset-0 bg-ink/25" />
         </div>
       </div>

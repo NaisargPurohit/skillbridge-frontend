@@ -12,6 +12,7 @@ import { useMotion } from '../../../lib/gsap/motionPrefs.js';
 import { useLenis } from '../../../lib/scroll/ScrollProvider.jsx';
 import { useSceneMedia } from '../../../lib/assets/useSceneMedia.js';
 import { BRAND_COLORS } from '../../../lib/assets/placeholders.js';
+import { TIMINGS } from '../Preloader.jsx';
 import { Sparkles, ChevronDown, Menu, X } from 'lucide-react';
 
 const HERO_NAV_LINKS = [
@@ -148,7 +149,15 @@ export function HeroNavbar({ className = '' }) {
  * - Two CTA buttons ('Get started', 'See how it works') and a scroll hint.
  * - Navbar with logo, Login and Sign up.
  */
-export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = true }) {
+export function HeroScene({
+  scene,
+  _scene,
+  _isMobile,
+  reduced,
+  renderNavbar = true,
+  introRevealed = true,
+  introSkipped = false,
+}) {
   const headlineRef = useRef(null);
   const splitRef = useRef(null);
   const { reduced: systemReduced } = useMotion();
@@ -156,9 +165,9 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
   const { scrollTo } = useLenis();
   const media = useSceneMedia(scene?.manifestId || 's0');
 
-  // Intro reveal with SplitText when not under reduced motion
+  // Intro reveal with SplitText line-by-line mask when introRevealed triggers
   useEffect(() => {
-    if (isReduced) return;
+    if (isReduced || introSkipped || !introRevealed) return;
     const headline = headlineRef.current;
     if (!headline) return;
 
@@ -166,21 +175,23 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
       const split = splitText(headline);
       splitRef.current = split;
 
-      // Animate line/word reveal
       if (split && split.words && split.words.length > 0) {
-        // Hide initial state before animating
+        const count = split.words.length;
+        const perWordDelay = Math.max(0.08, (TIMINGS.headlineRevealSec * 0.5) / count);
+        const wordDur = Math.max(0.5, TIMINGS.headlineRevealSec * 0.55);
+
         split.words.forEach((w) => {
           w.style.opacity = '0';
-          w.style.transform = 'translateY(30px)';
+          w.style.transform = 'translateY(28px)';
         });
 
         const timer = setTimeout(() => {
           split.words.forEach((w, i) => {
-            w.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${i * 0.08}s`;
+            w.style.transition = `opacity ${wordDur}s ease ${i * perWordDelay}s, transform ${wordDur}s cubic-bezier(0.16, 1, 0.3, 1) ${i * perWordDelay}s`;
             w.style.opacity = '1';
             w.style.transform = 'translateY(0)';
           });
-        }, 100);
+        }, 40);
 
         return () => {
           clearTimeout(timer);
@@ -191,7 +202,7 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
     } catch {
       // Graceful fallback to static DOM text
     }
-  }, [isReduced]);
+  }, [isReduced, introRevealed, introSkipped]);
 
   const handleSeeHowItWorks = () => {
     scrollTo('#gap', { offset: 0, duration: 1.2 });
@@ -241,11 +252,25 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
       )}
 
       {/* Main Hero Content */}
-      <div className="hero-content relative z-10 mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-8 lg:px-8">
+      <div
+        className={`hero-content relative z-10 mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-8 lg:px-8 ${
+          introRevealed ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      >
         {/* Mandatory scene H2 (eyebrow badge) */}
         <h2
           data-testid="hero-eyebrow"
-          className="hero-eyebrow mb-3 sm:mb-4 inline-flex items-center gap-2 rounded-chip border border-teal-soft/30 bg-black/40 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-soft shadow-soft backdrop-blur-sm"
+          className={`hero-eyebrow mb-3 sm:mb-4 inline-flex items-center gap-2 rounded-chip border border-teal-soft/30 bg-black/40 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-soft shadow-soft backdrop-blur-sm transition-opacity ${
+            introRevealed ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={
+            !introSkipped && introRevealed && !isReduced
+              ? {
+                  transitionDuration: `${TIMINGS.supportingFadeSec}s`,
+                  transitionDelay: `${TIMINGS.headlineRevealSec}s`,
+                }
+              : undefined
+          }
         >
           <Sparkles className="h-3.5 w-3.5 text-teal-soft" aria-hidden="true" />
           <span className="[text-shadow:_0_1px_3px_rgba(0,0,0,0.9)] text-teal-soft">Campus Micro-Work Platform</span>
@@ -263,7 +288,17 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
         {/* One-line sub-headline */}
         <p
           data-testid="hero-subline"
-          className="hero-subline mx-auto mt-3 sm:mt-4 max-w-xl font-body text-[clamp(1.05rem,1.4vw,1.2rem)] font-medium leading-relaxed text-sand [text-shadow:_0_2px_12px_rgba(0,0,0,0.92),_0_1px_4px_rgba(0,0,0,0.95),_0_0_24px_rgba(0,0,0,0.65)]"
+          className={`hero-subline mx-auto mt-3 sm:mt-4 max-w-xl font-body text-[clamp(1.05rem,1.4vw,1.2rem)] font-medium leading-relaxed text-sand [text-shadow:_0_2px_12px_rgba(0,0,0,0.92),_0_1px_4px_rgba(0,0,0,0.95),_0_0_24px_rgba(0,0,0,0.65)] transition-opacity ${
+            introRevealed ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={
+            !introSkipped && introRevealed && !isReduced
+              ? {
+                  transitionDuration: `${TIMINGS.supportingFadeSec}s`,
+                  transitionDelay: `${TIMINGS.headlineRevealSec}s`,
+                }
+              : undefined
+          }
         >
           Complete fixed-scope campus micro-tasks, earn virtual SkillCoins, and build your verified Impact Passport.
         </p>
@@ -271,7 +306,17 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
         {/* Two CTA Buttons */}
         <div
           data-testid="hero-buttons-group"
-          className="hero-buttons-group mt-5 sm:mt-6 relative inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
+          className={`hero-buttons-group mt-5 sm:mt-6 relative inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 transition-opacity ${
+            introRevealed ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={
+            !introSkipped && introRevealed && !isReduced
+              ? {
+                  transitionDuration: `${TIMINGS.supportingFadeSec}s`,
+                  transitionDelay: `${TIMINGS.headlineRevealSec}s`,
+                }
+              : undefined
+          }
         >
           <GetStartedButton to="/register" size="md" data-testid="hero-btn-get-started">
             Get started
@@ -288,7 +333,17 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
         {/* Scroll Hint */}
         <div
           data-testid="hero-scroll-hint"
-          className="hero-scroll-hint relative isolate mt-4 sm:mt-5 inline-flex flex-col items-center gap-1"
+          className={`hero-scroll-hint relative isolate mt-4 sm:mt-5 inline-flex flex-col items-center gap-1 transition-opacity ${
+            introRevealed ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={
+            !introSkipped && introRevealed && !isReduced
+              ? {
+                  transitionDuration: `${TIMINGS.supportingFadeSec}s`,
+                  transitionDelay: `${TIMINGS.headlineRevealSec}s`,
+                }
+              : undefined
+          }
           aria-hidden="true"
         >
           <span className="text-xs font-medium text-sand [text-shadow:_0_1px_6px_rgba(0,0,0,0.95)]">

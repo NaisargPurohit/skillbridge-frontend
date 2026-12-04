@@ -16,12 +16,16 @@ test.describe('Landing Intro Bar, 3D Reveal, Skip & Reduced Motion', () => {
     const firstCounter = await page.getByTestId('intro-counter').textContent();
     expect(firstCounter).toMatch(/^\/\d{1,3}$/);
 
+    // Clicking backdrop does NOT skip
+    await overlay.click({ position: { x: 20, y: 20 } });
+    await expect(overlay).toBeVisible();
+
     // Scroll is locked while overlay is visible
     const overflowDuringIntro = await page.evaluate(() => document.body.style.overflow);
     expect(overflowDuringIntro).toBe('hidden');
 
-    // Wait for intro to finish and unmount
-    await expect(overlay).toHaveCount(0, { timeout: 10000 });
+    // Wait for intro to finish and unmount (~8.6s total)
+    await expect(overlay).toHaveCount(0, { timeout: 15000 });
 
     // Scroll is unlocked after completion
     const overflowAfter = await page.evaluate(() => document.body.style.overflow);

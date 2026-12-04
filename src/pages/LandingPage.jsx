@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Preloader } from '../components/story/Preloader.jsx';
+import { Preloader, TIMINGS } from '../components/story/Preloader.jsx';
 import { ProgressRail } from '../components/story/ProgressRail.jsx';
 import { Scene } from '../components/story/Scene.jsx';
 import { StoryFooter } from '../components/story/StoryFooter.jsx';
@@ -27,6 +27,19 @@ function LandingContent() {
   // Re-calculate ScrollTrigger triggers once fonts and resources are ready
   useRefreshOnReady();
   const [scrolled, setScrolled] = useState(false);
+  const [heroRevealed, setHeroRevealed] = useState(false);
+  const [introSkipped, setIntroSkipped] = useState(false);
+
+  const handleIntroRevealStart = React.useCallback(() => {
+    setHeroRevealed(true);
+  }, []);
+
+  const handleIntroComplete = React.useCallback((info) => {
+    if (info?.skipped) {
+      setIntroSkipped(true);
+    }
+    setHeroRevealed(true);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -38,14 +51,22 @@ function LandingContent() {
   return (
     <div className="landing-story relative min-h-screen overflow-x-clip bg-ink text-sand selection:bg-teal-soft selection:text-teal">
       {/* Preloader overlay (skipped under prefers-reduced-motion) */}
-      <Preloader />
+      <Preloader onRevealStart={handleIntroRevealStart} onComplete={handleIntroComplete} />
 
       {/* Sticky / Fixed Landing Navbar across all story scenes */}
       <header
         data-testid="landing-navbar"
-        className={`hero-navbar fixed top-0 left-0 right-0 z-40 w-full border-b bg-ink/85 backdrop-blur-md transition-shadow duration-micro ${
+        className={`hero-navbar fixed top-0 left-0 right-0 z-40 w-full border-b bg-ink/85 backdrop-blur-md transition-all ${
           scrolled ? 'border-sand/20 shadow-ink' : 'border-sand/10'
-        }`}
+        } ${heroRevealed ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        style={
+          !introSkipped && heroRevealed
+            ? {
+                transitionDuration: `${TIMINGS.supportingFadeSec}s`,
+                transitionDelay: `${TIMINGS.headlineRevealSec}s`,
+              }
+            : undefined
+        }
       >
         <SkipLink targetId="main-content" />
         <HeroNavbar />
@@ -60,7 +81,9 @@ function LandingContent() {
           <Scene
             key={scene.id}
             scene={scene}
-            {...(scene.id === 'hero' ? { renderNavbar: false } : {})}
+            {...(scene.id === 'hero'
+              ? { renderNavbar: false, introRevealed: heroRevealed, introSkipped }
+              : {})}
           />
         ))}
       </main>
