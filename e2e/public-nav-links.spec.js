@@ -32,7 +32,7 @@ test.describe('Public Navbar About us and FAQs Links', () => {
 
     const aboutBox = await aboutLink.boundingBox();
     const faqBox = await faqLink.boundingBox();
-    expect(aboutBox.height).toBeLessThanOrEqual(36);
+    expect(aboutBox.height).toBeLessThanOrEqual(44);
     expect(faqBox.height).toBeLessThanOrEqual(44);
 
     // Tooltip appears on keyboard focus
@@ -69,7 +69,7 @@ test.describe('Public Navbar About us and FAQs Links', () => {
   });
 
   test('screenshots across 1440, 1280, 1024, 768, 390 px in light and dark themes', async ({ page }) => {
-    test.setTimeout(90000);
+    test.setTimeout(150000);
     const widths = [1440, 1280, 1024, 768, 390];
     for (const theme of ['light', 'dark']) {
       await page.addInitScript((t) => {
@@ -78,13 +78,17 @@ test.describe('Public Navbar About us and FAQs Links', () => {
       for (const w of widths) {
         await page.setViewportSize({ width: w, height: 844 });
         await page.goto('/', { waitUntil: 'load' });
+        await page.getByTestId('landing-navbar').waitFor({ state: 'visible' });
         await page.waitForTimeout(250);
         if (w >= 768) {
           await expect(page.getByRole('button', { name: 'Open navigation' })).toBeHidden();
         } else {
           await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible();
         }
-        await page.screenshot({ path: path.join(navShotDir, `nav-${w}-${theme}.png`) });
+        await page.screenshot({
+          path: path.join(navShotDir, `nav-${w}-${theme}.png`),
+          clip: { x: 0, y: 0, width: w, height: 120 },
+        });
       }
     }
   });

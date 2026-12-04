@@ -31,8 +31,8 @@ test.describe('Sticky Navbar across all layouts @sticky-navbar', () => {
     expect(box.y).toBeGreaterThanOrEqual(-1);
     expect(box.y).toBeLessThanOrEqual(20);
 
-    // Verify navbar link/button is clickable while scrolled
-    const loginBtn = header.getByRole('button', { name: /login/i });
+    // Verify navbar link is clickable while scrolled
+    const loginBtn = header.getByRole('link', { name: /login|sign in/i });
     await expect(loginBtn).toBeVisible();
     await loginBtn.click({ trial: true });
   });

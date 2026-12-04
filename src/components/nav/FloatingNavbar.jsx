@@ -5,6 +5,7 @@
 import React, { useState, useEffect, useId } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../ui/Button.jsx';
+import { MovingBorderButton } from '../ui/MovingBorderButton.jsx';
 import { CoinChip } from '../ui/CoinChip.jsx';
 import { ThemeSwitch } from '../ui/ThemeSwitch.jsx';
 import { SkipLink } from '../ui/SkipLink.jsx';
@@ -135,9 +136,23 @@ export function FloatingNavbar({
           </div>
 
           {/* Center: Desktop Text Links */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          <div className="hidden md:flex items-center gap-1.5 lg:gap-2">
             {navLinks.map((item) => {
               const isActive = location.pathname === item.href;
+              if (item.href === '/about') {
+                return (
+                  <MovingBorderButton
+                    key={item.href}
+                    to={item.href}
+                    variant="glass"
+                    surface={isHero ? 'hero' : 'surface'}
+                    active={isActive}
+                    className="h-9 px-3 text-sm"
+                  >
+                    {item.label}
+                  </MovingBorderButton>
+                );
+              }
               return (
                 <Link
                   key={item.href}
@@ -200,23 +215,25 @@ export function FloatingNavbar({
                 </Link>
               </div>
             ) : (
-              <div className="flex items-center gap-1 sm:gap-2">
-                <Link to="/login">
-                  <Button
-                    variant={isHero ? 'ghost-light' : 'ghost'}
-                    size="sm"
-                    className={`px-2 sm:px-3 ${
-                      isHero ? 'text-sand font-medium hover:text-white hover:bg-white/10 hover:border-sand/50' : ''
-                    }`}
-                  >
-                    {isHero ? 'Login' : 'Sign In'}
-                  </Button>
-                </Link>
-                <Link to="/register">
-                  <Button variant="primary" size="sm" className="px-2 sm:px-3 whitespace-nowrap">
-                    {isHero ? 'Sign up' : 'Get Started'}
-                  </Button>
-                </Link>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <MovingBorderButton
+                  to="/login"
+                  variant="glass"
+                  surface={isHero ? 'hero' : 'surface'}
+                  active={location.pathname === '/login'}
+                  className="h-9 px-2.5 sm:px-3.5 text-xs sm:text-sm"
+                >
+                  {isHero ? 'Login' : 'Sign In'}
+                </MovingBorderButton>
+                <MovingBorderButton
+                  to="/register"
+                  variant="primary"
+                  surface={isHero ? 'hero' : 'surface'}
+                  active={location.pathname === '/register'}
+                  className="h-9 px-2.5 sm:px-3.5 text-xs sm:text-sm font-semibold"
+                >
+                  {isHero ? 'Sign up' : 'Get Started'}
+                </MovingBorderButton>
               </div>
             )}
           </div>
@@ -228,9 +245,25 @@ export function FloatingNavbar({
             aria-label="Mobile Navigation"
             className={`border-t px-4 py-3 rounded-b-2xl md:hidden ${blurClass} ${drawerSurfaceClass}`}
           >
-            <div className="flex flex-col space-y-1">
+            <div className="flex flex-col space-y-1.5">
               {navLinks.map((item) => {
                 const isActive = location.pathname === item.href;
+                if (item.href === '/about') {
+                  return (
+                    <MovingBorderButton
+                      key={item.href}
+                      to={item.href}
+                      variant="glass"
+                      surface={isHero ? 'hero' : 'surface'}
+                      active={isActive}
+                      onClick={() => setMobileOpen(false)}
+                      containerClassName="w-full"
+                      className="h-10 justify-start px-3 text-sm"
+                    >
+                      {item.label}
+                    </MovingBorderButton>
+                  );
+                }
                 return (
                   <Link
                     key={item.href}
@@ -276,24 +309,26 @@ export function FloatingNavbar({
               </div>
               {!isAuthenticated && (
                 <div className="mt-2 flex items-center gap-2 border-t border-surface-border/40 pt-3">
-                  <Link
+                  <MovingBorderButton
                     to="/login"
+                    variant="glass"
+                    surface={isHero ? 'hero' : 'surface'}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex-1 rounded-xl border px-3 py-2 text-center text-sm font-medium ${
-                      isHero
-                        ? 'border-sand/25 text-sand hover:bg-white/10'
-                        : 'border-surface-border text-surface-heading hover:bg-surface-mutedBg'
-                    }`}
+                    containerClassName="flex-1"
+                    className="h-10 text-sm"
                   >
                     {isHero ? 'Login' : 'Sign In'}
-                  </Link>
-                  <Link
+                  </MovingBorderButton>
+                  <MovingBorderButton
                     to="/register"
+                    variant="primary"
+                    surface={isHero ? 'hero' : 'surface'}
                     onClick={() => setMobileOpen(false)}
-                    className="flex-1 rounded-xl bg-teal px-3 py-2 text-center text-sm font-semibold text-sand hover:bg-teal/90"
+                    containerClassName="flex-1"
+                    className="h-10 text-sm font-semibold"
                   >
                     {isHero ? 'Sign up' : 'Get Started'}
-                  </Link>
+                  </MovingBorderButton>
                 </div>
               )}
             </div>
