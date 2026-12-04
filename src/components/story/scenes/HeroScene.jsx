@@ -226,7 +226,7 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
         className="pointer-events-none absolute inset-0 z-[5]"
         style={{
           background:
-            'radial-gradient(ellipse 68% 58% at 50% 50%, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.14) 55%, rgba(0, 0, 0, 0) 80%)',
+            'radial-gradient(ellipse 80% 70% at 50% 48%, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.26) 62%, rgba(0, 0, 0, 0.10) 85%, rgba(0, 0, 0, 0) 100%)',
         }}
       />
 
@@ -263,7 +263,7 @@ export function HeroScene({ scene, _scene, _isMobile, reduced, renderNavbar = tr
         {/* One-line sub-headline */}
         <p
           data-testid="hero-subline"
-          className="hero-subline mx-auto mt-3 sm:mt-4 max-w-xl font-body text-[clamp(1.05rem,1.4vw,1.2rem)] font-medium leading-relaxed text-sand [text-shadow:_0_2px_12px_rgba(0,0,0,0.9),_0_1px_3px_rgba(0,0,0,0.95)]"
+          className="hero-subline mx-auto mt-3 sm:mt-4 max-w-xl font-body text-[clamp(1.05rem,1.4vw,1.2rem)] font-medium leading-relaxed text-sand [text-shadow:_0_2px_12px_rgba(0,0,0,0.92),_0_1px_4px_rgba(0,0,0,0.95),_0_0_24px_rgba(0,0,0,0.65)]"
         >
           Complete fixed-scope campus micro-tasks, earn virtual SkillCoins, and build your verified Impact Passport.
         </p>

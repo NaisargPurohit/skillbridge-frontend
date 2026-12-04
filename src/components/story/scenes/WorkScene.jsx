@@ -52,6 +52,7 @@ export function updateStepperDOM(stepperRoot, currentStepIndex) {
         'ring-4',
         'ring-teal/20',
         'border-surface-border',
+        'bg-surface-card',
         'bg-white',
         'text-surface-muted',
         'dark:bg-[#132B29]',

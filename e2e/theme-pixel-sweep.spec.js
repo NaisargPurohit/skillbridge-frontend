@@ -166,7 +166,7 @@ async function sampleViewportContrast(page, label, { allowLandingHeroOverlay = f
 
         // Skip text inside SVG or hidden video captions
         if (el.closest('svg') || el.closest('[data-testid="intro-overlay"]')) continue;
-        if (allowHero && el.closest('#scene-hero')) continue;
+        if (allowHero && el.closest('section#hero')) continue;
 
         const range = document.createRange();
         range.selectNodeContents(node);
