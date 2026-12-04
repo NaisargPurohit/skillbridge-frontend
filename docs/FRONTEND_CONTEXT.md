@@ -120,3 +120,5 @@ Payments, file uploads (links only), websockets, translations (later).
   - `FaqButton` (`src/components/nav/FaqButton.jsx` + CSS module) — Uiverse `funny-panther-79` (MIT).
   - `FaqAccordion` (`src/components/ui/FaqAccordion.jsx`) — VengeanceUI `faq-accordion`.
   - `PricingSection` (`src/features/premium/components/PricingSection.jsx`) — VengeanceUI `pricing-section` (with `framer-motion` isolated into `vendor-motion` lazy chunk).
+  - `MovingBorderButton` (`src/components/ui/MovingBorderButton.jsx` + CSS module) — Aceternity UI `moving-border-demo` (CSS conic-gradient fallback for lower mobile TBT).
+  - `GoogleSignInButton` (`src/features/auth/components/GoogleSignInButton.jsx`) — Google Identity Services (`gsi/client`), gated by `VITE_GOOGLE_CLIENT_ID`, contract in `docs/GOOGLE_AUTH_CONTRACT.md` (mock login UI removed from `LoginPage` and `PremiumPage`).

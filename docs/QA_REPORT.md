@@ -579,3 +579,23 @@ Pragati's head sits roughly between 45% and 75% of the frame width ($X \in [614.
   - `/` (with intro) Desktop (after `clip-path` CLS fix): Perf **72**, TBT **376 ms**, LCP **1174 ms**, CLS **0**.
   - `/premium` Desktop: Perf **100**, TBT **0 ms**, LCP **297 ms**, CLS **0**.
 - **Live Backend Suite (`e2e-live/`)**: NOT RUN (backend not listening on port 5001; backend repo untouched per scope rules).
+
+---
+
+## 16. Round 10: Exact FlipText, Navbar Cleanup, Moving-Border Buttons, Mock-Login Removal & Google Sign-In
+
+**Audit Date**: 2026-12-04
+**Branch**: `feat/ui-fixes-r10` (base `754021f`)
+
+### 16.1 Summary of Changes & Verification
+- **Playwright Chromium Mock Suite (`npx playwright test --project=chromium`)**: **204/204 passed** (19.0m).
+- **Live Backend Suite (`e2e-live/live-smoke.spec.js` against `skillbridge-backend` on port 5001)**:
+  - Run 1: **20 passed, 1 skipped** (44.0s; Flow 20 skipped because `RATE_LIMIT_AUTH_MAX=500`).
+  - Run 2: **20 passed, 1 skipped** (43.0s).
+- **Lighthouse 3-Run Medians (Non-Demo Live Production Preview on `4173`)**:
+  - `/?intro=0` Mobile: Perf **45**, TBT **2025 ms**, LCP **5327 ms**, CLS **0.002**.
+  - `/?intro=0` Desktop: Perf **81**, TBT **333 ms**, LCP **1206 ms**, CLS **0.001**.
+  - `/premium` Desktop (live API): Perf **100**, TBT **0 ms**, LCP **302 ms**, CLS **0**.
+  - `/tasks` Desktop (live API): Perf **100**, TBT **0 ms**, LCP **296 ms**, CLS **0**.
+- **Mock-Login Removal**: `0` matches for `quick-sign-in|handleQuickLogin|mock-toggle-premium-btn|Quick Sign In|Mock Login` in production `dist/assets/*.js`.
+- **Firefox & WebKit `@key-flow` against `vite preview` without `VITE_DEMO_MODE`**: NOT RUN against non-demo preview because MSW is stripped from non-demo `dist/` (requires `VITE_DEMO_MODE=true` or dev server for MSW).

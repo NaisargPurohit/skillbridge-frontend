@@ -85,8 +85,8 @@ describe('Landing Page Scene System & Hero (F6)', () => {
 
     // Navbar
     expect(screen.getByRole('link', { name: /skillbridge/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /login/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /sign up/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /login/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /sign up/i })).toBeInTheDocument();
 
     // CTA buttons
     expect(screen.getByRole('link', { name: /get started/i })).toBeInTheDocument();

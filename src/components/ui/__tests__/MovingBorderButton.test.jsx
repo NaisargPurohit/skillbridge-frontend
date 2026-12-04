@@ -18,7 +18,7 @@ describe('MovingBorderButton', () => {
     const link = screen.getByRole('link', { name: 'About us' });
     expect(link).toHaveAttribute('href', '/about');
     expect(link).toHaveAttribute('aria-current', 'page');
-    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

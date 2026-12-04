@@ -20,11 +20,12 @@ describe('MSW Mock Contract Integrity', () => {
     }
   }
 
-  // Exactly 3 allowed testing/dev utilities
+  // Allowed testing/dev utilities + pending Google Auth contract (docs/GOOGLE_AUTH_CONTRACT.md)
   const ALLOWLISTED_DEV_HELPERS = new Set([
     'POST /api/mock/reset',
     'POST /api/organisations/status-toggle',
     'POST /api/premium/mock-toggle',
+    'POST /api/auth/google',
   ]);
 
   it('contains all 84 operations documented in openapi.yaml', () => {

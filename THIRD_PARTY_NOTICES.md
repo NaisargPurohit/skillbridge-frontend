@@ -16,10 +16,10 @@ This project incorporates adapted UI components and CSS animations from the foll
 
 ## VengeanceUI Registry Components (by Ashutoshx7)
 
-- **FlipText (`flip-text.json`)**
-  - Source: https://raw.githubusercontent.com/Ashutoshx7/VengeanceUI/main/public/r/flip-text.json
+- **FlipText (`flip-text.json` & `src/app/globals.css`)**
+  - Source: https://raw.githubusercontent.com/Ashutoshx7/VengeanceUI/main/public/r/flip-text.json and https://raw.githubusercontent.com/Ashutoshx7/VengeanceUI/main/src/app/globals.css
   - Files: `src/components/ui/FlipText.jsx`, `src/components/ui/FlipText.module.css`
-  - License: Not stated in the fetched registry JSON.
+  - License: Not stated in the fetched registry JSON or `globals.css`.
 
 - **GlassDock (`glass-dock.json`)**
   - Source: https://raw.githubusercontent.com/Ashutoshx7/VengeanceUI/main/public/r/glass-dock.json
@@ -34,4 +34,11 @@ This project incorporates adapted UI components and CSS animations from the foll
 - **PricingSection (`pricing-section.json`)**
   - Source: https://raw.githubusercontent.com/Ashutoshx7/VengeanceUI/main/public/r/pricing-section.json
   - Files: `src/features/premium/components/PricingSection.jsx`
+  - License: Not stated in the fetched registry JSON.
+
+## Aceternity UI Components
+
+- **Moving Border (`moving-border-demo.json`)**
+  - Source: https://ui.aceternity.com/registry/moving-border-demo.json
+  - Files: `src/components/ui/MovingBorderButton.jsx`, `src/components/ui/MovingBorderButton.module.css`
   - License: Not stated in the fetched registry JSON.

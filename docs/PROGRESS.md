@@ -675,3 +675,13 @@ List of remaining placeholders and pre-launch checkpoints:
 - **Floating Glass Navbar (`FloatingNavbar.jsx`) & FAQ Button (`FaqButton.jsx`)**: Detached `max-w-[1100px]` `rounded-2xl` floating pill with spring hover/focus dock tooltips on public pages, `backdrop-blur-md` verified within Lighthouse TBT budget, and Uiverse `funny-panther-79` `?` FAQ button on desktop.
 - **FAQ Accordion (`FaqAccordion.jsx`, `FaqPage.jsx`)**: Ported VengeanceUI `faq-accordion` with semantic tokens, `inert` collapsed panels, `ArrowUp`/`ArrowDown`/`Home`/`End` navigation, and single-open state.
 - **Premium Pricing (`PricingSection.jsx`, `PremiumPage.jsx`)**: Ported VengeanceUI `pricing-section` with 2-card Free vs Premium virtual SkillCoin grid (`60 SC` / 7d, `150 SC` / 30d, `Save 42%` computed per-day savings), `framer-motion` isolated into `vendor-motion` lazy chunk, `aria-live="polite"` price announcements, and existing `UpgradeDialog` purchase flow.
+
+---
+
+## Round 10: Exact FlipText, Navbar Cleanup, Moving-Border Buttons, Remove Mock Login & Google Sign-In Frontend (2026-12-04)
+
+- **FlipText (`FlipText.jsx`, `FlipText.module.css`)**: Rebuilt using verbatim VengeanceUI `.flip-char` + `::before`/`::after` `attr(data-char)` + `flip`/`fade` keyframes (`2.2s` duration, sine stagger, `perspective: 1000px`, `preserve-3d`). Verified via 50-frame 100ms contact sheet (`%TEMP%\sb-r10-flip\contact-sheet.png`).
+- **Navbar Cleanup (`FloatingNavbar.jsx`, `ThemeSwitch.jsx`)**: Removed menu button from desktop (`md:hidden`) and restored Round 7 lever/pill switch styling (`role="switch"`, `aria-checked`, `sb_theme`) at 40px height.
+- **MovingBorderButton (`MovingBorderButton.jsx`, `MovingBorderButton.module.css`)**: Ported Aceternity UI `moving-border` with CSS conic-gradient fallback for `"About us"`, `"Login"`, and `"Sign up"`; `IntersectionObserver` + visibility pause; static under reduced motion.
+- **Remove Mock Login (`LoginPage.jsx`, `PremiumPage.jsx`, `DEMO_SCRIPT.md`)**: Removed quick sign-in role buttons and `Mock Toggle` from UI; added role-based post-login redirect (`moderator`/`admin` -> `/admin`, `requester` -> `/requester`, `student` -> `/dashboard`); `0` mock-login matches in production `dist/`.
+- **Google Sign-In (Frontend Side — **frontend ready, backend pending**)**: Added `GoogleSignInButton.jsx` (GSI `renderButton` behind `VITE_GOOGLE_CLIENT_ID`), `NEEDS_PROFILE` `"Finish your profile"` step, `POST /api/auth/google` in `AuthContext.jsx` & MSW `handlers.js`, `.env.example`, and `docs/GOOGLE_AUTH_CONTRACT.md`.
