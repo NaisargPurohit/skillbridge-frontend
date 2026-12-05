@@ -327,7 +327,7 @@ export function PassportCard({
             {topSkills.map((skill) => (
               <div
                 key={skill.name}
-                data-testid={`passport-skill-${skill.name.toLowerCase().replace(/\s+/g, '-')}`}
+                data-testid={`passport-skill-${String(skill?.name || 'skill').toLowerCase().replace(/\s+/g, '-')}`}
                 className="inline-flex items-center gap-2 rounded-chip border border-sand/20 bg-sand/10 px-3 py-1 text-xs text-sand"
               >
                 <span className="font-semibold">{skill.name}</span>
@@ -395,7 +395,7 @@ export function PassportCard({
             {organisationStamps.map((stamp) => (
               <div
                 key={stamp.id || stamp.name}
-                data-testid={`passport-stamp-${stamp.id || stamp.name.toLowerCase().replace(/\s+/g, '-')}`}
+                data-testid={`passport-stamp-${stamp.id || String(stamp?.name || 'stamp').toLowerCase().replace(/\s+/g, '-')}`}
                 className="flex items-center gap-2 rounded-md border border-sand/15 bg-sand/[0.04] p-2 text-xs text-sand"
               >
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-teal/20 text-teal-soft">
