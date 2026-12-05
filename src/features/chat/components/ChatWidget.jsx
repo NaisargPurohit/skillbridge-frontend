@@ -3,6 +3,7 @@ import { useLocation, Link } from 'react-router-dom';
 import { ChatMessage } from './ChatMessage.jsx';
 import { sendChatMessage, clearChatSession, getChatSession } from '../api/chatApi.js';
 import { getChatSessionId, setChatSessionId, resetChatSessionId } from '../utils/session.js';
+import { resolveChatReply } from '../utils/chatFallback.js';
 import { AuthContext } from '../../auth/AuthContext.jsx';
 import { X, Send, RotateCcw, Sparkles, Bot } from 'lucide-react';
 import styles from './ChatLauncher.module.css';
@@ -171,7 +172,7 @@ export function ChatWidget() {
       const assistantMsg = {
         id: `ast_${Date.now()}`,
         role: 'assistant',
-        text: data?.reply || 'I am sorry, I did not receive an answer. Please check our FAQ.',
+        text: resolveChatReply(text, data?.reply),
         source: data?.source || 'model',
         timestamp: Date.now(),
       };
@@ -213,7 +214,7 @@ export function ChatWidget() {
       const assistantMsg = {
         id: `ast_${Date.now()}`,
         role: 'assistant',
-        text: data?.reply || 'I am sorry, I did not receive an answer. Please check our FAQ.',
+        text: resolveChatReply(textToSend, data?.reply),
         source: data?.source || 'model',
         timestamp: Date.now(),
       };
