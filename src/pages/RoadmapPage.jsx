@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { premiumApi } from '../features/premium/api/premiumApi.js';
 import { queryKeys } from '../lib/api/query.js';
 import { useAuth } from '../features/auth/useAuth.js';
+import { useRole } from '../features/auth/useRole.js';
 import { PremiumLockOverlay } from '../features/premium/components/PremiumLockOverlay.jsx';
 import { Select } from '../components/ui/Select.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
@@ -29,17 +30,79 @@ const TARGET_ROLES = [
   { value: 'outreach_coordinator', label: 'Community Outreach Coordinator' },
 ];
 
+export function normalizeRoadmapData(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+
+  const acquiredSkills = Array.isArray(src.acquiredSkills) ? src.acquiredSkills : [];
+
+  const gapSkills = Array.isArray(src.gapSkills)
+    ? src.gapSkills
+    : Array.isArray(src.gaps)
+      ? src.gaps.map((g) => ({
+          name: g?.label || g?.skill || 'Skill',
+          currentLevel: Number(g?.currentLevel) || 0,
+          targetLevel: Number(g?.targetLevel) || 1,
+          priority: (Number(g?.demandCount) || 0) >= 2 ? 'High' : 'Medium',
+          stepTasks: Array.isArray(g?.stepTasks) ? g.stepTasks : [],
+        }))
+      : [];
+
+  const milestones = Array.isArray(src.milestones)
+    ? src.milestones
+    : gapSkills.map((g, idx) => ({
+        step: idx + 1,
+        title: `Build ${g.name} to Level ${g.targetLevel}`,
+        description:
+          g.stepTasks?.length > 0
+            ? `Recommended stepping-stone tasks: ${g.stepTasks.map((t) => t.title).join(', ')}`
+            : `Complete campus micro-tasks that practice ${g.name}.`,
+        completed: false,
+      }));
+
+  const recommendedTasks = Array.isArray(src.recommendedTasks)
+    ? src.recommendedTasks
+    : gapSkills.flatMap((g) =>
+        (Array.isArray(g.stepTasks) ? g.stepTasks : []).map((t, idx) => ({
+          id: t.projectId || t.id || `${g.name}-${idx}`,
+          title: t.title || 'Campus Task',
+          organization: t.organization || 'Campus Organisation',
+          reward: Number.isFinite(Number(t.reward)) ? Number(t.reward) : 20,
+          missingSkillTargeted: g.name,
+        }))
+      );
+
+  const readinessScore = Number.isFinite(Number(src.readinessScore))
+    ? Number(src.readinessScore)
+    : gapSkills.length > 0
+      ? Math.max(20, 100 - gapSkills.length * 15)
+      : acquiredSkills.length > 0 || typeof src.summary === 'string'
+        ? 100
+        : 0;
+
+  return {
+    roleTitle: typeof src.roleTitle === 'string' ? src.roleTitle : '',
+    summary: typeof src.summary === 'string' ? src.summary : '',
+    readinessScore,
+    acquiredSkills,
+    gapSkills,
+    milestones,
+    recommendedTasks,
+  };
+}
+
 export function RoadmapPage() {
   const { user } = useAuth();
+  const { isStudent } = useRole();
   const isPremium = Boolean(user?.isPremium);
 
   const [selectedRole, setSelectedRole] = useState('frontend_contributor');
 
-  const { data, isLoading, isError, error, refetch } = useQuery({
+  const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
     queryKey: queryKeys.premium.roadmap(selectedRole),
     queryFn: async () => {
       return premiumApi.getRoadmap(selectedRole);
     },
+    enabled: isStudent,
     staleTime: 1000 * 60 * 2,
   });
 
@@ -53,55 +116,12 @@ export function RoadmapPage() {
     }
   };
 
-  const roadmap = data || {
-    roleTitle: 'Campus Web & Frontend Contributor',
-    readinessScore: 68,
-    acquiredSkills: [
-      { name: 'React', currentLevel: 3, targetLevel: 3 },
-      { name: 'JavaScript', currentLevel: 3, targetLevel: 3 },
-      { name: 'Git & GitHub', currentLevel: 2, targetLevel: 2 },
-    ],
-    gapSkills: [
-      { name: 'Tailwind CSS', currentLevel: 0, targetLevel: 2, priority: 'High' },
-      { name: 'Accessibility (WCAG)', currentLevel: 1, targetLevel: 2, priority: 'Medium' },
-    ],
-    milestones: [
-      {
-        step: 1,
-        title: 'Level Up UI Styling Fundamentals',
-        description: 'Learn modern CSS utility patterns by completing 1 campus styling micro-task.',
-        completed: false,
-      },
-      {
-        step: 2,
-        title: 'Deliver an Accessible Campus Dashboard',
-        description: 'Collaborate with a student club on an accessible interactive tool.',
-        completed: false,
-      },
-      {
-        step: 3,
-        title: 'Earn Verified Impact Passport Credential',
-        description: 'Receive 5-star feedback to unlock senior campus contributor badge.',
-        completed: false,
-      },
-    ],
-    recommendedTasks: [
-      {
-        id: 'rec-1',
-        title: 'Implement accessible filter bar for Library Archive',
-        organization: 'University Library',
-        reward: 20,
-        missingSkillTargeted: 'Accessibility (WCAG)',
-      },
-      {
-        id: 'rec-2',
-        title: 'Refactor Solar Initiative dashboard to Tailwind CSS',
-        organization: 'Campus Solar Team',
-        reward: 20,
-        missingSkillTargeted: 'Tailwind CSS',
-      },
-    ],
-  };
+  const roadmap = normalizeRoadmapData(data);
+  const isEmptyRoadmap =
+    roadmap.acquiredSkills.length === 0 &&
+    roadmap.gapSkills.length === 0 &&
+    roadmap.milestones.length === 0 &&
+    roadmap.recommendedTasks.length === 0;
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-3 py-4 sm:px-6 sm:py-6">
@@ -184,6 +204,42 @@ export function RoadmapPage() {
           >
             Try Again
           </Button>
+        </div>
+      ) : isEmptyRoadmap ? (
+        <div
+          data-testid="roadmap-empty-state"
+          className="rounded-card border border-surface-border bg-surface-card p-8 text-center shadow-soft space-y-4"
+        >
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal/10 text-brand-text">
+            <Compass className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <div className="space-y-1.5 max-w-lg mx-auto">
+            <h2 className="font-display text-lg font-bold text-surface-heading">
+              No roadmap yet
+            </h2>
+            <p className="font-body text-xs sm:text-sm text-surface-muted leading-relaxed">
+              {roadmap.summary ||
+                'Generate a personalized skill-gap roadmap based on your profile skills and open campus tasks.'}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => refetch()}
+              isLoading={isFetching}
+              leftIcon={<Sparkles className="h-4 w-4" />}
+            >
+              Generate Roadmap
+            </Button>
+            <Link
+              to="/tasks"
+              className="inline-flex items-center gap-1 rounded-chip border border-surface-border px-3.5 py-2 text-xs font-semibold text-surface-heading hover:bg-surface-mutedBg"
+            >
+              <span>Browse Tasks</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       ) : (
         <PremiumLockOverlay
