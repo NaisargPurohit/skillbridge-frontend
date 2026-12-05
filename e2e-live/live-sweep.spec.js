@@ -86,6 +86,15 @@ async function attachSweepGuards(page, { role, allowOrg404 = false }) {
   };
 }
 
+const FORBIDDEN_DEV_TEXTS = [
+  'Mock Verification Switcher',
+  'DEV/Demo only',
+  'Demo only',
+  'Set Verified',
+  'Set Pending',
+  'Set Rejected',
+];
+
 async function visitAndAssertClean(page, route, label, guard) {
   await page.goto(route, { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
@@ -96,6 +105,11 @@ async function visitAndAssertClean(page, route, label, guard) {
   expect(bodyText, `Error boundary on ${label}`).not.toContain("Something didn't go as planned");
   expect(bodyText, `Access Denied toast on ${label}`).not.toContain('Access Denied');
   expect(bodyText, `Access forbidden toast on ${label}`).not.toContain('Access forbidden');
+  for (const forbidden of FORBIDDEN_DEV_TEXTS) {
+    expect(bodyText, `Forbidden dev-only text "${forbidden}" on ${label}`).not.toContain(
+      forbidden
+    );
+  }
 }
 
 test.describe('Live Route & Role Sweep (Round 12)', () => {

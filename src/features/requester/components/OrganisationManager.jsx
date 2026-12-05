@@ -121,7 +121,10 @@ export function OrganisationManager() {
   });
 
   const statusToggleMutation = useMutation({
-    mutationFn: ({ status, reason }) => requesterApi.toggleOrganisationStatus(status, reason),
+    mutationFn: ({ status, reason }) =>
+      import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true'
+        ? requesterApi.toggleOrganisationStatus(status, reason)
+        : Promise.resolve(),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['requester-organisation'] });
       queryClient.invalidateQueries({ queryKey: ['requester-dashboard'] });
@@ -293,8 +296,8 @@ export function OrganisationManager() {
         </div>
       )}
 
-      {/* DEV/Mock verification status switcher (hidden in live builds) */}
-      {(import.meta.env.VITE_DEMO_MODE === 'true' || (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MSW !== 'false')) && (
+      {/* DEV/Mock verification status switcher (tree-shaken from production builds) */}
+      {import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true' && (
         <div className="rounded-card border border-surface-border bg-brand-soft p-3 text-xs flex flex-wrap items-center justify-between gap-2">
           <span className="font-semibold text-brand-text flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5" /> Mock Verification Switcher (DEV/Demo only):
