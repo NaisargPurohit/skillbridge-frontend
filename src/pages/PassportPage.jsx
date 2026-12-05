@@ -55,10 +55,6 @@ export function PassportPage() {
     staleTime: 30000,
   });
 
-  if (isUnauthenticatedMe) {
-    return <Navigate to="/login?returnTo=/passport/me" replace />;
-  }
-
   // Determine ownership
   const isOwner = useMemo(() => {
     if (!user) return false;
@@ -79,6 +75,10 @@ export function PassportPage() {
     }
     return false;
   }, [isOwner, error, passport]);
+
+  if (isUnauthenticatedMe) {
+    return <Navigate to="/login?returnTo=/passport/me" replace />;
+  }
 
   // Copy Public Link handler
   const handleCopyLink = async () => {
