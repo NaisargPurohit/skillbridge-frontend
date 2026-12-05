@@ -661,3 +661,32 @@ Pragati's head sits roughly between 45% and 75% of the frame width ($X \in [614.
   - Run 1: **25/25 passed** (`2.6m`); Run 2: **25/25 passed** (`2.5m`), including Flow 20 (`429 RATE_LIMITED`) and `live-sweep.spec.js` across `logged_out`, `student`, `requester`, and `admin`.
 - **Chromium Mock Suite (`npx playwright test --project=chromium`)**: `201/205` passed on default 30s timeout + `68/68` passed on `crawl.spec.js` & `intro.spec.js` re-run at `--timeout=90000`.
 - **Firefox & WebKit `@key-flow` (dev server, `--timeout=90000`)**: `43/44` passed (`22/22` Firefox, `21/22` WebKit; `landing.spec.js:23` WebKit passed `4/4` on re-run).
+
+---
+
+## 19. Round 13: Remove Dev-Only UI from Production & Improve Help Chat Answers
+
+**Audit Date**: 2026-12-06
+**Branch**: `fix/prod-polish-r13` (base `3850bc3`, includes `vercel.json`)
+
+### 19.1 Changes & Verification
+- **Dev-Only UI Removal / Gating (`OrganisationManager.jsx`, `requesterApi.js`, `premiumApi.js`, `e2e-live/live-sweep.spec.js`)**:
+  - Gated the `"Mock Verification Switcher (DEV/Demo only)"` (`Set Verified`, `Set Pending`, `Set Rejected`) and `requesterApi.toggleOrganisationStatus` (`status-toggle`) with `import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true'` (tree-shaken out of production builds, including `VITE_DEMO_MODE`).
+  - Removed unused `toggleMockPremium` from `premiumApi.js`.
+  - Confirmed `OrganisationsTab.jsx` (`GET /api/admin/orgs?status=pending`, `PATCH /api/admin/orgs/:id/verify`) exists and works in `/admin` against the real backend.
+  - Added `FORBIDDEN_DEV_TEXTS` assertion to `visitAndAssertClean` in `e2e-live/live-sweep.spec.js` across `logged_out`, `student`, `requester`, and `admin`.
+  - Production `dist/assets/*.js` grep (`VITE_USE_MOCKS=false`, `VITE_DEMO_MODE` unset, `VITE_API_URL` unset): `0` matches for `setupWorker`, `msw/browser`, `Mock Verification`, `DEV/Demo`, `Demo only`, `Set Verified`, `Set Pending`, `Set Rejected`, `toggleMockPremium`, `mock-toggle`, `status-toggle`.
+- **Local FAQ-Grounded Help Answerer (`chatFallback.js`, `ChatMessage.jsx`, `ChatWidget.jsx`, `chatFallback.test.js`)**:
+  - Identified generic echo origin in `src/mocks/handlers.js:3711` (`"Here to help with SkillBridge campus micro-work! You asked: ..."`).
+  - Built `answerFromLocalFaq` & `resolveChatReplyDetailed` in `chatFallback.js` matching normalized tokens against `src/content/faq.json` + product-facts table (using `src/config/economy.js` constants: 100 SC signup, 30 SC paid stake, Premium 60 SC/7d and 150 SC/30d) with Levenshtein typo tolerance (edit distance <= 2 on words len >= 5).
+  - Greetings (`"hi"`, `"hello"`) and unmatched queries render 3 clickable chips (`data-testid="chat-suggestion-chips"`) with WCAG AA contrast (`bg-surface-mutedBg text-surface-heading hover:bg-brand-soft hover:text-brand-text`); sensitive queries (`"should I invest in stocks"`) preserve the refusal.
+  - `chatFallback.test.js` (`10/10`) and `ChatWidget.test.jsx` (`11/11`) passed.
+
+### 19.2 Verification Gates (Round 13)
+- `npm run lint`: `0` errors, `0` warnings.
+- `npm test`: `80/80` test files, `551/551` tests passed (`161.76s`).
+- `npm run build` (`VITE_USE_MOCKS=false`, `VITE_DEMO_MODE=''`, `VITE_API_URL=''`): `3327` modules, `18.12s`; MSW absent; dev-only strings absent.
+- `npm run assets:check`: `10 total | 4 passed | 6 placeholders | 0 failed`.
+- **Chromium Mock Suite (`PW_PREVIEW=1`, `npx playwright test --project=chromium`)**: `205/205` passed (`14.9m`).
+- **Live Backend Suite (`e2e-live/live-smoke.spec.js` + `e2e-live/live-sweep.spec.js` on `5001`/`5002`/`5003`)**:
+  - Run 1: **25/25 passed** (`2.5m`); Run 2: **25/25 passed** (`2.5m`), including Flow 20 (`429`) and `live-sweep.spec.js`.
