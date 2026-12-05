@@ -3,6 +3,7 @@ import { useLocation, Link } from 'react-router-dom';
 import { ChatMessage } from './ChatMessage.jsx';
 import { sendChatMessage, clearChatSession, getChatSession } from '../api/chatApi.js';
 import { getChatSessionId, setChatSessionId, resetChatSessionId } from '../utils/session.js';
+import { resolveChatReply } from '../utils/chatFallback.js';
 import { AuthContext } from '../../auth/AuthContext.jsx';
 import { X, Send, RotateCcw, Sparkles, Bot } from 'lucide-react';
 import styles from './ChatLauncher.module.css';
@@ -171,7 +172,7 @@ export function ChatWidget() {
       const assistantMsg = {
         id: `ast_${Date.now()}`,
         role: 'assistant',
-        text: data?.reply || 'I am sorry, I did not receive an answer. Please check our FAQ.',
+        text: resolveChatReply(text, data?.reply),
         source: data?.source || 'model',
         timestamp: Date.now(),
       };
@@ -213,7 +214,7 @@ export function ChatWidget() {
       const assistantMsg = {
         id: `ast_${Date.now()}`,
         role: 'assistant',
-        text: data?.reply || 'I am sorry, I did not receive an answer. Please check our FAQ.',
+        text: resolveChatReply(textToSend, data?.reply),
         source: data?.source || 'model',
         timestamp: Date.now(),
       };
@@ -431,7 +432,7 @@ export function ChatWidget() {
                 maxLength={500}
                 placeholder="Ask about tasks, SkillCoins, or verification..."
                 rows={2}
-                className="border-surface-border bg-surface-mutedBg w-full resize-none rounded-card border p-2.5 text-xs text-surface-heading placeholder:text-surface-muted focus:border-teal focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal disabled:opacity-50 sm:text-sm"
+                className="border-surface-border bg-surface-mutedBg w-full resize-none rounded-card border p-2.5 text-xs text-surface-heading caret-surface-heading placeholder:text-surface-muted focus:border-teal focus:bg-surface-card focus:outline-none focus:ring-1 focus:ring-teal disabled:opacity-50 sm:text-sm"
               />
             </div>
 

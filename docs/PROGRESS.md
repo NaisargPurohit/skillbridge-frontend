@@ -693,3 +693,18 @@ List of remaining placeholders and pre-launch checkpoints:
 - **Theme Switch (`ThemeSwitch.jsx`)**: Restored the Round 7 Uiverse 3D lever switch (`192x108` scaled to `71x40px`), recoloured with SkillBridge surface/ink/amber/teal tokens for light and dark floating glass bars, `AppLayout`, and mobile drawer; `aria-label="Toggle dark mode"`, `role="switch"`, `aria-checked`, `disabled` & `prefers-reduced-motion` support.
 - **Landing Perf Bisect & Fixes (`FlipText.jsx`, `FlipText.module.css`, `HeroScene.jsx`, `MovingBorderButton.module.css`)**: Bisected `754021f`..`bdecb51` in a clean worktree (3-run medians); identified `FlipText` (`f151ade`) `useEffect(..., [])` missing `[active, reduced]` dependencies (causing `IntersectionObserver` not to attach after `active` transitioned from `false` to `true`) + missing `visibilitychange` pause + `contain: layout style` / always-on `will-change`. Fixed and verified off-screen `animationPlayState: "paused"` (`y=1800`), `0` Google script requests on `/`, `#sb-boot-preloader` frame-1 surface+bar, and `/?intro=0` Desktop Perf `91` / TBT `196 ms` / LCP `1147 ms`.
 - **Closed Round 10 Test Gaps**: Ran Firefox & WebKit `@key-flow` (`44/44` passed against dev server; `src/main.jsx` intentionally restricts `VITE_USE_MOCKS=true` to `DEV`), live backend suite twice with port `5003` Flow 20 rate limit (`21/21` passed x2), authenticated Lighthouse on `/tasks` (`99 / 0 ms TBT / 251 ms LCP`, H1 `"Discover Micro-Tasks"`) and `/premium` (`100 / 0 ms TBT / 477 ms LCP`, H1 `"SkillBridge Premium"`), and exact `src`/`dist` grep checks (`MOCK_LOGIN_DIST=0`, `MSW_DIST_SETUPWORKER=0`).
+
+---
+
+## Round 12: Live-Wiring Sweep & Dark-Mode Form Fields (2026-12-05)
+
+- **Status**: Done (`fix/live-sweep-r12` from `33cebb5`).
+- **Live-Wiring Fixes**:
+  - `profileAdapter.js`, `completeness.js`, `ProfilePage.jsx`, `SkillPicker.jsx`, `ProfileSkillsManager.jsx`: Normalized real API `interests: []`, `links: [{ label, url }]`, and `/api/skills` `{ slug, label, category }` objects.
+  - `RoadmapPage.jsx`: Normalized real `{ gaps, summary, source }` response and added `"No roadmap yet"` empty state + error/retry state.
+  - `ResumeGeneratorPage.jsx`, `premiumApi.js`, `ApplyTaskDialog.jsx`: Fixed `/api/ai/resume` `style` (`"resume" | "linkedin"`), read `res.draft`, surfaced `NO_VERIFIED_WORK` / `RATE_LIMITED` / `VALIDATION_ERROR`, and fixed `/api/ai/proposal` `projectId`.
+  - `chatFallback.js`, `ChatWidget.jsx`: Added FAQ-grounded fallback for harmless queries when `LLM_PROVIDER=mock` returns the false-positive medical/legal/financial/tax refusal (backend `src/services/llm/providers/mock.js:114-140` concatenates `system` prompt with `lastMsg`); preserved real refusals for sensitive queries.
+  - `TasksPage.jsx`, `SuggestedTasksRow.jsx`, `src/routes/index.jsx`, `PassportPage.jsx`: Gated student-only queries/routes by role and prevented unauthenticated `/passport/me` 401.
+  - `ChatWidget.jsx`, `globals.css`, `e2e/theme-pixel-sweep.spec.js`: Replaced `focus:bg-white` on `#chat-message-input` with `focus:bg-surface-card`, added `-webkit-autofill` theme tokens, and added typed-text pixel contrast checks.
+  - `src/lib/safeData.js`, `PublicProfilePage.jsx`, `PassportCard.jsx`: Added `toArray`/`toText` and guarded non-string API fields.
+- **Added `e2e-live/live-sweep.spec.js`**: Repeatable 4-role route sweep (`logged_out`, `student`, `requester`, `admin`) passing `25/25` twice with `live-smoke.spec.js`.

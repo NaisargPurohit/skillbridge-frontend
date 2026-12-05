@@ -6,6 +6,7 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { axe } from 'jest-axe';
 import { ToastProvider } from '../../../components/ui/Toast.jsx';
+import { AuthProvider } from '../../auth/AuthContext.jsx';
 import { TasksPage } from '../../../pages/TasksPage.jsx';
 import { TaskDetailPage } from '../../../pages/TaskDetailPage.jsx';
 import { ApplyTaskDialog } from '../components/ApplyTaskDialog.jsx';
@@ -27,15 +28,17 @@ function renderWithProviders(ui, { initialEntries = ['/tasks'] } = {}) {
   return {
     ...render(
       <QueryClientProvider client={queryClient}>
-        <ToastProvider>
-          <MemoryRouter initialEntries={initialEntries}>
-            <Routes>
-              <Route path="/tasks" element={<TasksPage />} />
-              <Route path="/tasks/:id" element={<TaskDetailPage />} />
-              <Route path="/wallet" element={<div data-testid="wallet-page">Wallet Page</div>} />
-            </Routes>
-          </MemoryRouter>
-        </ToastProvider>
+        <AuthProvider>
+          <ToastProvider>
+            <MemoryRouter initialEntries={initialEntries}>
+              <Routes>
+                <Route path="/tasks" element={<TasksPage />} />
+                <Route path="/tasks/:id" element={<TaskDetailPage />} />
+                <Route path="/wallet" element={<div data-testid="wallet-page">Wallet Page</div>} />
+              </Routes>
+            </MemoryRouter>
+          </ToastProvider>
+        </AuthProvider>
       </QueryClientProvider>
     ),
     queryClient,

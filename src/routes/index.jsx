@@ -197,23 +197,43 @@ export const routes = [
           },
           {
             path: '/profile/views',
-            element: withSuspense(ProfileViewsPage),
+            element: (
+              <ProtectedRoute roles={['student']}>
+                {withSuspense(ProfileViewsPage)}
+              </ProtectedRoute>
+            ),
           },
           {
             path: '/analytics',
-            element: withSuspense(AnalyticsPage),
+            element: (
+              <ProtectedRoute roles={['student']}>
+                {withSuspense(AnalyticsPage)}
+              </ProtectedRoute>
+            ),
           },
           {
             path: '/roadmap',
-            element: withSuspense(RoadmapPage),
+            element: (
+              <ProtectedRoute roles={['student']}>
+                {withSuspense(RoadmapPage)}
+              </ProtectedRoute>
+            ),
           },
           {
             path: '/tools/resume',
-            element: withSuspense(ResumeGeneratorPage),
+            element: (
+              <ProtectedRoute roles={['student']}>
+                {withSuspense(ResumeGeneratorPage)}
+              </ProtectedRoute>
+            ),
           },
           {
             path: '/tasks/saved-searches',
-            element: withSuspense(SavedSearchesPage),
+            element: (
+              <ProtectedRoute roles={['student']}>
+                {withSuspense(SavedSearchesPage)}
+              </ProtectedRoute>
+            ),
           },
           {
             path: '/premium',
@@ -226,7 +246,7 @@ export const routes = [
           {
             path: '/requester',
             element: (
-              <ProtectedRoute roles={['requester', 'admin']}>
+              <ProtectedRoute roles={['requester']}>
                 {withSuspense(RequesterPage)}
               </ProtectedRoute>
             ),
@@ -234,7 +254,7 @@ export const routes = [
           {
             path: '/requester/organisation',
             element: (
-              <ProtectedRoute roles={['requester', 'admin']}>
+              <ProtectedRoute roles={['requester']}>
                 {withSuspense(RequesterOrganisationPage)}
               </ProtectedRoute>
             ),
@@ -242,7 +262,7 @@ export const routes = [
           {
             path: '/requester/tasks/new',
             element: (
-              <ProtectedRoute roles={['requester', 'admin']}>
+              <ProtectedRoute roles={['requester']}>
                 {withSuspense(RequesterTaskWizardPage)}
               </ProtectedRoute>
             ),
@@ -250,7 +270,7 @@ export const routes = [
           {
             path: '/requester/tasks/:id/applicants',
             element: (
-              <ProtectedRoute roles={['requester', 'admin']}>
+              <ProtectedRoute roles={['requester']}>
                 {withSuspense(RequesterApplicantsPage)}
               </ProtectedRoute>
             ),
@@ -258,7 +278,7 @@ export const routes = [
           {
             path: '/requester/tasks/:id/review',
             element: (
-              <ProtectedRoute roles={['requester', 'admin']}>
+              <ProtectedRoute roles={['requester']}>
                 {withSuspense(RequesterReviewPage)}
               </ProtectedRoute>
             ),

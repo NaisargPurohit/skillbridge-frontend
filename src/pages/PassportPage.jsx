@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../features/auth/useAuth.js';
 import { useToast } from '../components/ui/Toast.jsx';
@@ -30,10 +30,11 @@ import '../styles/print.css';
  */
 export function PassportPage() {
   const { id } = useParams();
-  const { user } = useAuth();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const toast = useToast();
 
   const targetUserId = id || 'me';
+  const isUnauthenticatedMe = targetUserId === 'me' && !authLoading && !isAuthenticated;
 
   const [isCopied, setIsCopied] = useState(false);
   const [copyAnnouncement, setCopyAnnouncement] = useState('');
@@ -49,6 +50,7 @@ export function PassportPage() {
   } = useQuery({
     queryKey: ['passport', targetUserId],
     queryFn: () => passportApi.getPassport(targetUserId),
+    enabled: targetUserId !== 'me' || (!authLoading && isAuthenticated),
     retry: false,
     staleTime: 30000,
   });
@@ -73,6 +75,10 @@ export function PassportPage() {
     }
     return false;
   }, [isOwner, error, passport]);
+
+  if (isUnauthenticatedMe) {
+    return <Navigate to="/login?returnTo=/passport/me" replace />;
+  }
 
   // Copy Public Link handler
   const handleCopyLink = async () => {

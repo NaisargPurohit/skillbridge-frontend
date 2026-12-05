@@ -53,7 +53,12 @@ export function SkillPicker({
     }
   }, [value]);
 
-  const filtered = list.filter((item) => item.toLowerCase().includes(query.toLowerCase()));
+  const normalizedList = (Array.isArray(list) ? list : [])
+    .map((item) => (typeof item === 'string' ? item : (item?.label || item?.slug || item?.name || '')))
+    .filter(Boolean);
+  const filtered = normalizedList.filter((item) =>
+    item.toLowerCase().includes(String(query || '').toLowerCase())
+  );
 
   const handleSelectSkill = (skill) => {
     setSelectedSkill(skill);

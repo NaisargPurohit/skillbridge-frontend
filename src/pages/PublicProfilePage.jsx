@@ -21,6 +21,7 @@ import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { ReportDialog } from '../components/ui/ReportDialog.jsx';
 import { SDG_METADATA } from '../features/profile/components/SdgSelector.jsx';
+import { normalizeStudentProfile } from '../features/profile/lib/profileAdapter.js';
 
 const LEVEL_LABELS = {
   1: 'Beginner',
@@ -41,7 +42,11 @@ export function PublicProfilePage() {
     error,
   } = useQuery({
     queryKey: queryKeys.students.detail(id),
-    queryFn: async () => { const res = await apiClient.get(`/api/students/${id}`); return res?.data ?? res; },
+    queryFn: async () => {
+      const res = await apiClient.get(`/api/students/${id}`);
+      const raw = res?.data ?? res;
+      return raw ? normalizeStudentProfile(raw) : raw;
+    },
     retry: false,
   });
 
@@ -265,10 +270,10 @@ export function PublicProfilePage() {
             </p>
           )}
 
-          {profile.interests && (
+          {profile.interestsText && (
             <div className="pt-3 border-t border-surface-border">
               <span className="text-xs font-semibold text-surface-heading">Interests: </span>
-              <span className="text-xs text-[#4B5563] dark:text-surface-muted">{profile.interests}</span>
+              <span className="text-xs text-[#4B5563] dark:text-surface-muted">{profile.interestsText}</span>
             </div>
           )}
         </section>

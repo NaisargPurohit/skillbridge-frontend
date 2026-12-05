@@ -405,4 +405,46 @@ describe('Help Chatbot Widget (Prompt F26)', () => {
     expect(firstPostBody.sessionId).toBeUndefined();
     expect(sessionStorage.getItem('sb_chat_session_id')).toBe('507f1f77bcf86cd799439011');
   });
+
+  it('shows sensible fallback for harmless messages when backend returns generic mock refusal, while preserving real refusals', async () => {
+    const user = userEvent.setup();
+    const MOCK_REFUSAL =
+      'I cannot provide medical, legal, financial, or tax advice. Please consult a qualified professional or contact campus administration.';
+
+    server.use(
+      http.post('*/api/ai/chat', async () => {
+        return HttpResponse.json({
+          success: true,
+          data: {
+            reply: MOCK_REFUSAL,
+            source: 'ai',
+            sessionId: '6b1424629fad5bff2e078ec0',
+            suggestions: ['How does the project workflow work on SkillBridge?'],
+          },
+        });
+      })
+    );
+
+    const router = createMemoryRouter(routes, { initialEntries: ['/about'] });
+    render(<RouterProvider router={router} />);
+
+    await user.click(await screen.findByRole('button', { name: /Open SkillBridge Help Chat/i }));
+    const input = screen.getByPlaceholderText(/Ask about tasks, SkillCoins/i);
+
+    await user.type(input, 'How do SkillCoins work?');
+    await user.click(screen.getByRole('button', { name: /Send/i }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/SkillCoins are virtual points \(with zero monetary value\)/i)
+      ).toBeInTheDocument();
+    });
+
+    await user.type(input, 'Can you give me medical advice?');
+    await user.click(screen.getByRole('button', { name: /Send/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(MOCK_REFUSAL)).toBeInTheDocument();
+    });
+  });
 });

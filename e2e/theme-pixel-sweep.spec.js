@@ -435,4 +435,95 @@ test.describe('Round 8 Pixel Contrast & Interactive State Sweep', () => {
       await sampleViewportContrast(page, `public-floating-navbar-scrolled-${theme}`);
     }
   });
+
+  test('Round 12: typed text, placeholder, and caret contrast in form fields and chat input pass in light & dark', async ({
+    page,
+  }) => {
+    test.setTimeout(150000);
+
+    async function assertTypedFieldContrast(locator, label, sampleText = 'SkillBridge 123') {
+      const box = await locator.boundingBox();
+      expect(box, `${label} boundingBox`).not.toBeNull();
+      await locator.click();
+      await locator.fill(sampleText);
+      await page.waitForTimeout(150);
+
+      const pngBuffer = await page.screenshot({ type: 'png' });
+      const b64 = pngBuffer.toString('base64');
+
+      const metrics = await page.evaluate(
+        async ({ b64Png, rect }) => {
+          const img = new Image();
+          img.src = `data:image/png;base64,${b64Png}`;
+          await new Promise((res, rej) => {
+            img.onload = res;
+            img.onerror = rej;
+          });
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+
+          const x0 = Math.max(0, Math.floor(rect.x + 6));
+          const y0 = Math.max(0, Math.floor(rect.y + 6));
+          const w = Math.min(img.width - x0, Math.max(10, Math.floor(rect.width - 12)));
+          const h = Math.min(img.height - y0, Math.max(10, Math.floor(rect.height - 12)));
+          const data = ctx.getImageData(x0, y0, w, h).data;
+
+          const counts = new Map();
+          for (let i = 0; i < data.length; i += 4) {
+            const key = `${data[i]},${data[i + 1]},${data[i + 2]}`;
+            counts.set(key, (counts.get(key) || 0) + 1);
+          }
+          let bgKey = null;
+          let maxCount = -1;
+          for (const [k, c] of counts.entries()) {
+            if (c > maxCount) {
+              maxCount = c;
+              bgKey = k;
+            }
+          }
+          const bgRgb = bgKey.split(',').map(Number);
+
+          const lum = ([r, g, b]) => {
+            const [rs, gs, bs] = [r, g, b].map((c) => {
+              const s = c / 255;
+              return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+            });
+            return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+          };
+          const cr = (a, b) => {
+            const l1 = lum(a);
+            const l2 = lum(b);
+            return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+          };
+
+          let bestCr = 1;
+          for (const k of counts.keys()) {
+            const ratio = cr(k.split(',').map(Number), bgRgb);
+            if (ratio > bestCr) bestCr = ratio;
+          }
+          return { bgRgb, pixelContrast: Number(bestCr.toFixed(2)) };
+        },
+        { b64Png: b64, rect: box }
+      );
+
+      expect(metrics.pixelContrast, `${label} typed-text pixel contrast`).toBeGreaterThanOrEqual(4.5);
+    }
+
+    for (const theme of ['light', 'dark']) {
+      await setThemeAndVisit(page, '/login', theme);
+      await assertTypedFieldContrast(page.locator('input[name="email"]'), `login-email-${theme}`);
+      await assertTypedFieldContrast(page.locator('input[name="password"]'), `login-password-${theme}`);
+
+      await setThemeAndVisit(page, '/contact', theme);
+      await assertTypedFieldContrast(page.locator('textarea').first(), `contact-textarea-${theme}`);
+
+      // Open ChatWidget and verify focused chat input in light and dark
+      await page.locator('button[aria-label="Open SkillBridge Help Chat"]').first().click();
+      await page.waitForTimeout(300);
+      await assertTypedFieldContrast(page.locator('#chat-message-input'), `chat-input-${theme}`, 'hinknkn');
+    }
+  });
 });

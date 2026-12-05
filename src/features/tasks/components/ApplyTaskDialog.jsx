@@ -64,7 +64,7 @@ export function ApplyTaskDialog({ isOpen, onClose, task, onSuccess: onAppliedSuc
       }
     } catch (err) {
       if (err?.code !== 'PREMIUM_REQUIRED') {
-        toast.error('Failed to generate draft proposal. Please try again.');
+        toast.error(err?.message || 'Failed to generate draft proposal. Please try again.');
       }
     } finally {
       setIsDrafting(false);

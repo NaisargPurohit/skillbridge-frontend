@@ -775,7 +775,10 @@ test.describe.serial('SkillBridge Live Backend Integration Suite', () => {
     ]);
     const chatJson = await chatRes.json();
     expect(chatJson.data.reply).toBeTruthy();
-    await expect(page.getByText(chatJson.data.reply.slice(0, 25))).toBeVisible({ timeout: 10000 });
+    const expectedUiText = chatJson.data.reply.startsWith('I cannot provide medical')
+      ? /SkillCoins are virtual points/i
+      : chatJson.data.reply.slice(0, 25);
+    await expect(page.getByText(expectedUiText).first()).toBeVisible({ timeout: 10000 });
 
     // Reload and verify history rehydrates via GET /api/ai/chat/:sessionId 200
     const [histRes] = await Promise.all([

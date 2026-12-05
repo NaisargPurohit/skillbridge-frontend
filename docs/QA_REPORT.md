@@ -622,3 +622,42 @@ Pragati's head sits roughly between 45% and 75% of the frame width ($X \in [614.
     - `/premium` (`http://localhost:4173/premium`, H1 `"SkillBridge Premium"`): Perf **100**, TBT **0 ms**, LCP **477 ms**, CLS **0**.
   - **Grep Audits**: `MOCK_LOGIN_DIST=0`, `MSW_DIST_SETUPWORKER=0`; `src/` matches only the negative assertion in `authFlow.test.jsx`.
   - **Final Gates**: `npm run lint` (`0` errors, `0` warnings), `npm test` (`74/74` files, `525/525` tests passed), `npm run build` (`3325` modules, `16.70s`), `npm run assets:check` (`10 total | 4 passed | 6 placeholders | 0 failed`), and Chromium mock Playwright suite (**204/204 passed**, `25.2m`).
+
+---
+
+## 18. Round 12: Live-Wiring Sweep (Real Backend, All Roles) & Dark-Mode Form Fields
+
+**Audit Date**: 2026-12-05
+**Branch**: `fix/live-sweep-r12` (base `33cebb5`, includes `vercel.json`)
+
+### 18.1 Root Causes Identified & Fixed (Frontend Only; Backend Untouched)
+- **Profile Crash (`profileAdapter.js`, `completeness.js`, `ProfilePage.jsx`, `SkillPicker.jsx`, `ProfileSkillsManager.jsx`)**:
+  - Real `GET /api/students/me` returns `interests: []` (array) and `links: [{ label, url }]`, while `completeness.js` called `(profile.interests || '').trim()` and `PUT /api/students/me` requires `interests: string[]`, `skills: [{ name, level }]`, `links: [{ label, url }]`.
+  - Real `GET /api/skills` returns `{ slug, label, category }` objects, which crashed `SkillPicker.jsx` (`item.toLowerCase()`). Added `normalizeStudentProfile`, `toStudentProfilePayload`, and object/string normalization in `SkillPicker` and `ProfileSkillsManager`.
+- **Roadmap Crash (`RoadmapPage.jsx`)**:
+  - Real `POST /api/ai/roadmap` returns `{ gaps, summary, source }` (without `acquiredSkills`, `gapSkills`, `milestones`, `recommendedTasks`). Added `normalizeRoadmapData` and a `"No roadmap yet"` empty state with `"Generate Roadmap"` action.
+- **Resume & Proposal AI Tools (`ResumeGeneratorPage.jsx`, `premiumApi.js`, `ApplyTaskDialog.jsx`)**:
+  - `ResumeGeneratorPage` sent `style: "action_impact"` (400 `VALIDATION_ERROR`); updated to `"resume" | "linkedin"`, reading `res.draft`, and surfacing specific error messages (`NO_VERIFIED_WORK`, `RATE_LIMITED`, `VALIDATION_ERROR`).
+  - `premiumApi.generateProposal` now sends `projectId` (per `proposalSchema`) instead of only `taskId`.
+- **Help Chat False-Positive Mock Refusal (`chatFallback.js`, `ChatWidget.jsx`)**:
+  - Backend `src/services/llm/providers/mock.js:114-140` concatenates `system + "\n" + lastMsg` before checking sensitive keywords (`medical`, `legal`, `financial`, `tax`), causing every chat message in `LLM_PROVIDER=mock` to return the sensitive-topic refusal. Added `resolveChatReply` in the widget to return an FAQ-grounded fallback for harmless messages while preserving real refusals for sensitive queries.
+- **Role Gating (`TasksPage.jsx`, `SuggestedTasksRow.jsx`, `src/routes/index.jsx`, `PassportPage.jsx`)**:
+  - Gated `SuggestedTasksRow` (`GET /api/projects/matches`) with `useRole().isStudent` so requesters and admins never see 403 `"Access Denied"` toasts on `/tasks`.
+  - Wrapped student-only routes (`/profile/views`, `/analytics`, `/roadmap`, `/tools/resume`, `/tasks/saved-searches`) in `ProtectedRoute roles={['student']}` and `/requester*` in `roles={['requester']}`.
+  - Gated unauthenticated `/passport/me` fetch in `PassportPage.jsx` before redirecting to `/login`.
+- **Dark-Mode Form Fields & Autofill (`ChatWidget.jsx`, `globals.css`, `e2e/theme-pixel-sweep.spec.js`)**:
+  - Removed `focus:bg-white` on `#chat-message-input` (replaced with `focus:bg-surface-card` + `caret-surface-heading`).
+  - Added theme-tokenized `-webkit-autofill` rules in `src/styles/globals.css`.
+  - Extended `e2e/theme-pixel-sweep.spec.js` with Round 12 typed-text pixel contrast checks (`5/5 passed`).
+- **Safe Data Helpers (`src/lib/safeData.js`, `PublicProfilePage.jsx`, `PassportCard.jsx`)**:
+  - Added `toArray`/`toText` and guarded `PublicProfilePage` (`interestsText`) and `PassportCard` (`skill.name`, `stamp.name`).
+
+### 18.2 Verification Gates (Round 12)
+- `npm run lint`: `0` errors, `0` warnings.
+- `npm test`: `79/79` test files, `541/541` tests passed.
+- `npm run build` (`VITE_USE_MOCKS=false`, `VITE_DEMO_MODE` unset): `3327` modules, `15.54s`; `MSW_DIST=0`, `MOCK_LOGIN_DIST=0`.
+- `npm run assets:check`: `10 total | 4 passed | 6 placeholders | 0 failed`.
+- **Live Backend Suite (`e2e-live/live-smoke.spec.js` + `e2e-live/live-sweep.spec.js` on `5001` + `5003`)**:
+  - Run 1: **25/25 passed** (`2.6m`); Run 2: **25/25 passed** (`2.5m`), including Flow 20 (`429 RATE_LIMITED`) and `live-sweep.spec.js` across `logged_out`, `student`, `requester`, and `admin`.
+- **Chromium Mock Suite (`npx playwright test --project=chromium`)**: `201/205` passed on default 30s timeout + `68/68` passed on `crawl.spec.js` & `intro.spec.js` re-run at `--timeout=90000`.
+- **Firefox & WebKit `@key-flow` (dev server, `--timeout=90000`)**: `43/44` passed (`22/22` Firefox, `21/22` WebKit; `landing.spec.js:23` WebKit passed `4/4` on re-run).
