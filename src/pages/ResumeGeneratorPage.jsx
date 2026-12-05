@@ -20,10 +20,23 @@ import {
 } from 'lucide-react';
 
 const STYLE_OPTIONS = [
-  { value: 'action_impact', label: 'Action & Impact (STAR Format)' },
-  { value: 'standard', label: 'Standard Professional' },
-  { value: 'academic', label: 'Academic & Research Alignment' },
+  { value: 'resume', label: 'Resume Bullets (Action & Impact)' },
+  { value: 'linkedin', label: 'LinkedIn Summary' },
 ];
+
+function getResumeErrorMessage(err) {
+  switch (err?.code) {
+    case 'NO_VERIFIED_WORK':
+      return 'Complete at least one verified task first to generate a resume or LinkedIn draft.';
+    case 'RATE_LIMITED':
+    case 'AI_QUOTA':
+      return err?.message || 'AI daily limit reached. Please try again later.';
+    case 'VALIDATION_ERROR':
+      return err?.message || 'Invalid draft style selected.';
+    default:
+      return err?.message || 'Failed to generate draft. Please try again.';
+  }
+}
 
 const DEFAULT_RESUME_DRAFT = `• Engineered accessible campus audit visualization for BMS Sustainability Council using React and Tailwind CSS, reducing team audit reporting turnaround by 40% (SDG 12: Responsible Consumption).
 • Collaborated with campus faculty lead to deliver fixed-scope micro-deliverable within 6 estimated hours, earning verified 5-star rating on verified Impact Passport.
@@ -36,7 +49,7 @@ export function ResumeGeneratorPage() {
   const isPremium = Boolean(user?.isPremium);
   const toast = useToast();
 
-  const [style, setStyle] = useState('action_impact');
+  const [style, setStyle] = useState('resume');
   const [resumeText, setResumeText] = useState(DEFAULT_RESUME_DRAFT);
   const [linkedinText, setLinkedinText] = useState(DEFAULT_LINKEDIN_DRAFT);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -67,10 +80,17 @@ export function ResumeGeneratorPage() {
       if (res?.linkedinSummary) {
         setLinkedinText(res.linkedinSummary);
       }
+      if (res?.draft) {
+        if (style === 'linkedin') {
+          setLinkedinText(res.draft);
+        } else {
+          setResumeText(res.draft);
+        }
+      }
       toast.success('Generated fresh draft bullets from your verified tasks!', 'Drafts Updated');
     } catch (err) {
       if (err?.code !== 'PREMIUM_REQUIRED') {
-        toast.error('Failed to generate draft. Please try again.');
+        toast.error(getResumeErrorMessage(err));
       }
     } finally {
       setIsGenerating(false);

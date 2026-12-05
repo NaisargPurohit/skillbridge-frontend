@@ -111,8 +111,11 @@ export const premiumApi = {
    * @param {string} payload.taskId
    * @param {string} [payload.existingNote]
    */
-  generateProposal: async ({ taskId, existingNote }) => {
-    return apiClient.post('/api/ai/proposal', { taskId, existingNote });
+  generateProposal: async ({ taskId, projectId, existingNote }) => {
+    return apiClient.post('/api/ai/proposal', {
+      projectId: projectId || taskId,
+      ...(existingNote ? { existingNote } : {}),
+    });
   },
 
   /**
@@ -120,10 +123,11 @@ export const premiumApi = {
    * Backend route: POST /api/ai/resume
    *
    * @param {Object} [options]
-   * @param {'standard' | 'action_impact' | 'academic'} [options.style]
+   * @param {'resume' | 'linkedin'} [options.style]
    */
   generateResumeBullets: async (options = {}) => {
-    return apiClient.post('/api/ai/resume', options);
+    const style = options.style === 'linkedin' ? 'linkedin' : 'resume';
+    return apiClient.post('/api/ai/resume', { style });
   },
 
   /**
