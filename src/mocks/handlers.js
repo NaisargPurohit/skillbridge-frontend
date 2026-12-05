@@ -3283,7 +3283,7 @@ export const handlers = [
         } else {
           const seen = new Set();
           for (const item of body.skills) {
-            const skillName = typeof item === 'string' ? item : item?.skill;
+            const skillName = typeof item === 'string' ? item : (item?.name || item?.skill);
             if (!skillName) continue;
             const lower = skillName.trim().toLowerCase();
             if (seen.has(lower)) {
@@ -3314,12 +3314,13 @@ export const handlers = [
           errors.links = ['You can add at most 5 links.'];
         } else {
           for (const link of body.links) {
-            if (typeof link !== 'string' || (!link.startsWith('http://') && !link.startsWith('https://'))) {
+            const url = typeof link === 'string' ? link : link?.url;
+            if (typeof url !== 'string' || (!url.startsWith('http://') && !url.startsWith('https://'))) {
               errors.links = ['All links must begin with http:// or https://'];
               break;
             }
             try {
-              new URL(link);
+              new URL(url);
             } catch {
               errors.links = ['Please provide valid URL addresses.'];
               break;

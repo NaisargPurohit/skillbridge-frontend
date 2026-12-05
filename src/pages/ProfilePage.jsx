@@ -28,6 +28,9 @@ import {
   getProfileDraft,
   setProfileDraft,
   clearProfileDraft,
+  normalizeStudentProfile,
+  toStudentProfilePayload,
+  toProfileStringArray,
 } from '../features/profile/index.js';
 
 export function ProfilePage() {
@@ -71,29 +74,33 @@ export function ProfilePage() {
   // Initialize form data from server or memory draft
   useEffect(() => {
     if (studentData && !initialDataLoadedRef.current) {
+      const normalized = normalizeStudentProfile(studentData);
       const memoryDraft = getProfileDraft();
       if (memoryDraft) {
+        const draftInterests = toProfileStringArray(memoryDraft.interests).join(', ');
         setFormData({
-          bio: memoryDraft.bio ?? studentData.bio ?? '',
-          skills: memoryDraft.skills ?? studentData.skills ?? [],
-          interests: memoryDraft.interests ?? studentData.interests ?? '',
-          sdgInterests: memoryDraft.sdgInterests ?? studentData.sdgInterests ?? [],
-          weeklyHours: memoryDraft.weeklyHours ?? studentData.weeklyHours ?? 8,
-          links: memoryDraft.links ?? studentData.links ?? [],
-          hideFromSearch: studentData.hideFromSearch ?? false,
-          passportPublic: studentData.passportPublic ?? true,
+          bio: typeof memoryDraft.bio === 'string' ? memoryDraft.bio : normalized.bio,
+          skills: Array.isArray(memoryDraft.skills) ? memoryDraft.skills : normalized.skills,
+          interests: memoryDraft.interests !== undefined ? draftInterests : normalized.interestsText,
+          sdgInterests: Array.isArray(memoryDraft.sdgInterests)
+            ? memoryDraft.sdgInterests
+            : normalized.sdgInterests,
+          weeklyHours: memoryDraft.weeklyHours ?? normalized.weeklyHours,
+          links: Array.isArray(memoryDraft.links) ? memoryDraft.links : normalized.links,
+          hideFromSearch: normalized.hideFromSearch,
+          passportPublic: normalized.passportPublic,
         });
         setHasUnsavedDraft(true);
       } else {
         setFormData({
-          bio: studentData.bio ?? '',
-          skills: studentData.skills ?? [],
-          interests: studentData.interests ?? '',
-          sdgInterests: studentData.sdgInterests ?? [],
-          weeklyHours: studentData.weeklyHours ?? 8,
-          links: studentData.links ?? [],
-          hideFromSearch: studentData.hideFromSearch ?? false,
-          passportPublic: studentData.passportPublic ?? true,
+          bio: normalized.bio,
+          skills: normalized.skills,
+          interests: normalized.interestsText,
+          sdgInterests: normalized.sdgInterests,
+          weeklyHours: normalized.weeklyHours,
+          links: normalized.links,
+          hideFromSearch: normalized.hideFromSearch,
+          passportPublic: normalized.passportPublic,
         });
       }
       initialDataLoadedRef.current = true;
@@ -130,12 +137,23 @@ export function ProfilePage() {
     },
     onError: (err) => {
       if (err?.code === 'VALIDATION_ERROR' && err?.details) {
-        // Map details array to string messages
         const formatted = {};
-        Object.entries(err.details).forEach(([key, val]) => {
-          formatted[key] = Array.isArray(val) ? val.join(' ') : String(val);
-        });
-        setFieldErrors(formatted);
+        if (Array.isArray(err.details)) {
+          err.details.forEach((item) => {
+            if (item?.field && item?.message) {
+              formatted[item.field] = item.message;
+            }
+          });
+        } else if (typeof err.details === 'object') {
+          Object.entries(err.details).forEach(([key, val]) => {
+            formatted[key] = Array.isArray(val) ? val.join(' ') : String(val);
+          });
+        }
+        setFieldErrors(
+          Object.keys(formatted).length > 0
+            ? formatted
+            : { form: err?.message || 'Validation failed.' }
+        );
       } else {
         setFieldErrors({
           form: err?.message || 'Failed to save profile. Please try again.',
@@ -204,14 +222,7 @@ export function ProfilePage() {
       return;
     }
 
-    saveMutation.mutate({
-      bio: formData.bio,
-      skills: formData.skills,
-      interests: formData.interests,
-      sdgInterests: formData.sdgInterests,
-      weeklyHours: formData.weeklyHours,
-      links: formData.links,
-    });
+    saveMutation.mutate(toStudentProfilePayload(formData));
   };
 
   // View for Requester / Admin users (Organisation details or platform oversight)

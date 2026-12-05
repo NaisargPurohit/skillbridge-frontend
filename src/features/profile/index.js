@@ -6,6 +6,11 @@ export { WeeklyHoursSlider } from './components/WeeklyHoursSlider.jsx';
 export { PrivacyToggles } from './components/PrivacyToggles.jsx';
 export { calculateProfileCompleteness } from './lib/completeness.js';
 export {
+  normalizeStudentProfile,
+  toStudentProfilePayload,
+  toProfileStringArray,
+} from './lib/profileAdapter.js';
+export {
   getProfileDraft,
   setProfileDraft,
   clearProfileDraft,

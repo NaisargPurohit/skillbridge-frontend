@@ -13,7 +13,7 @@ export function calculateProfileCompleteness(profile = {}) {
   const missingItems = [];
 
   // 1. Bio (20 points): at least 20 characters
-  const bio = (profile.bio || '').trim();
+  const bio = typeof profile?.bio === 'string' ? profile.bio.trim() : '';
   if (bio.length >= 20) {
     score += 20;
   } else {
@@ -42,9 +42,14 @@ export function calculateProfileCompleteness(profile = {}) {
     });
   }
 
-  // 3. Interests (15 points)
-  const interests = (profile.interests || '').trim();
-  if (interests.length >= 3) {
+  // 3. Interests (15 points) - supports both API string[] and form comma-separated string
+  const rawInterests = profile?.interests;
+  const hasInterests = Array.isArray(rawInterests)
+    ? rawInterests.some((item) => typeof item === 'string' && item.trim().length > 0)
+    : typeof rawInterests === 'string'
+      ? rawInterests.trim().length >= 3
+      : false;
+  if (hasInterests) {
     score += 15;
   } else {
     missingItems.push({
