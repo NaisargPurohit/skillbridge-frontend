@@ -207,7 +207,7 @@ test.describe('Live Route & Role Sweep (Round 12)', () => {
 
     await page.goto('/login');
     await page.fill('input[name="email"]', 'moderator@skillbridge.edu');
-    await page.fill('input[name="password"]', 'ChangeMeInProduction123!');
+    await page.fill('input[name="password"]', 'ModPassword123!');
     await page.click('button[type="submit"]');
     await page.waitForTimeout(1500);
 
