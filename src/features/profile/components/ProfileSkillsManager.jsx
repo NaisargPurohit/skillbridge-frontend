@@ -30,12 +30,15 @@ export function ProfileSkillsManager({ skills = [], onChange, error }) {
   const [isNormalizing, setIsNormalizing] = useState(false);
   const [suggestion, setSuggestion] = useState(null);
 
-  // Fetch approved skills list
+  // Fetch approved skills list (real API returns { slug, label, category } objects; mocks return strings)
   const { data: controlledSkills = [], isLoading: isLoadingSkills } = useQuery({
     queryKey: queryKeys.skills.all,
     queryFn: async () => {
       const res = await apiClient.get('/api/skills');
-      return Array.isArray(res) ? res : (res?.data || []);
+      const items = Array.isArray(res) ? res : (res?.data || []);
+      return items
+        .map((s) => (typeof s === 'string' ? s : (s?.slug || s?.label || s?.name || '')))
+        .filter(Boolean);
     },
     staleTime: 1000 * 60 * 10,
   });
