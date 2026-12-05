@@ -432,7 +432,7 @@ export function ChatWidget() {
                 maxLength={500}
                 placeholder="Ask about tasks, SkillCoins, or verification..."
                 rows={2}
-                className="border-surface-border bg-surface-mutedBg w-full resize-none rounded-card border p-2.5 text-xs text-surface-heading placeholder:text-surface-muted focus:border-teal focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal disabled:opacity-50 sm:text-sm"
+                className="border-surface-border bg-surface-mutedBg w-full resize-none rounded-card border p-2.5 text-xs text-surface-heading caret-surface-heading placeholder:text-surface-muted focus:border-teal focus:bg-surface-card focus:outline-none focus:ring-1 focus:ring-teal disabled:opacity-50 sm:text-sm"
               />
             </div>
 
