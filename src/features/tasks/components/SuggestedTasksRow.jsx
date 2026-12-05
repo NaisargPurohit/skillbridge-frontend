@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { tasksApi } from '../api/tasksApi.js';
 import { queryKeys } from '../../../lib/api/query.js';
+import { useRole } from '../../auth/useRole.js';
 import { ProgressRing } from '../../../components/ui/ProgressRing.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton.jsx';
 import { Sparkles, ArrowRight, Leaf, Clock } from 'lucide-react';
@@ -17,10 +18,17 @@ import { Sparkles, ArrowRight, Leaf, Clock } from 'lucide-react';
  * - Task title, organisation, and quick meta tags
  */
 export function SuggestedTasksRow() {
+  const { isStudent } = useRole();
+
   const { data, isLoading, error } = useQuery({
     queryKey: queryKeys.projects.matches,
     queryFn: () => tasksApi.getMatches(),
+    enabled: isStudent,
   });
+
+  if (!isStudent) {
+    return null;
+  }
 
   const matches = data?.matches || data?.items || (Array.isArray(data) ? data : []);
 

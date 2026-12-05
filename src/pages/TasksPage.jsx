@@ -2,6 +2,7 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '../lib/api/query.js';
+import { useRole } from '../features/auth/useRole.js';
 import {
   SuggestedTasksRow,
   TaskFilterBar,
@@ -22,6 +23,7 @@ import { AlertCircle, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react'
  */
 export function TasksPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { isStudent } = useRole();
 
   // Extract all query params for TanStack query key and request
   const q = searchParams.get('q') || '';
@@ -99,8 +101,8 @@ export function TasksPage() {
         </p>
       </div>
 
-      {/* Suggested for you row (Top 3 matches) */}
-      <SuggestedTasksRow />
+      {/* Suggested for you row (Top 3 matches — students only) */}
+      {isStudent && <SuggestedTasksRow />}
 
       {/* Filter and Search Bar */}
       <TaskFilterBar />
