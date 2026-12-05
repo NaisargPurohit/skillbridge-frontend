@@ -436,7 +436,7 @@ describe('Help Chatbot Widget (Prompt F26)', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(/SkillCoins are virtual points \(with zero monetary value\)/i)
+        screen.getByText(/SkillCoins are virtual points with zero cash value/i)
       ).toBeInTheDocument();
     });
 

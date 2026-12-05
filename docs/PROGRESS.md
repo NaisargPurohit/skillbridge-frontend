@@ -708,3 +708,17 @@ List of remaining placeholders and pre-launch checkpoints:
   - `ChatWidget.jsx`, `globals.css`, `e2e/theme-pixel-sweep.spec.js`: Replaced `focus:bg-white` on `#chat-message-input` with `focus:bg-surface-card`, added `-webkit-autofill` theme tokens, and added typed-text pixel contrast checks.
   - `src/lib/safeData.js`, `PublicProfilePage.jsx`, `PassportCard.jsx`: Added `toArray`/`toText` and guarded non-string API fields.
 - **Added `e2e-live/live-sweep.spec.js`**: Repeatable 4-role route sweep (`logged_out`, `student`, `requester`, `admin`) passing `25/25` twice with `live-smoke.spec.js`.
+
+---
+
+## Round 13: Remove Dev-Only UI from Production & Improve Help Chat Answers (2026-12-06)
+
+- **Status**: Done (`fix/prod-polish-r13` from `3850bc3`).
+- **Dev-Only UI Stripping (`OrganisationManager.jsx`, `requesterApi.js`, `premiumApi.js`, `e2e-live/live-sweep.spec.js`)**:
+  - Gated `"Mock Verification Switcher (DEV/Demo only)"` (`Set Verified` / `Set Pending` / `Set Rejected`) and `toggleOrganisationStatus` (`status-toggle`) behind `import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true'` so they are tree-shaken from production builds.
+  - Removed unused `toggleMockPremium` from `premiumApi.js`.
+  - Added `FORBIDDEN_DEV_TEXTS` assertion to `e2e-live/live-sweep.spec.js` across all roles; confirmed `/admin` `OrganisationsTab.jsx` verifies/rejects organisations against the real backend.
+- **FAQ-Grounded Help Chat Answerer (`chatFallback.js`, `ChatMessage.jsx`, `ChatWidget.jsx`, `chatFallback.test.js`)**:
+  - Added `answerFromLocalFaq` & `resolveChatReplyDetailed` matching `src/content/faq.json` + product facts (`src/config/economy.js`) with token overlap and Levenshtein typo tolerance (edit distance <= 2 on words len >= 5).
+  - Greetings and unmatched queries return 3 clickable chips (`bg-surface-mutedBg text-surface-heading hover:bg-brand-soft hover:text-brand-text`); sensitive queries (`"should I invest in stocks"`) preserve refusals.
+- **Gates**: `npm run lint` (`0`), `npm test` (`80/80` files, `551/551` tests), `npm run build` (`3327` modules, `0` MSW/dev-only matches), `npm run assets:check` (`0 failed`), Chromium `PW_PREVIEW=1` (`205/205`), Live suite x2 (`25/25` x2).

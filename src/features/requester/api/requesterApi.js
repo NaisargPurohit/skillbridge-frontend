@@ -159,7 +159,10 @@ export const requesterApi = {
    * @param {string} [reason]
    */
   async toggleOrganisationStatus(status, reason) {
-    return apiClient.post('/api/organisations/status-toggle', { status, reason });
+    if (import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true') {
+      return apiClient.post('/api/organisations/status-toggle', { status, reason });
+    }
+    return Promise.resolve();
   },
 
   /**

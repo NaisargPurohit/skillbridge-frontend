@@ -3,7 +3,7 @@ import { formatSafeText } from '../utils/formatSafeText.jsx';
 import { Badge } from '../../../components/ui/Badge.jsx';
 import { Bot, User, AlertCircle, RefreshCw } from 'lucide-react';
 
-export function ChatMessage({ message, onRetry, isSending = false }) {
+export function ChatMessage({ message, onRetry, onChipClick, isSending = false }) {
   const isAssistant = message.role === 'assistant';
   const isError = Boolean(message.isError);
 
@@ -53,6 +53,23 @@ export function ChatMessage({ message, onRetry, isSending = false }) {
           </div>
         )}
         <div className="whitespace-pre-wrap">{formatSafeText(message.text)}</div>
+
+        {/* Suggested Question Chips */}
+        {isAssistant && Array.isArray(message.chips) && message.chips.length > 0 && onChipClick && (
+          <div className="mt-2.5 flex flex-wrap gap-1.5" data-testid="chat-suggestion-chips">
+            {message.chips.map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                onClick={() => onChipClick(chip)}
+                disabled={isSending}
+                className="border-surface-border rounded-chip border bg-surface-mutedBg px-2.5 py-1 text-left text-[11px] font-medium text-surface-heading transition-colors hover:bg-brand-soft hover:text-brand-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:opacity-50"
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Try Again Action for Error States */}
         {isError && onRetry && (

@@ -3,7 +3,7 @@ import { useLocation, Link } from 'react-router-dom';
 import { ChatMessage } from './ChatMessage.jsx';
 import { sendChatMessage, clearChatSession, getChatSession } from '../api/chatApi.js';
 import { getChatSessionId, setChatSessionId, resetChatSessionId } from '../utils/session.js';
-import { resolveChatReply } from '../utils/chatFallback.js';
+import { resolveChatReplyDetailed, answerFromLocalFaq } from '../utils/chatFallback.js';
 import { AuthContext } from '../../auth/AuthContext.jsx';
 import { X, Send, RotateCcw, Sparkles, Bot } from 'lucide-react';
 import styles from './ChatLauncher.module.css';
@@ -169,15 +169,38 @@ export function ChatWidget() {
       if (data?.sessionId) {
         setChatSessionId(data.sessionId);
       }
+      const resolved = resolveChatReplyDetailed(text, data?.reply);
       const assistantMsg = {
         id: `ast_${Date.now()}`,
         role: 'assistant',
-        text: resolveChatReply(text, data?.reply),
-        source: data?.source || 'model',
+        text: resolved.text,
+        chips: resolved.chips,
+        source: resolved.source || data?.source || 'model',
         timestamp: Date.now(),
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err) {
+      if (
+        err?.code &&
+        err.code !== 'AI_UNAVAILABLE' &&
+        err.code !== 'AI_QUOTA' &&
+        err.code !== 'RATE_LIMITED' &&
+        err.code !== 'NETWORK_ERROR'
+      ) {
+        const local = answerFromLocalFaq(text);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `ast_${Date.now()}`,
+            role: 'assistant',
+            text: local.text,
+            chips: local.chips,
+            source: local.source,
+            timestamp: Date.now(),
+          },
+        ]);
+        return;
+      }
       const errorMessage = resolveFriendlyErrorMessage(err);
       const errorAssistantMsg = {
         id: `err_${Date.now()}`,
@@ -211,11 +234,13 @@ export function ChatWidget() {
       if (data?.sessionId) {
         setChatSessionId(data.sessionId);
       }
+      const resolved = resolveChatReplyDetailed(textToSend, data?.reply);
       const assistantMsg = {
         id: `ast_${Date.now()}`,
         role: 'assistant',
-        text: resolveChatReply(textToSend, data?.reply),
-        source: data?.source || 'model',
+        text: resolved.text,
+        chips: resolved.chips,
+        source: resolved.source || data?.source || 'model',
         timestamp: Date.now(),
       };
       setMessages((prev) => [...prev, assistantMsg]);
@@ -340,7 +365,7 @@ export function ChatWidget() {
                     type="button"
                     onClick={() => handleSendMessage(q)}
                     disabled={isSending}
-                    className="border-surface-border rounded-chip border bg-surface-card px-2.5 py-1 text-[11px] font-medium text-surface-heading transition-colors hover:bg-teal-soft hover:text-teal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal disabled:opacity-50"
+                    className="border-surface-border rounded-chip border bg-surface-card px-2.5 py-1 text-[11px] font-medium text-surface-heading transition-colors hover:bg-brand-soft hover:text-brand-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal disabled:opacity-50"
                   >
                     {q}
                   </button>
@@ -360,7 +385,13 @@ export function ChatWidget() {
             className="flex-1 space-y-3 overflow-y-auto p-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal/30"
           >
             {messages.map((msg) => (
-              <ChatMessage key={msg.id} message={msg} onRetry={handleRetry} isSending={isSending} />
+              <ChatMessage
+                key={msg.id}
+                message={msg}
+                onRetry={handleRetry}
+                onChipClick={handleSendMessage}
+                isSending={isSending}
+              />
             ))}
 
             {/* Typing Indicator */}

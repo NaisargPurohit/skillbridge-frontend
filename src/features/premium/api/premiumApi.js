@@ -170,14 +170,6 @@ export const premiumApi = {
   deleteSavedSearch: async (id) => {
     return apiClient.delete(`/api/saved-searches/${encodeURIComponent(id)}`);
   },
-
-  /**
-   * Dev-only helper to toggle user's mock premium status.
-   * Note: Exists strictly in MSW mock mode for development/testing; no backend route exists.
-   */
-  toggleMockPremium: async () => {
-    return apiClient.post('/api/premium/mock-toggle', {});
-  },
 };
 
 export default premiumApi;
