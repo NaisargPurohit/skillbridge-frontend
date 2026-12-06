@@ -273,6 +273,7 @@ test.describe('F28-B: Typing Focus Regression Across All Inputs', () => {
   const sentence = 'The quick brown fox jumps over the lazy dog without losing focus.';
 
   test('Login form inputs maintain focus while typing a full sentence', async ({ page }) => {
+    await resetMockState(page, { role: 'visitor' });
     await page.goto('/login');
     const emailInput = page.getByLabel(/campus email address/i);
     await emailInput.focus();

@@ -440,6 +440,7 @@ test.describe('Round 8 Pixel Contrast & Interactive State Sweep', () => {
     page,
   }) => {
     test.setTimeout(150000);
+    await resetMockState(page, { role: 'visitor' });
 
     async function assertTypedFieldContrast(locator, label, sampleText = 'SkillBridge 123') {
       const box = await locator.boundingBox();
