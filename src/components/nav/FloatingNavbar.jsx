@@ -313,6 +313,7 @@ export function FloatingNavbar({
                     to="/login"
                     variant="glass"
                     surface={isHero ? 'hero' : 'surface'}
+                    active={location.pathname === '/login'}
                     onClick={() => setMobileOpen(false)}
                     containerClassName="flex-1"
                     className="h-10 text-sm"
@@ -323,6 +324,7 @@ export function FloatingNavbar({
                     to="/register"
                     variant="primary"
                     surface={isHero ? 'hero' : 'surface'}
+                    active={location.pathname === '/register'}
                     onClick={() => setMobileOpen(false)}
                     containerClassName="flex-1"
                     className="h-10 text-sm font-semibold"

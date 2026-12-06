@@ -60,7 +60,9 @@ export const MovingBorderButton = React.forwardRef(function MovingBorderButton(
     : 'conic-gradient(from 0deg, transparent 0deg 245deg, #0f766e 295deg, #f59e0b 335deg, transparent 360deg)';
 
   const innerSurfaceClass = isPrimary
-    ? 'border-teal-soft/35 bg-teal text-sand hover:bg-teal/90'
+    ? active
+      ? 'border-teal-soft bg-teal/95 font-semibold text-sand ring-2 ring-teal/50'
+      : 'border-teal-soft/35 bg-teal text-sand hover:bg-teal/90'
     : isHero
       ? active
         ? 'border-teal-soft/50 bg-white/15 font-semibold text-teal-soft'
