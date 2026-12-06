@@ -722,3 +722,20 @@ List of remaining placeholders and pre-launch checkpoints:
   - Added `answerFromLocalFaq` & `resolveChatReplyDetailed` matching `src/content/faq.json` + product facts (`src/config/economy.js`) with token overlap and Levenshtein typo tolerance (edit distance <= 2 on words len >= 5).
   - Greetings and unmatched queries return 3 clickable chips (`bg-surface-mutedBg text-surface-heading hover:bg-brand-soft hover:text-brand-text`); sensitive queries (`"should I invest in stocks"`) preserve refusals.
 - **Gates**: `npm run lint` (`0`), `npm test` (`80/80` files, `551/551` tests), `npm run build` (`3327` modules, `0` MSW/dev-only matches), `npm run assets:check` (`0 failed`), Chromium `PW_PREVIEW=1` (`205/205`), Live suite x2 (`25/25` x2).
+
+---
+
+## Fix: Public Navbar Auth Links, Active States & Auth Page Redirects (2026-12-06)
+
+- **Status**: Done (`fix/nav-auth-links` from `f6dae7d`).
+- **Navbar Auth Links & Active States (`FloatingNavbar.jsx`, `MovingBorderButton.jsx`)**:
+  - Verified all public navbar, hero, and landing CTAs route primary sign-up actions to `/register` and sign-in actions to `/login`.
+  - Added `active={location.pathname === '/login'}` and `active={location.pathname === '/register'}` to the mobile drawer auth buttons in `FloatingNavbar.jsx` (matching desktop).
+  - Added active visual highlight (`border-teal-soft bg-teal/95 font-semibold text-sand ring-2 ring-teal/50`) for `variant="primary"` in `MovingBorderButton.jsx` when `active` is true (e.g. `"Get Started"` on `/register`).
+- **Authenticated Redirects (`roles.js`, `LoginPage.jsx`, `RegisterPage.jsx`)**:
+  - Added `getDashboardPath(role)` in `src/features/auth/roles.js` (`admin`/`moderator` -> `/admin`, `requester` -> `/requester`, default -> `/dashboard`).
+  - Redirected already-authenticated users (`status === 'authenticated'`) visiting `/login` (preserving safe relative `returnTo`) or `/register` to their dashboard so they are never stuck on auth forms.
+- **Tests**:
+  - Added `src/components/nav/__tests__/FloatingNavbar.test.jsx` (4 tests) and `src/features/auth/__tests__/authRedirect.test.jsx` (4 tests).
+  - Added desktop + mobile drawer auth navigation test to `e2e/public-nav-links.spec.js`, and reset mock state to `'visitor'` in `/login` visitor tests in `e2e/accessibility-and-keyboard.spec.js` and `e2e/theme-pixel-sweep.spec.js`.
+- **Gates**: `npm run lint` (`0` warnings/errors), `npm test` (`82/82` files, `559/559` tests), `npm run build` (`3327` modules), Chromium `PW_PREVIEW=1` (`206/206` across all 22 specs). Live suite: NOT RUN (backend on port 5001 not running).
