@@ -16,6 +16,18 @@ export function canAccessAdmin(role) {
 }
 
 /**
+ * Returns the default dashboard path for a given user role.
+ *
+ * @param {string | null | undefined} role - User role
+ * @returns {string}
+ */
+export function getDashboardPath(role) {
+  if (canAccessAdmin(role)) return '/admin';
+  if (role === 'requester') return '/requester';
+  return '/dashboard';
+}
+
+/**
  * Checks if an effective user role satisfies any of the required route roles.
  *
  * @param {string[]} [requiredRoles] - List of authorized role names (e.g. ['admin', 'student']).

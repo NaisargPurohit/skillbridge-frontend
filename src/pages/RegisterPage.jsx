@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useAuth } from '../features/auth/useAuth.js';
+import { getDashboardPath } from '../features/auth/roles.js';
 import { applyServerValidationErrors } from '../features/auth/utils/validationErrors.js';
 import { CaptchaField } from '../features/auth/components/CaptchaField.jsx';
 import { GoogleSignInButton } from '../features/auth/components/GoogleSignInButton.jsx';
@@ -39,7 +40,7 @@ const registerSchema = z.object({
 });
 
 export function RegisterPage() {
-  const { register: registerUser } = useAuth();
+  const { register: registerUser, status, role } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -97,6 +98,10 @@ export function RegisterPage() {
       });
     }
   };
+
+  if (status === 'authenticated') {
+    return <Navigate to={getDashboardPath(role)} replace />;
+  }
 
   return (
     <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-8 sm:py-12">

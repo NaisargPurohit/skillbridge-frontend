@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { resetMockState } from './test-helpers.js';
 
 const navShotDir = path.join(os.tmpdir(), 'sb-r10-nav');
 
@@ -66,6 +67,57 @@ test.describe('Public Navbar About us and FAQs Links', () => {
     const pubMobileNav = page.getByRole('navigation', { name: 'Mobile Navigation' });
     await expect(pubMobileNav.getByRole('link', { name: 'About us' })).toBeVisible();
     await expect(pubMobileNav.getByRole('link', { name: 'FAQs' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('auth links in desktop and mobile drawer navigate to /register and /login with aria-current', async ({
+    page,
+  }) => {
+    await resetMockState(page, { role: 'visitor' });
+
+    // Desktop: / -> Sign up -> /register; /login -> Get Started -> /register; /register -> Sign In -> /login
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/', { waitUntil: 'load' });
+
+    // Hero "Get started" CTA -> /register
+    await page.getByTestId('hero-btn-get-started').click();
+    await expect(page).toHaveURL(/\/register$/);
+
+    const regNav = page.getByRole('navigation', { name: 'Main Navigation' });
+    await expect(regNav.getByRole('link', { name: 'Get Started' })).toHaveAttribute('aria-current', 'page');
+
+    await regNav.getByRole('link', { name: 'Sign In' }).click();
+    await expect(page).toHaveURL(/\/login$/);
+
+    const loginNav = page.getByRole('navigation', { name: 'Main Navigation' });
+    await expect(loginNav.getByRole('link', { name: 'Sign In' })).toHaveAttribute('aria-current', 'page');
+    await expect(loginNav.getByRole('link', { name: 'Get Started' })).not.toHaveAttribute('aria-current');
+
+    await loginNav.getByRole('link', { name: 'Get Started' }).click();
+    await expect(page).toHaveURL(/\/register$/);
+
+    // Desktop landing navbar "Sign up" -> /register
+    await page.goto('/', { waitUntil: 'load' });
+    await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('link', { name: 'Sign up' }).click();
+    await expect(page).toHaveURL(/\/register$/);
+
+    // Mobile drawer: / -> Sign up -> /register; /login -> Get Started -> /register; /register -> Sign In -> /login
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/', { waitUntil: 'load' });
+    await page.getByRole('button', { name: 'Open navigation' }).click();
+    await page.getByRole('navigation', { name: 'Mobile Navigation' }).getByRole('link', { name: 'Sign up' }).click();
+    await expect(page).toHaveURL(/\/register$/);
+
+    await page.getByRole('button', { name: 'Open navigation' }).click();
+    const mobileRegNav = page.getByRole('navigation', { name: 'Mobile Navigation' });
+    await expect(mobileRegNav.getByRole('link', { name: 'Get Started' })).toHaveAttribute('aria-current', 'page');
+    await mobileRegNav.getByRole('link', { name: 'Sign In' }).click();
+    await expect(page).toHaveURL(/\/login$/);
+
+    await page.getByRole('button', { name: 'Open navigation' }).click();
+    const mobileLoginNav = page.getByRole('navigation', { name: 'Mobile Navigation' });
+    await expect(mobileLoginNav.getByRole('link', { name: 'Sign In' })).toHaveAttribute('aria-current', 'page');
+    await mobileLoginNav.getByRole('link', { name: 'Get Started' }).click();
+    await expect(page).toHaveURL(/\/register$/);
   });
 
   test('screenshots across 1440, 1280, 1024, 768, 390 px in light and dark themes', async ({ page }) => {
