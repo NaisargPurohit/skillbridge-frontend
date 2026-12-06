@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom';
+import { Navigate, useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useAuth } from '../features/auth/useAuth.js';
+import { getDashboardPath } from '../features/auth/roles.js';
 import { applyServerValidationErrors } from '../features/auth/utils/validationErrors.js';
 import { GoogleSignInButton } from '../features/auth/components/GoogleSignInButton.jsx';
 import { Button } from '../components/ui/Button.jsx';
@@ -22,7 +23,7 @@ const loginSchema = z.object({
 });
 
 export function LoginPage() {
-  const { login } = useAuth();
+  const { login, status, role } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -30,7 +31,11 @@ export function LoginPage() {
   const statePath = stateFrom
     ? `${stateFrom.pathname || ''}${stateFrom.search || ''}${stateFrom.hash || ''}`
     : null;
-  const returnTo = statePath || searchParams.get('returnTo') || '/dashboard';
+  const rawReturnTo = statePath || searchParams.get('returnTo');
+  const hasExplicitReturnTo = Boolean(
+    rawReturnTo && rawReturnTo.startsWith('/') && !rawReturnTo.startsWith('//')
+  );
+  const returnTo = hasExplicitReturnTo ? rawReturnTo : '/dashboard';
 
   const [formError, setFormError] = useState('');
 
@@ -58,15 +63,8 @@ export function LoginPage() {
         password: values.password,
       });
       const loggedInUser = res?.user || res?.data?.user;
-      const hasExplicitReturnTo = Boolean(statePath || searchParams.get('returnTo'));
-      let target = returnTo;
-      if (!hasExplicitReturnTo && loggedInUser) {
-        if (loggedInUser.role === 'moderator' || loggedInUser.role === 'admin') {
-          target = '/admin';
-        } else if (loggedInUser.role === 'requester') {
-          target = '/requester';
-        }
-      }
+      const target =
+        !hasExplicitReturnTo && loggedInUser ? getDashboardPath(loggedInUser.role) : returnTo;
       navigate(target, { replace: true });
     } catch (err) {
       applyServerValidationErrors(err, setError, setFormError, {
@@ -74,6 +72,11 @@ export function LoginPage() {
       });
     }
   };
+
+  if (status === 'authenticated') {
+    const target = hasExplicitReturnTo ? returnTo : getDashboardPath(role);
+    return <Navigate to={target} replace />;
+  }
 
   return (
     <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-8 sm:py-12">
@@ -150,15 +153,8 @@ export function LoginPage() {
           mode="login"
           onSuccess={(res) => {
             const loggedInUser = res?.user || res?.data?.user;
-            const hasExplicitReturnTo = Boolean(statePath || searchParams.get('returnTo'));
-            let target = returnTo;
-            if (!hasExplicitReturnTo && loggedInUser) {
-              if (loggedInUser.role === 'moderator' || loggedInUser.role === 'admin') {
-                target = '/admin';
-              } else if (loggedInUser.role === 'requester') {
-                target = '/requester';
-              }
-            }
+            const target =
+              !hasExplicitReturnTo && loggedInUser ? getDashboardPath(loggedInUser.role) : returnTo;
             navigate(target, { replace: true });
           }}
         />
